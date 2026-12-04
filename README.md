@@ -1,4 +1,4 @@
-# IGCSE Computer Science (0478) – Chapter Games
+# Computer Science Revision Hub – Cambridge IGCSE (0478)
 
 One self-contained HTML game per chapter (three for Chapter 7, five for Chapter 8). The hub page (`index.html`) links to every game; each game lives in its own folder as `index.html`.
 
