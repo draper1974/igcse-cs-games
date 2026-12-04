@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Day</title>
+<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Game 2: FOR loops, totalling and counting, WHILE and REPEAT loops, with real Paper 2 questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&family=Inconsolata:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --grass:#E6F1DC; --grass2:#DCEBCF; --track:#B23A2C; --trackd:#8E2A20; --ink:#14213D; --muted:#4E5A6E; --line:#C9D3BF;
+  --card:#FFFFFF; --board:#17212F; --led:#FFB400; --codebg:#F4F6F1;
+  --ok:#1E8E3E; --bad:#C62828; --part:#E09B00; --lc:#1D5BD8;
+  --cond:'Barlow Condensed', 'Arial Narrow', sans-serif; --body:'Barlow', system-ui, sans-serif; --mono:'Inconsolata', ui-monospace, 'Courier New', monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.55 var(--body);background:var(--grass) repeating-linear-gradient(90deg, var(--grass) 0 80px, var(--grass2) 80px 160px)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lc);outline-offset:2px}
+code,.mono{font-family:var(--mono);font-size:1em}
+.arr{font-family:var(--body);font-weight:700}
+.dim,.sub{color:var(--muted)}
+h1,h2,h3{margin:0;line-height:1.15;font-family:var(--cond);font-weight:800;letter-spacing:.01em}
+.ico{display:block;flex:none}
+
+/* header: a strip of running track */
+#hdr{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:8px 20px;color:#fff;
+  background:var(--track) repeating-linear-gradient(0deg, transparent 0 13px, rgba(255,255,255,.55) 13px 14px)}
+.logo{display:flex;flex-direction:column;line-height:.85;background:none;border:0;color:#fff;cursor:pointer;font:italic 800 22px var(--cond);text-align:left;padding:2px 0}
+.logo span:last-child{color:#FFD76A}
+.hstage{flex:1;display:flex;align-items:center;gap:8px;font:700 18px var(--cond);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #fff;flex:none}
+.hright{display:flex;align-items:center;gap:10px}
+.board{background:var(--board);border:2px solid #0B1018;border-radius:6px;padding:4px 10px;text-align:right;box-shadow:inset 0 0 0 1px #2B3648}
+.board span{display:block;font:700 11px var(--cond);letter-spacing:.12em;color:#9AA7BA}
+.board b{font:800 22px/1 var(--cond);color:var(--led)}
+.board b i{font-style:normal;font-size:15px;color:#C9A44C}
+#app{max-width:1020px;margin:0 auto;padding:24px 20px 60px}
+
+/* buttons */
+.big{font:700 19px var(--cond);letter-spacing:.02em;border:0;border-radius:6px;padding:11px 24px;background:var(--lc);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(20,33,61,.35)}
+.big:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,33,61,.35)}
+.big.small{font-size:17px;padding:8px 18px}
+.stage[style*="B88700"] .big,.clear[style*="B88700"] .big,.event[style*="B88700"] .big{color:#14213D}
+.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:9px 18px;cursor:pointer;font:700 17px var(--cond)}
+#hdr .ghost{background:transparent;color:#fff;border-color:#fff}
+.ghost.small{padding:4px 12px;font-size:16px}
+.ghost.light{background:transparent;color:#fff;border-color:#fff}
+.link{background:none;border:0;color:var(--lc);text-decoration:underline;cursor:pointer;padding:0;font-weight:700;text-align:left}
+
+/* welcome */
+.welcome{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center}
+.hero h1{font:italic 800 clamp(56px,9vw,104px)/.85 var(--cond);color:var(--track);text-transform:uppercase}
+.hero h1 span:last-child{color:var(--ink)}
+.lead{font-size:1.1rem;margin:16px 0 14px;max-width:46ch}
+.rules{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;color:var(--muted)}
+.rules li{display:flex;gap:10px;align-items:flex-start}
+.rk{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);flex:none;margin-top:4px}
+.stadium{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px;box-shadow:6px 6px 0 var(--ink)}
+.trackwrap{position:relative}
+.oval{display:block}
+.infield{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 22px var(--cond);color:var(--ink);background:rgba(255,255,255,.85);padding:2px 12px;border-radius:4px;white-space:nowrap}
+.infield.done{color:var(--ok);animation:pop .5s ease-out}
+.acrow{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:10px;align-items:start}
+.code.ac{margin:0;font-size:15px}
+.code.ac .cur{background:#FFE69A;border-radius:3px;box-shadow:-4px 0 0 #FFE69A,4px 0 0 #FFE69A}
+table.mini td,table.mini th{padding:3px 12px;font-family:var(--mono)}
+table.mini tr.new td{animation:fl 1s}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.6)}70%{transform:translate(-50%,-50%) scale(1.12)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes fl{0%{background:#FFE69A}100%{background:transparent}}
+.flash{animation:fl .5s}
+.pulse{animation:pu 1.4s ease-out infinite}
+@keyframes pu{0%{r:8;opacity:1}100%{r:16;opacity:0}}
+
+/* map: events programme */
+.map h2{font-size:40px;color:var(--ink)}
+.events{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:16px}
+.event{display:flex;background:#fff;border:2px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:4px 4px 0 var(--ink)}
+.lane{width:58px;flex:none;background:var(--track) repeating-linear-gradient(90deg, transparent 0 26px, rgba(255,255,255,.7) 26px 28px);display:grid;place-items:center}
+.lane span{font:italic 800 34px var(--cond);color:#fff;background:var(--lc);width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:3px solid #fff}
+.ebody{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ehead{display:flex;gap:12px;align-items:center}
+.ehead h3{font-size:28px;color:var(--lc)}
+.enum{font:700 14px var(--cond);letter-spacing:.06em;color:var(--muted)}
+.ebody p{margin:0;color:var(--muted)}
+.ebody .mstat{color:var(--ink);margin-top:auto;padding-top:6px}
+.ebody .big{align-self:flex-start;margin-top:4px}
+.mapfoot{margin-top:24px;text-align:center}
+
+/* stage */
+.sbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.stitle h2{font-size:34px;color:var(--lc)}
+.laps{margin-left:auto;display:flex;flex-direction:column;align-items:center;width:240px}
+.laps .oval.small{width:240px}
+.lapnum{font:700 15px var(--cond);color:var(--muted);margin-top:-2px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:22px 26px 26px;box-shadow:5px 5px 0 var(--ink)}
+.qhead{display:flex;gap:16px;align-items:center}
+.bib{position:relative;flex:none;width:76px;height:62px;background:#fff;border:2px solid var(--ink);border-top:12px solid var(--lc);border-radius:4px;display:grid;place-items:center}
+.bib b{font:800 32px/1 var(--cond);color:var(--ink);margin-top:-2px}
+.bib i{position:absolute;width:6px;height:6px;border-radius:50%;background:#A0A8B5}
+.bib i:nth-child(1){left:4px;top:3px}.bib i:nth-child(2){right:4px;top:3px}.bib i:nth-child(3){left:4px;bottom:4px}.bib i:nth-child(4){right:4px;bottom:4px}
+.qt h3{font-size:30px}
+.qmeta{display:flex;gap:12px;flex-wrap:wrap;margin-top:2px;font-weight:600;color:var(--muted)}
+.att{color:var(--lc)}
+.src{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:.92rem;font-weight:600;color:#7A5A00;background:#FFF5D6;border:1px solid #E6CF8A;border-radius:20px;padding:3px 12px 3px 8px}
+.prompt{margin:14px 0 6px;max-width:72ch;font-size:1.06rem}
+.prompt ul{margin:6px 0;padding-left:22px}
+.ia{margin-top:10px}
+
+/* code */
+pre.code{font:16px/1.55 var(--mono);background:var(--codebg);border:1.5px solid var(--line);border-left:6px solid var(--lc);border-radius:6px;padding:12px 16px;margin:10px 0;overflow-x:auto;white-space:pre;color:#1B2433;max-width:100%}
+.k{color:#1B3FA0;font-weight:700}
+.s{color:#9A4A00}
+.n{color:#A3175C}
+.c{color:#6B7280;font-style:italic}
+pre.code .arr,code .arr{color:var(--track)}
+pre.code.fill{line-height:2.4}
+.fw{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.fw select,.fw input{background:#fff;border:2px solid var(--lc);border-radius:5px;padding:2px 6px;font:16px var(--mono);color:var(--ink);min-height:34px}
+.fw input{text-align:center}
+.fw select{max-width:min(78vw,520px)}
+.fw.ok select,.fw.ok input{border-color:var(--ok);background:#E5F4E8}
+.fw.bad select,.fw.bad input{border-color:var(--bad);background:#FBE7E7}
+.corr{font:600 14px var(--mono);color:var(--ok);background:#E5F4E8;border-radius:4px;padding:1px 6px;white-space:nowrap}
+
+/* tables */
+.tw{overflow-x:auto;max-width:100%}
+table.tt,table.hs,table.rt{border-collapse:collapse;margin:10px 0}
+.tt th,.tt td{border:1.5px solid #B7C2AE;padding:8px 12px;text-align:left;vertical-align:middle;background:#fff}
+.tt th{background:#EEF3E8;font:700 17px var(--cond)}
+.tt td.mono{font-family:var(--mono)}
+.tt.trace th,.tt.trace td{text-align:center;padding:4px 6px;font-family:var(--mono)}
+.tt.trace th{font-family:var(--mono);font-weight:700;font-size:15px;min-width:90px}
+.tt.trace input{width:100%;min-width:70px;border:1.5px solid #C9D3BF;border-radius:4px;padding:5px 4px;text-align:center;font:16px var(--mono);background:#FCFDFB}
+.tt.trace input:focus{border-color:var(--lc)}
+.given{font-weight:700}
+.cmk{margin-left:6px;font-family:var(--body)} .cmk.ok{color:var(--ok)} .cmk.no{color:var(--bad)}
+.tt.model td{text-align:center;font-family:var(--mono);padding:3px 14px}
+.tt.model th{font-family:var(--mono);padding:3px 14px}
+
+/* options */
+.opts{display:grid;gap:10px;max-width:680px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid #B7C2AE;border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--lc)}
+.opt .let{font:800 18px var(--cond);background:var(--ink);color:#fff;border-radius:4px;width:28px;height:28px;display:grid;place-items:center;flex:none}
+.opt.sel{border-color:var(--lc);background:#EEF3FF;box-shadow:inset 4px 0 0 var(--lc)}
+.opt.ok,.chip.ok,.stmt.ok,.ch.ok{border-color:var(--ok)!important;background:#E5F4E8!important}
+.opt.bad,.chip.bad,.stmt.bad,.ch.bad{border-color:var(--bad)!important;background:#FBE7E7!important}
+.chip.miss,.stmt.miss,.ch.miss{border-color:var(--ok)!important;border-style:dashed!important}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border:2px solid #B7C2AE;border-radius:6px;padding:8px 14px;cursor:pointer;text-align:left}
+.chip.sel{border-color:var(--lc);background:#EEF3FF;box-shadow:0 0 0 3px rgba(29,91,216,.15)}
+.chip small{display:block;color:var(--ok);font-size:.8rem}
+.cnt{color:var(--lc);font-weight:700}
+.tray{display:flex;flex-wrap:wrap;gap:10px;min-height:52px;padding:10px;border:2px dashed #B7C2AE;border-radius:8px;margin-bottom:12px;background:#FAFCF7}
+.bins{display:grid;gap:10px}
+.bins.b3{grid-template-columns:repeat(3,1fr)}
+.bin{background:#fff;border:2px solid var(--ink);border-radius:8px;min-height:120px;cursor:pointer}
+.bin:hover{box-shadow:inset 0 0 0 2px var(--lc)}
+.bin-h{font:800 20px var(--cond);text-align:center;padding:6px;background:var(--ink);color:#fff}
+.bin-c{display:flex;flex-direction:column;gap:6px;padding:8px}
+.bin-c .chip{width:100%}
+
+/* tiles */
+.build{background:var(--codebg);border:1.5px solid var(--line);border-left:6px solid var(--lc);border-radius:6px;padding:8px;min-height:80px;margin:10px 0}
+.build-h{font:700 15px var(--cond);color:var(--muted);padding:2px 6px 6px;letter-spacing:.04em}
+.build .empty{padding:6px}
+.bl{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:2px 6px;cursor:pointer}
+.bl:hover:not(:disabled){background:#E8EEF9}
+.bl code,.bugline code,.tile code{white-space:pre;font-size:16px}
+.ln{font-family:var(--mono);color:#8A93A3;font-size:.88rem;min-width:2ch}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.tile{background:#fff;border:2px solid #B7C2AE;border-radius:6px;padding:6px 12px;cursor:pointer;text-align:left;max-width:100%;overflow-x:auto}
+.tile:hover{border-color:var(--lc)}
+
+/* bug hunt */
+.bug{background:var(--codebg);border:1.5px solid var(--line);border-radius:6px;padding:6px;overflow-x:auto}
+.bugrow{border-radius:6px;padding:1px}
+.bugrow.flag{background:#FFF3C9}
+.bugline{display:flex;gap:12px;width:100%;text-align:left;background:none;border:2px solid transparent;border-radius:5px;padding:3px 8px;cursor:pointer}
+.bugline:hover:not(:disabled){border-color:var(--lc)}
+.bugrow.flag .bugline{border-color:var(--part)}
+.bugrow.ok .bugline{border-color:var(--ok)}
+.bugrow.bad .bugline,.bugrow.miss .bugline{border-color:var(--bad)}
+.fixsel{display:flex;align-items:center;gap:8px;padding:4px 8px 8px 44px;flex-wrap:wrap}
+.fixsel span{font-size:.9rem;color:var(--muted)}
+.fixsel select{background:#fff;border:2px solid var(--part);border-radius:5px;padding:4px;font:15px var(--mono);max-width:100%}
+.fixans{padding:2px 8px 8px 44px;font-size:.92rem;color:var(--ok)}
+
+/* builder */
+.stmts{display:grid;gap:8px;max-width:740px}
+.stmt{text-align:left;background:#fff;border:2px solid #B7C2AE;border-radius:8px;padding:10px 14px;cursor:pointer}
+.stmt.sel{border-color:var(--lc);background:#EEF3FF}
+
+/* feedback */
+.actions{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.actions.c{justify-content:center}
+.msg{color:var(--bad);font-weight:700;padding:2px 6px;border-radius:4px}
+.banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:10px 16px;border-radius:8px;background:var(--board);color:#fff;border-left:10px solid}
+.banner b{font:italic 800 30px/1 var(--cond);letter-spacing:.02em}
+.banner.pb{border-color:var(--ok)} .banner.pb b{color:#7BE495}
+.banner.q{border-color:#8BD3A0} .banner.q b{color:#BDEBC9}
+.banner.part{border-color:var(--part)} .banner.part b{color:var(--led)}
+.banner.dnf,.banner.fs{border-color:var(--bad)} .banner.dnf b,.banner.fs b{color:#FF8A80}
+.banner.pb b{animation:pb .45s ease-out}
+@keyframes pb{0%{transform:scale(.5)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:#FFF7DD;border:2px solid #E6C35C;border-radius:8px;padding:12px 16px}
+.tip.left{text-align:left;max-width:560px;margin:16px auto}
+.tip ul{margin:6px 0 0;padding-left:20px}
+.tiph,.rph{font:800 19px var(--cond);margin-bottom:2px}
+.tip p{margin:0}
+.replay{margin-top:12px;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:12px 16px;background-image:linear-gradient(90deg,transparent calc(100% - 6px),var(--track) calc(100% - 6px))}
+.rph{color:var(--track)}
+.replay p{margin:8px 0;max-width:76ch}
+.mps{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:4px}
+.mps li{display:flex;gap:10px;align-items:baseline}
+.mi{font-weight:800;width:1.2em;flex:none}
+.mps .ok .mi{color:var(--ok)} .mps .no .mi{color:var(--bad)} .mps .opt{color:var(--muted)}
+
+/* event complete + results */
+.center{text-align:center}
+.center .ico{margin:0 auto 6px}
+.clear h2{font-size:46px;color:var(--lc)}
+.bigpts{font:800 52px/1 var(--cond);margin:8px 0}
+.bigpts span{font-size:24px;color:var(--muted)}
+.clearlaps{display:flex;justify-content:center}
+.clearlaps .laps{margin:0;width:320px}.clearlaps .oval.small{width:320px}
+.resboard{background:var(--board);color:#fff;border:3px solid #0B1018;border-radius:12px;padding:24px;text-align:center;box-shadow:6px 6px 0 var(--ink)}
+.resboard h2{font-size:44px;color:var(--led);letter-spacing:.04em}
+.rank{margin:12px auto 16px;padding:12px;border:2px solid var(--led);border-radius:8px;max-width:420px}
+.rank .enum{color:#9AA7BA}
+.rname{font:italic 800 40px/1.1 var(--cond);color:#fff}
+.resboard .sub{color:#B9C3D2}
+table.hs{margin:0 auto;min-width:min(600px,100%)}
+.hs th,.hs td{padding:10px 12px;border-bottom:1px solid #2B3648;text-align:left}
+.hs th{font:700 15px var(--cond);letter-spacing:.08em;color:#9AA7BA}
+.hs td.led{font:800 24px var(--cond);color:var(--led);white-space:nowrap}
+.hs td.hsn{font-weight:700;white-space:nowrap}
+.bar{width:140px;height:12px;background:#0B1018;border:1px solid #2B3648}
+.bar i{display:block;height:100%}
+
+/* recap dialog */
+dialog{max-width:780px;width:calc(100% - 32px);max-height:88vh;overflow:auto;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:0;box-shadow:6px 6px 0 var(--ink)}
+dialog::backdrop{background:rgba(20,33,61,.55)}
+#recapBody{padding:20px 24px 8px}
+#recapBody h3{color:var(--track);font-size:24px;margin:18px 0 4px}
+#recapBody p,#recapBody li{max-width:72ch}
+.rh{display:flex;gap:16px;align-items:center;padding-bottom:12px;border-bottom:4px solid var(--lc)}
+.rh h2{color:var(--lc);font-size:36px;margin:2px 0}
+.rh p{margin:0;color:var(--muted)}
+table.rt td,table.rt th{border:1.5px solid #B7C2AE;padding:6px 10px;text-align:left}
+table.rt th{background:#EEF3E8;font-family:var(--cond);font-size:17px}
+.dfoot{position:sticky;bottom:0;padding:14px 24px;background:#fff;border-top:2px solid var(--line)}
+
+@media (max-width:860px){ .welcome{grid-template-columns:1fr} .events{grid-template-columns:1fr} }
+@media (max-width:560px){
+  body{font-size:16px}
+  #hdr{padding:6px 12px;gap:10px} .logo{font-size:18px} .hstage{font-size:15px} .board b{font-size:18px}
+  #app{padding:16px 16px 50px}
+  .acrow{grid-template-columns:1fr} .code.ac{font-size:13.5px}
+  .infield{font-size:17px}
+  .sbar{gap:10px} .stitle h2{font-size:28px} .laps{margin:0 auto;width:220px} .laps .oval.small{width:220px}
+  .card{padding:16px 14px 20px;box-shadow:3px 3px 0 var(--ink)}
+  .bib{width:60px;height:52px} .bib b{font-size:26px} .qt h3{font-size:25px}
+  pre.code{font-size:14px;padding:10px 12px} .bl code,.bugline code,.tile code{font-size:14px}
+  .bins.b3{grid-template-columns:1fr}
+  .fw select{max-width:58vw}
+  .fixsel,.fixans{padding-left:8px}
+  .lane{width:44px} .lane span{width:34px;height:34px;font-size:26px}
+  .hs td,.hs th{padding:8px 6px} .bar{width:60px} .hs td.led{font-size:19px}
+  .resboard{padding:18px 12px} .resboard h2{font-size:34px}
+  #recapBody{padding:16px} .dfoot{padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<header id="hdr"></header>
+<main id="app"></main>
+<dialog id="recap" aria-labelledby="recapTitle"><div id="recapBody"></div><div class="dfoot"><button class="big" id="recapGo">Start event</button></div></dialog>
+<script>
+/* Track Day – Chapter 8 Game 2 question data. Every trace and output was computed in verify.py first. */
+const has = (seq, id) => seq.indexOf(id) !== -1;
+const pos = (seq, id) => seq.indexOf(id);
+const anyOf = (seq, ids) => ids.some(i => has(seq, i));
+const between = (s, x, a, b) => has(s,x)&&has(s,a)&&has(s,b)&&pos(s,a)<pos(s,x)&&pos(s,x)<pos(s,b);
+
+const LEVELS = [
+/* ====================================================== EVENT 1 */
+{
+  id:'L1', name:'The Sprint', sub:'Count-controlled loops: FOR … TO … STEP … NEXT',
+  color:'#1D5BD8', icon:'watch',
+  recap:`
+  <h3>Count-controlled loops</h3>
+  <p>A <b>count-controlled loop</b> repeats a fixed number of times. You know how many times before the loop starts, for example the 8 runners in a heat.</p>
+  <pre class="code">${'FOR Lap ← 1 TO 4\n    OUTPUT "Lap ", Lap\nNEXT Lap'}</pre>
+  <p>The identifier <code>Lap</code> is the <b>counter</b>. It is given the start value (1), the statements run, then <code>NEXT Lap</code> adds 1 and the loop repeats until the counter has reached the end value (4). Both the start and end values are included, so this loop runs 4 times.</p>
+  <h3>STEP</h3>
+  <pre class="code">${'FOR Lane ← 2 TO 8 STEP 2      // 2, 4, 6, 8\nFOR Lap ← 10 TO 1 STEP -3     // 10, 7, 4, 1'}</pre>
+  <p><code>STEP</code> changes how much the counter goes up by each time. A negative STEP counts down. The loop stops before the counter would pass the end value.</p>
+  <h3>How many times?</h3>
+  <p><code>FOR Lap ← 1 TO 8</code> runs 8 times, <code>FOR Lap ← 0 TO 8</code> runs 9 times and <code>FOR Lap ← 5 TO 5</code> runs once. With a STEP, list the values: <code>1 TO 10 STEP 3</code> gives 1, 4, 7, 10, which is 4 times.</p>
+  <h3>Trace tables</h3>
+  <p>A <b>trace table</b> records each value a variable takes, in order. Write a new value in the column each time the variable changes; you do not need to repeat a value that has not changed.</p>
+  <p>The loop is closed with <code>NEXT</code> and the counter's identifier. <code>ENDFOR</code> is not Cambridge pseudocode.</p>`,
+  qs:[
+  { id:'1.1', title:'Start the right loop', type:'mcq', marks:1,
+    prompt:'A coach wants to input the times of the 8 runners in a heat. Which statement starts a <b>count-controlled</b> loop for this?',
+    options:['WHILE Runner < 8 DO','REPEAT','FOR Runner ← 1 TO 8','IF Runner <= 8'], ans:2, codeOpts:true,
+    hint:'A count-controlled loop has a counter that is given a start value and an end value.',
+    explain:`<p><code>FOR Runner ← 1 TO 8</code> starts a count-controlled loop that runs exactly 8 times. WHILE starts a <b>pre-condition</b> loop and REPEAT starts a <b>post-condition</b> loop; both are condition-controlled. IF is selection, not iteration.</p>`
+  },
+  { id:'1.2', title:'Call the splits', type:'fields', marks:4,
+    prompt:'Write the values output by each loop, in order. Separate them with commas or spaces.',
+    table:{ head:['Loop','Inside the loop','Output'], rows:[
+      ['FOR Count ← 1 TO 4','OUTPUT Count','[[a]]'],
+      ['FOR Count ← 2 TO 10 STEP 2','OUTPUT Count','[[b]]'],
+      ['FOR Count ← 10 TO 1 STEP -3','OUTPUT Count','[[c]]'],
+      ['FOR Count ← 1 TO 3','OUTPUT Count * Count','[[d]]'] ], codeCol:[0,1] },
+    fields:{ a:{kind:'text',norm:'seq',ans:['1, 2, 3, 4'],w:12}, b:{kind:'text',norm:'seq',ans:['2, 4, 6, 8, 10'],w:12}, c:{kind:'text',norm:'seq',ans:['10, 7, 4, 1'],w:12}, d:{kind:'text',norm:'seq',ans:['1, 4, 9'],w:12} },
+    hint:'Start at the first value and keep adding the STEP (1 if there is no STEP). Stop before you would pass the end value. In the last loop, output Count × Count each time.',
+    explain:`<p><b>1, 2, 3, 4</b>: start and end values are both included.<br><b>2, 4, 6, 8, 10</b>: STEP 2 adds 2 each time.<br><b>10, 7, 4, 1</b>: STEP -3 counts down; the next value, −2, would pass 1, so the loop stops.<br><b>1, 4, 9</b>: the counter is 1, 2, 3 and each value is multiplied by itself.</p>`
+  },
+  { id:'1.3', title:'Count the laps', type:'fields', marks:4,
+    prompt:'How many times are the statements inside each loop executed?',
+    table:{ head:['Loop','Times executed'], rows:[['FOR Lap ← 1 TO 8','[[a]]'],['FOR Lap ← 0 TO 8','[[b]]'],['FOR Lap ← 5 TO 5','[[c]]'],['FOR Lap ← 1 TO 10 STEP 3','[[d]]']], codeCol:0 },
+    fields:{ a:{kind:'text',norm:'num',ans:['8'],w:4}, b:{kind:'text',norm:'num',ans:['9'],w:4}, c:{kind:'text',norm:'num',ans:['1'],w:4}, d:{kind:'text',norm:'num',ans:['4'],w:4} },
+    hint:'Both the start value and the end value count. 0 to 8 includes 0. With STEP 3, write the values out: 1, 4, …',
+    explain:`<p>1 to 8 is <b>8</b> times. 0 to 8 is <b>9</b> times, because 0 is included. 5 to 5 is <b>1</b> time: the start and end values are the same. 1 to 10 STEP 3 gives 1, 4, 7, 10, which is <b>4</b> times.</p>`
+  },
+  { id:'1.4', title:'Odd-numbered lanes', type:'fields', marks:4,
+    prompt:'Complete the loop so that it outputs the odd numbers from 1 to 19.',
+    code:'FOR Num ← [[s]] TO [[e]] STEP [[st]]\n    OUTPUT Num\n[[n]]',
+    fields:{ s:{kind:'text',norm:'num',ans:['1'],w:3,label:'start value'}, e:{kind:'text',norm:'num',ans:['19','20'],w:3,label:'end value'}, st:{kind:'text',norm:'num',ans:['2'],w:3,label:'step'}, n:{kind:'select',shuffle:1,options:['NEXT Num','ENDFOR','NEXT Count','ENDWHILE'],ans:'NEXT Num',label:'closing statement'} },
+    mps:[ {t:'Start value 1',f:v=>norm('num',v.s)==='1'}, {t:'End value 19 (20 also works)',f:v=>['19','20'].includes(norm('num',v.e))}, {t:'STEP 2',f:v=>norm('num',v.st)==='2'}, {t:'Loop closed with NEXT Num',f:v=>v.n==='NEXT Num'} ],
+    hint:'The first odd number is 1 and each odd number is 2 more than the last. A FOR loop closes with NEXT and its own counter.',
+    explain:`<pre class="code">${'FOR Num ← 1 TO 19 STEP 2\n    OUTPUT Num\nNEXT Num'}</pre><p>This outputs 1, 3, 5, … 19. An end value of 20 gives the same output, because the next value, 21, would pass it. ENDFOR is not Cambridge pseudocode; the examiners have noted candidates writing ENDFOR as well as NEXT.</p>`
+  },
+  { id:'1.5', title:'Trace the warm-up', type:'trace', marks:3,
+    prompt:'Complete the trace table for this algorithm.',
+    code:'Total ← 0\nFOR Lap ← 1 TO 9 STEP 2\n    Total ← Total + Lap\nNEXT Lap\nOUTPUT Total',
+    cols:['Lap','Total','OUTPUT'], rows:7, given:{'0,1':'0'},
+    expect:[['1','3','5','7','9'],['0','1','4','9','16','25'],['25']], colNorm:['num','num','num'],
+    hint:'Lap takes the values 1, 3, 5, 7, 9. Each time, add the new value of Lap to Total. OUTPUT happens once, after the loop.',
+    explain:`<table class="tt model"><tr><th>Lap</th><th>Total</th><th>OUTPUT</th></tr><tr><td></td><td>0</td><td></td></tr><tr><td>1</td><td>1</td><td></td></tr><tr><td>3</td><td>4</td><td></td></tr><tr><td>5</td><td>9</td><td></td></tr><tr><td>7</td><td>16</td><td></td></tr><tr><td>9</td><td>25</td><td></td></tr><tr><td></td><td></td><td>25</td></tr></table><p>One mark for each correct column. OUTPUT is outside the loop, so it happens once, after NEXT Lap.</p>`
+  },
+  { id:'1.6', title:'Fix the heat timer', type:'bughunt', marks:3,
+    prompt:'This algorithm should input the times of 10 runners and output their average time. There are <b>three</b> errors. Tap each line with an error, then choose its correction.',
+    lines:['Total ← 0','FOR Count ← 0 TO 10','    INPUT Time','    Total ← Total + Count','ENDFOR','OUTPUT "Average: ", Total / 10'],
+    fixes:['FOR Count ← 1 TO 10','FOR Count ← 1 TO 11','Total ← Total + Time','Total ← Time','NEXT Count','NEXT Time','ENDWHILE'],
+    errors:{2:0,4:2,5:4},
+    hint:'Count how many times the loop runs. Check which value is being added to the total. Check how a FOR loop is closed.',
+    explain:`<p><b>Line 02:</b> 0 TO 10 runs 11 times; it should be <code>FOR Count ← 1 TO 10</code>.<br><b>Line 04:</b> the total must add the time that was input: <code>Total ← Total + Time</code>.<br><b>Line 05:</b> a FOR loop is closed with <code>NEXT Count</code>.</p><p>Line 01 is correct: the total is set to 0 <b>before</b> the loop starts.</p>`
+  },
+  { id:'1.7', title:'Exactly five values', type:'multi', marks:3, pick:3,
+    prompt:'Which <b>three</b> loops output exactly 5 values when the loop contains <code>OUTPUT X</code>?',
+    options:['FOR X ← 1 TO 5','FOR X ← 0 TO 5','FOR X ← 2 TO 10 STEP 2','FOR X ← 5 TO 10','FOR X ← 10 TO 2 STEP -2','FOR X ← 1 TO 10 STEP 3'], ans:[0,2,4], codeOpts:true,
+    hint:'Write out the values of X for each loop. Remember that the start and end values are both included.',
+    explain:`<p><code>1 TO 5</code>: 1, 2, 3, 4, 5 (5 values). <code>2 TO 10 STEP 2</code>: 2, 4, 6, 8, 10 (5). <code>10 TO 2 STEP -2</code>: 10, 8, 6, 4, 2 (5).<br>The others: <code>0 TO 5</code> gives 6 values, <code>5 TO 10</code> gives 6, and <code>1 TO 10 STEP 3</code> gives 4 (1, 4, 7, 10).</p>`
+  }
+  ]
+},
+/* ====================================================== EVENT 2 */
+{
+  id:'L2', name:'The Relay', sub:'Totalling and counting: totals, counters, average, highest and lowest',
+  color:'#0B7A8C', icon:'baton',
+  recap:`
+  <h3>Totalling</h3>
+  <pre class="code">${'Total ← 0                  // before the loop\nFOR Runner ← 1 TO 4\n    INPUT Time\n    Total ← Total + Time   // add the new value\nNEXT Runner\nOUTPUT Total'}</pre>
+  <p><b>Totalling</b> keeps a running total: each new value is added on. The total must be <b>initialised</b> to 0 <b>before</b> the loop. Inside the loop it would be reset every time.</p>
+  <h3>Counting</h3>
+  <pre class="code">${'Fast ← 0\nFOR Runner ← 1 TO 4\n    INPUT Time\n    IF Time < 12.0\n      THEN\n        Fast ← Fast + 1\n    ENDIF\nNEXT Runner'}</pre>
+  <p><b>Counting</b> adds 1 each time something happens. It also starts at 0 before the loop. Often the +1 sits inside an IF, so only the values that meet the condition are counted.</p>
+  <h3>Average</h3>
+  <p>The average is worked out <b>after</b> the loop: <code>Average ← Total / Count</code>.</p>
+  <h3>Highest and lowest</h3>
+  <p>Set the highest (or lowest) to the <b>first</b> value, then compare each new value with it. Starting the highest at 0 fails if every value is negative; starting the lowest at 0 fails if every value is positive.</p>
+  <pre class="code">${'IF Time < Fastest\n  THEN\n    Fastest ← Time\nENDIF'}</pre>`,
+  qs:[
+  { id:'2.1', title:'Totalling or counting?', type:'sort', marks:3,
+    prompt:'Sort each statement.',
+    note:'Tap a statement, then tap where it belongs.',
+    bins:['Totalling','Counting','Neither'],
+    items:[{t:'Total ← Total + Time',b:0},{t:'Points ← Points + Score',b:0},{t:'Laps ← Laps + 1',b:1},{t:'Falls ← Falls + 1',b:1},{t:'Average ← Total / Runners',b:2},{t:'Total ← Time',b:2}],
+    perMark:2,
+    hint:'Totalling adds a value that changes (a time, a score). Counting adds 1. A statement that divides, or that replaces the old value, is neither.',
+    explain:`<p><b>Totalling:</b> <code>Total ← Total + Time</code> and <code>Points ← Points + Score</code> add a new value to a running total.<br><b>Counting:</b> <code>Laps ← Laps + 1</code> and <code>Falls ← Falls + 1</code> add 1.<br><b>Neither:</b> <code>Average ← Total / Runners</code> calculates an average, and <code>Total ← Time</code> replaces the total instead of adding to it.</p>`
+  },
+  { id:'2.2', title:'What is missing?', type:'mcq', marks:1,
+    prompt:'This algorithm should output the total of 10 times. What is missing?',
+    code:'FOR Count ← 1 TO 10\n    INPUT Time\n    Total ← Total + Time\nNEXT Count\nOUTPUT Total',
+    options:['NEXT Count should be ENDFOR','Time must be declared as INTEGER','Total ← 0 before the FOR loop','The loop should start at 0'], ans:2, codeOpts:false,
+    hint:'What value does Total have the first time Total ← Total + Time is executed?',
+    explain:`<p>The total must be <b>initialised</b> before the loop: <code>Total ← 0</code>. Without it, Total has no known value when the first time is added. The examiners noted this as a common error. It must go before the loop; inside the loop it would be reset to 0 every time.</p>`
+  },
+  { id:'2.3', title:'Build the relay total', type:'tiles', marks:5,
+    prompt:'Build an algorithm that inputs the times of 8 runners, then outputs the total time and the average time.',
+    tiles:[{id:'T1',t:'Total ← 0'},{id:'T2',t:'FOR Runner ← 1 TO 8'},{id:'T3',t:'INPUT Time'},{id:'T4',t:'Total ← Total + Time'},{id:'T5',t:'NEXT Runner'},{id:'T6',t:'OUTPUT "Total: ", Total'},{id:'T7',t:'OUTPUT "Average: ", Total / 8'},
+           {id:'D1',t:'Total ← Total + Runner'},{id:'D2',t:'NEXT Time'},{id:'D3',t:'OUTPUT "Average: ", Time / 8'},{id:'D4',t:'Total ← Time'}],
+    model:['T1','T2','T3','T4','T5','T6','T7'],
+    mps:[
+      {t:'Total initialised to 0 before the loop', f:s=>has(s,'T1')&&has(s,'T2')&&pos(s,'T1')<pos(s,'T2')},
+      {t:'FOR loop from 1 to 8 closed with NEXT Runner', f:s=>has(s,'T2')&&has(s,'T5')&&pos(s,'T2')<pos(s,'T5')&&!has(s,'D2')},
+      {t:'Time input inside the loop', f:s=>between(s,'T3','T2','T5')},
+      {t:'Time added to the total inside the loop, after the input', f:s=>between(s,'T4','T2','T5')&&has(s,'T3')&&pos(s,'T3')<pos(s,'T4')&&!anyOf(s,['D1','D4'])},
+      {t:'Total and average output after the loop', f:s=>has(s,'T5')&&has(s,'T6')&&has(s,'T7')&&pos(s,'T6')>pos(s,'T5')&&pos(s,'T7')>pos(s,'T5')&&!has(s,'D3')}
+    ],
+    hint:'Initialise first. Inside the loop: input, then add. After the loop: output the total and the average.',
+    explain:`<pre class="code">${'Total ← 0\nFOR Runner ← 1 TO 8\n    INPUT Time\n    Total ← Total + Time\nNEXT Runner\nOUTPUT "Total: ", Total\nOUTPUT "Average: ", Total / 8'}</pre><p>The outputs go after <code>NEXT Runner</code>, otherwise they would happen 8 times. <code>Total ← Total + Runner</code> would add 1 + 2 + … + 8, not the times.</p>`
+  },
+  { id:'2.4', title:'Count the fast runners', type:'trace', marks:4,
+    prompt:'Complete the trace table using the input data: <b>11.8, 12.4, 12.0, 11.2, 13.1</b>',
+    code:'Fast ← 0\nFOR Runner ← 1 TO 5\n    INPUT Time\n    IF Time < 12.0\n      THEN\n        Fast ← Fast + 1\n    ENDIF\nNEXT Runner\nOUTPUT Fast',
+    cols:['Runner','Time','Fast','OUTPUT'], rows:7, given:{'0,2':'0'},
+    expect:[['1','2','3','4','5'],['11.8','12.4','12.0','11.2','13.1'],['0','1','2'],['2']], colNorm:['num','num','num','num'],
+    hint:'Fast only goes up when Time is less than 12.0. Is 12.0 less than 12.0?',
+    explain:`<table class="tt model"><tr><th>Runner</th><th>Time</th><th>Fast</th><th>OUTPUT</th></tr><tr><td></td><td></td><td>0</td><td></td></tr><tr><td>1</td><td>11.8</td><td>1</td><td></td></tr><tr><td>2</td><td>12.4</td><td></td><td></td></tr><tr><td>3</td><td>12.0</td><td></td><td></td></tr><tr><td>4</td><td>11.2</td><td>2</td><td></td></tr><tr><td>5</td><td>13.1</td><td></td><td></td></tr><tr><td></td><td></td><td></td><td>2</td></tr></table><p>Only 11.8 and 11.2 are less than 12.0; <code>12.0 &lt; 12.0</code> is FALSE. One mark for each correct column.</p>`
+  },
+  { id:'2.5', title:'Find the fastest time', type:'fields', marks:3,
+    prompt:'Complete the algorithm so that it outputs the <b>fastest</b> (lowest) of 6 times.',
+    code:'INPUT Time\nFastest ← [[a]]\nFOR Runner ← 2 TO 6\n    INPUT Time\n    IF Time [[b]] Fastest\n      THEN\n        Fastest ← [[c]]\n    ENDIF\nNEXT Runner\nOUTPUT "Fastest time: ", Fastest',
+    fields:{ a:{kind:'select',shuffle:1,options:['Time','0','Runner'],ans:'Time'}, b:{kind:'select',options:['<','>','='],ans:'<'}, c:{kind:'select',shuffle:1,options:['Time','Runner','Fastest + 1'],ans:'Time'} },
+    hint:'The fastest time is the lowest. What should Fastest start as so that every later time can be compared with a real time? When is a new time faster?',
+    explain:`<p><code>Fastest ← Time</code> starts with the first time that was input. Starting at 0 would never work, because no time is lower than 0. A new time is faster when <code>Time &lt; Fastest</code>, and then <code>Fastest ← Time</code> stores it. The loop starts at 2 because the first time has already been input.</p>`
+  },
+  { id:'2.6', title:'Scores, nines and the average', type:'fields', marks:3,
+    prompt:'This algorithm runs with the input data <b>6, 9, 4, 7, 9</b>. What is output?',
+    code:'Total ← 0\nNines ← 0\nFOR Judge ← 1 TO 5\n    INPUT Score\n    Total ← Total + Score\n    IF Score = 9\n      THEN\n        Nines ← Nines + 1\n    ENDIF\nNEXT Judge\nOUTPUT Total\nOUTPUT Nines\nOUTPUT Total / 5',
+    table:{ head:['Total','Nines','Total / 5'], rows:[['[[t]]','[[n]]','[[a]]']] },
+    fields:{ t:{kind:'text',norm:'num',ans:['35'],w:5}, n:{kind:'text',norm:'num',ans:['2'],w:5}, a:{kind:'text',norm:'num',ans:['7'],w:5} },
+    hint:'Add all five scores. Count how many of them are 9. Then divide the total by 5.',
+    explain:`<p>Total = 6 + 9 + 4 + 7 + 9 = <b>35</b>. Two of the scores are 9, so Nines = <b>2</b>. The average is 35 / 5 = <b>7</b>.</p>`
+  },
+  { id:'2.7', title:'Why the first value?', type:'mcq', marks:1,
+    prompt:'A student starts the highest value with <code>Highest ← 0</code> instead of <code>Highest ← the first value input</code>. When does this give the wrong answer?',
+    options:['When the first value input is the highest','When all the values input are negative','When there are more than 10 values','When two values are the same'], ans:1,
+    hint:'Think about a set of temperatures such as −8, −3, −5. What would the algorithm output?',
+    explain:`<p>If every value is negative, none of them is greater than 0, so Highest stays at 0, which is not one of the values input. Starting with the first value always works, because the answer is then always one of the real values.</p>`
+  }
+  ]
+},
+/* ====================================================== EVENT 3 */
+{
+  id:'L3', name:'The Steeplechase', sub:'Condition-controlled loops: WHILE … DO … ENDWHILE and REPEAT … UNTIL',
+  color:'#6E3BB8', icon:'hurdle',
+  recap:`
+  <h3>Pre-condition loop: WHILE</h3>
+  <pre class="code">${'INPUT Lane\nWHILE Lane < 1 OR Lane > 8 DO\n    OUTPUT "Lane must be 1 to 8"\n    INPUT Lane\nENDWHILE'}</pre>
+  <p>The condition is tested <b>before</b> the statements. The statements run while the condition is TRUE, and the loop terminates when it is FALSE. If it is FALSE the first time, the statements are executed <b>zero</b> times.</p>
+  <h3>Post-condition loop: REPEAT … UNTIL</h3>
+  <pre class="code">${'REPEAT\n    OUTPUT "Enter a lane from 1 to 8"\n    INPUT Lane\nUNTIL Lane >= 1 AND Lane <= 8'}</pre>
+  <p>The condition is tested at the <b>end</b>, so the statements always run <b>at least once</b>. The loop stops when the condition is TRUE.</p>
+  <table class="rt"><tr><th></th><th>WHILE</th><th>REPEAT … UNTIL</th></tr><tr><td>Type</td><td>pre-condition</td><td>post-condition</td></tr><tr><td>Condition tested</td><td>at the start</td><td>at the end</td></tr><tr><td>Fewest times run</td><td>0</td><td>1</td></tr><tr><td>Stops when the condition is</td><td>FALSE</td><td>TRUE</td></tr></table>
+  <h3>Which loop?</h3>
+  <p>Use FOR when you know how many times. Use a condition-controlled loop when you do not, for example validation or stopping at a rogue value such as −1. Something that must happen at least once suits REPEAT.</p>
+  <h3>Common errors</h3>
+  <p>A variable in the condition that never changes gives an <b>infinite loop</b>. Using AND where you need OR (or the reverse) gives a condition that is never, or always, TRUE.</p>`,
+  qs:[
+  { id:'3.1', title:'Pick your loop', type:'sort', marks:3,
+    prompt:'Sort each task by the most appropriate loop.',
+    note:'Tap a task, then tap a loop.',
+    bins:['FOR','WHILE','REPEAT'],
+    items:[{t:'Output the 12 times table, from 1 × 12 to 12 × 12',b:0},{t:'Input the times of all 8 runners in a heat',b:0},{t:'Ask for a PIN at least once, then again until it is correct',b:2},{t:'Ask "Race again? (Y/N)" after every race',b:2},{t:'Keep reading a sensor while the track is below 5 °C; it may already be warmer',b:1},{t:'Add up distances until −1 is input; −1 might be the first value',b:1}],
+    perMark:2,
+    hint:'A known number of times means FOR. "At least once" means REPEAT. If the loop might not need to run at all, the condition must be tested first: WHILE.',
+    explain:`<p><b>FOR:</b> the times table and the 8 runners: you know how many times before the loop starts.<br><b>REPEAT:</b> the PIN and "Race again?": the question must be asked at least once.<br><b>WHILE:</b> the sensor and the −1 total: the condition is tested first, so the statements can be executed zero times.</p>`
+  },
+  { id:'3.2', title:'WHILE v REPEAT', type:'fields', marks:3,
+    prompt:'Complete the table. Each row is worth one mark when both answers are correct.',
+    table:{ head:['','WHILE … DO … ENDWHILE','REPEAT … UNTIL'], rows:[['When is the condition tested?','[[a]]','[[b]]'],['Fewest number of times the statements run','[[c]]','[[d]]'],['The loop stops when the condition is','[[e]]','[[f]]']] },
+    fields:{ a:{kind:'select',options:['at the start','at the end'],ans:'at the start'}, b:{kind:'select',options:['at the start','at the end'],ans:'at the end'}, c:{kind:'select',options:['0','1','2'],ans:'0'}, d:{kind:'select',options:['0','1','2'],ans:'1'}, e:{kind:'select',options:['TRUE','FALSE'],ans:'FALSE'}, f:{kind:'select',options:['TRUE','FALSE'],ans:'TRUE'} },
+    mps:[ {t:'WHILE is tested at the start; REPEAT at the end',f:v=>v.a==='at the start'&&v.b==='at the end'}, {t:'WHILE can run 0 times; REPEAT at least 1',f:v=>v.c==='0'&&v.d==='1'}, {t:'WHILE stops when FALSE; REPEAT stops when TRUE',f:v=>v.e==='FALSE'&&v.f==='TRUE'} ],
+    hint:'WHILE is a pre-condition loop and REPEAT is a post-condition loop. WHILE keeps going while the condition is TRUE; REPEAT keeps going until it becomes TRUE.',
+    explain:`<p>A WHILE loop tests the condition <b>at the start</b>, so it can run <b>0</b> times, and it terminates when the condition is <b>FALSE</b>. A REPEAT loop tests the condition <b>at the end</b>, so it always runs at least <b>1</b> time, and it stops when the condition is <b>TRUE</b>. The examiners noted candidates confusing pre- and post-condition loops.</p>`
+  },
+  { id:'3.3', title:'Did it run?', type:'fields', marks:2,
+    prompt:'<code>X</code> starts at 8 in both algorithms. How many times is <code>OUTPUT X</code> executed in each one?',
+    code:'// Algorithm A\nX ← 8\nWHILE X < 5 DO\n    OUTPUT X\n    X ← X + 1\nENDWHILE\n\n// Algorithm B\nX ← 8\nREPEAT\n    OUTPUT X\n    X ← X + 1\nUNTIL X > 5',
+    table:{ head:['Algorithm','Times OUTPUT X is executed'], rows:[['A (WHILE)','[[a]]'],['B (REPEAT)','[[b]]']] },
+    fields:(()=>{const o=['0','1','3','It never stops'];return {a:{kind:'select',options:o,ans:'0'},b:{kind:'select',options:o,ans:'1'}};})(),
+    hint:'In A, test 8 < 5 before anything happens. In B, the statements run first, then the condition is tested.',
+    explain:`<p><b>A:</b> <code>8 &lt; 5</code> is FALSE on the first test, so the statements are executed <b>0</b> times. <b>B:</b> 8 is output, X becomes 9, then <code>9 &gt; 5</code> is TRUE, so the loop stops after <b>1</b> time.</p>`
+  },
+  { id:'3.4', title:'Trace the split', type:'trace', marks:3,
+    prompt:'Complete the trace table for this algorithm.',
+    code:'Number ← 200\nSteps ← 0\nWHILE Number > 10 DO\n    Number ← DIV(Number, 3)\n    Steps ← Steps + 1\nENDWHILE\nOUTPUT Steps',
+    cols:['Number','Steps','OUTPUT'], rows:6, given:{'0,0':'200','0,1':'0'},
+    expect:[['200','66','22','7'],['0','1','2','3'],['3']], colNorm:['num','num','num'],
+    hint:'DIV keeps only the whole number part: DIV(200, 3) is 66. Test Number > 10 again after every pass.',
+    explain:`<table class="tt model"><tr><th>Number</th><th>Steps</th><th>OUTPUT</th></tr><tr><td>200</td><td>0</td><td></td></tr><tr><td>66</td><td>1</td><td></td></tr><tr><td>22</td><td>2</td><td></td></tr><tr><td>7</td><td>3</td><td></td></tr><tr><td></td><td></td><td>3</td></tr></table><p><code>7 &gt; 10</code> is FALSE, so the loop terminates and 3 is output.</p>`
+  },
+  { id:'3.5', title:'Distance to the rogue value', type:'trace', marks:3,
+    prompt:'Complete the trace table using the input data: <b>400, 800, 200, −1</b>',
+    code:'Total ← 0\nREPEAT\n    INPUT Distance\n    IF Distance <> -1\n      THEN\n        Total ← Total + Distance\n    ENDIF\nUNTIL Distance = -1\nOUTPUT Total',
+    cols:['Distance','Total','OUTPUT'], rows:6, given:{'0,1':'0'},
+    expect:[['400','800','200','-1'],['0','400','1200','1400'],['1400']], colNorm:['num','num','num'],
+    hint:'−1 is the rogue value: it ends the loop and is not added to the total.',
+    explain:`<table class="tt model"><tr><th>Distance</th><th>Total</th><th>OUTPUT</th></tr><tr><td></td><td>0</td><td></td></tr><tr><td>400</td><td>400</td><td></td></tr><tr><td>800</td><td>1200</td><td></td></tr><tr><td>200</td><td>1400</td><td></td></tr><tr><td>-1</td><td></td><td></td></tr><tr><td></td><td></td><td>1400</td></tr></table><p>The IF stops −1 being added. <code>UNTIL Distance = -1</code> is then TRUE, so the loop stops.</p>`
+  },
+  { id:'3.6', title:'Choose a valid lane', type:'tiles', marks:4,
+    prompt:'Build an algorithm that asks for a lane number from 1 to 8 inclusive, keeps asking until a valid lane is entered, then outputs the lane.',
+    tiles:[{id:'T1',t:'REPEAT'},{id:'T2',t:'OUTPUT "Enter a lane number from 1 to 8"'},{id:'T3',t:'INPUT Lane'},{id:'T4',t:'UNTIL Lane >= 1 AND Lane <= 8'},{id:'T5',t:'OUTPUT "Lane ", Lane, " accepted"'},
+           {id:'D1',t:'UNTIL Lane >= 1 OR Lane <= 8'},{id:'D2',t:'UNTIL Lane > 1 AND Lane < 8'},{id:'D3',t:'ENDWHILE'},{id:'D4',t:'UNTIL Lane < 1 OR Lane > 8'}],
+    model:['T1','T2','T3','T4','T5'],
+    mps:[
+      {t:'REPEAT … UNTIL structure', f:s=>has(s,'T1')&&(has(s,'T4')||has(s,'D1')||has(s,'D2')||has(s,'D4'))&&!has(s,'D3')},
+      {t:'Lane is input inside the loop', f:s=>has(s,'T1')&&has(s,'T3')&&pos(s,'T1')<pos(s,'T3')&&['T4','D1','D2','D4'].some(u=>has(s,u)&&pos(s,'T3')<pos(s,u))},
+      {t:'Correct condition: UNTIL Lane >= 1 AND Lane <= 8', f:s=>has(s,'T4')&&!anyOf(s,['D1','D2','D4'])},
+      {t:'Accepted lane output after the loop', f:s=>has(s,'T5')&&has(s,'T4')&&pos(s,'T5')>pos(s,'T4')}
+    ],
+    hint:'REPEAT stops when the condition is TRUE, so the UNTIL condition must describe a valid lane. "1 to 8 inclusive" includes 1 and 8.',
+    explain:`<pre class="code">${'REPEAT\n    OUTPUT "Enter a lane number from 1 to 8"\n    INPUT Lane\nUNTIL Lane >= 1 AND Lane <= 8\nOUTPUT "Lane ", Lane, " accepted"'}</pre><p>With OR, every number is either ≥ 1 or ≤ 8, so any value would be accepted. <code>Lane &lt; 1 OR Lane &gt; 8</code> describes an <b>invalid</b> lane; it is the right condition for a WHILE loop, but in REPEAT … UNTIL it would stop on the first invalid value.</p>`
+  },
+  { id:'3.7', title:'Fix the 5000 m counter', type:'bughunt', marks:3,
+    prompt:'This algorithm should count how many 400 m laps are needed to run at least 5000 m. There are <b>three</b> errors. Tap each line with an error, then choose its correction.',
+    lines:['Laps ← 0','Distance ← 0','WHILE Distance < 5000 DO','    Distance ← Distance + 400','    Laps ← Laps - 1','UNTIL Distance >= 5000','OUTPUT "Laps needed: " Laps'],
+    fixes:['Laps ← Laps + 1','Laps ← Laps + 400','ENDWHILE','NEXT Distance','OUTPUT "Laps needed: ", Laps','OUTPUT Laps needed: , Laps','WHILE Distance > 5000 DO'],
+    errors:{5:0,6:2,7:4},
+    hint:'Laps should go up by one each pass. Each kind of loop has its own closing statement. Check how the OUTPUT items are separated.',
+    explain:`<p><b>Line 05:</b> <code>Laps ← Laps + 1</code>; it counts laps, so it adds 1.<br><b>Line 06:</b> a WHILE loop ends with <code>ENDWHILE</code>; UNTIL belongs to REPEAT.<br><b>Line 07:</b> <code>OUTPUT "Laps needed: ", Laps</code>.</p><p>Corrected, the loop runs until Distance is 5200, and it outputs <b>13</b>.</p>`
+  },
+  { id:'3.8', title:'Convert FOR to WHILE', type:'fields', marks:3,
+    prompt:'Complete the WHILE loop so that it produces exactly the same output as this FOR loop.',
+    code:'// FOR version\nFOR Lap ← 1 TO 6\n    OUTPUT "Lap ", Lap\nNEXT Lap\n\n// WHILE version\nLap ← [[a]]\nWHILE Lap [[b]] 6 DO\n    OUTPUT "Lap ", Lap\n    Lap ← [[c]]\nENDWHILE',
+    fields:{ a:{kind:'select',options:['0','1','6'],ans:'1'}, b:{kind:'select',options:['<','<=','>','='],ans:'<='}, c:{kind:'select',shuffle:1,options:['Lap + 1','Lap - 1','1'],ans:'Lap + 1'} },
+    hint:'A WHILE loop has no automatic counter. You must set the start value before the loop, test it, and add 1 yourself inside the loop.',
+    explain:`<pre class="code">${'Lap ← 1\nWHILE Lap <= 6 DO\n    OUTPUT "Lap ", Lap\n    Lap ← Lap + 1\nENDWHILE'}</pre><p><code>&lt;=</code> makes sure lap 6 is still output. <code>&lt; 6</code> would stop after lap 5. Without <code>Lap ← Lap + 1</code> the loop would never stop.</p>`
+  }
+  ]
+},
+/* ====================================================== FINAL */
+{
+  id:'F', name:'The Championship Final', sub:'Real Paper 2 questions, marked like the mark scheme',
+  color:'#B88700', icon:'medal', final:true,
+  recap:`
+  <p>Every question in this final is a <b>real Cambridge Paper 2 question</b>, marked against its mark-scheme points. You still get one false start and a coach's tip.</p>
+  <h3>What the examiners said</h3>
+  <ul>
+  <li>Describe a FOR loop as iterating a <b>fixed (pre-determined) number of times</b>.</li>
+  <li>Describe REPEAT … UNTIL as checking the condition <b>at the end</b>, so it always runs <b>at least once</b>.</li>
+  <li>Pre-condition = WHILE (tested first). Post-condition = REPEAT (tested last). Do not mix them up.</li>
+  <li><code>Value ← Value + 1</code> is counting; <code>FOR Count ← 1 TO 10</code> is not "a statement to count".</li>
+  <li>Use pseudocode words: <b>REAL</b>, not FLOAT; <b>&lt;&gt;</b>, not !=; <b>NEXT</b>, not ENDFOR.</li>
+  <li>When asked for a condition-controlled loop, do not rewrite it as another FOR loop.</li>
+  <li>Initialise a total to 0 before the loop.</li>
+  </ul>`,
+  qs:[
+  { id:'C1', title:'Two types of iteration', type:'mcq', marks:1, src:'June 2026 Paper 22, Q1',
+    prompt:'Tick one box to complete the following sentence.<br>Two types of pseudocode statements used for iteration are',
+    options:['CASE and IF','FOR … NEXT and IF','FOR … NEXT and WHILE … DO … ENDWHILE','REPEAT … UNTIL and CASE'], ans:2, codeOpts:true,
+    hint:'Iteration means repeating. CASE and IF are both selection.',
+    explain:`<p><b>C</b>. FOR … NEXT is a count-controlled loop and WHILE … DO … ENDWHILE is a pre-condition loop. The examiners noted that option A (CASE and IF, which are selection) was a common incorrect answer.</p>`
+  },
+  { id:'C2', title:'Adding values together', type:'mcq', marks:1, src:'June 2026 Paper 23, Q1',
+    prompt:'Tick one box to complete this sentence.<br>A standard method of solution used for adding together a set of values during iteration is',
+    options:['counting.','searching.','sorting.','totalling.'], ans:3,
+    hint:'Counting adds 1 each time. Which method adds the values themselves?',
+    explain:`<p><b>D – totalling</b>. Totalling adds each value to a running total. The examiners noted that counting and sorting were common incorrect answers.</p>`
+  },
+  { id:'C3', title:'Statements and descriptions', type:'fields', marks:4, src:'March 2023 Paper 22, Q2(a)',
+    prompt:'Four descriptions and five pseudocode statements are shown. Link each description to its most appropriate pseudocode statement. Not all pseudocode statements will be used.',
+    table:{ head:['Description','Pseudocode statement'], rows:[['a statement to count','[[a]]'],['a statement to total','[[b]]'],['a statement to start a pre-condition loop','[[c]]'],['a statement to start a post-condition loop','[[d]]']] },
+    fields:(()=>{const o=['FOR Count ← 1 TO 10','Value ← Value + NewValue','WHILE Value > 10 DO','Value ← Value + 1','REPEAT'];return {a:{kind:'select',options:o,ans:'Value ← Value + 1'},b:{kind:'select',options:o,ans:'Value ← Value + NewValue'},c:{kind:'select',options:o,ans:'WHILE Value > 10 DO'},d:{kind:'select',options:o,ans:'REPEAT'}};})(),
+    hint:'Counting adds 1. A pre-condition loop tests its condition at the start, so the condition is on the first line.',
+    explain:`<p>count → <code>Value ← Value + 1</code>; total → <code>Value ← Value + NewValue</code>; pre-condition loop → <code>WHILE Value &gt; 10 DO</code>; post-condition loop → <code>REPEAT</code>. <code>FOR Count ← 1 TO 10</code> is not used. The examiners noted that candidates confused pre- and post-condition loops and wrongly chose FOR as a statement to count.</p>`
+  },
+  { id:'C4', title:'Statements and their uses', type:'fields', marks:4, src:'Nov 2023 Paper 22, Q3(a)',
+    prompt:'Four pseudocode statements and five pseudocode uses are shown. Link each pseudocode statement to the most appropriate pseudocode use. Not all pseudocode uses will be required.',
+    table:{ head:['Pseudocode statement','Pseudocode use'], rows:[['CALL Colour(NewColour)','[[a]]'],['Value ← (A1 + A2 + A3) / 3','[[b]]'],['Loop1 ← Loop1 + 1','[[c]]'],['IF Count > 7 THEN X1 ← 0','[[d]]']], codeCol:0 },
+    fields:(()=>{const o=['counting','finding an average','totalling','using a conditional statement','using a procedure'];return {a:{kind:'select',options:o,ans:'using a procedure'},b:{kind:'select',options:o,ans:'finding an average'},c:{kind:'select',options:o,ans:'counting'},d:{kind:'select',options:o,ans:'using a conditional statement'}};})(),
+    hint:'Adding 1 is counting. Adding three values and dividing by 3 is not totalling on its own. CALL runs a procedure.',
+    explain:`<p><code>CALL Colour(NewColour)</code> → using a procedure; <code>Value ← (A1 + A2 + A3) / 3</code> → finding an average; <code>Loop1 ← Loop1 + 1</code> → counting; <code>IF Count &gt; 7 THEN X1 ← 0</code> → using a conditional statement. "Totalling" is not used.</p>`
+  },
+  { id:'C5', title:'Count-controlled and post-condition', type:'fields', marks:4, src:'June 2026 Paper 21, Q6',
+    prompt:'Give programming examples for a count-controlled loop and a post-condition loop. Describe each of the loops.',
+    table:{ head:['Loop','Programming example','Description'], rows:[['count-controlled','[[a]]','[[b]]'],['post-condition','[[c]]','[[d]]']] },
+    fields:(()=>{const ex=['FOR Count ← 1 TO 10','WHILE Count < 10 DO','REPEAT … UNTIL Count > 10','IF Count > 10 THEN'];
+      const ds=['iterates a pre-determined number of times','checks the condition at the start, so it may not run at all','checks the condition at the end of the loop, so it always iterates at least once','runs until a condition is met'];
+      return {a:{kind:'select',options:ex,ans:'FOR Count ← 1 TO 10'},b:{kind:'select',options:ds,ans:'iterates a pre-determined number of times'},c:{kind:'select',options:ex,ans:'REPEAT … UNTIL Count > 10'},d:{kind:'select',options:ds,ans:'checks the condition at the end of the loop, so it always iterates at least once'}};})(),
+    hint:'The examiners wanted the FOR description to mention a fixed number of times, and the REPEAT description to say where the condition is checked and what that means.',
+    explain:`<p>One mark for each identification and one for each description: <b>FOR</b> loop, which iterates a <b>pre-determined number of times</b>; <b>REPEAT … UNTIL</b>, which checks the condition <b>at the end</b> of the loop, so it will always iterate at least once. "Runs until a condition is met" was too incomplete for the mark. A WHILE loop is a pre-condition loop, not post-condition.</p>`
+  },
+  { id:'C6', title:'Rewrite without FOR', type:'tiles', marks:4, src:'June 2025 Paper 21, Q3',
+    prompt:'This pseudocode algorithm uses a count-controlled loop to read in 10 names and store them in the array <code>Names[]</code>. Rewrite the algorithm in pseudocode, using a <b>condition-controlled</b> loop instead of a count-controlled loop.',
+    code:'FOR Count ← 1 TO 10\n    OUTPUT "Please enter a name"\n    INPUT Name\n    Names[Count] ← Name\nNEXT Count',
+    tiles:[{id:'T1',t:'Count ← 1'},{id:'T2',t:'REPEAT'},{id:'T3',t:'OUTPUT "Please enter a name"'},{id:'T4',t:'INPUT Name'},{id:'T5',t:'Names[Count] ← Name'},{id:'T6',t:'Count ← Count + 1'},{id:'T7',t:'UNTIL Count > 10'},
+           {id:'W1',t:'WHILE Count <= 10 DO'},{id:'W2',t:'ENDWHILE'},{id:'D1',t:'FOR Count ← 1 TO 10'},{id:'D2',t:'NEXT Count'},{id:'D3',t:'UNTIL Count = 10'}],
+    model:['T1','T2','T3','T4','T5','T6','T7'],
+    mps:(()=>{const open=s=>has(s,'T2')?'T2':has(s,'W1')?'W1':null, close=s=>open(s)==='T2'?(has(s,'T7')?'T7':(has(s,'D3')?'D3':null)):open(s)==='W1'?(has(s,'W2')?'W2':null):null;
+      const okLoop=s=>{const o=open(s),c=close(s);return o&&c&&pos(s,o)<pos(s,c)&&!(has(s,'T2')&&has(s,'W1'))&&(o==='T2'?c==='T7'&&!has(s,'W2'):!anyOf(s,['T7','D3']));};
+      const inside=(s,x)=>{const o=open(s),c=close(s);return o&&c&&between(s,x,o,c);};
+      return [
+      {t:'Initialising a count variable outside of the loop', f:s=>has(s,'T1')&&open(s)&&pos(s,'T1')<pos(s,open(s))},
+      {t:'Correct use of a loop with a condition for 10 times (REPEAT … UNTIL or WHILE … ENDWHILE) with close', f:s=>okLoop(s)&&!anyOf(s,['D1','D2'])},
+      {t:'Incrementing the count variable inside the loop', f:s=>inside(s,'T6')},
+      {t:'Rest of the algorithm correct', f:s=>okLoop(s)&&['T3','T4','T5'].every(x=>inside(s,x))&&pos(s,'T3')<pos(s,'T4')&&pos(s,'T4')<pos(s,'T5')&&inside(s,'T6')&&pos(s,'T5')<pos(s,'T6')&&!anyOf(s,['D1','D2'])}
+    ];})(),
+    hint:'A condition-controlled loop has no automatic counter: set Count before the loop and add 1 to it inside the loop. UNTIL Count = 10 would stop after only 9 names.',
+    explain:`<pre class="code">${'Count ← 1\nREPEAT\n    OUTPUT "Please enter a name"\n    INPUT Name\n    Names[Count] ← Name\n    Count ← Count + 1\nUNTIL Count > 10'}</pre><p>The mark scheme also accepts <code>WHILE Count &lt;= 10 DO</code> … <code>ENDWHILE</code>. The examiners noted that some candidates rewrote the algorithm with another FOR loop.</p>`
+  },
+  { id:'C7', title:'Average of positive numbers', type:'bughunt', marks:4, src:'June 2026 Paper 21, Q7',
+    prompt:'An algorithm has been written in pseudocode for a user to repeatedly input positive whole numbers and store them in an array called <code>Values[]</code> until −1 is input or until the array is full. The algorithm outputs the average of the numbers to 2 decimal places.<br>Identify the line numbers of <b>four</b> errors in the pseudocode and suggest a correction for each error.',
+    lines:['DECLARE Counter : INTEGER','DECLARE Total : INTEGER','DECLARE Average : INTEGER','DECLARE Values : ARRAY[1:100] OF INTEGER','Counter ← 1','Total ← 0','OUTPUT "Please enter a positive whole number or -1 "','INPUT Number','WHILE Number = -1 AND Counter <= 100 DO','    Values[Counter] ← Number','    Total ← Total + 1','    Counter ← Counter + 1','    INPUT Number','ENDWHILE','Counter ← Counter - 1','Average ← Counter / Total','OUTPUT "The average is ", ROUND(Average, 2)'],
+    fixes:['DECLARE Average : REAL','DECLARE Average : FLOAT','WHILE Number <> -1 AND Counter <= 100 DO','WHILE Number != -1 AND Counter <= 100 DO','Total ← Total + Number','Total ← Total + Counter','Average ← Total / Counter','Average ← Counter / 100'],
+    errors:{3:0,9:2,11:4,16:6},
+    hint:'The average needs a decimal part. The loop should keep going while the number is not −1. The total should add the number input. Average = total ÷ how many.',
+    explain:`<p><b>Line 03:</b> <code>DECLARE Average : REAL</code>.<br><b>Line 09:</b> <code>WHILE Number &lt;&gt; -1 AND Counter &lt;= 100 DO</code>.<br><b>Line 11:</b> <code>Total ← Total + Number</code> (or <code>+ Values[Counter]</code>).<br><b>Line 16:</b> <code>Average ← Total / Counter</code>.</p><p>The examiners noted candidates writing FLOAT instead of REAL, and != instead of &lt;&gt;. Those are program code, not pseudocode.</p>`
+  },
+  { id:'C8', title:'Random number of values', type:'bughunt', marks:4, src:'June 2024 Paper 21, Q4(a)',
+    prompt:'This pseudocode algorithm is intended to allow, at random, between 1 and 20 values to be entered and totalled. The total and average of the entered values are output at the end of the algorithm.<br>Identify the line numbers of <b>four</b> errors in the pseudocode and suggest corrections.',
+    lines:['DECLARE Loop : STRING','DECLARE Limit : INTEGER','DECLARE Value : REAL','DECLARE Total : REAL','Total ← 0','Limit ← ROUND(RANDOM() * 19, 0) + 1','IF Loop ← 1 TO Limit','    OUTPUT "Enter a number"','    INPUT Loop','    Total ← Total * Value','NEXT Loop','OUTPUT "The total of the numbers entered is ", Total','OUTPUT "The average of the numbers entered is ", Total / Limit'],
+    fixes:['DECLARE Loop : INTEGER','DECLARE Loop : REAL','FOR Loop ← 1 TO Limit','WHILE Loop ← 1 TO Limit','INPUT Value','INPUT Total','Total ← Total + Value','Total ← Value'],
+    errors:{1:0,7:2,9:4,10:6},
+    hint:'A loop counter must be a whole number. Line 07 should start a count-controlled loop. Which variable should store the number input, and how is a total built up?',
+    explain:`<p><b>Line 01:</b> <code>DECLARE Loop : INTEGER</code>.<br><b>Line 07:</b> <code>FOR Loop ← 1 TO Limit</code>.<br><b>Line 09:</b> <code>INPUT Value</code>.<br><b>Line 10:</b> <code>Total ← Total + Value</code>.</p><p>The examiners reported that most candidates found lines 09 and 10, but few found all four errors.</p>`
+  },
+  { id:'C9', title:'Whole numbers only', type:'tiles', marks:6, src:'June 2026 Paper 22, Q3(c)',
+    prompt:'Write the pseudocode for an algorithm to perform a validation check on each number as it is input, using the following criteria:<ul><li>Input one number at a time.</li><li>If the number is a whole number, store it in the current element of array <code>Accepted[]</code></li><li>If the number is not a whole number, ask for it to be input again until it is a whole number.</li><li>When 15 whole numbers have been stored, output a message that states the check has been completed.</li></ul>',
+    tiles:[{id:'T1',t:'FOR Counter ← 1 TO 15'},{id:'T2',t:'REPEAT'},{id:'T3',t:'OUTPUT "Input a whole number"'},{id:'T4',t:'INPUT Value'},{id:'T5',t:'IF MOD(Value, 1) <> 0'},{id:'T6',t:'THEN'},{id:'T7',t:'OUTPUT "Your number was not an integer, please re-input"'},{id:'T8',t:'ELSE'},{id:'T9',t:'Accepted[Counter] ← Value'},{id:'T10',t:'ENDIF'},{id:'T11',t:'UNTIL MOD(Value, 1) = 0'},{id:'T12',t:'NEXT Counter'},{id:'T13',t:'OUTPUT "The check has been completed"'},
+           {id:'D1',t:'FOR Counter ← 1 TO 14'},{id:'D2',t:'UNTIL MOD(Value, 1) <> 0'},{id:'D3',t:'Accepted[15] ← Value'},{id:'D4',t:'ENDFOR'}],
+    model:['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12','T13'],
+    mps:[
+      {t:'Appropriate loop to iterate for 15 inputs', f:s=>has(s,'T1')&&has(s,'T12')&&pos(s,'T1')<pos(s,'T12')&&!anyOf(s,['D1','D4'])},
+      {t:'Input of a number', f:s=>has(s,'T4')},
+      {t:'Test if the input is an integer, e.g. using MOD', f:s=>has(s,'T5')||has(s,'T11')},
+      {t:'Repeated re-input until the number is an integer', f:s=>has(s,'T2')&&has(s,'T11')&&pos(s,'T2')<pos(s,'T4')&&pos(s,'T4')<pos(s,'T11')&&!has(s,'D2')&&(!has(s,'T1')||(pos(s,'T1')<pos(s,'T2')&&(!has(s,'T12')||pos(s,'T11')<pos(s,'T12'))))},
+      {t:'Store the integer in the correct array location', f:s=>has(s,'T9')&&!has(s,'D3')&&has(s,'T4')&&pos(s,'T9')>pos(s,'T4')&&( (has(s,'T8')&&has(s,'T10')&&between(s,'T9','T8','T10')) || (has(s,'T11')&&pos(s,'T9')>pos(s,'T11')&&(!has(s,'T12')||pos(s,'T9')<pos(s,'T12'))) )},
+      {t:'At least two outputs seen (prompt, error message or completion message)', f:s=>['T3','T7','T13'].filter(x=>has(s,x)).length>=2}
+    ],
+    hint:'Outer loop: 15 times. Inner loop: REPEAT the input until MOD(Value, 1) = 0, because a whole number has no remainder when divided by 1. Store the value only when it is whole. The completion message comes after the outer loop.',
+    explain:`<pre class="code">${'FOR Counter ← 1 TO 15\n    REPEAT\n        OUTPUT "Input a whole number"\n        INPUT Value\n        IF MOD(Value, 1) <> 0\n          THEN\n            OUTPUT "Your number was not an integer, please re-input"\n          ELSE\n            Accepted[Counter] ← Value\n        ENDIF\n    UNTIL MOD(Value, 1) = 0\nNEXT Counter\nOUTPUT "The check has been completed"'}</pre><p>One mark for each point, out of 6. The mark scheme also accepts <code>ROUND(Value, 0) &lt;&gt; Value</code> or <code>DIV(Value, 1) &lt;&gt; Value</code> as the whole-number test. The examiners noted that some candidates mixed Python into their pseudocode.</p>`
+  }
+  ]
+}
+];
+
+</script>
+<script>
+/* Track Day engine */
+'use strict';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- answer normalising ---------- */
+function norm(kind, v){
+  v = (v==null?'':String(v)).trim();
+  if(kind==='num'){ v=v.replace(/,/g,''); const n=parseFloat(v); return (v!=='' && /^[-+]?\d*\.?\d+$/.test(v) && !isNaN(n)) ? String(n) : '#'+v; }
+  const unq = v.replace(/^["'“”‘’]+|["'“”‘’]+$/g,'').replace(/\s+/g,' ').trim();
+  if(kind==='seq'){ const m=v.match(/-?\d+(?:\.\d+)?/g); return m?m.map(x=>String(parseFloat(x))).join(','):'#'; }
+  if(kind==='out') return unq;
+  if(kind==='loose') return unq.replace(/["'“”\s]/g,'').toLowerCase();
+  return unq;
+}
+function fieldOk(f, v){
+  if(f.kind==='select') return v===f.ans;
+  return f.ans.some(a => norm(f.norm, a) === norm(f.norm, v));
+}
+
+/* ---------- syntax highlight (Cambridge pseudocode) ---------- */
+const KW = new Set('DECLARE CONSTANT INPUT OUTPUT IF THEN ELSE ENDIF CASE OF OTHERWISE ENDCASE AND OR NOT DIV MOD LENGTH SUBSTRING UCASE LCASE INTEGER REAL CHAR STRING BOOLEAN TRUE FALSE WHILE DO ENDWHILE CALL FOR TO STEP NEXT REPEAT UNTIL ROUND RANDOM ARRAY'.split(' '));
+function hl(src){
+  let out=''; const re=/"[^"]*"|'[^']*'|\/\/.*|←|[A-Za-z_]\w*|\d+(?:\.\d+)?|\s+|./g; let m;
+  while((m=re.exec(src))){ const t=m[0];
+    if(t[0]==='"'||t[0]==="'") out+=`<span class="s">${esc(t)}</span>`;
+    else if(t.startsWith('//')) out+=`<span class="c">${esc(t)}</span>`;
+    else if(t==='←') out+='<span class="arr">←</span>';
+    else if(KW.has(t)) out+=`<span class="k">${t}</span>`;
+    else if(/^\d/.test(t)) out+=`<span class="n">${t}</span>`;
+    else out+=esc(t);
+  }
+  return out;
+}
+function arrows(html){ return html.replace(/(?<!class="arr">)←/g,'<span class="arr">←</span>'); }
+function codeBlock(src){ return `<pre class="code">${src.split('\n').map(hl).join('\n')}</pre>`; }
+function fixPre(html){ // highlight any <pre class="code"> written as plain text in data
+  return html.replace(/<pre class="code">([\s\S]*?)<\/pre>/g,(a,b)=>codeBlock(b.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')));
+}
+
+/* ---------- event icons (flat SVG) ---------- */
+const ICONS = {
+  watch:'<circle cx="24" cy="27" r="16" fill="#fff" stroke="currentColor" stroke-width="4"/><rect x="20" y="4" width="8" height="6" rx="2" fill="currentColor"/><path d="M24 27 L24 16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M24 27 L31 31" stroke="#B23A2C" stroke-width="4" stroke-linecap="round"/><path d="M37 11 l4 -4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+  baton:'<rect x="6" y="19" width="36" height="11" rx="5.5" transform="rotate(-30 24 24)" fill="currentColor"/><rect x="18" y="19" width="6" height="11" transform="rotate(-30 24 24)" fill="#fff" opacity=".85"/><rect x="30" y="19" width="6" height="11" transform="rotate(-30 24 24)" fill="#fff" opacity=".85"/>',
+  hurdle:'<rect x="6" y="12" width="36" height="8" rx="2" fill="currentColor"/><rect x="12" y="15" width="6" height="2" fill="#fff"/><rect x="24" y="15" width="6" height="2" fill="#fff"/><rect x="9" y="20" width="4" height="20" fill="#14213D"/><rect x="35" y="20" width="4" height="20" fill="#14213D"/><path d="M2 42 q6 -4 12 0 t12 0 t12 0 t10 0" stroke="#3A86C8" stroke-width="3" fill="none"/>',
+  medal:'<path d="M14 4 L22 20 M34 4 L26 20" stroke="currentColor" stroke-width="6"/><circle cx="24" cy="31" r="13" fill="currentColor"/><circle cx="24" cy="31" r="8.5" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M24 26 l1.6 3.4 3.7 .4 -2.8 2.5 .8 3.7 -3.3 -1.9 -3.3 1.9 .8 -3.7 -2.8 -2.5 3.7 -.4z" fill="#fff"/>',
+  whistle:'<path d="M8 22 h22 a10 10 0 1 1 -10 10 h-4 a8 8 0 0 1 -8 -8z" fill="currentColor"/><rect x="26" y="15" width="16" height="7" rx="2" fill="currentColor"/><circle cx="20" cy="32" r="3" fill="#fff"/>'
+};
+function icon(name, size=40, color){ return `<svg class="ico" viewBox="0 0 48 48" width="${size}" height="${size}" style="color:${color||'currentColor'}" aria-hidden="true">${ICONS[name]}</svg>`; }
+
+/* ---------- state ---------- */
+const S = { L:null, qi:0, res:{}, combo:0 };
+const allQs = () => LEVELS.flatMap(l=>l.qs);
+const TOTAL = allQs().reduce((a,q)=>a+q.marks,0);
+function R(q){ return S.res[q.id] || (S.res[q.id]={tries:0,best:0,first:null,done:false,ans:initAns(q)}); }
+function initAns(q){ return ({mcq:null,multi:[],sort:{},fields:{},tiles:[],bughunt:{},chars:Array.isArray(q.rows)?q.rows.map(()=>[]):[],builder:[],trace:{}})[q.type]; }
+function levelScore(L){ return L.qs.reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
+function levelMax(L){ return L.qs.reduce((a,q)=>a+q.marks,0); }
+function levelDone(L){ return L.qs.every(q=>S.res[q.id]&&S.res[q.id].done); }
+function totalScore(){ return allQs().reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
+
+/* ---------- marking ---------- */
+function mark(q, a){
+  const pts=[]; let score=0;
+  const cap = n => Math.min(q.max||q.marks, n);
+  switch(q.type){
+    case 'mcq': score = a===q.ans ? 1 : 0; pts.push({t:'Correct option: '+String.fromCharCode(65+q.ans), ok:score===1}); break;
+    case 'multi': { const c=a.filter(i=>q.ans.includes(i)).length; score=c; q.ans.forEach(i=>pts.push({t:q.options[i], ok:a.includes(i)})); break; }
+    case 'sort': { const c=q.items.filter((it,i)=>a[i]===it.b).length; score=Math.floor(c/(q.perMark||1)); pts.push({t:`${c} of ${q.items.length} sorted correctly (1 mark for every ${q.perMark||1})`, ok:c===q.items.length}); break; }
+    case 'fields': {
+      if(q.mps){ q.mps.forEach(m=>{ const ok=!!m.f(a); pts.push({t:m.t,ok}); if(ok) score++; }); score=cap(score); }
+      else { Object.entries(q.fields).forEach(([k,f])=>{ const ok=fieldOk(f,a[k]); pts.push({t:fieldLabel(q,k)+': '+(f.kind==='select'?f.ans:f.ans[0]), ok}); if(ok) score++; }); }
+      break; }
+    case 'tiles': { q.mps.forEach(m=>{ const ok=!!m.f(a); pts.push({t:m.t,ok}); if(ok) score++; }); score=cap(score); break; }
+    case 'bughunt': { Object.entries(q.errors).forEach(([ln,fx])=>{ const ok=[].concat(fx).includes(a[ln]); pts.push({t:`Line ${String(ln).padStart(2,'0')}: ${q.fixes[[].concat(fx)[0]]}`, ok}); if(ok) score++; }); break; }
+    case 'trace': { q.cols.forEach((c,ci)=>{ const ok=traceCol(q,a,ci); pts.push({t:`${c} column: ${q.expect[ci].join(', ')}`, ok}); if(ok) score++; }); score=cap(score); break; }
+    case 'chars': { q.rows.forEach((r,i)=>{ const sel=[...a[i]].sort((x,y)=>x-y); const ok=sel.length===r.ans.length&&sel.every((v,j)=>v===r.ans[j]); pts.push({t:r.label+' returns "'+r.ans.map(p=>q.word[p-1]).join('')+'"', ok}); if(ok) score++; }); break; }
+    case 'builder': {
+      const chosen=a.map(i=>q.statements[i]); const mps=new Set(chosen.filter(s=>s.mp).map(s=>s.mp));
+      q.statements.forEach((s,i)=>{ if(!s.mp) return; const picked=a.includes(i); const ok=picked && (!s.needs || mps.has(s.needs)); if(picked||true) pts.push({t:s.t.replace(/…/g,'')+(s.needs&&picked&&!ok?' (only scores with the point it expands)':''), ok, opt:!picked}); if(ok) score++; });
+      score=cap(score); break; }
+  }
+  return {score, pts};
+}
+function traceCell(q,a,r,c){ const k=r+','+c; return q.given&&q.given[k]!=null ? q.given[k] : (a[k]||''); }
+function collapse(arr){ return arr.filter((v,i)=>i===0||v!==arr[i-1]); }
+function traceCol(q,a,ci){
+  const nk=(q.colNorm&&q.colNorm[ci])||'out';
+  const got=collapse([...Array(q.rows).keys()].map(r=>traceCell(q,a,r,ci).trim()).filter(v=>v!=='').map(v=>norm(nk,v)));
+  const exp=collapse(q.expect[ci].map(v=>norm(nk,v)));
+  return got.length===exp.length && got.every((v,i)=>v===exp[i]);
+}
+function fieldLabel(q,k){
+  if(q.table){ for(const row of q.table.rows){ const ci=row.findIndex(c=>c.includes(`[[${k}]]`)); if(ci>=0){ const first=row[0].includes('[[')?q.table.head[ci]:row[0]; return first.replace(/\[\[\w+\]\]/,'').trim()||q.table.head[ci]; } } }
+  return q.fields[k].label||k;
+}
+
+/* ---------- render a question ---------- */
+function renderInteraction(q, box, st, mode){ // mode: 'edit' | 'review'
+  const a = st.ans; const lock = mode==='review';
+  const h = [];
+  if(q.code && q.type!=='fields') h.push(codeBlock(q.code));
+  switch(q.type){
+    case 'mcq': h.push(`<div class="opts" role="radiogroup">`+q.options.map((o,i)=>{ let c=''; if(lock){ if(i===q.ans) c='ok'; else if(a===i) c='bad'; } return `<button class="opt ${a===i?'sel':''} ${c}" data-i="${i}" role="radio" aria-checked="${a===i}" ${lock?'disabled':''}><span class="let">${String.fromCharCode(65+i)}</span><span class="${q.codeOpts?'mono':''}">${q.codeOpts?hl(o):esc(o)}</span></button>`; }).join('')+`</div>`); break;
+    case 'multi': h.push(`<p class="dim">Choose ${q.pick}. <span class="cnt">${a.length}/${q.pick} chosen</span></p><div class="chips">`+q.options.map((o,i)=>{ let c=''; if(lock){ if(q.ans.includes(i)) c=a.includes(i)?'ok':'miss'; else if(a.includes(i)) c='bad'; } return `<button class="chip ${a.includes(i)?'sel':''} ${c}" data-i="${i}" aria-pressed="${a.includes(i)}" ${lock?'disabled':''}><span class="mono">${q.codeOpts?hl(o):esc(o)}</span></button>`; }).join('')+`</div>`); break;
+    case 'sort': {
+      const tray=q.items.map((it,i)=>i).filter(i=>a[i]==null);
+      h.push(`<p class="dim">${q.note}</p><div class="tray">${tray.map(i=>chipSort(q,i,st,lock)).join('')||'<span class="dim">All placed.</span>'}</div><div class="bins b${q.bins.length}">`+q.bins.map((b,bi)=>`<div class="bin" data-b="${bi}" role="button" tabindex="${lock?-1:0}" aria-label="Put the selected item in ${esc(b)}"><div class="bin-h">${esc(b)}</div><div class="bin-c">${q.items.map((it,i)=>i).filter(i=>a[i]===bi).map(i=>chipSort(q,i,st,lock)).join('')}</div></div>`).join('')+`</div>`); break; }
+    case 'fields': h.push(fieldsHTML(q, st, lock)); break;
+    case 'tiles': {
+      const used=new Set(a);
+      h.push(`<p class="dim">Tap the lines in order to build your answer. Only use the lines you need; wrong lines lose marks. Tap a line in your answer to remove it.</p>`);
+      h.push(`<div class="build" aria-label="Your answer"><div class="build-h">Your answer</div>${a.length?indent(a.map(id=>q.tiles.find(t=>t.id===id).t)).map((ln,i)=>`<button class="bl" data-k="${i}" ${lock?'disabled':''}><span class="ln">${String(i+1).padStart(2,'0')}</span><code>${hl(ln)}</code></button>`).join(''):'<div class="dim empty">Tap a line below to start.</div>'}</div>`);
+      h.push(`<div class="bank">${shuffleFixed(q).filter(t=>!used.has(t.id)).map(t=>`<button class="tile" data-id="${t.id}" ${lock?'disabled':''}><code>${hl(t.t)}</code></button>`).join('')}</div>`);
+      if(!lock && a.length) h.push(`<button class="ghost small" data-act="clear">Clear my answer</button>`);
+      break; }
+    case 'bughunt': {
+      const n=Object.keys(q.errors).length, flagged=Object.keys(a).length;
+      h.push(`<p class="dim">Tap up to ${n} lines. <span class="cnt">${flagged}/${n} flagged</span></p><div class="bug">`+q.lines.map((ln,i)=>{ const no=i+1; const f=a[no]!==undefined; let c=''; if(lock){ if(q.errors[no]!==undefined) c=[].concat(q.errors[no]).includes(a[no])?'ok':'miss'; else if(f) c='bad'; }
+        return `<div class="bugrow ${f?'flag':''} ${c}"><button class="bugline" data-no="${no}" aria-pressed="${f}" ${lock?'disabled':''}><span class="ln">${String(no).padStart(2,'0')}</span><code>${hl(ln)}</code></button>${f?`<label class="fixsel"><span>Correction</span><select data-no="${no}" ${lock?'disabled':''}><option value="">Choose the correction…</option>${seeded(q.fixes.map((fx,fi)=>fi),q.id+'fx').map(fi=>`<option value="${fi}" ${a[no]===fi?'selected':''}>${esc(q.fixes[fi])}</option>`).join('')}</select></label>`:''}${lock&&q.errors[no]!==undefined&&![].concat(q.errors[no]).includes(a[no])?`<div class="fixans">Correction: <code>${hl(q.fixes[[].concat(q.errors[no])[0]])}</code></div>`:''}</div>`; }).join('')+`</div>`); break; }
+    case 'chars': h.push(q.rows.map((r,ri)=>`<div class="charrow"><div class="charlabel"><code>${hl(r.label)}</code></div><div class="chars">${[...q.word].map((c,i)=>{ const p=i+1, on=a[ri].includes(p); let cl=''; if(lock){ if(r.ans.includes(p)) cl=on?'ok':'miss'; else if(on) cl='bad'; } return `<button class="ch ${on?'sel':''} ${cl}" data-r="${ri}" data-p="${p}" aria-pressed="${on}" aria-label="Position ${p}, ${c}" ${lock?'disabled':''}><b>${esc(c)}</b><i>${p}</i></button>`; }).join('')}</div></div>`).join('')); break;
+    case 'trace': {
+      const okc=lock?q.cols.map((c,ci)=>traceCol(q,a,ci)):null;
+      h.push(`<p class="dim">Write each new value on a new row. You do not need to repeat a value that has not changed. Spare rows can stay empty.</p><div class="tw"><table class="tt trace"><thead><tr>${q.cols.map((c,ci)=>`<th>${esc(c)}${lock?`<span class="cmk ${okc[ci]?'ok':'no'}">${okc[ci]?'✓':'✗'}</span>`:''}</th>`).join('')}</tr></thead><tbody>${[...Array(q.rows).keys()].map(r=>`<tr>${q.cols.map((c,ci)=>{ const k=r+','+ci; const g=q.given&&q.given[k]!=null; return `<td>${g?`<span class="given">${esc(q.given[k])}</span>`:`<input data-t="${k}" value="${esc(a[k]||'')}" aria-label="${esc(c)}, row ${r+1}" autocomplete="off" autocapitalize="off" spellcheck="false" ${lock?'disabled':''}>`}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`);
+      break; }
+    case 'builder': h.push(`<p class="dim"><span class="cnt">${a.length}/${q.pick} chosen</span></p><div class="stmts">`+seeded(q.statements.map((s,i)=>i),q.id).map(i=>[q.statements[i],i]).map(([s,i])=>{ const on=a.includes(i); let c=''; if(lock){ if(s.mp) c=on?'ok':'miss'; else if(on) c='bad'; } return `<button class="stmt ${on?'sel':''} ${c}" data-i="${i}" aria-pressed="${on}" ${lock?'disabled':''}>${esc(s.t)}${lock&&on&&s.why?`<small>${esc(s.why)}</small>`:''}</button>`; }).join('')+`</div>`); break;
+  }
+  box.innerHTML = h.join('');
+  if(!lock) wire(q, box, st);
+}
+function chipSort(q,i,st,lock){ const it=q.items[i]; let c=''; if(lock) c=st.ans[i]===it.b?'ok':'bad'; return `<button class="chip ${st.sel===i?'sel':''} ${c}" data-i="${i}" ${lock?'disabled':''}><span class="mono">${hl(it.t)}</span>${lock&&st.ans[i]!==it.b?`<small>→ ${esc(q.bins[it.b])}</small>`:''}</button>`; }
+function seeded(list, key){ const arr=[...list]; let seed=[...key].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+  for(let i=arr.length-1;i>0;i--){ seed=(seed*1103515245+12345)>>>0; const j=seed%(i+1); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr; }
+function shuffleFixed(q){ // deterministic shuffle so tiles are not in answer order
+  const arr=[...q.tiles]; let seed=[...q.id].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;
+  for(let i=arr.length-1;i>0;i--){ seed=(seed*1103515245+12345)>>>0; const j=seed%(i+1); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr;
+}
+function indent(lines){ // IF: THEN/ELSE +2, branch +4; CASE values +2; loop bodies +4
+  const pad=n=>' '.repeat(Math.max(0,n)); let d=0; const st=[]; const out=[];
+  for(const raw of lines){ const t=raw.trim();
+    if(/^(ENDIF|ENDCASE|NEXT\b|ENDWHILE|UNTIL\b)/.test(t)){ const k=st.pop(); d=k?k.base:0; out.push(pad(d)+t); continue; }
+    if((t==='THEN'||t==='ELSE')&&st.length&&st[st.length-1].kind==='IF'){ const k=st[st.length-1]; out.push(pad(k.base+2)+t); d=k.base+4; continue; }
+    out.push(pad(d)+t);
+    if(/^IF /.test(t)){ st.push({kind:'IF',base:d}); d=d+2; }
+    else if(/^CASE OF/.test(t)){ st.push({kind:'CASE',base:d}); d=d+2; }
+    else if(/^(FOR |WHILE |REPEAT$)/.test(t)){ st.push({kind:'LOOP',base:d}); d=d+4; }
+  }
+  return out;
+}
+function fieldsHTML(q, st, lock){
+  const a=st.ans;
+  const ctl = id => { const f=q.fields[id]; const v=a[id]??''; let cls=''; let after='';
+    if(lock){ const ok=fieldOk(f,v); cls=ok?'ok':'bad'; if(!ok) after=`<span class="corr">${esc(f.kind==='select'?f.ans:f.ans[0])}</span>`; }
+    if(f.kind==='select') return `<span class="fw ${cls}"><select data-f="${id}" aria-label="${esc(fieldLabel(q,id))}" ${lock?'disabled':''}><option value="">—</option>${(f.shuffle?seeded(f.options,q.id+id):f.options).map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select>${after}</span>`;
+    return `<span class="fw ${cls}"><input data-f="${id}" value="${esc(v)}" size="${f.w||6}" style="width:${(f.w||6)+2}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(fieldLabel(q,id))}" ${lock?'disabled':''}>${after}</span>`; };
+  const fill = (txt, code) => txt.split(/\[\[(\w+)\]\]/).map((p,i)=> i%2 ? ctl(p) : (code?hl(p):esc(p))).join('');
+  let h='';
+  if(q.code) h+=`<pre class="code fill">${q.code.split('\n').map(l=>fill(l,true)).join('\n')}</pre>`;
+  if(q.table){ const t=q.table; h+=`<div class="tw"><table class="tt"><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,ci)=>`<td class="${[].concat(t.codeCol).includes(ci)||(/^[-+]?[\d.]+$|^\+/.test(c))?'mono':''}">${[].concat(t.codeCol).includes(ci)?fill(c,true):fill(c,false)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
+  return h;
+}
+function wire(q, box, st){
+  const a=st.ans, re=()=>renderInteraction(q, box, st, 'edit');
+  const focusBack = sel => { const el=box.querySelector(sel); if(el) el.focus(); };
+  box.onclick = e => { const b=e.target.closest('button,[role=button]'); if(!b||b.disabled) return;
+    switch(q.type){
+      case 'mcq': st.ans=+b.dataset.i; re(); focusBack(`.opt[data-i="${b.dataset.i}"]`); break;
+      case 'multi': { const i=+b.dataset.i; const k=a.indexOf(i); if(k>=0) a.splice(k,1); else if(a.length<q.pick) a.push(i); else { flash(box.querySelector('.cnt')); return; } re(); focusBack(`.chip[data-i="${i}"]`); break; }
+      case 'sort': {
+        const inBin = b.classList.contains('chip') && b.closest('.bin');
+        if(inBin && st.sel!=null && st.sel!==+b.dataset.i){ a[st.sel]=+inBin.dataset.b; st.sel=null; re(); }
+        else if(b.classList.contains('chip')){ const i=+b.dataset.i; st.sel = st.sel===i?null:i; re(); focusBack(`.chip[data-i="${i}"]`); }
+        else if(b.classList.contains('bin') && st.sel!=null){ a[st.sel]=+b.dataset.b; st.sel=null; re(); }
+        break; }
+      case 'tiles': {
+        if(b.dataset.act==='clear'){ a.length=0; re(); }
+        else if(b.classList.contains('tile')){ a.push(b.dataset.id); re(); }
+        else if(b.classList.contains('bl')){ a.splice(+b.dataset.k,1); re(); }
+        break; }
+      case 'bughunt': if(b.classList.contains('bugline')){ const no=b.dataset.no; const n=Object.keys(q.errors).length;
+        if(a[no]!==undefined) delete a[no]; else if(Object.keys(a).length<n) a[no]=null; else { flash(box.querySelector('.cnt')); return; }
+        re(); const s=box.querySelector(`select[data-no="${no}"]`); (s||box.querySelector(`.bugline[data-no="${no}"]`)).focus(); } break;
+      case 'chars': { const r=+b.dataset.r, p=+b.dataset.p; const k=a[r].indexOf(p); if(k>=0) a[r].splice(k,1); else a[r].push(p); re(); focusBack(`.ch[data-r="${r}"][data-p="${p}"]`); break; }
+      case 'builder': { const i=+b.dataset.i; const k=a.indexOf(i); if(k>=0) a.splice(k,1); else if(a.length<q.pick) a.push(i); else { flash(box.querySelector('.cnt')); return; } re(); focusBack(`.stmt[data-i="${i}"]`); break; }
+    }
+  };
+  box.onkeydown = e => { if(q.type==='sort' && e.target.classList.contains('bin') && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); e.target.click(); } };
+  $$('select[data-no]', box).forEach(s=>s.onchange=()=>{ a[s.dataset.no] = s.value===''?null:+s.value; });
+  $$('[data-t]', box).forEach(el=>{ el.oninput=()=>{ a[el.dataset.t]=el.value; }; });
+  $$('[data-f]', box).forEach(el=>{ const h=()=>{ a[el.dataset.f]=el.value; }; el.oninput=h; el.onchange=h; el.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#btnCheck')&&$('#btnCheck').click(); } }; });
+}
+function flash(el){ if(!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+function answered(q, a){
+  switch(q.type){ case 'mcq': return a!==null; case 'multi': return a.length>0; case 'sort': return Object.keys(a).length===q.items.length; case 'fields': return Object.keys(q.fields).every(k=>(a[k]??'')!==''); case 'tiles': return a.length>0; case 'bughunt': return Object.keys(a).length>0 && Object.values(a).every(v=>v!==null); case 'chars': return a.every(r=>r.length>0); case 'builder': return a.length>0; case 'trace': return q.cols.every((c,ci)=>[...Array(q.rows).keys()].some(r=>traceCell(q,a,r,ci).trim()!=='')); }
+}
+function missingMsg(q){ return ({sort:'Place every item first.',fields:'Fill in every box first.',bughunt:'Choose a correction for each line you flagged.',chars:'Tap at least one character in each row.',trace:'Write at least one value in every column first.'})[q.type]||'Choose an answer first.'; }
+
+/* ---------- screens (Track Day) ---------- */
+const app = () => $('#app');
+const STATE_COL = { pb:'#1E8E3E', q:'#8BD3A0', part:'#E09B00', dnf:'#C62828', todo:'#FFFFFF' };
+
+/* stadium geometry: point at fraction t of the lap (clockwise from the start of the top straight) */
+function stadiumPt(t, W, H, inset){
+  const r=(H-2*inset)/2, s=W-2*inset-2*r, P=2*s+2*Math.PI*r; let d=((t%1)+1)%1*P;
+  const x0=inset+r, y0=inset;
+  if(d<s) return [x0+d, y0];
+  d-=s; if(d<Math.PI*r){ const a=-Math.PI/2+d/r; return [x0+s+r*Math.cos(a), y0+r+r*Math.sin(a)]; }
+  d-=Math.PI*r; if(d<s) return [x0+s-d, y0+2*r];
+  d-=s; const a=Math.PI/2+d/r; return [x0+r*Math.cos(a), y0+r+r*Math.sin(a)];
+}
+function trackSVG(W, H, extra='', cls='oval'){
+  const sw=Math.max(10, H*0.16), ins=sw/2+2, r=(H-2*ins)/2;
+  const st=(o,col,w,dash='')=>`<rect x="${ins-o}" y="${ins-o}" width="${W-2*(ins-o)}" height="${H-2*(ins-o)}" rx="${r+o}" fill="none" stroke="${col}" stroke-width="${w}" ${dash}/>`;
+  return `<svg class="${cls}" viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <rect x="${ins+sw/2}" y="${ins+sw/2}" width="${W-2*ins-sw}" height="${H-2*ins-sw}" rx="${Math.max(0,r-sw/2)}" fill="#9CCB86"/>
+    ${st(0,'#B23A2C',sw)}${st(sw/2-1,'#fff',1.4)}${st(-sw/2+1,'#fff',1.4)}${st(0,'rgba(255,255,255,.75)',1,'stroke-dasharray="5 5"')}
+    <line x1="${W/2}" y1="${ins-sw/2}" x2="${W/2}" y2="${ins+sw/2}" stroke="#fff" stroke-width="3"/>
+    ${extra}</svg>`;
+}
+function qState(q){ const r=S.res[q.id]; if(!r||!r.done) return 'todo'; return r.best===q.marks?(r.first?'pb':'q'):(r.best>0?'part':'dnf'); }
+function lapTrack(L, cur, W=240, H=96){
+  const sw=Math.max(10,H*0.16), ins=sw/2+2, n=L.qs.length;
+  const dots=L.qs.map((q,i)=>{ const [x,y]=stadiumPt(0.5/n+ i/n + 0.0, W, H, ins); const s=qState(q); const isCur=i===cur;
+    return `<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isCur?8:6}" fill="${isCur&&s==='todo'?L.color:STATE_COL[s]}" stroke="${isCur?'#14213D':'#14213D'}" stroke-width="${isCur?3:1.5}"/>${isCur&&!REDUCED?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="none" stroke="${L.color}" stroke-width="2" class="pulse"/>`:''}</g>`; }).join('');
+  const lab=L.qs.map((q,i)=>`Question ${i+1}: ${({pb:'full marks first time',q:'full marks on the second attempt',part:'part marks',dnf:'no marks',todo:'not yet answered'})[qState(q)]}`).join('; ');
+  return `<div class="laps" role="img" aria-label="Progress. ${esc(lab)}">${trackSVG(W,H,dots,'oval small')}<div class="lapnum">${cur<0?`${n} laps`:`Lap ${cur+1} of ${n}`}</div></div>`;
+}
+function header(){
+  const L=S.L;
+  $('#hdr').innerHTML = `<button class="logo" data-go="map" aria-label="Track Day – back to the events"><span>TRACK</span><span>DAY</span></button>
+  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}`:'Chapter 8 · Game 2 · Loops'}</div>
+  <div class="hright">${L?`<button class="ghost small" id="btnRecap">Warm-up</button>`:''}<div class="board" aria-label="Points ${totalScore()} out of ${TOTAL}"><span>POINTS</span><b>${totalScore()}<i>/${TOTAL}</i></b></div></div>`;
+  $$('[data-go="map"]').forEach(b=>b.onclick=()=>showMap());
+  const r=$('#btnRecap'); if(r) r.onclick=()=>openRecap(S.L);
+}
+
+/* ---------- welcome: a FOR loop that runs four laps ---------- */
+function showWelcome(){
+  S.L=null; header();
+  app().innerHTML = `<section class="welcome">
+    <div class="hero">
+      <h1><span>Track</span> <span>Day</span></h1>
+      <p class="lead">Chapter 8, Game 2: count-controlled loops, totalling and counting, and the pre-condition and post-condition loops. Run three practice events, then the Championship Final: real Paper 2 questions, marked like the mark scheme.</p>
+      <ul class="rules">
+        <li><span class="rk" style="background:${STATE_COL.pb}"></span>Full marks first time is a personal best (PB).</li>
+        <li><span class="rk" style="background:#fff;border-color:#C62828"></span>Get it wrong first time and it is a false start: read the coach's tip and go again.</li>
+        <li><span class="rk" style="background:var(--board)"></span>Every answer ends with a photo finish that shows each mark point.</li>
+      </ul>
+      <button class="big" id="btnStart">Go to the start line</button>
+    </div>
+    <div class="stadium" aria-label="Animation: a FOR loop runs four laps of the track while a trace table fills in">
+      <div class="trackwrap" id="acTrack">${trackSVG(420,200,'<g id="runner"><circle r="10" fill="#14213D" stroke="#fff" stroke-width="3"/><text y="4" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" id="runLap">1</text></g>','oval lg')}<div class="infield" id="acOut">Distance: ?</div></div>
+      <div class="acrow">
+        <pre class="code ac" id="acCode"></pre>
+        <div class="tw"><table class="tt mini"><thead><tr><th>Lap</th><th>Distance</th></tr></thead><tbody id="acTT"><tr><td></td><td>0</td></tr></tbody></table></div>
+      </div>
+    </div></section>`;
+  $('#btnStart').onclick = showMap;
+  attract();
+}
+let acTimer=null, acRAF=null;
+function attract(){
+  clearTimeout(acTimer); cancelAnimationFrame(acRAF);
+  const L=['Distance ← 0','FOR Lap ← 1 TO 4','    Distance ← Distance + 400','NEXT Lap','OUTPUT "Distance: ", Distance'];
+  const code=$('#acCode'), tt=$('#acTT'), out=$('#acOut'), runner=$('#runner'), lapT=$('#runLap'); if(!code) return;
+  const W=420,H=200, ins=Math.max(10,H*0.16)/2+2;
+  const place=t=>{ const [x,y]=stadiumPt(t,W,H,ins); runner.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`); };
+  const show=i=>{ code.innerHTML=L.map((l,k)=>`<span class="${k===i?'cur':''}">${hl(l)}</span>`).join('\n'); };
+  place(0.5); // start on the home straight
+  if(REDUCED){ show(4); tt.innerHTML='<tr><td></td><td>0</td></tr>'+[1,2,3,4].map(l=>`<tr><td>${l}</td><td>${l*400}</td></tr>`).join(''); out.textContent='Distance: 1600'; lapT.textContent='4'; return; }
+  let lap=0;
+  const runLap=(done)=>{ const t0=performance.now(), dur=1700; const step=now=>{ if(!document.body.contains(code)) return; const f=Math.min(1,(now-t0)/dur); place(0.5+f); if(f<1) acRAF=requestAnimationFrame(step); else done(); }; acRAF=requestAnimationFrame(step); };
+  const seq=()=>{ if(!document.body.contains(code)) return;
+    lap++; lapT.textContent=lap; show(1);
+    acTimer=setTimeout(()=>{ show(2); runLap(()=>{ tt.insertAdjacentHTML('beforeend',`<tr class="new"><td>${lap}</td><td>${lap*400}</td></tr>`); out.textContent='Distance: '+(lap*400);
+      show(3); acTimer=setTimeout(()=>{ if(lap<4) seq(); else { show(4); out.textContent='Distance: 1600'; out.classList.add('done');
+        acTimer=setTimeout(()=>{ lap=0; tt.innerHTML='<tr><td></td><td>0</td></tr>'; out.textContent='Distance: ?'; out.classList.remove('done'); show(0); acTimer=setTimeout(seq,900); }, 3200); } }, 450); }); }, 450);
+  };
+  show(0); out.textContent='Distance: ?'; acTimer=setTimeout(seq, 900);
+}
+
+/* ---------- events (map) ---------- */
+function showMap(){
+  S.L=null; header(); clearTimeout(acTimer); cancelAnimationFrame(acRAF);
+  const anyDone = LEVELS.some(levelDone);
+  app().innerHTML = `<section class="map"><h2>Today’s events</h2><p class="dim">Run them in order for the best warm-up, or choose any event.</p>
+  <div class="events">${LEVELS.map((L,i)=>{ const done=levelDone(L), sc=levelScore(L), mx=levelMax(L), started=L.qs.some(q=>S.res[q.id]);
+    return `<article class="event" style="--lc:${L.color}"><div class="lane"><span>${L.final?'F':i+1}</span></div><div class="ebody"><div class="ehead">${icon(L.icon,44,L.color)}<div><div class="enum">${L.final?'Final':'Event '+(i+1)}</div><h3>${esc(L.name)}</h3></div></div><p>${esc(L.sub)}</p><p class="mstat">${L.qs.length} questions, ${mx} points${started?`. <b>Scored ${sc}/${mx}</b>`:''}</p>
+    <button class="big small" data-l="${i}">${done?'Run it again':started?'Carry on':'Start event'}</button></div></article>`; }).join('')}</div>
+  ${anyDone?`<div class="mapfoot"><button class="ghost" id="btnHS">Results board</button></div>`:''}</section>`;
+  $$('[data-l]').forEach(b=>b.onclick=()=>{ const L=LEVELS[+b.dataset.l]; if(levelDone(L)) resetLevel(L); startLevel(L); });
+  const hs=$('#btnHS'); if(hs) hs.onclick=showResults;
+}
+function resetLevel(L){ L.qs.forEach(q=>delete S.res[q.id]); }
+function startLevel(L){
+  S.L=L; S.combo=0; const first=L.qs.findIndex(q=>!(S.res[q.id]&&S.res[q.id].done));
+  S.qi = first<0?0:first; header();
+  if(!L.qs.some(q=>S.res[q.id])) openRecap(L, ()=>showQ()); else showQ();
+}
+function openRecap(L, after){
+  const d=$('#recap'); $('#recapBody').innerHTML = `<div class="rh" style="--lc:${L.color}">${icon(L.icon,56,L.color)}<div><div class="enum">${L.final?'Final briefing':'Warm-up'}</div><h2 id="recapTitle">${esc(L.name)}</h2><p>${esc(L.sub)}</p></div></div>`+arrows(fixPre(L.recap));
+  $('#recapGo').textContent = after?'Start event':'Back to the event';
+  $('#recapGo').onclick=()=>{ d.close(); if(after) after(); };
+  d.showModal(); $('#recapGo').focus();
+}
+
+/* ---------- a question ---------- */
+function showQ(){
+  const L=S.L, q=L.qs[S.qi], st=R(q); header();
+  app().innerHTML = `<section class="stage" style="--lc:${L.color}">
+    <div class="sbar">${icon(L.icon,40,L.color)}<div class="stitle"><div class="enum">${L.final?'Final':'Event '+(LEVELS.indexOf(L)+1)}, question ${S.qi+1} of ${L.qs.length}</div><h2>${esc(L.name)}</h2></div>${lapTrack(L,S.qi)}</div>
+    <div class="card">
+      <div class="qhead"><div class="bib" aria-hidden="true"><i></i><i></i><i></i><i></i><b>${S.qi+1}</b></div><div class="qt"><h3>${esc(q.title)}</h3><div class="qmeta"><span class="mk">${q.marks} ${q.marks===1?'mark':'marks'}</span>${st.done?'':`<span class="att" id="att">${st.tries?'Second attempt':'First attempt'}</span>`}</div></div></div>
+      ${q.src?`<div class="src">${icon('medal',18,'#B88700')} Real exam question: ${esc(q.src)}</div>`:''}
+      <div class="prompt">${arrows(q.prompt)}</div>
+      <div id="ia" class="ia"></div>
+      <div id="fb" aria-live="polite"></div>
+      <div class="actions" id="acts"></div>
+    </div></section>`;
+  renderInteraction(q, $('#ia'), st, st.done?'review':'edit');
+  if(st.done) showFeedback(q, st, st.last, true); else setActs(q, st);
+  window.scrollTo({top:0, behavior: REDUCED?'auto':'smooth'});
+}
+function setActs(q, st){
+  $('#acts').innerHTML = `<button class="big" id="btnCheck">${st.tries?'Check again':'Check answer'}</button><span class="msg" id="msg" role="status"></span>`;
+  $('#btnCheck').onclick = () => check(q, st);
+}
+function check(q, st){
+  if(!answered(q, st.ans)){ $('#msg').textContent=missingMsg(q); flash($('#msg')); return; }
+  const res=mark(q, st.ans); st.tries++; st.best=Math.max(st.best,res.score); st.last=res;
+  if(st.tries===1) st.first = res.score===q.marks;
+  if(res.score===q.marks || st.tries>=2){ st.done=true; if(st.tries===1&&res.score===q.marks) S.combo++; else S.combo=0; renderInteraction(q,$('#ia'),st,'review'); showFeedback(q, st, res, false); const at=$('#att'); if(at) at.remove(); }
+  else {
+    $('#fb').innerHTML = `<div class="banner fs"><b>FALSE START</b><span>${res.score}/${q.marks} so far. You have one more go: read the coach's tip, change your answer and check again.</span></div>
+      <div class="tip">${icon('whistle',26,'#14213D')}<div><div class="tiph">Coach's tip</div><p>${arrows(q.hint)}</p></div></div>`;
+    const at=$('#att'); if(at) at.textContent='Second attempt';
+    setActs(q, st); $('#fb').scrollIntoView({block:'nearest', behavior:REDUCED?'auto':'smooth'});
+  }
+  header(); const L=S.L; $('.laps').outerHTML = lapTrack(L, S.qi);
+}
+function showFeedback(q, st, res, revisit){
+  res = res || mark(q, st.ans);
+  const full = st.best===q.marks; let cls, big, small;
+  if(full && st.first){ cls='pb'; big='PB!'; small=`Personal best: ${q.marks}/${q.marks} first time.`+(S.combo>1&&!revisit?` ${S.combo} in a row.`:''); }
+  else if(full){ cls='q'; big='QUALIFIED'; small=`${q.marks}/${q.marks} on your second attempt.`; }
+  else if(st.best>0){ cls='part'; big=`FINISHED ${st.best}/${q.marks}`; small='Part marks. The photo finish shows the points you missed.'; }
+  else { cls='dnf'; big=`DNF 0/${q.marks}`; small='Did not finish this time. The photo finish shows the answer.'; }
+  const L=S.L, last=S.qi===L.qs.length-1;
+  $('#fb').innerHTML = `<div class="banner ${cls}"><b>${big}</b><span>${small}</span></div>
+    <div class="replay"><div class="rph">Photo finish</div>${res.pts.length>1||q.type!=='mcq'?`<ul class="mps">${res.pts.map(p=>`<li class="${p.ok?'ok':p.opt?'opt':'no'}"><span class="mi">${p.ok?'✓':p.opt?'·':'✗'}</span>${arrows(esc(p.t))}</li>`).join('')}</ul>`:''}${arrows(fixPre(q.explain))}</div>`;
+  $('#acts').innerHTML = `${S.qi>0?`<button class="ghost" id="btnPrev">Previous</button>`:''}<button class="big" id="btnNext">${last?'Finish event':'Next question'}</button>`;
+  $('#btnNext').onclick = () => { if(last) stageClear(); else { S.qi++; showQ(); } };
+  const p=$('#btnPrev'); if(p) p.onclick=()=>{ S.qi--; showQ(); };
+  if(!revisit){ $('#fb').scrollIntoView({block:'nearest', behavior:REDUCED?'auto':'smooth'}); }
+}
+function rankOf(pct){ return pct>=85?'Olympian':pct>=70?'International':pct>=50?'National':pct>=30?'County':'Club runner'; }
+function stageClear(){
+  const L=S.L; const undone=L.qs.findIndex(q=>!(S.res[q.id]&&S.res[q.id].done));
+  if(undone>=0){ S.qi=undone; showQ(); return; }
+  const sc=levelScore(L), mx=levelMax(L), pbs=L.qs.filter(q=>S.res[q.id].first).length;
+  const rerun=L.qs.map((q,i)=>({q,i})).filter(o=>S.res[o.q.id].best<o.q.marks);
+  const idx=LEVELS.indexOf(L), next=LEVELS.find((l,i)=>i>idx&&!levelDone(l)) || LEVELS.find(l=>!levelDone(l));
+  app().innerHTML = `<section class="clear" style="--lc:${L.color}"><div class="card center">
+    ${icon(L.icon,72,L.color)}<h2>Event complete</h2><p class="bigpts">${sc}<span>/${mx} points</span></p>
+    <div class="clearlaps">${lapTrack(L,-1,320,120)}</div>
+    <p>${pbs} of ${L.qs.length} questions right first time.</p>
+    ${rerun.length?`<div class="tip left"><div><div class="tiph">Laps to run again</div><ul>${rerun.map(o=>`<li><button class="link" data-q="${o.i}">Q${o.i+1} ${esc(o.q.title)}</button> (${S.res[o.q.id].best}/${o.q.marks})</li>`).join('')}</ul></div></div>`:'<p class="dim">Full marks on every lap.</p>'}
+    <div class="actions c">${next?`<button class="big" id="btnNextStage">Next: ${esc(next.name)}</button>`:`<button class="big" id="btnHS2">Results board</button>`}<button class="ghost" data-go="map">All events</button></div>
+  </div></section>`;
+  $$('[data-q]').forEach(b=>b.onclick=()=>{ S.qi=+b.dataset.q; showQ(); });
+  $$('.clear [data-go="map"]').forEach(b=>b.onclick=showMap);
+  const n=$('#btnNextStage'); if(n) n.onclick=()=>startLevel(next);
+  const h=$('#btnHS2'); if(h) h.onclick=showResults;
+  window.scrollTo({top:0});
+}
+function showResults(){
+  S.L=null; header();
+  const tot=totalScore(), played=LEVELS.filter(levelDone);
+  const pmax=played.reduce((a,l)=>a+levelMax(l),0); const pct=pmax?Math.round(100*played.reduce((a,l)=>a+levelScore(l),0)/pmax):0;
+  const pbs=allQs().filter(q=>S.res[q.id]&&S.res[q.id].first).length;
+  const rows=LEVELS.map((L,i)=>{ const done=levelDone(L), sc=levelScore(L), mx=levelMax(L); return `<tr><td class="hsn"><span class="dot" style="background:${L.color}"></span> ${esc(L.name)}</td><td class="led">${done?`${sc}/${mx}`:'—'}</td><td><div class="bar"><i style="width:${done?Math.round(100*sc/mx):0}%;background:${L.color}"></i></div></td><td class="led">${done?L.qs.filter(q=>S.res[q.id].first).length:'—'}</td></tr>`; }).join('');
+  app().innerHTML = `<section class="results"><div class="resboard">
+    <h2>Results board</h2>
+    <div class="rank"><div class="enum">Your level</div><div class="rname">${rankOf(pct)}</div><div class="sub">${tot} points from the events you have finished (${pct}%)</div></div>
+    <div class="tw"><table class="hs"><thead><tr><th>Event</th><th>Points</th><th></th><th>PBs</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>${pbs} of ${allQs().length} questions right first time. Levels: Club runner, County 30%, National 50%, International 70%, Olympian 85%.</p>
+    <p class="sub">Scores are not saved. Take a screenshot if your teacher wants to see it.</p>
+    <div class="actions c"><button class="big" data-go="map">All events</button><button class="ghost light" id="btnReset">Start a new Track Day</button></div>
+  </div></section>`;
+  $$('.results [data-go="map"]').forEach(b=>b.onclick=showMap);
+  $('#btnReset').onclick=()=>{ S.res={}; showWelcome(); };
+}
+window.addEventListener('DOMContentLoaded', ()=>{ showWelcome(); });
+window.__BA = { LEVELS, mark, S, norm, showQ, startLevel };
+
+
+</script>
+</body>
+</html>
