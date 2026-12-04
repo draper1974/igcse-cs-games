@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Code Kitchen</title>
+<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Game 4: procedures, functions, parameters, local and global variables and library routines, with real Paper 2 questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tile:#F7F8F6; --grout:#DADFE2; --ink:#22272B; --muted:#5B6570; --line:#CBD2D7; --card:#FFFFFF; --steel1:#EEF1F3; --steel2:#C5CCD2; --codebg:#F6F7F4;
+  --ok:#2F7D32; --bad:#C62828; --part:#D98E04; --lc:#B5652A;
+  --body:'Bricolage Grotesque', system-ui, sans-serif; --mono:'Courier Prime', 'Courier New', monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.55 var(--body);background-color:var(--tile);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg stroke='%23DADFE2' stroke-width='2'%3E%3Cpath d='M0 1 H88 M0 45 H88 M1 0 V44 M45 44 V88'/%3E%3C/g%3E%3C/svg%3E")}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lc);outline-offset:2px}
+code,.mono{font-family:var(--mono);font-size:1em}
+.arr{font-family:var(--body);font-weight:700}
+.dim,.sub{color:var(--muted)}
+h1,h2,h3{margin:0;line-height:1.08;font-family:var(--body);font-weight:800;letter-spacing:-.02em}
+.ico{display:block;flex:none}
+
+/* header: brushed steel */
+#hdr{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:8px 20px;color:var(--ink);
+  background:linear-gradient(180deg,var(--steel1),var(--steel2));border-bottom:3px solid var(--ink);box-shadow:inset 0 1px 0 #fff}
+.logo{display:flex;flex-direction:column;line-height:.95;background:none;border:0;cursor:pointer;font:800 15px var(--body);text-align:left;padding:2px 0}
+.logo span:last-child{font-size:21px;color:#B5652A}
+.hstage{flex:1;display:flex;align-items:center;gap:8px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.hright{display:flex;align-items:center;gap:10px}
+.timer{background:var(--ink);color:#fff;border-radius:10px;padding:4px 12px;text-align:right;box-shadow:inset 0 0 0 2px #444}
+.timer span{display:block;font:700 10px var(--mono);letter-spacing:.12em;color:#B9C0C6}
+.timer b{font:700 20px/1 var(--mono)}
+.timer b i{font-style:normal;font-size:14px;color:#B9C0C6}
+#app{max-width:1020px;margin:0 auto;padding:24px 20px 60px}
+
+/* buttons */
+.big{font:700 17px var(--body);border:0;border-radius:999px;padding:11px 24px;background:var(--lc);color:#fff;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.big:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.big.small{font-size:15px;padding:8px 18px}
+.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:9px 18px;cursor:pointer;font:700 15px var(--body)}
+#hdr .ghost{background:rgba(255,255,255,.6)}
+.ghost.small{padding:4px 12px;font-size:14px}
+.link{background:none;border:0;color:var(--lc);text-decoration:underline;cursor:pointer;padding:0;font-weight:700;text-align:left}
+
+/* welcome */
+.welcome{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(46px,7.5vw,84px);line-height:.92}
+.hero h1 span{display:block;color:#B5652A;font-style:italic}
+.lead{font-size:1.08rem;margin:16px 0 14px;max-width:46ch}
+.rules{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;color:var(--muted)}
+.rules li{display:flex;gap:10px;align-items:flex-start}
+.rk{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px var(--body);color:#fff}
+.rk.first{background:var(--ok)} .rk.back{background:var(--bad)} .rk.notes{background:var(--ink)}
+.pass{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;background:linear-gradient(180deg,#E4E8EB,#CDD3D8);border:2px solid var(--ink);border-radius:8px;padding:14px}
+.ticket.main{background:#fff;padding:10px 12px 12px;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,.15);align-self:start;
+  -webkit-mask:radial-gradient(circle 5px at 50% 0,transparent 98%,#000) 0 0/14px 100% repeat-x; mask:radial-gradient(circle 5px at 50% 0,transparent 98%,#000) 0 0/14px 100% repeat-x}
+.th,.sh{font:700 12px var(--mono);letter-spacing:.08em;color:var(--muted);margin:4px 0 4px}
+.code.ac{margin:0;font-size:13.5px;padding:8px 10px}
+.code.ac .cur{background:#FFE7A8;box-shadow:-4px 0 0 #FFE7A8,4px 0 0 #FFE7A8}
+.vars{display:flex;justify-content:space-between;align-items:center;margin-top:8px;border:2px dashed var(--ink);padding:4px 10px;font-family:var(--mono)}
+.vars b{font-size:20px}
+.stations{display:grid;gap:10px;min-width:0}
+.pass > *{min-width:0}
+.station{min-width:0}
+.station{background:#fff;border:2px solid #9AA3AA;border-radius:6px;padding:6px 10px 10px;transition:border-color .2s, box-shadow .2s}
+.station.on{border-color:#B5652A;box-shadow:0 0 0 4px rgba(181,101,42,.25)}
+.badge{min-height:24px;margin-top:6px;font:700 14px var(--mono)}
+.badge.in{color:#1F5E8C} .badge.outv{color:var(--ok)}
+.screenout{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:6px;padding:8px 12px;font:15px var(--mono);min-height:62px}
+.screenout span{display:block;font-size:11px;letter-spacing:.1em;color:#B9C0C6}
+.screenout .new{animation:fl 1s}
+.flash{animation:fl .6s}
+@keyframes fl{0%{background:#FFE7A8;color:var(--ink)}100%{background:transparent}}
+
+/* map: menu */
+.map h2{font-size:40px}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:16px}
+.dish{display:flex;gap:14px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:16px;box-shadow:0 4px 0 var(--lc)}
+.dico{width:70px;height:70px;border-radius:50%;border:3px solid var(--lc);display:grid;place-items:center;flex:none;background:#fff}
+.dbody{display:flex;flex-direction:column;gap:6px;flex:1}
+.dbody h3{font-size:26px;color:var(--lc)}
+.dbody p{margin:0;color:var(--muted)}
+.dbody .mstat{color:var(--ink);margin-top:auto;padding-top:6px}
+.dbody .big{align-self:flex-start;margin-top:4px}
+.enum{font:700 13px var(--mono);letter-spacing:.06em;color:var(--muted)}
+.mapfoot{margin-top:24px;text-align:center}
+
+/* stage */
+.sbar{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.stitle h2{font-size:34px;color:var(--lc)}
+.rail{margin-left:auto;display:flex;flex-direction:column;align-items:center;min-width:250px;position:relative}
+.rail .bar{width:100%;height:8px;border-radius:4px;background:linear-gradient(180deg,#F2F4F6,#9AA3AA);border:1px solid #7B848B}
+.tix{display:flex;gap:5px;margin-top:-2px;padding:0 10px}
+.tk{width:24px;height:30px;background:#fff;border:1.5px solid #9AA3AA;border-top:4px solid #9AA3AA;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font:700 10px var(--mono);color:var(--muted);padding:1px 0}
+.tk i{font-style:normal}
+.tk b{font-size:12px;line-height:1}
+.tk.first{border-top-color:var(--ok)} .tk.first b{color:var(--ok)}
+.tk.second{border-top-color:#7DB57F} .tk.second b{color:#4E8F51}
+.tk.part{border-top-color:var(--part)} .tk.part b{color:#9A6500}
+.tk.none{border-top-color:var(--bad);background:#FBECEC} .tk.none b{color:var(--bad)}
+.tk.cur{border-color:var(--lc);border-top-color:var(--lc);transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.15);color:var(--ink)}
+.raillab{font:700 12px var(--mono);color:var(--muted);margin-top:8px}
+.card{position:relative;background:var(--card);border:1px solid #BFC6CC;box-shadow:0 6px 16px rgba(34,39,43,.12);margin-top:14px;
+  border-top:none}
+.card::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:radial-gradient(circle 6px at 9px 8px,#fff 98%,transparent) 0 0/18px 8px repeat-x}
+.clip{position:absolute;left:50%;top:-24px;transform:translateX(-50%);width:70px;height:20px;background:linear-gradient(180deg,#EEF1F3,#9AA3AA);border:1.5px solid #6E777E;border-radius:4px}
+.tickethead{display:flex;align-items:center;gap:14px;padding:12px 24px 8px;border-bottom:2px dashed #C8CED3;font-family:var(--mono)}
+.tno{font:700 18px var(--mono);color:var(--lc)}
+.tickethead .mk{font-weight:700}
+.tickethead .att{margin-left:auto;font-size:14px;color:var(--muted)}
+.cbody{padding:16px 26px 24px}
+.cbody h3{font-size:30px}
+.src{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:.92rem;font-weight:600;background:#F1EEE6;border:1px solid #CFC7B3;border-radius:999px;padding:3px 12px 3px 8px}
+.prompt{margin:12px 0 6px;max-width:74ch;font-size:1.04rem}
+.prompt ul{margin:6px 0;padding-left:22px}
+.ia{margin-top:10px}
+
+/* code */
+pre.code,pre.optcode{font:16px/1.55 var(--mono);background:var(--codebg);border:1.5px solid var(--line);border-left:6px solid var(--lc);border-radius:4px;padding:12px 16px;margin:10px 0;overflow-x:auto;white-space:pre;color:#1E2326;max-width:100%}
+pre.optcode{margin:0;border-left-width:3px;font-size:14px;padding:6px 10px;background:#fff}
+.k{color:#7A2E0F;font-weight:700}
+.s{color:#1F5E8C}
+.n{color:#7B2D80}
+.c{color:#6B7280;font-style:italic}
+pre.code .arr,code .arr,pre.optcode .arr{color:#B5652A}
+pre.code.fill{line-height:2.4}
+.fw{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.fw select,.fw input{background:#fff;border:2px solid var(--lc);border-radius:4px;padding:2px 6px;font:16px var(--mono);color:var(--ink);min-height:34px}
+.fw input{text-align:center}
+.fw select{max-width:min(78vw,560px)}
+.fw.ok select,.fw.ok input{border-color:var(--ok);background:#E8F3E8}
+.fw.bad select,.fw.bad input{border-color:var(--bad);background:#FBEAEA}
+.corr{font:700 14px var(--mono);color:var(--ok);background:#E8F3E8;padding:1px 6px;white-space:nowrap}
+
+/* tables */
+.tw{overflow-x:auto;max-width:100%}
+table.tt,table.hs,table.rt{border-collapse:collapse;margin:10px 0}
+.tt th,.tt td{border:1.5px solid #BFC6CC;padding:8px 12px;text-align:left;vertical-align:middle;background:#fff}
+.tt th{background:#EEF0EC;font-weight:700}
+.tt td.mono{font-family:var(--mono)}
+.tt.trace th,.tt.trace td{text-align:center;padding:4px 6px;font-family:var(--mono)}
+.tt.trace th{font-weight:700;font-size:15px;min-width:84px}
+.tt.trace input{width:100%;min-width:64px;border:1.5px solid #CBD2D7;padding:5px 4px;text-align:center;font:16px var(--mono);background:#FCFCFB}
+.tt.trace input:focus{border-color:var(--lc)}
+.given{font-weight:700}
+.cmk{margin-left:6px;font-family:var(--body)} .cmk.ok{color:var(--ok)} .cmk.no{color:var(--bad)}
+.tt.model td{text-align:center;font-family:var(--mono);padding:3px 12px}
+.tt.model th{font-family:var(--mono);padding:3px 12px}
+
+/* options */
+.opts{display:grid;gap:10px;max-width:700px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid #BFC6CC;border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--lc)}
+.opt .let{font:700 15px var(--mono);background:var(--ink);color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.opt.sel{border-color:var(--lc);background:#FBF3EC;box-shadow:inset 5px 0 0 var(--lc)}
+.opt.ok,.chip.ok,.stmt.ok,.ch.ok{border-color:var(--ok)!important;background:#E8F3E8!important}
+.opt.bad,.chip.bad,.stmt.bad,.ch.bad{border-color:var(--bad)!important;background:#FBEAEA!important}
+.chip.miss,.stmt.miss,.ch.miss{border-color:var(--ok)!important;border-style:dashed!important}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border:2px solid #BFC6CC;border-radius:8px;padding:8px 14px;cursor:pointer;text-align:left}
+.chip.sel{border-color:var(--lc);background:#FBF3EC;box-shadow:0 0 0 3px rgba(181,101,42,.18)}
+.chip small{display:block;color:var(--ok);font-size:.8rem}
+.cnt{color:var(--lc);font-weight:700}
+.tray{display:flex;flex-wrap:wrap;gap:10px;min-height:52px;padding:10px;border:2px dashed #BFC6CC;border-radius:8px;margin-bottom:12px;background:#FCFCFB}
+.bins{display:grid;gap:10px}
+.bins.b2{grid-template-columns:repeat(2,1fr)} .bins.b4{grid-template-columns:repeat(4,1fr)}
+.bin{background:#fff;border:2px solid var(--ink);border-radius:8px;min-height:110px;cursor:pointer;overflow:hidden}
+.bin:hover{box-shadow:inset 0 0 0 2px var(--lc)}
+.bin-h{font:700 17px var(--mono);text-align:center;padding:6px;background:var(--ink);color:#fff}
+.bin-c{display:flex;flex-direction:column;gap:6px;padding:8px}
+.bin-c .chip{width:100%}
+
+/* tiles */
+.build{overflow-x:auto;background:var(--codebg);border:1.5px solid var(--line);border-left:6px solid var(--lc);border-radius:4px;padding:8px;min-height:80px;margin:10px 0}
+.build-h{font:700 13px var(--mono);color:var(--muted);padding:2px 6px 6px;letter-spacing:.06em}
+.build .empty{padding:6px}
+.bl{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:3px;padding:2px 6px;cursor:pointer}
+.bl:hover:not(:disabled){background:#F4ECE3}
+.bl code,.bugline code,.tile code{white-space:pre;font-size:16px}
+.ln{font-family:var(--mono);color:#8A939A;font-size:.88rem;min-width:2ch}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.tile{background:#fff;border:2px solid #BFC6CC;border-radius:6px;padding:6px 12px;cursor:pointer;text-align:left;max-width:100%;overflow-x:auto}
+.tile:hover{border-color:var(--lc)}
+
+/* bug hunt */
+.bug{background:var(--codebg);border:1.5px solid var(--line);border-radius:4px;padding:6px;overflow-x:auto}
+.bugrow{border-radius:4px;padding:1px}
+.bugrow.flag{background:#FFF3D0}
+.bugline{display:flex;gap:12px;width:100%;text-align:left;background:none;border:2px solid transparent;border-radius:4px;padding:3px 8px;cursor:pointer}
+.bugline:hover:not(:disabled){border-color:var(--lc)}
+.bugrow.flag .bugline{border-color:var(--part)}
+.bugrow.ok .bugline{border-color:var(--ok)}
+.bugrow.bad .bugline,.bugrow.miss .bugline{border-color:var(--bad)}
+.fixsel{display:flex;align-items:center;gap:8px;padding:4px 8px 8px 44px;flex-wrap:wrap}
+.fixsel span{font-size:.9rem;color:var(--muted)}
+.fixsel select{background:#fff;border:2px solid var(--part);border-radius:4px;padding:4px;font:15px var(--mono);max-width:100%}
+.fixans{padding:2px 8px 8px 44px;font-size:.92rem;color:var(--ok)}
+
+/* builder */
+.stmts{display:grid;gap:8px;max-width:760px}
+.stmt{text-align:left;background:#fff;border:2px solid #BFC6CC;border-radius:8px;padding:10px 14px;cursor:pointer}
+.stmt.sel{border-color:var(--lc);background:#FBF3EC}
+.stmt small{display:block;color:var(--bad);margin-top:4px}
+
+/* feedback */
+.actions{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.actions.c{justify-content:center}
+.msg{color:var(--bad);font-weight:700;padding:2px 6px}
+.banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:10px 16px;border-radius:8px;color:#fff}
+.banner b{font:800 24px var(--body);letter-spacing:.01em}
+.banner.first{background:var(--ok)} .banner.second{background:#4E8F51}
+.banner.part{background:#B67400} .banner.none,.banner.back{background:var(--bad)}
+.banner.first b{animation:ding .45s ease-out}
+@keyframes ding{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:#FFF7E3;border:2px solid #E3B866;border-radius:8px;padding:12px 16px}
+.tip.left{text-align:left;max-width:560px;margin:16px auto}
+.tip ul{margin:6px 0 0;padding-left:20px}
+.tiph,.rph{font:800 18px var(--body);margin-bottom:2px}
+.tip p{margin:0}
+.replay{margin-top:12px;background:#FFFEFA;border:1.5px solid #D9D2C3;border-radius:8px;padding:12px 16px;background-image:repeating-linear-gradient(transparent 0 27px,#EEE8DA 27px 28px)}
+.rph{color:var(--lc);font-style:italic}
+.replay p{margin:8px 0;max-width:76ch}
+.mps{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:4px}
+.mps li{display:flex;gap:10px;align-items:baseline}
+.mi{font-weight:800;width:1.2em;flex:none}
+.mps .ok .mi{color:var(--ok)} .mps .no .mi{color:var(--bad)} .mps .na{color:var(--muted)}
+
+/* service complete + review */
+.center{text-align:center}
+.center .ico{margin:0 auto 6px}
+.clear h2{font-size:44px;color:var(--lc)}
+.bigpts{font:800 52px/1 var(--body);margin:8px 0}
+.bigpts span{font-size:22px;color:var(--muted)}
+.clearrail{display:flex;justify-content:center;margin:8px 0 14px}
+.clearrail .rail{margin:0}
+.review{background:#fff;border:2px solid var(--ink);border-radius:4px;padding:26px;text-align:center;max-width:760px;margin:0 auto;box-shadow:8px 8px 0 #B5652A}
+.review h2{font-size:46px;margin:2px 0 10px}
+.verdict{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:12px 0;margin:0 auto 16px;max-width:480px}
+.stars{font-size:36px;color:#D99A00;letter-spacing:4px}
+.stars i{font-style:normal;color:#D9DDE0}
+.rname{font:800 32px/1.1 var(--body);font-style:italic}
+table.hs{margin:0 auto;min-width:min(600px,100%)}
+.hs th,.hs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.hs th{font:700 12px var(--mono);letter-spacing:.06em;color:var(--muted)}
+.hs td.num{font:700 19px var(--mono);white-space:nowrap}
+.hs td.hsn{font-weight:700;white-space:nowrap}
+.bar{width:150px;height:12px;background:#ECEFF1;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%}
+
+/* recap dialog */
+dialog{max-width:780px;width:calc(100% - 32px);max-height:88vh;overflow:auto;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:0}
+dialog::backdrop{background:rgba(34,39,43,.6)}
+#recapBody{padding:20px 24px 8px}
+#recapBody h3{color:var(--lc);font-size:22px;margin:18px 0 4px}
+#recapBody p,#recapBody li{max-width:72ch}
+.rh{display:flex;gap:16px;align-items:center;padding-bottom:12px;border-bottom:3px solid var(--lc)}
+.rh h2{color:var(--lc);font-size:34px;margin:2px 0}
+.rh p{margin:0;color:var(--muted)}
+table.rt td,table.rt th{border:1.5px solid #BFC6CC;padding:6px 10px;text-align:left}
+table.rt th{background:#EEF0EC}
+.dfoot{position:sticky;bottom:0;padding:14px 24px;background:#fff;border-top:2px solid var(--line)}
+
+@media (max-width:860px){ .welcome{grid-template-columns:1fr} .menu{grid-template-columns:1fr} .pass{grid-template-columns:1fr} .bins.b4{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){
+  body{font-size:16px}
+  #hdr{padding:6px 12px;gap:10px} .logo{font-size:12px} .logo span:last-child{font-size:16px} .hstage{font-size:14px} .timer b{font-size:16px}
+  #app{padding:16px 16px 50px}
+  .code.ac{font-size:12.5px}
+  .sbar{gap:10px} .stitle h2{font-size:28px} .rail{margin:0 auto;min-width:0;width:100%}
+  .tk{width:21px}
+  .cbody{padding:14px 14px 20px} .cbody h3{font-size:25px} .tickethead{padding:10px 14px 8px;gap:10px}
+  pre.code{font-size:14px;padding:10px 12px} .bl code,.bugline code,.tile code{font-size:14px}
+  .bins.b4,.bins.b2{grid-template-columns:1fr}
+  .fw select{max-width:58vw}
+  .fixsel,.fixans{padding-left:8px}
+  .dish{padding:12px} .dico{width:56px;height:56px}
+  .hs td,.hs th{padding:8px 6px} .bar{width:60px} .hs td.num{font-size:15px}
+  .review{padding:18px 12px} .review h2{font-size:36px}
+  #recapBody{padding:16px} .dfoot{padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<header id="hdr"></header>
+<main id="app"></main>
+<dialog id="recap" aria-labelledby="recapTitle"><div id="recapBody"></div><div class="dfoot"><button class="big" id="recapGo">Start cooking</button></div></dialog>
+<script>
+/* The Code Kitchen – Chapter 8 Game 4 question data. Every value and output was computed in verify.py first. */
+const has = (seq, id) => seq.indexOf(id) !== -1;
+const pos = (seq, id) => seq.indexOf(id);
+const anyOf = (seq, ids) => ids.some(i => has(seq, i));
+const between = (s, x, a, b) => has(s,x)&&has(s,a)&&has(s,b)&&pos(s,a)<pos(s,x)&&pos(s,x)<pos(s,b);
+
+const LEVELS = [
+/* ====================================================== STATION 1 */
+{
+  id:'L1', name:'The Prep Station', sub:'Procedures: PROCEDURE … ENDPROCEDURE, CALL and parameters',
+  color:'#B5652A', icon:'knife',
+  recap:`
+  <h3>Subroutines</h3>
+  <p>A <b>subroutine</b> is a named block of code that performs a task. It is written once and can be used again and again. There are two kinds: <b>procedures</b> and <b>functions</b>.</p>
+  <h3>A procedure without parameters</h3>
+  <pre class="code">${'PROCEDURE ShowMenu\n    OUTPUT "1. Soup"\n    OUTPUT "2. Pasta"\nENDPROCEDURE\n\nCALL ShowMenu'}</pre>
+  <p>The procedure is <b>defined</b> once, between PROCEDURE and ENDPROCEDURE. It runs only when it is <b>called</b> with the keyword <b>CALL</b>.</p>
+  <h3>Parameters</h3>
+  <pre class="code">${'PROCEDURE Order(Table : INTEGER, Dish : STRING)\n    OUTPUT "Table ", Table, ": ", Dish\nENDPROCEDURE\n\nCALL Order(4, "Curry")'}</pre>
+  <p>A <b>parameter</b> passes a value into the subroutine. Each parameter is given an identifier and a data type in the definition. The values in the CALL are matched to the parameters <b>in order</b>: here Table gets 4 and Dish gets "Curry". Procedures and functions may have up to three parameters.</p>
+  <h3>Why use procedures?</h3>
+  <p>The code is written once under one identifier and re-used, so programs are shorter with less repeated code, easier to maintain, and different programmers can work on different procedures.</p>`,
+  qs:[
+  { id:'1.1', title:'What is a procedure?', type:'mcq', marks:1,
+    prompt:'Which statement best describes a procedure?',
+    options:['A variable that stores the same value for the whole program','A named block of code that is run with CALL and does not have to return a value','A loop that repeats a set number of times','A block of code that must always return a value'], ans:1,
+    hint:'Think about the keyword used to run it, and whether it sends a value back.',
+    explain:`<p>A <b>procedure</b> is a subroutine: a named block of code run with <code>CALL</code>. It does not have to return a value. A subroutine that always returns a value is a <b>function</b>; a value that never changes is a constant.</p>`
+  },
+  { id:'1.2', title:'Write the menu card', type:'fields', marks:3,
+    prompt:'Complete the procedure definition and the statement that runs it.',
+    code:'[[a]] ShowMenu\n    OUTPUT "1. Soup"\n    OUTPUT "2. Pasta"\n[[b]]\n\n[[c]] ShowMenu',
+    fields:{ a:{kind:'select',options:['PROCEDURE','FUNCTION','CALL','DECLARE'],ans:'PROCEDURE',label:'first keyword'}, b:{kind:'select',options:['ENDPROCEDURE','ENDFUNCTION','END','NEXT'],ans:'ENDPROCEDURE',label:'closing keyword'}, c:{kind:'select',options:['CALL','RUN','RETURN','OUTPUT'],ans:'CALL',label:'statement that runs it'} },
+    hint:'A procedure starts and ends with matching keywords. A different keyword runs it.',
+    explain:`<pre class="code">${'PROCEDURE ShowMenu\n    OUTPUT "1. Soup"\n    OUTPUT "2. Pasta"\nENDPROCEDURE\n\nCALL ShowMenu'}</pre><p>Nothing happens when the procedure is defined; the two lines are output when <code>CALL ShowMenu</code> runs.</p>`
+  },
+  { id:'1.3', title:'Plate it up', type:'fields', marks:2,
+    prompt:'Write what is output by each CALL statement.',
+    code:'PROCEDURE Plate(Dish : STRING, Qty : INTEGER)\n    OUTPUT Qty, " x ", Dish\nENDPROCEDURE\n\nCALL Plate("Soup", 3)\nCALL Plate("Pasta", 2 + 1)',
+    table:{ head:['Statement','Output'], rows:[['CALL Plate("Soup", 3)','[[a]]'],['CALL Plate("Pasta", 2 + 1)','[[b]]']], codeCol:0 },
+    fields:{ a:{kind:'text',norm:'loose',ans:['3 x Soup'],w:12}, b:{kind:'text',norm:'loose',ans:['3 x Pasta'],w:12} },
+    hint:'The first value in the brackets goes into the first parameter, Dish, and the second into Qty. 2 + 1 is worked out before it is passed.',
+    explain:`<p>Dish ← "Soup" and Qty ← 3, so the output is <b>3 x Soup</b>. In the second call 2 + 1 is passed as 3, so <b>3 x Pasta</b>. The parameters are matched to the values in order.</p>`
+  },
+  { id:'1.4', title:'Take the order', type:'tiles', marks:4,
+    prompt:'Build a procedure called <code>Order</code> that takes a table number (whole number) and a dish (text) as parameters and outputs them, for example <b>Table 4: Curry</b>. Then call it for table 4 and "Curry".',
+    tiles:[{id:'T1',t:'PROCEDURE Order(Table : INTEGER, Dish : STRING)'},{id:'T2',t:'OUTPUT "Table ", Table, ": ", Dish'},{id:'T3',t:'ENDPROCEDURE'},{id:'T4',t:'CALL Order(4, "Curry")'},
+           {id:'D1',t:'PROCEDURE Order(Table, Dish)'},{id:'D2',t:'ENDFUNCTION'},{id:'D3',t:'CALL Order("Curry", 4)'},{id:'D4',t:'Order(4, "Curry")'}],
+    model:['T1','T2','T3','T4'],
+    mps:[
+      {t:'PROCEDURE … ENDPROCEDURE named Order', f:s=>(has(s,'T1')||has(s,'D1'))&&has(s,'T3')&&pos(s,has(s,'T1')?'T1':'D1')<pos(s,'T3')&&!has(s,'D2')},
+      {t:'Two parameters, each with a data type', f:s=>has(s,'T1')&&!has(s,'D1')},
+      {t:'Output inside the procedure', f:s=>(between(s,'T2','T1','T3')||between(s,'T2','D1','T3'))},
+      {t:'Called with CALL Order(4, "Curry"), after the definition', f:s=>has(s,'T4')&&has(s,'T3')&&pos(s,'T4')>pos(s,'T3')&&!anyOf(s,['D3','D4'])}
+    ],
+    hint:'Give each parameter a data type. A procedure is run with the keyword CALL, and the values must be in the same order as the parameters.',
+    explain:`<pre class="code">${'PROCEDURE Order(Table : INTEGER, Dish : STRING)\n    OUTPUT "Table ", Table, ": ", Dish\nENDPROCEDURE\n\nCALL Order(4, "Curry")'}</pre><p><code>CALL Order("Curry", 4)</code> would put "Curry" into Table. The examiners noted candidates missing out CALL, or writing the procedure heading when they were asked to call it.</p>`
+  },
+  { id:'1.5', title:'Fix the bill', type:'bughunt', marks:3,
+    prompt:'This code should output the total cost for an item ordered 3 times, then for an item at 2.00 ordered 5 times. There are <b>three</b> errors. Tap each line with an error, then choose its correction.',
+    lines:['PROCEDURE ShowCost(Price : REAL, Qty : INTEGER)','    Total ← Price * Qty','    OUTPUT "Total: ", Total','ENDFUNCTION','Price ← 4.50','ShowCost(Price, 3)','CALL ShowCost(2.00)'],
+    fixes:['ENDPROCEDURE','ENDIF','CALL ShowCost(Price, 3)','RETURN ShowCost(Price, 3)','CALL ShowCost(2.00, 5)','CALL ShowCost(5, 2.00)','PROCEDURE ShowCost(Price, Qty)'],
+    errors:{4:0,6:2,7:4},
+    hint:'Check the keyword that closes a procedure, the keyword that runs it, and that every call gives a value for every parameter.',
+    explain:`<p><b>Line 04:</b> <code>ENDPROCEDURE</code>.<br><b>Line 06:</b> a procedure is run with CALL: <code>CALL ShowCost(Price, 3)</code>.<br><b>Line 07:</b> two parameters need two values, in order: <code>CALL ShowCost(2.00, 5)</code>.</p>`
+  },
+  { id:'1.6', title:'Why bother?', type:'multi', marks:3, pick:3,
+    prompt:'Which <b>three</b> are reasons for using procedures?',
+    options:['The code is written once and can be called many times.','Programs are shorter, with less repeated code.','Different programmers can work on different procedures.','Procedures always return a value.','A procedure stops a program from having errors.','A procedure can only be called once.'], ans:[0,1,2],
+    hint:'Think about re-use, length and teamwork. Which of these describe a function, or are simply untrue?',
+    explain:`<p>Procedures are written once and re-used, which makes programs shorter and easier to maintain, and lets programmers work on different procedures. They do not have to return a value (that is a function), they do not remove errors, and they can be called as many times as needed.</p>`
+  }
+  ]
+},
+/* ====================================================== STATION 2 */
+{
+  id:'L2', name:'The Sauce Station', sub:'Functions: RETURNS and RETURN; local and global variables',
+  color:'#6D3A7D', icon:'pan',
+  recap:`
+  <h3>Functions</h3>
+  <pre class="code">${'FUNCTION Discount(Price : REAL) RETURNS REAL\n    RETURN Price * 0.9\nENDFUNCTION\n\nNewPrice ← Discount(12.00)'}</pre>
+  <p>A <b>function</b> is a subroutine that always <b>returns</b> a value. The header says the data type of the value with <b>RETURNS</b>, and the body sends it back with <b>RETURN</b>. It closes with <b>ENDFUNCTION</b>.</p>
+  <p>A function is <b>not</b> run with CALL. It is used where its value is needed: in an assignment, an expression or an OUTPUT.</p>
+  <table class="rt"><tr><th></th><th>Procedure</th><th>Function</th></tr><tr><td>Returns a value?</td><td>not necessarily</td><td>always</td></tr><tr><td>Keywords</td><td>PROCEDURE … ENDPROCEDURE</td><td>FUNCTION … RETURNS … ENDFUNCTION</td></tr><tr><td>Run by</td><td><code>CALL Name(…)</code></td><td><code>X ← Name(…)</code></td></tr></table>
+  <h3>Defining and calling</h3>
+  <p><b>Defining</b> sets up the subroutine once. <b>Calling</b> uses it, which can happen many times.</p>
+  <h3>Local and global variables</h3>
+  <p>A <b>global</b> variable is declared in the main program and can be used anywhere. A <b>local</b> variable is declared inside a subroutine (parameters are local too); it can only be used inside that subroutine.</p>`,
+  qs:[
+  { id:'2.1', title:'Only a function', type:'mcq', marks:1,
+    prompt:'Which is true of a function but not of a procedure?',
+    options:['It has a name','It can have parameters','It always returns a value to where it was called','It can contain IF statements'], ans:2,
+    hint:'Both kinds of subroutine have names and can have parameters. What does a function always do?',
+    explain:`<p>A function <b>always returns a value</b>, using RETURN. Both procedures and functions have identifiers, can have up to three parameters and can contain any statements.</p>`
+  },
+  { id:'2.2', title:'Complete the discount', type:'fields', marks:4,
+    prompt:'Complete the function so that it returns a price with 10% off, then use it to store the new price of a 12.00 dish.',
+    code:'FUNCTION Discount(Price : REAL) [[a]] REAL\n    [[b]] Price * 0.9\n[[c]]\n\nNewPrice ← [[d]]',
+    fields:{ a:{kind:'select',options:['RETURNS','RETURN','AS','OF'],ans:'RETURNS'}, b:{kind:'select',options:['RETURN','RETURNS','OUTPUT','CALL'],ans:'RETURN'}, c:{kind:'select',options:['ENDFUNCTION','ENDPROCEDURE','ENDRETURN'],ans:'ENDFUNCTION'}, d:{kind:'select',shuffle:1,options:['Discount(12.00)','CALL Discount(12.00)','Discount','RETURN Discount(12.00)'],ans:'Discount(12.00)'} },
+    hint:'The header uses RETURNS to give the data type; the body uses RETURN to send the value back. A function call is used inside an assignment, without CALL.',
+    explain:`<pre class="code">${'FUNCTION Discount(Price : REAL) RETURNS REAL\n    RETURN Price * 0.9\nENDFUNCTION\n\nNewPrice ← Discount(12.00)'}</pre><p>NewPrice stores 10.8. The examiners have noted candidates wrongly writing CALL before a function call.</p>`
+  },
+  { id:'2.3', title:'How many portions?', type:'fields', marks:4,
+    prompt:'This function works out how many trays of food to prepare. What value does each call return?',
+    code:'FUNCTION Portion(Guests : INTEGER) RETURNS INTEGER\n    RETURN DIV(Guests, 4) + 1\nENDFUNCTION',
+    table:{ head:['Call','Value returned'], rows:[['Portion(10)','[[a]]'],['Portion(8)','[[b]]'],['Portion(3)','[[c]]'],['Portion(Portion(12))','[[d]]']], codeCol:0 },
+    fields:{ a:{kind:'text',norm:'num',ans:['3'],w:4}, b:{kind:'text',norm:'num',ans:['3'],w:4}, c:{kind:'text',norm:'num',ans:['1'],w:4}, d:{kind:'text',norm:'num',ans:['2'],w:4} },
+    hint:'DIV keeps only the whole number part: DIV(10, 4) is 2. For the last one, work out the inner call first and pass its value into the outer call.',
+    explain:`<p>DIV(10, 4) + 1 = 2 + 1 = <b>3</b>. DIV(8, 4) + 1 = <b>3</b>. DIV(3, 4) + 1 = 0 + 1 = <b>1</b>. Portion(12) = 4, then Portion(4) = 1 + 1 = <b>2</b>.</p>`
+  },
+  { id:'2.4', title:'The larger order', type:'tiles', marks:5,
+    prompt:'Build a function called <code>Larger</code> that takes two whole numbers and returns the larger one. Then use it to store the larger of 7 and 12 in <code>Big</code>.',
+    tiles:[{id:'T1',t:'FUNCTION Larger(A : INTEGER, B : INTEGER) RETURNS INTEGER'},{id:'T2',t:'IF A > B'},{id:'T3',t:'THEN'},{id:'T4',t:'RETURN A'},{id:'T5',t:'ELSE'},{id:'T6',t:'RETURN B'},{id:'T7',t:'ENDIF'},{id:'T8',t:'ENDFUNCTION'},{id:'T9',t:'Big ← Larger(7, 12)'},
+           {id:'D1',t:'FUNCTION Larger(A, B) RETURNS INTEGER'},{id:'D2',t:'OUTPUT A'},{id:'D3',t:'CALL Larger(7, 12)'},{id:'D4',t:'ENDPROCEDURE'}],
+    model:['T1','T2','T3','T4','T5','T6','T7','T8','T9'],
+    mps:[
+      {t:'FUNCTION … ENDFUNCTION with RETURNS INTEGER', f:s=>(has(s,'T1')||has(s,'D1'))&&has(s,'T8')&&!has(s,'D4')},
+      {t:'Both parameters defined with data types', f:s=>has(s,'T1')&&!has(s,'D1')},
+      {t:'Compares the two parameters', f:s=>has(s,'T2')&&has(s,'T8')&&pos(s,'T2')<pos(s,'T8')},
+      {t:'Returns the larger value using RETURN', f:s=>['T3','T4','T5','T6','T7'].every((x,i,arr)=>has(s,x)&&(i===0||pos(s,arr[i-1])<pos(s,x)))&&pos(s,'T2')<pos(s,'T3')&&!has(s,'D2')},
+      {t:'Correct function call: Big ← Larger(7, 12)', f:s=>has(s,'T9')&&has(s,'T8')&&pos(s,'T9')>pos(s,'T8')&&!has(s,'D3')}
+    ],
+    hint:'A function sends its answer back with RETURN, not OUTPUT. Every parameter needs a data type. Store the value the call gives back; do not use CALL.',
+    explain:`<pre class="code">${'FUNCTION Larger(A : INTEGER, B : INTEGER) RETURNS INTEGER\n    IF A > B\n      THEN\n        RETURN A\n      ELSE\n        RETURN B\n    ENDIF\nENDFUNCTION\n\nBig ← Larger(7, 12)'}</pre><p>Big stores <b>12</b>. The examiners have noted candidates using OUTPUT instead of RETURN and leaving out the parameters' data types.</p>`
+  },
+  { id:'2.5', title:'Local or global?', type:'sort', marks:3,
+    prompt:'Sort each identifier in this code.',
+    code:'DECLARE Total : REAL                      // main program\n\nFUNCTION AddTip(Bill : REAL) RETURNS REAL\n    DECLARE Tip : REAL\n    Tip ← Bill * 0.1\n    RETURN Bill + Tip\nENDFUNCTION\n\nTotal ← AddTip(40.00)',
+    note:'Tap an identifier, then tap global or local.',
+    bins:['Global variable','Local variable'],
+    items:[{t:'Total',b:0},{t:'Tip',b:1},{t:'Bill',b:1}],
+    hint:'Where is each one declared? A parameter belongs to its subroutine.',
+    explain:`<p><b>Total</b> is declared in the main program, so it is <b>global</b>. <b>Tip</b> is declared inside AddTip, so it is <b>local</b>. <b>Bill</b> is a parameter of AddTip, so it is also <b>local</b>. Total ends up storing 44.</p>`
+  },
+  { id:'2.6', title:'Out of scope', type:'mcq', marks:1,
+    prompt:'Using the code from the last question, the main program now runs <code>OUTPUT Tip</code> after <code>Total ← AddTip(40.00)</code>. What happens?',
+    options:['It outputs 4','It outputs 44','It is an error, because Tip is local to AddTip','It outputs 0'], ans:2,
+    hint:'Where can a local variable be used?',
+    explain:`<p>Tip is <b>local</b>: it only exists inside AddTip while the function runs. The main program cannot use it, so <code>OUTPUT Tip</code> is an error. To use a value in the main program, return it from the function.</p>`
+  },
+  { id:'2.7', title:'Fix the cost function', type:'bughunt', marks:3,
+    prompt:'This function should work out the cost of an order, and the main program should store the cost of 4 items at 2.50 in <code>Bill</code>. There are <b>three</b> errors. Tap each line with an error, then choose its correction.',
+    lines:['FUNCTION Cost(Price : REAL, Qty : INTEGER) RETURNS REAL','    Amount ← Price * Qty','    OUTPUT Amount','ENDPROCEDURE','CALL Cost(2.50, 4)'],
+    fixes:['RETURN Amount','RETURNS Amount','ENDFUNCTION','ENDIF','Bill ← Cost(2.50, 4)','Bill ← CALL Cost(2.50, 4)','CALL Cost(Bill)'],
+    errors:{3:0,4:2,5:4},
+    hint:'How does a function send its value back? How does it close? How is a function used in the main program?',
+    explain:`<p><b>Line 03:</b> <code>RETURN Amount</code>; OUTPUT would only display it.<br><b>Line 04:</b> <code>ENDFUNCTION</code>.<br><b>Line 05:</b> <code>Bill ← Cost(2.50, 4)</code>; a function is not run with CALL.</p>`
+  }
+  ]
+},
+/* ====================================================== STATION 3 */
+{
+  id:'L3', name:'The Spice Rack', sub:'Library routines: MOD, DIV, ROUND and RANDOM',
+  color:'#2C6E8F', icon:'jar',
+  recap:`
+  <h3>Library routines</h3>
+  <p>A <b>library routine</b> is a routine that has already been written and tested, ready to use, like a jar from the spice rack.</p>
+  <table class="rt"><tr><th>Routine</th><th>Purpose</th><th>Example</th></tr>
+  <tr><td><code>MOD(a, b)</code></td><td>returns the <b>remainder</b> of a division</td><td><code>MOD(23, 7)</code> gives 2</td></tr>
+  <tr><td><code>DIV(a, b)</code></td><td><b>integer division</b>: returns the quotient; only the whole number part is kept</td><td><code>DIV(23, 7)</code> gives 3</td></tr>
+  <tr><td><code>ROUND(x, places)</code></td><td>returns x rounded to the given number of decimal places</td><td><code>ROUND(6.875, 1)</code> gives 6.9</td></tr>
+  <tr><td><code>RANDOM()</code></td><td>returns a random number between 0 and 1 inclusive</td><td><code>RANDOM() * 10</code> is between 0 and 10</td></tr></table>
+  <h3>Useful patterns</h3>
+  <pre class="code">${'IF MOD(N, 2) = 0               // N is even\nHours ← DIV(Minutes, 60)        // whole hours\nLeft ← MOD(Minutes, 60)         // minutes left over\nOUTPUT ROUND(Bill, 2)           // 2 decimal places\nDice ← ROUND(RANDOM() * 5, 0) + 1   // whole number 1 to 6'}</pre>
+  <p>For a random whole number from 1 to N, multiply RANDOM() by N − 1, round to 0 decimal places and add 1.</p>`,
+  qs:[
+  { id:'3.1', title:'Measure the spices', type:'fields', marks:5,
+    prompt:'Write the value returned by each library routine.',
+    table:{ head:['Routine','Value returned'], rows:[['MOD(23, 7)','[[a]]'],['DIV(23, 7)','[[b]]'],['MOD(40, 8)','[[c]]'],['ROUND(6.875, 1)','[[d]]'],['ROUND(12.5432, 2)','[[e]]']], codeCol:0 },
+    fields:{ a:{kind:'text',norm:'num',ans:['2'],w:6}, b:{kind:'text',norm:'num',ans:['3'],w:6}, c:{kind:'text',norm:'num',ans:['0'],w:6}, d:{kind:'text',norm:'num',ans:['6.9'],w:6}, e:{kind:'text',norm:'num',ans:['12.54'],w:6} },
+    hint:'23 = 3 × 7 + 2. For ROUND, look at the digit after the last place you keep: 5 or more rounds up.',
+    explain:`<p>23 ÷ 7 is 3 remainder 2, so MOD gives <b>2</b> and DIV gives <b>3</b>. 40 ÷ 8 is exactly 5, so MOD gives <b>0</b>. 6.875 to 1 place: the next digit is 7, so round up to <b>6.9</b>. 12.5432 to 2 places: the next digit is 3, so <b>12.54</b>.</p>`
+  },
+  { id:'3.2', title:'Pick the right jar', type:'sort', marks:3,
+    prompt:'Sort each task by the library routine that does it.',
+    note:'Tap a task, then tap a routine.',
+    bins:['MOD','DIV','ROUND','RANDOM'],
+    items:[{t:'Check whether the number of guests is even',b:0},{t:'Find how many eggs are left after filling boxes of 6',b:0},{t:'Work out how many full boxes of 6 eggs there are',b:1},{t:'Convert 135 minutes into whole hours',b:1},{t:'Show a price to 2 decimal places',b:2},{t:'Choose a dish of the day by chance',b:3}],
+    perMark:2,
+    hint:'Remainder, MOD. Whole number of times, DIV. Decimal places, ROUND. Chance, RANDOM.',
+    explain:`<p><b>MOD</b> (remainder): even check, eggs left over. <b>DIV</b> (whole-number quotient): full boxes, whole hours. <b>ROUND</b>: 2 decimal places. <b>RANDOM</b>: choosing by chance.</p>`
+  },
+  { id:'3.3', title:'Roll the dice', type:'fields', marks:3,
+    prompt:'<code>RANDOM()</code> returns a number between 0 and 1 inclusive. Give the smallest and largest value each expression can produce. One mark for each row with both correct.',
+    table:{ head:['Expression','Smallest','Largest'], rows:[['ROUND(RANDOM() * 5, 0) + 1','[[a]]','[[b]]'],['ROUND(RANDOM() * 10, 0)','[[c]]','[[d]]'],['ROUND(RANDOM() * 99, 0) + 1','[[e]]','[[f]]']], codeCol:0 },
+    fields:{ a:{kind:'text',norm:'num',ans:['1'],w:4}, b:{kind:'text',norm:'num',ans:['6'],w:4}, c:{kind:'text',norm:'num',ans:['0'],w:4}, d:{kind:'text',norm:'num',ans:['10'],w:4}, e:{kind:'text',norm:'num',ans:['1'],w:4}, f:{kind:'text',norm:'num',ans:['100'],w:4} },
+    mps:[ {t:'1 to 6',f:v=>norm('num',v.a)==='1'&&norm('num',v.b)==='6'}, {t:'0 to 10',f:v=>norm('num',v.c)==='0'&&norm('num',v.d)==='10'}, {t:'1 to 100',f:v=>norm('num',v.e)==='1'&&norm('num',v.f)==='100'} ],
+    hint:'Try RANDOM() = 0 for the smallest and RANDOM() = 1 for the largest.',
+    explain:`<p>With RANDOM() = 0: 0 + 1 = 1, 0, and 0 + 1 = 1. With RANDOM() = 1: 5 + 1 = 6, 10, and 99 + 1 = 100. So the ranges are <b>1 to 6</b>, <b>0 to 10</b> and <b>1 to 100</b>.</p>`
+  },
+  { id:'3.4', title:'Add up the digits', type:'trace', marks:4,
+    prompt:'Complete the trace table for this algorithm.',
+    code:'Number ← 4372\nTotal ← 0\nWHILE Number > 0 DO\n    Digit ← MOD(Number, 10)\n    Total ← Total + Digit\n    Number ← DIV(Number, 10)\nENDWHILE\nOUTPUT Total',
+    cols:['Number','Digit','Total','OUTPUT'], rows:7, given:{'0,0':'4372','0,2':'0'},
+    expect:[['4372','437','43','4','0'],['2','7','3','4'],['0','2','9','12','16'],['16']], colNorm:['num','num','num','num'],
+    hint:'MOD(Number, 10) is the last digit. DIV(Number, 10) removes the last digit.',
+    explain:`<table class="tt model"><tr><th>Number</th><th>Digit</th><th>Total</th><th>OUTPUT</th></tr><tr><td>4372</td><td></td><td>0</td><td></td></tr><tr><td>437</td><td>2</td><td>2</td><td></td></tr><tr><td>43</td><td>7</td><td>9</td><td></td></tr><tr><td>4</td><td>3</td><td>12</td><td></td></tr><tr><td>0</td><td>4</td><td>16</td><td></td></tr><tr><td></td><td></td><td></td><td>16</td></tr></table><p>The algorithm adds up the digits: 4 + 3 + 7 + 2 = 16. One mark for each correct column.</p>`
+  },
+  { id:'3.5', title:'Even tables, rounded bills', type:'fields', marks:3,
+    prompt:'Complete the function so that it returns TRUE when <code>N</code> is even, then complete the last line so that it outputs <code>Bill</code> to 2 decimal places.',
+    code:'FUNCTION IsEven(N : INTEGER) RETURNS BOOLEAN\n    IF [[a]](N, 2) = [[b]]\n      THEN\n        RETURN TRUE\n      ELSE\n        RETURN FALSE\n    ENDIF\nENDFUNCTION\n\nOUTPUT "Bill: ", [[c]](Bill, 2)',
+    fields:{ a:{kind:'select',options:['MOD','DIV','ROUND','RANDOM'],ans:'MOD'}, b:{kind:'select',options:['0','1','2'],ans:'0'}, c:{kind:'select',options:['ROUND','DIV','MOD','RANDOM'],ans:'ROUND'} },
+    hint:'An even number has no remainder when it is divided by 2.',
+    explain:`<p><code>MOD(N, 2) = 0</code> is TRUE for even numbers, because there is no remainder. <code>ROUND(Bill, 2)</code> rounds the bill to 2 decimal places.</p>`
+  },
+  { id:'3.6', title:'Fix the kitchen timer', type:'bughunt', marks:4,
+    prompt:'This code should convert 135 minutes into hours and minutes, output a bill to 2 decimal places, and roll a dice to give a whole number from 1 to 6. There are <b>four</b> errors. Tap each line with an error, then choose its correction.',
+    lines:['Minutes ← 135','Hours ← MOD(Minutes, 60)','Left ← DIV(Minutes, 60)','OUTPUT Hours, " h ", Left, " min"','Bill ← 47.8333','OUTPUT ROUND(Bill)','Dice ← RANDOM(6)'],
+    fixes:['Hours ← DIV(Minutes, 60)','Hours ← ROUND(Minutes, 60)','Left ← MOD(Minutes, 60)','Left ← Minutes - 60','OUTPUT ROUND(Bill, 2)','OUTPUT ROUND(2, Bill)','Dice ← ROUND(RANDOM() * 5, 0) + 1','Dice ← RANDOM() * 6'],
+    errors:{2:0,3:2,6:4,7:6},
+    hint:'Whole hours need DIV and the minutes left over need MOD. ROUND needs two values. RANDOM() has nothing in its brackets.',
+    explain:`<p><b>Line 02:</b> <code>Hours ← DIV(Minutes, 60)</code> gives 2.<br><b>Line 03:</b> <code>Left ← MOD(Minutes, 60)</code> gives 15.<br><b>Line 06:</b> <code>OUTPUT ROUND(Bill, 2)</code> gives 47.83.<br><b>Line 07:</b> <code>Dice ← ROUND(RANDOM() * 5, 0) + 1</code> gives a whole number from 1 to 6. <code>RANDOM() * 6</code> is not a whole number.</p>`
+  },
+  { id:'3.7', title:'Why use the rack?', type:'mcq', marks:1,
+    prompt:'Why are library routines such as ROUND useful to a programmer?',
+    options:['They make every program run faster','They are already written and tested, so they can be used without writing the code','They can only be used inside procedures','They store data that never changes'], ans:1,
+    hint:'Where does the code for ROUND come from?',
+    explain:`<p>Library routines are pre-written and tested, so the programmer can use them straight away. This saves time and reduces errors. They can be used anywhere in a program.</p>`
+  }
+  ]
+},
+/* ====================================================== FINAL */
+{
+  id:'F', name:'The Critic’s Table', sub:'Real Paper 2 questions, marked like the mark scheme',
+  color:'#262626', icon:'cloche', final:true,
+  recap:`
+  <p>The critic has ordered <b>real Cambridge Paper 2 questions</b>, each one marked against its mark-scheme points. You still get one send-back and a chef's tip.</p>
+  <h3>What the examiners said</h3>
+  <ul>
+  <li>When asked to <b>use</b> a procedure, write the call, <code>CALL Average(25, 50)</code>, not the procedure heading.</li>
+  <li>Give every parameter, and every function, a <b>data type</b>.</li>
+  <li>A function sends its value back with <b>RETURN</b>, not OUTPUT, and is called without CALL: <code>Value ← Power(A, B)</code>.</li>
+  <li>State what MOD and DIV <b>do</b>, and give pseudocode examples: <code>X ← MOD(10, 3)</code>.</li>
+  <li>For a random whole number from 1 to 1000, use <code>RANDOM() * 999 + 1</code>, not * 1000 + 1, and do not write real program code.</li>
+  <li>Explain <b>why</b> procedures and parameters are used, not only what they are.</li>
+  </ul>`,
+  qs:[
+  { id:'R1', title:'Passing a value', type:'mcq', marks:1, src:'Nov 2023 Paper 21, Q2',
+    prompt:'Tick one box to show how a value can be passed to a procedure.',
+    options:['function','parameter','return','subroutine'], ans:1,
+    hint:'It goes in the brackets after the procedure name.',
+    explain:`<p><b>B – parameter</b>. A parameter passes a value into a procedure or function. A return sends a value back from a function.</p>`
+  },
+  { id:'R2', title:'Programming concepts', type:'fields', marks:4, src:'June 2024 Paper 21, Q2(a)',
+    prompt:'Four descriptions of programming concepts and five programming concepts are shown. Link each description to the most appropriate programming concept. Not all programming concepts will be used.',
+    table:{ head:['Description','Programming concept'], rows:[['a subroutine that may <b>not</b> return a value','[[a]]'],['a value that is declared and used within a specific procedure','[[b]]'],['a value that a procedure expects you to supply when it is called','[[c]]'],['a subroutine that will always return a value','[[d]]']] },
+    fields:(()=>{const o=['function','procedure','parameter','global variable','local variable'];return {a:{kind:'select',options:o,ans:'procedure'},b:{kind:'select',options:o,ans:'local variable'},c:{kind:'select',options:o,ans:'parameter'},d:{kind:'select',options:o,ans:'function'}};})(),
+    hint:'Declared inside one procedure means it can only be used there. Supplied when it is called means it goes in the brackets.',
+    explain:`<p>may not return a value → <b>procedure</b>; declared and used within a specific procedure → <b>local variable</b>; supplied when it is called → <b>parameter</b>; always returns a value → <b>function</b>. Global variable is not used.</p>`
+  },
+  { id:'R3', title:'Use the Average procedure', type:'fields', marks:2, src:'June 2024 Paper 21, Q2(b)',
+    prompt:'Write the pseudocode to use a procedure named <code>Average</code> that passes the values 25 and 50 to the procedure.',
+    code:'[[a]] [[b]]',
+    fields:{ a:{kind:'select',shuffle:1,options:['CALL','PROCEDURE','RETURN','OUTPUT'],ans:'CALL'}, b:{kind:'select',shuffle:1,options:['Average(25, 50)','Average(25 AND 50)','Average 25, 50','Average(Num1 : INTEGER, Num2 : INTEGER)'],ans:'Average(25, 50)'} },
+    mps:[ {t:'Correct key word: CALL',f:v=>v.a==='CALL'}, {t:'Procedure name with correct parameters: Average(25, 50)',f:v=>v.b==='Average(25, 50)'} ],
+    hint:'You are using the procedure, not defining it. The values go in brackets, separated by a comma.',
+    explain:`<pre class="code">${'CALL Average(25, 50)'}</pre><p>The examiners noted that many candidates wrote the procedure heading instead of the call.</p>`
+  },
+  { id:'R4', title:'MOD and DIV', type:'fields', marks:4, src:'June 2025 Paper 21, Q5',
+    prompt:'Two library routines used in programming are MOD and DIV. State the purpose of each of the library routines. Give one example pseudocode statement for each of the library routines.',
+    table:{ head:['Library routine','Purpose','Example pseudocode statement'], rows:[['MOD','[[a]]','[[b]]'],['DIV','[[c]]','[[d]]']], codeCol:0 },
+    fields:(()=>{const p=['returns the remainder of a division calculation','integer division: returns the quotient of a division','rounds a number to a given number of decimal places','divides and keeps the decimal part']; const e=['X ← MOD(10, 3)','Y ← DIV(10, 3)','X ← 10 MOD','Y ← DIV 10 / 3'];
+      return {a:{kind:'select',options:p,ans:'returns the remainder of a division calculation'},b:{kind:'select',options:e,ans:'X ← MOD(10, 3)'},c:{kind:'select',options:p,ans:'integer division: returns the quotient of a division'},d:{kind:'select',options:e,ans:'Y ← DIV(10, 3)'}};})(),
+    hint:'One gives what is left over; the other gives the whole number of times. Pseudocode library routines put both values in brackets.',
+    explain:`<p><b>MOD</b> returns the remainder of a division calculation, for example <code>X ← MOD(10, 3)</code> (X = 1). <b>DIV</b> is integer division: it returns the quotient, for example <code>Y ← DIV(10, 3)</code> (Y = 3). The examiners noted that most candidates knew the purposes, but only a few gave correct pseudocode examples.</p>`
+  },
+  { id:'R5', title:'Why procedures and parameters?', type:'builder', marks:4, pick:4, src:'Nov 2023 Paper 22, Q8',
+    prompt:'Explain why a programmer would use procedures and parameters when writing a program. <span class="dim">Choose the four statements that would earn the most marks.</span>',
+    groupMax:{P:3,R:3}, model:[0,1,4,6],
+    statements:[
+      {t:'Procedures let a collection of programming statements be written under a single identifier.', mp:'MP1', group:'P'},
+      {t:'Procedures can be re-used within the program, or in other programs.', mp:'MP2', group:'P'},
+      {t:'Program creation is faster, and different programmers can work on different procedures.', mp:'MP3', group:'P'},
+      {t:'Programs are shorter, with less duplicated code, so they are easier to maintain.', mp:'MP4', group:'P'},
+      {t:'Parameters pass values from the main program to a procedure…', mp:'MP5', group:'R'},
+      {t:'…so that the values can be used inside the procedure.', mp:'MP6', needs:'MP5', group:'R'},
+      {t:'Parameters allow a procedure to be re-used with different data.', mp:'MP7', group:'R'},
+      {t:'Procedures always return a value to the main program.', why:'Wrong: that describes a function.'},
+      {t:'Parameters are global variables that every procedure can change.', why:'Wrong: parameters are local to their subroutine.'},
+      {t:'A procedure is a value that never changes.', why:'Wrong: that is a constant.'}
+    ],
+    hint:'The mark scheme has up to three points about procedures and up to three about parameters, and the total is out of four. Include both. The examiners wanted reasons why, not just definitions.',
+    explain:`<p>Mark-scheme points: procedures, max three (single identifier; re-use; faster creation and teamwork; shorter, easier to maintain); parameters, max three (pass values to a procedure… so they can be used in it; re-use with different data). The total is out of four. The "…so that" point only scores with the point it expands.</p>`
+  },
+  { id:'R6', title:'The Power function', type:'tiles', marks:5, src:'June 2026 Paper 21, Q11',
+    prompt:'The function <code>Power(FirstNumber, SecondNumber)</code> returns the value of FirstNumber raised to the power of SecondNumber. FirstNumber and SecondNumber are integers.<br>Write pseudocode statements to:<ul><li>define the function</li><li>call the function with the variables A and B and store the return value in the variable Value</li></ul>',
+    tiles:[{id:'T1',t:'FUNCTION Power(FirstNumber : INTEGER, SecondNumber : INTEGER) RETURNS INTEGER'},{id:'T2',t:'RETURN FirstNumber ^ SecondNumber'},{id:'T3',t:'ENDFUNCTION'},{id:'T4',t:'Value ← Power(A, B)'},
+           {id:'D1',t:'FUNCTION Power(FirstNumber, SecondNumber) RETURNS INTEGER'},{id:'D2',t:'PROCEDURE Power(FirstNumber : INTEGER, SecondNumber : INTEGER)'},{id:'D3',t:'OUTPUT FirstNumber ^ SecondNumber'},{id:'D4',t:'CALL Power(A, B)'},{id:'D5',t:'RETURN FirstNumber * SecondNumber'}],
+    model:['T1','T2','T3','T4'],
+    mps:[
+      {t:'Defining FUNCTION Power with ENDFUNCTION and RETURNS INTEGER/REAL', f:s=>(has(s,'T1')||has(s,'D1'))&&has(s,'T3')&&!has(s,'D2')},
+      {t:'Defining the parameters correctly', f:s=>has(s,'T1')&&!anyOf(s,['D1','D2'])},
+      {t:'Correct calculation', f:s=>has(s,'T2')&&!has(s,'D5')||has(s,'D3')&&!has(s,'D5')&&!has(s,'T2')},
+      {t:'Return the calculated value', f:s=>(has(s,'T1')||has(s,'D1'))&&between(s,'T2',has(s,'T1')?'T1':'D1','T3')&&!has(s,'D3')},
+      {t:'Correct function call', f:s=>has(s,'T4')&&!has(s,'D4')}
+    ],
+    hint:'Give both parameters a data type. ^ means "raised to the power of". Send the answer back with RETURN, and store the call in Value without CALL.',
+    explain:`<pre class="code">${'FUNCTION Power(FirstNumber : INTEGER, SecondNumber : INTEGER) RETURNS INTEGER\n    RETURN FirstNumber ^ SecondNumber\nENDFUNCTION\n\nValue ← Power(A, B)'}</pre><p>The mark scheme also accepts a loop that multiplies FirstNumber by itself. The examiners noted candidates leaving out RETURN, leaving out the parameters' data types, using OUTPUT instead of RETURN, and using CALL for the function call.</p>`
+  },
+  { id:'R7', title:'Odd or even', type:'tiles', marks:6, src:'June 2025 Paper 21, Q9(b)',
+    prompt:'The variables A and B are used in a program. A holds a whole number and B holds text.<br>The function <code>Odds(X)</code> returns ‘Odd’ if the value of X is an odd number and returns ‘Even’ if the value of X is an even number.<br>Write pseudocode statements to:<ul><li>define the function</li><li>call the function using parameter A and store the return item in variable B</li></ul>',
+    tiles:[{id:'T1',t:'FUNCTION Odds(X : INTEGER) RETURNS STRING'},{id:'T2',t:'IF MOD(X, 2) = 0'},{id:'T3',t:'THEN'},{id:'T4',t:'RETURN "Even"'},{id:'T5',t:'ELSE'},{id:'T6',t:'RETURN "Odd"'},{id:'T7',t:'ENDIF'},{id:'T8',t:'ENDFUNCTION'},{id:'T9',t:'B ← Odds(A)'},
+           {id:'D1',t:'FUNCTION Odds(X : INTEGER) RETURNS INTEGER'},{id:'D2',t:'FUNCTION Odd(X) RETURNS STRING'},{id:'D3',t:'OUTPUT "Even"'},{id:'D4',t:'CALL Odds(A)'},{id:'D5',t:'IF DIV(X, 2) = 1'}],
+    model:['T1','T2','T3','T4','T5','T6','T7','T8','T9'],
+    mps:[
+      {t:'Using FUNCTION and ENDFUNCTION and RETURNS STRING', f:s=>(has(s,'T1')||has(s,'D2'))&&has(s,'T8')&&!has(s,'D1')},
+      {t:'Naming the function Odds', f:s=>(has(s,'T1')||has(s,'D1'))&&!has(s,'D2')},
+      {t:'Defining the parameter correctly', f:s=>(has(s,'T1')||has(s,'D1'))&&!has(s,'D2')},
+      {t:'Determining if odd/even using MOD (or DIV/ROUND) with the parameter', f:s=>has(s,'T2')&&!has(s,'D5')},
+      {t:'Correctly returning ‘Odd’ and ‘Even’', f:s=>has(s,'T2')&&['T3','T4','T5','T6','T7'].every((x,i,arr)=>has(s,x)&&pos(s,x)>pos(s,i===0?'T2':arr[i-1]))&&!has(s,'D3')},
+      {t:'Correct function call', f:s=>has(s,'T9')&&!has(s,'D4')}
+    ],
+    hint:'B holds text, so the function returns a STRING. An even number has remainder 0 when divided by 2. Send each answer back with RETURN and store the call in B.',
+    explain:`<pre class="code">${'FUNCTION Odds(X : INTEGER) RETURNS STRING\n    IF MOD(X, 2) = 0\n      THEN\n        RETURN "Even"\n      ELSE\n        RETURN "Odd"\n    ENDIF\nENDFUNCTION\n\nB ← Odds(A)'}</pre><p>One mark per point, out of 6. The examiners noted that most candidates struggled with writing a function with a parameter.</p>`
+  },
+  { id:'R8', title:'The Time procedure', type:'tiles', marks:4, src:'Nov 2025 Paper 21, Q10(b)',
+    prompt:'The variables Seconds and Minutes are used in a program. Seconds holds the number of seconds as a whole number and Minutes holds the number of minutes as a whole number.<br>The procedure <code>Time(TotalSeconds)</code> takes the number of seconds as a parameter. The procedure converts the value held in the parameter into minutes and seconds and outputs the result.<br>Write this procedure in pseudocode.',
+    tiles:[{id:'T1',t:'PROCEDURE Time(TotalSeconds : INTEGER)'},{id:'T2',t:'Minutes ← DIV(TotalSeconds, 60)'},{id:'T3',t:'Seconds ← MOD(TotalSeconds, 60)'},{id:'T4',t:'OUTPUT "The number of minutes is ", Minutes'},{id:'T5',t:'OUTPUT "The number of seconds is ", Seconds'},{id:'T6',t:'ENDPROCEDURE'},
+           {id:'D1',t:'Minutes ← MOD(TotalSeconds, 60)'},{id:'D2',t:'Seconds ← DIV(TotalSeconds, 60)'},{id:'D3',t:'ENDFUNCTION'},{id:'D4',t:'RETURN Minutes'}],
+    model:['T1','T2','T3','T4','T5','T6'],
+    mps:[
+      {t:'PROCEDURE and ENDPROCEDURE naming the procedure Time with its parameter', f:s=>has(s,'T1')&&has(s,'T6')&&pos(s,'T1')<pos(s,'T6')&&!has(s,'D3')},
+      {t:'Correctly calculating minutes', f:s=>has(s,'T2')&&!has(s,'D1')},
+      {t:'Correctly calculating seconds', f:s=>has(s,'T3')&&!has(s,'D2')},
+      {t:'Output the minutes and seconds', f:s=>{const m=has(s,'T2')?'T2':has(s,'D1')?'D1':null, c=has(s,'T3')?'T3':has(s,'D2')?'D2':null; return ['T4','T5'].every(x=>between(s,x,'T1','T6'))&&m&&c&&pos(s,'T4')>pos(s,m)&&pos(s,'T5')>pos(s,c)&&!has(s,'D4');}}
+    ],
+    hint:'Whole minutes: DIV by 60. Seconds left over: MOD by 60. A procedure outputs the result; it does not need to return anything.',
+    explain:`<pre class="code">${'PROCEDURE Time(TotalSeconds : INTEGER)\n    Minutes ← DIV(TotalSeconds, 60)\n    Seconds ← MOD(TotalSeconds, 60)\n    OUTPUT "The number of minutes is ", Minutes\n    OUTPUT "The number of seconds is ", Seconds\nENDPROCEDURE'}</pre><p>The examiners noted that most candidates could write a procedure and use DIV or MOD.</p>`
+  },
+  { id:'R9', title:'A random number to 1000', type:'fields', marks:2, src:'June 2026 Paper 21, Q5(a)',
+    prompt:'A computer system creates usernames. It generates a random whole number between 1 and 1000 inclusive.<br>Write the pseudocode to generate a whole random number between 1 and 1000 inclusive and store it in the variable <code>GeneratedNumber</code>',
+    code:'[[a]] [[b]]',
+    fields:{ a:{kind:'select',shuffle:1,options:['GeneratedNumber ←','OUTPUT','INPUT GeneratedNumber ←'],ans:'GeneratedNumber ←'}, b:{kind:'select',shuffle:1,options:['ROUND(RANDOM() * 999, 0) + 1','RANDOM() * 1000 + 1','RANDOM(1000)','random.randint(1, 1000)'],ans:'ROUND(RANDOM() * 999, 0) + 1'} },
+    mps:[ {t:'Correct use of RANDOM() * 999 + 1',f:v=>v.b==='ROUND(RANDOM() * 999, 0) + 1'}, {t:'Assignment to GeneratedNumber in an attempt to randomise a number',f:v=>v.a==='GeneratedNumber ←'&&v.b!=='random.randint(1, 1000)'} ],
+    hint:'RANDOM() is between 0 and 1. What must you multiply by, and add, to reach 1 to 1000? Python is not pseudocode.',
+    explain:`<pre class="code">${'GeneratedNumber ← ROUND(RANDOM() * 999, 0) + 1'}</pre><p>The mark scheme gives <code>RANDOM() * 999 + 1</code> and allows ROUND when it gives the correct answer, as here: 0 × 999 + 1 = 1 and 1 × 999 + 1 = 1000. The examiners noted candidates using 1000 instead of 999 and then adding 1, and some writing real program code.</p>`
+  }
+  ]
+}
+];
+
+</script>
+<script>
+/* The Code Kitchen engine */
+'use strict';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- answer normalising ---------- */
+function norm(kind, v){
+  v = (v==null?'':String(v)).trim();
+  if(kind==='num'){ v=v.replace(/,/g,''); const n=parseFloat(v); return (v!=='' && /^[-+]?\d*\.?\d+$/.test(v) && !isNaN(n)) ? String(n) : '#'+v; }
+  const unq = v.replace(/^["'“”‘’]+|["'“”‘’]+$/g,'').replace(/\s+/g,' ').trim();
+  if(kind==='seq'){ const m=v.match(/-?\d+(?:\.\d+)?/g); return m?m.map(x=>String(parseFloat(x))).join(','):'#'; }
+  if(kind==='out') return unq;
+  if(kind==='loose') return unq.replace(/["'“”\s]/g,'').toLowerCase();
+  return unq;
+}
+function fieldOk(f, v){
+  if(f.kind==='select') return v===f.ans;
+  return f.ans.some(a => norm(f.norm, a) === norm(f.norm, v));
+}
+
+/* ---------- syntax highlight (Cambridge pseudocode) ---------- */
+const KW = new Set('DECLARE CONSTANT INPUT OUTPUT IF THEN ELSE ENDIF CASE OF OTHERWISE ENDCASE AND OR NOT DIV MOD LENGTH SUBSTRING UCASE LCASE INTEGER REAL CHAR STRING BOOLEAN TRUE FALSE WHILE DO ENDWHILE CALL FOR TO STEP NEXT REPEAT UNTIL ROUND RANDOM ARRAY PROCEDURE ENDPROCEDURE FUNCTION ENDFUNCTION RETURNS RETURN'.split(' '));
+function hl(src){
+  let out=''; const re=/"[^"]*"|'[^']*'|\/\/.*|←|[A-Za-z_]\w*|\d+(?:\.\d+)?|\s+|./g; let m;
+  while((m=re.exec(src))){ const t=m[0];
+    if(t[0]==='"'||t[0]==="'") out+=`<span class="s">${esc(t)}</span>`;
+    else if(t.startsWith('//')) out+=`<span class="c">${esc(t)}</span>`;
+    else if(t==='←') out+='<span class="arr">←</span>';
+    else if(KW.has(t)) out+=`<span class="k">${t}</span>`;
+    else if(/^\d/.test(t)) out+=`<span class="n">${t}</span>`;
+    else out+=esc(t);
+  }
+  return out;
+}
+function arrows(html){ return html.replace(/(?<!class="arr">)←/g,'<span class="arr">←</span>'); }
+function codeBlock(src){ return `<pre class="code">${src.split('\n').map(hl).join('\n')}</pre>`; }
+function fixPre(html){ // highlight any <pre class="code"> written as plain text in data
+  return html.replace(/<pre class="code">([\s\S]*?)<\/pre>/g,(a,b)=>codeBlock(b.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')));
+}
+
+/* ---------- event icons (flat SVG) ---------- */
+const ICONS = {
+  knife:'<path d="M6 34 L34 6 q6 6 -2 14 L14 38z" fill="#fff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="5" y="33" width="12" height="7" rx="2" transform="rotate(-45 11 36.5)" fill="currentColor"/>',
+  pan:'<ellipse cx="20" cy="26" rx="16" ry="9" fill="currentColor"/><ellipse cx="20" cy="24" rx="12" ry="5.5" fill="#fff" opacity=".35"/><rect x="34" y="23" width="12" height="5" rx="2.5" fill="currentColor"/><path d="M14 12 q2 -4 0 -8 M20 12 q2 -4 0 -8 M26 12 q2 -4 0 -8" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+  jar:'<rect x="12" y="8" width="24" height="7" rx="2" fill="currentColor"/><path d="M14 15 h20 v24 a4 4 0 0 1 -4 4 h-12 a4 4 0 0 1 -4 -4z" fill="#fff" stroke="currentColor" stroke-width="3"/><rect x="17" y="24" width="14" height="10" rx="1" fill="currentColor" opacity=".8"/>',
+  cloche:'<path d="M6 36 a18 18 0 0 1 36 0z" fill="currentColor"/><circle cx="24" cy="15" r="3" fill="currentColor"/><rect x="3" y="36" width="42" height="5" rx="2" fill="currentColor"/><path d="M14 30 a10 10 0 0 1 8 -9" stroke="#fff" stroke-width="2.5" fill="none" opacity=".6"/>',
+  hat:'<path d="M12 28 a8 8 0 0 1 2 -15 a10 10 0 0 1 20 0 a8 8 0 0 1 2 15z" fill="#fff" stroke="currentColor" stroke-width="3"/><rect x="13" y="28" width="22" height="10" fill="#fff" stroke="currentColor" stroke-width="3"/>'
+};
+function icon(name, size=40, color){ return `<svg class="ico" viewBox="0 0 48 48" width="${size}" height="${size}" style="color:${color||'currentColor'}" aria-hidden="true">${ICONS[name]}</svg>`; }
+
+/* ---------- state ---------- */
+const S = { L:null, qi:0, res:{}, combo:0 };
+const allQs = () => LEVELS.flatMap(l=>l.qs);
+const TOTAL = allQs().reduce((a,q)=>a+q.marks,0);
+function R(q){ return S.res[q.id] || (S.res[q.id]={tries:0,best:0,first:null,done:false,ans:initAns(q)}); }
+function initAns(q){ return ({mcq:null,multi:[],sort:{},fields:{},tiles:[],bughunt:{},chars:Array.isArray(q.rows)?q.rows.map(()=>[]):[],builder:[],trace:{},cellpick:{}})[q.type]; }
+function levelScore(L){ return L.qs.reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
+function levelMax(L){ return L.qs.reduce((a,q)=>a+q.marks,0); }
+function levelDone(L){ return L.qs.every(q=>S.res[q.id]&&S.res[q.id].done); }
+function totalScore(){ return allQs().reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
+
+/* ---------- marking ---------- */
+function mark(q, a){
+  const pts=[]; let score=0;
+  const cap = n => Math.min(q.max||q.marks, n);
+  switch(q.type){
+    case 'mcq': score = a===q.ans ? 1 : 0; pts.push({t:'Correct option: '+String.fromCharCode(65+q.ans), ok:score===1}); break;
+    case 'multi': { const c=a.filter(i=>q.ans.includes(i)).length; score=c; q.ans.forEach(i=>pts.push({t:q.options[i], ok:a.includes(i)})); break; }
+    case 'sort': { const c=q.items.filter((it,i)=>a[i]===it.b).length; score=Math.floor(c/(q.perMark||1)); pts.push({t:`${c} of ${q.items.length} sorted correctly (1 mark for every ${q.perMark||1})`, ok:c===q.items.length}); break; }
+    case 'fields': {
+      if(q.mps){ q.mps.forEach(m=>{ const ok=!!m.f(a); pts.push({t:m.t,ok}); if(ok) score++; }); score=cap(score); }
+      else { Object.entries(q.fields).forEach(([k,f])=>{ const ok=fieldOk(f,a[k]); pts.push({t:fieldLabel(q,k)+': '+(f.kind==='select'?f.ans:f.ans[0]), ok}); if(ok) score++; }); }
+      break; }
+    case 'tiles': { q.mps.forEach(m=>{ const ok=!!m.f(a); pts.push({t:m.t,ok}); if(ok) score++; }); score=cap(score); break; }
+    case 'bughunt': { Object.entries(q.errors).forEach(([ln,fx])=>{ const ok=[].concat(fx).includes(a[ln]); pts.push({t:`Line ${String(ln).padStart(2,'0')}: ${q.fixes[[].concat(fx)[0]]}`, ok}); if(ok) score++; }); score=cap(score); break; }
+    case 'cellpick': { q.targets.forEach((t,i)=>{ const ok=a[i]===t.r+','+t.c; pts.push({t:`${t.label} is row ${t.r}, column ${t.c}`, ok}); if(ok) score++; }); break; }
+    case 'trace': { q.cols.forEach((c,ci)=>{ const ok=traceCol(q,a,ci); pts.push({t:`${c} column: ${q.expect[ci].join(', ')}`, ok}); if(ok) score++; }); score=cap(score); break; }
+    case 'chars': { q.rows.forEach((r,i)=>{ const sel=[...a[i]].sort((x,y)=>x-y); const ok=sel.length===r.ans.length&&sel.every((v,j)=>v===r.ans[j]); pts.push({t:r.label+' returns "'+r.ans.map(p=>q.word[p-1]).join('')+'"', ok}); if(ok) score++; }); break; }
+    case 'builder': {
+      const chosen=a.map(i=>q.statements[i]); const mps=new Set(chosen.filter(s=>s.mp).map(s=>s.mp)); const gc={};
+      q.statements.forEach((s,i)=>{ if(!s.mp) return; const picked=a.includes(i); const ok=picked && (!s.needs || mps.has(s.needs)); if(picked||true) pts.push({t:s.t.replace(/…/g,'')+(s.needs&&picked&&!ok?' (only scores with the point it expands)':''), ok, opt:!picked}); if(ok){ score++; if(s.group){ gc[s.group]=(gc[s.group]||0)+1; } } });
+      if(q.groupMax){ score=Object.values(gc).reduce((t,n)=>t,0); score=Object.entries(gc).reduce((t,[g,n])=>t+Math.min(n,q.groupMax[g]||n),0) + q.statements.filter((s,i)=>a.includes(i)&&s.mp&&!s.group&&(!s.needs||mps.has(s.needs))).length; }
+      score=cap(score); break; }
+  }
+  return {score, pts};
+}
+function arrHTML(A){ return `<figure class="arrfig"><figcaption><code>${esc(A.name)}</code></figcaption><div class="arr1d">${A.values.map((v,i)=>`<div class="box"><b>${esc(v)}</b><i>${i+1}</i></div>`).join('')}</div></figure>`; }
+function gridHTML(G, q, st, lock){
+  const pick=q&&q.type==='cellpick'; const a=st?st.ans:{};
+  const lab=(r,c)=>{ if(!pick) return ''; const k=r+','+c; return q.targets.map((t,i)=>a[i]===k?`<span class="tag ${lock?(t.r===r&&t.c===c?'ok':'bad'):''}">${String.fromCharCode(65+i)}</span>`:'').join('')+(lock?q.targets.map((t,i)=>t.r===r&&t.c===c&&a[i]!==k?`<span class="tag miss">${String.fromCharCode(65+i)}</span>`:'').join(''):''); };
+  const nc=G.rows[0].length;
+  return `<figure class="gridfig ${G.small?'small':''}"><figcaption><code>${esc(G.name)}</code> <span class="dim">row index down the side, column index across the top</span></figcaption><div class="tw"><table class="bay"><thead><tr><th class="corner"></th>${[...Array(nc).keys()].map(c=>`<th>${c+1}</th>`).join('')}</tr></thead><tbody>${G.rows.map((row,ri)=>`<tr><th>${ri+1}</th>${row.map((v,ci)=>{ const r=ri+1,c=ci+1; return pick?`<td><button class="cell" data-rc="${r},${c}" aria-label="Row ${r}, column ${c}, value ${esc(v)}" ${lock?'disabled':''}><b>${esc(v)}</b>${lab(r,c)}</button></td>`:`<td><div class="cell"><b>${esc(v)}</b></div></td>`; }).join('')}</tr>`).join('')}</tbody></table></div></figure>`;
+}
+function traceCell(q,a,r,c){ const k=r+','+c; return q.given&&q.given[k]!=null ? q.given[k] : (a[k]||''); }
+function collapse(arr){ return arr.filter((v,i)=>i===0||v!==arr[i-1]); }
+function traceCol(q,a,ci){
+  const nk=(q.colNorm&&q.colNorm[ci])||'out';
+  const got=collapse([...Array(q.rows).keys()].map(r=>traceCell(q,a,r,ci).trim()).filter(v=>v!=='').map(v=>norm(nk,v)));
+  const exp=collapse(q.expect[ci].map(v=>norm(nk,v)));
+  return got.length===exp.length && got.every((v,i)=>v===exp[i]);
+}
+function fieldLabel(q,k){
+  if(q.table){ for(const row of q.table.rows){ const ci=row.findIndex(c=>c.includes(`[[${k}]]`)); if(ci>=0){ const first=row[0].includes('[[')?q.table.head[ci]:row[0]; return first.replace(/\[\[\w+\]\]/,'').trim()||q.table.head[ci]; } } }
+  return q.fields[k].label||k;
+}
+
+/* ---------- render a question ---------- */
+function renderInteraction(q, box, st, mode){ // mode: 'edit' | 'review'
+  const a = st.ans; const lock = mode==='review';
+  const h = [];
+  const figs=[];
+  if(q.img) figs.push(`<figure class="flow"><img src="${q.img}" alt="${esc(q.imgAlt||'')}" tabindex="0"><figcaption class="dim">Tap the flowchart to enlarge it.</figcaption></figure>`);
+  if(q.arr) figs.push(arrHTML(q.arr));
+  if(q.grid && q.type!=='cellpick') figs.push(gridHTML(q.grid));
+  if(figs.length) h.push(figs.length>1?`<div class="figrow">${figs.join('')}</div>`:figs[0]);
+  if(q.code && q.type!=='fields') h.push(codeBlock(q.code));
+  switch(q.type){
+    case 'mcq': h.push(`<div class="opts" role="radiogroup">`+q.options.map((o,i)=>{ let c=''; if(lock){ if(i===q.ans) c='ok'; else if(a===i) c='bad'; } return `<button class="opt ${a===i?'sel':''} ${c}" data-i="${i}" role="radio" aria-checked="${a===i}" ${lock?'disabled':''}><span class="let">${String.fromCharCode(65+i)}</span>${q.codeOpts&&o.includes('\n')?`<pre class="optcode">${o.split('\n').map(hl).join('\n')}</pre>`:`<span class="${q.codeOpts?'mono':''}">${q.codeOpts?hl(o):esc(o)}</span>`}</button>`; }).join('')+`</div>`); break;
+    case 'multi': h.push(`<p class="dim">Choose ${q.pick}. <span class="cnt">${a.length}/${q.pick} chosen</span></p><div class="chips">`+q.options.map((o,i)=>{ let c=''; if(lock){ if(q.ans.includes(i)) c=a.includes(i)?'ok':'miss'; else if(a.includes(i)) c='bad'; } return `<button class="chip ${a.includes(i)?'sel':''} ${c}" data-i="${i}" aria-pressed="${a.includes(i)}" ${lock?'disabled':''}><span class="mono">${q.codeOpts?hl(o):esc(o)}</span></button>`; }).join('')+`</div>`); break;
+    case 'sort': {
+      const tray=q.items.map((it,i)=>i).filter(i=>a[i]==null);
+      h.push(`<p class="dim">${q.note}</p><div class="tray">${tray.map(i=>chipSort(q,i,st,lock)).join('')||'<span class="dim">All placed.</span>'}</div><div class="bins b${q.bins.length}">`+q.bins.map((b,bi)=>`<div class="bin" data-b="${bi}" role="button" tabindex="${lock?-1:0}" aria-label="Put the selected item in ${esc(b)}"><div class="bin-h">${esc(b)}</div><div class="bin-c">${q.items.map((it,i)=>i).filter(i=>a[i]===bi).map(i=>chipSort(q,i,st,lock)).join('')}</div></div>`).join('')+`</div>`); break; }
+    case 'fields': h.push(fieldsHTML(q, st, lock)); break;
+    case 'tiles': {
+      const used=new Set(a);
+      h.push(`<p class="dim">Tap the lines in order to build your answer. Only use the lines you need; wrong lines lose marks. Tap a line in your answer to remove it.</p>`);
+      h.push(`<div class="build" aria-label="Your answer"><div class="build-h">Your answer</div>${a.length?indent(a.map(id=>q.tiles.find(t=>t.id===id).t)).map((ln,i)=>`<button class="bl" data-k="${i}" ${lock?'disabled':''}><span class="ln">${String(i+1).padStart(2,'0')}</span><code>${hl(ln)}</code></button>`).join(''):'<div class="dim empty">Tap a line below to start.</div>'}</div>`);
+      h.push(`<div class="bank">${shuffleFixed(q).filter(t=>!used.has(t.id)).map(t=>`<button class="tile" data-id="${t.id}" ${lock?'disabled':''}><code>${hl(t.t)}</code></button>`).join('')}</div>`);
+      if(!lock && a.length) h.push(`<button class="ghost small" data-act="clear">Clear my answer</button>`);
+      break; }
+    case 'bughunt': {
+      const n=q.maxFlags||Object.keys(q.errors).length, flagged=Object.keys(a).length;
+      h.push(`<p class="dim">Tap up to ${n} lines. <span class="cnt">${flagged}/${n} flagged</span></p><div class="bug">`+q.lines.map((ln,i)=>{ const no=i+1; const f=a[no]!==undefined; let c=''; if(lock){ if(q.errors[no]!==undefined) c=[].concat(q.errors[no]).includes(a[no])?'ok':'miss'; else if(f) c='bad'; }
+        return `<div class="bugrow ${f?'flag':''} ${c}"><button class="bugline" data-no="${no}" aria-pressed="${f}" ${lock?'disabled':''}><span class="ln">${String(no).padStart(2,'0')}</span><code>${hl(ln)}</code></button>${f?`<label class="fixsel"><span>Correction</span><select data-no="${no}" ${lock?'disabled':''}><option value="">Choose the correction…</option>${seeded(q.fixes.map((fx,fi)=>fi),q.id+'fx').map(fi=>`<option value="${fi}" ${a[no]===fi?'selected':''}>${esc(q.fixes[fi])}</option>`).join('')}</select></label>`:''}${lock&&q.errors[no]!==undefined&&![].concat(q.errors[no]).includes(a[no])?`<div class="fixans">Correction: <code>${hl(q.fixes[[].concat(q.errors[no])[0]])}</code></div>`:''}</div>`; }).join('')+`</div>`); break; }
+    case 'chars': h.push(q.rows.map((r,ri)=>`<div class="charrow"><div class="charlabel"><code>${hl(r.label)}</code></div><div class="chars">${[...q.word].map((c,i)=>{ const p=i+1, on=a[ri].includes(p); let cl=''; if(lock){ if(r.ans.includes(p)) cl=on?'ok':'miss'; else if(on) cl='bad'; } return `<button class="ch ${on?'sel':''} ${cl}" data-r="${ri}" data-p="${p}" aria-pressed="${on}" aria-label="Position ${p}, ${c}" ${lock?'disabled':''}><b>${esc(c)}</b><i>${p}</i></button>`; }).join('')}</div></div>`).join('')); break;
+    case 'cellpick': {
+      if(st.cur==null) st.cur=q.targets.findIndex((t,i)=>a[i]==null); if(st.cur<0) st.cur=0;
+      h.push(`<div class="targets">${q.targets.map((t,i)=>{ let c=''; if(lock) c=a[i]===t.r+','+t.c?'ok':'bad'; return `<button class="chip tgt ${!lock&&st.cur===i?'sel':''} ${c}" data-t="${i}" aria-pressed="${!lock&&st.cur===i}" ${lock?'disabled':''}><span class="tl">${String.fromCharCode(65+i)}</span> <code>${hl(t.label)}</code>${a[i]?' ✓':''}</button>`; }).join('')}</div>`+gridHTML(q.grid,q,st,lock));
+      break; }
+    case 'trace': {
+      const okc=lock?q.cols.map((c,ci)=>traceCol(q,a,ci)):null;
+      h.push(`<p class="dim">Write each new value on a new row. You do not need to repeat a value that has not changed. Spare rows can stay empty.</p><div class="tw"><table class="tt trace"><thead><tr>${q.cols.map((c,ci)=>`<th class="${q.wide===ci?'wide':''}">${esc(c)}${lock?`<span class="cmk ${okc[ci]?'ok':'no'}">${okc[ci]?'✓':'✗'}</span>`:''}</th>`).join('')}</tr></thead><tbody>${[...Array(q.rows).keys()].map(r=>`<tr>${q.cols.map((c,ci)=>{ const k=r+','+ci; const g=q.given&&q.given[k]!=null; return `<td>${g?`<span class="given">${esc(q.given[k])}</span>`:`<input data-t="${k}" value="${esc(a[k]||'')}" aria-label="${esc(c)}, row ${r+1}" autocomplete="off" autocapitalize="off" spellcheck="false" ${lock?'disabled':''}>`}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`);
+      break; }
+    case 'builder': h.push(`<p class="dim"><span class="cnt">${a.length}/${q.pick} chosen</span></p><div class="stmts">`+seeded(q.statements.map((s,i)=>i),q.id).map(i=>[q.statements[i],i]).map(([s,i])=>{ const on=a.includes(i); let c=''; if(lock){ if(s.mp) c=on?'ok':'miss'; else if(on) c='bad'; } return `<button class="stmt ${on?'sel':''} ${c}" data-i="${i}" aria-pressed="${on}" ${lock?'disabled':''}>${esc(s.t)}${lock&&on&&s.why?`<small>${esc(s.why)}</small>`:''}</button>`; }).join('')+`</div>`); break;
+  }
+  box.innerHTML = h.join('');
+  if(!lock) wire(q, box, st);
+}
+function chipSort(q,i,st,lock){ const it=q.items[i]; let c=''; if(lock) c=st.ans[i]===it.b?'ok':'bad'; return `<button class="chip ${st.sel===i?'sel':''} ${c}" data-i="${i}" ${lock?'disabled':''}><span class="mono">${hl(it.t)}</span>${lock&&st.ans[i]!==it.b?`<small>→ ${esc(q.bins[it.b])}</small>`:''}</button>`; }
+function seeded(list, key){ const arr=[...list]; let seed=[...key].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+  for(let i=arr.length-1;i>0;i--){ seed=(seed*1103515245+12345)>>>0; const j=seed%(i+1); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr; }
+function shuffleFixed(q){ // deterministic shuffle so tiles are not in answer order
+  const arr=[...q.tiles]; let seed=[...q.id].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;
+  for(let i=arr.length-1;i>0;i--){ seed=(seed*1103515245+12345)>>>0; const j=seed%(i+1); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr;
+}
+function indent(lines){ // IF: THEN/ELSE +2, branch +4; CASE values +2; loop bodies +4
+  const pad=n=>' '.repeat(Math.max(0,n)); let d=0; const st=[]; const out=[];
+  for(const raw of lines){ const t=raw.trim();
+    if(/^(ENDIF|ENDCASE|NEXT\b|ENDWHILE|UNTIL\b)/.test(t)){ const k=st.pop(); d=k?k.base:0; out.push(pad(d)+t); continue; }
+    if((t==='THEN'||t==='ELSE')&&st.length&&st[st.length-1].kind==='IF'){ const k=st[st.length-1]; out.push(pad(k.base+2)+t); d=k.base+4; continue; }
+    out.push(pad(d)+t);
+    if(/^IF /.test(t)){ st.push({kind:'IF',base:d}); d=d+2; }
+    else if(/^CASE OF/.test(t)){ st.push({kind:'CASE',base:d}); d=d+2; }
+    else if(/^(FOR |WHILE |REPEAT$)/.test(t)){ st.push({kind:'LOOP',base:d}); d=d+4; }
+  }
+  return out;
+}
+function fieldsHTML(q, st, lock){
+  const a=st.ans;
+  const ctl = id => { const f=q.fields[id]; const v=a[id]??''; let cls=''; let after='';
+    if(lock){ const ok=fieldOk(f,v); cls=ok?'ok':'bad'; if(!ok) after=`<span class="corr">${esc(f.kind==='select'?f.ans:f.ans[0])}</span>`; }
+    if(f.kind==='select') return `<span class="fw ${cls}"><select data-f="${id}" aria-label="${esc(fieldLabel(q,id))}" ${lock?'disabled':''}><option value="">—</option>${(f.shuffle?seeded(f.options,q.id+id):f.options).map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select>${after}</span>`;
+    return `<span class="fw ${cls}"><input data-f="${id}" value="${esc(v)}" size="${f.w||6}" style="width:${(f.w||6)+2}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(fieldLabel(q,id))}" ${lock?'disabled':''}>${after}</span>`; };
+  const fill = (txt, code) => txt.split(/\[\[(\w+)\]\]/).map((p,i)=> i%2 ? ctl(p) : (code?hl(p):esc(p))).join('');
+  let h='';
+  if(q.code) h+=`<pre class="code fill">${q.code.split('\n').map(l=>fill(l,true)).join('\n')}</pre>`;
+  if(q.table){ const t=q.table; h+=`<div class="tw"><table class="tt"><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,ci)=>`<td class="${[].concat(t.codeCol).includes(ci)||(/^[-+]?[\d.]+$|^\+/.test(c))?'mono':''}">${[].concat(t.codeCol).includes(ci)?fill(c,true):fill(c,false)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
+  return h;
+}
+function wire(q, box, st){
+  const a=st.ans, re=()=>renderInteraction(q, box, st, 'edit');
+  const focusBack = sel => { const el=box.querySelector(sel); if(el) el.focus(); };
+  box.onclick = e => { const b=e.target.closest('button,[role=button]'); if(!b||b.disabled) return;
+    switch(q.type){
+      case 'mcq': st.ans=+b.dataset.i; re(); focusBack(`.opt[data-i="${b.dataset.i}"]`); break;
+      case 'multi': { const i=+b.dataset.i; const k=a.indexOf(i); if(k>=0) a.splice(k,1); else if(a.length<q.pick) a.push(i); else { flash(box.querySelector('.cnt')); return; } re(); focusBack(`.chip[data-i="${i}"]`); break; }
+      case 'sort': {
+        const inBin = b.classList.contains('chip') && b.closest('.bin');
+        if(inBin && st.sel!=null && st.sel!==+b.dataset.i){ a[st.sel]=+inBin.dataset.b; st.sel=null; re(); }
+        else if(b.classList.contains('chip')){ const i=+b.dataset.i; st.sel = st.sel===i?null:i; re(); focusBack(`.chip[data-i="${i}"]`); }
+        else if(b.classList.contains('bin') && st.sel!=null){ a[st.sel]=+b.dataset.b; st.sel=null; re(); }
+        break; }
+      case 'tiles': {
+        if(b.dataset.act==='clear'){ a.length=0; re(); }
+        else if(b.classList.contains('tile')){ a.push(b.dataset.id); re(); }
+        else if(b.classList.contains('bl')){ a.splice(+b.dataset.k,1); re(); }
+        break; }
+      case 'bughunt': if(b.classList.contains('bugline')){ const no=b.dataset.no; const n=q.maxFlags||Object.keys(q.errors).length;
+        if(a[no]!==undefined) delete a[no]; else if(Object.keys(a).length<n) a[no]=null; else { flash(box.querySelector('.cnt')); return; }
+        re(); const s=box.querySelector(`select[data-no="${no}"]`); (s||box.querySelector(`.bugline[data-no="${no}"]`)).focus(); } break;
+      case 'chars': { const r=+b.dataset.r, p=+b.dataset.p; const k=a[r].indexOf(p); if(k>=0) a[r].splice(k,1); else a[r].push(p); re(); focusBack(`.ch[data-r="${r}"][data-p="${p}"]`); break; }
+      case 'cellpick': {
+        if(b.classList.contains('tgt')){ st.cur=+b.dataset.t; re(); focusBack(`.tgt[data-t="${st.cur}"]`); }
+        else if(b.classList.contains('cell')){ const k=b.dataset.rc; a[st.cur]=k; const nxt=q.targets.findIndex((t,i)=>a[i]==null); st.cur = nxt<0?st.cur:nxt; re(); focusBack(`.cell[data-rc="${k}"]`); }
+        break; }
+      case 'builder': { const i=+b.dataset.i; const k=a.indexOf(i); if(k>=0) a.splice(k,1); else if(a.length<q.pick) a.push(i); else { flash(box.querySelector('.cnt')); return; } re(); focusBack(`.stmt[data-i="${i}"]`); break; }
+    }
+  };
+  box.onkeydown = e => { if(q.type==='sort' && e.target.classList.contains('bin') && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); e.target.click(); } };
+  $$('select[data-no]', box).forEach(s=>s.onchange=()=>{ a[s.dataset.no] = s.value===''?null:+s.value; });
+  $$('[data-t]', box).forEach(el=>{ el.oninput=()=>{ a[el.dataset.t]=el.value; }; });
+  $$('[data-f]', box).forEach(el=>{ const h=()=>{ a[el.dataset.f]=el.value; }; el.oninput=h; el.onchange=h; el.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#btnCheck')&&$('#btnCheck').click(); } }; });
+}
+function flash(el){ if(!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+function answered(q, a){
+  switch(q.type){ case 'mcq': return a!==null; case 'multi': return a.length>0; case 'sort': return Object.keys(a).length===q.items.length; case 'fields': return Object.keys(q.fields).every(k=>(a[k]??'')!==''); case 'tiles': return a.length>0; case 'bughunt': return Object.keys(a).length>0 && Object.values(a).every(v=>v!==null); case 'chars': return a.every(r=>r.length>0); case 'builder': return a.length>0; case 'cellpick': return q.targets.every((t,i)=>a[i]!=null); case 'trace': return q.cols.every((c,ci)=>[...Array(q.rows).keys()].some(r=>traceCell(q,a,r,ci).trim()!=='')); }
+}
+function missingMsg(q){ return ({sort:'Place every item first.',fields:'Fill in every box first.',bughunt:'Choose a correction for each line you flagged.',chars:'Tap at least one character in each row.',trace:'Write at least one value in every column first.',cellpick:'Place every label first.'})[q.type]||'Choose an answer first.'; }
+
+/* ---------- screens (The Code Kitchen) ---------- */
+const app = () => $('#app');
+function qState(q){ const r=S.res[q.id]; if(!r||!r.done) return 'todo'; return r.best===q.marks?(r.first?'first':'second'):(r.best>0?'part':'none'); }
+const STATE_TXT = {first:'served first time',second:'re-fired and served',part:'part served',none:'binned',todo:'still to cook'};
+/* progress: order tickets hanging on the pass rail */
+function rail(L, cur){
+  const lab=L.qs.map((q,i)=>`Question ${i+1}: ${STATE_TXT[qState(q)]}`).join('; ');
+  return `<div class="rail" role="img" aria-label="Progress. ${esc(lab)}"><div class="bar"></div><div class="tix">${L.qs.map((q,i)=>{ const s=qState(q); return `<span class="tk ${s} ${i===cur?'cur':''}"><i>${i+1}</i><b>${s==='first'||s==='second'?'✓':s==='none'?'✗':s==='part'?'½':''}</b></span>`; }).join('')}</div><div class="raillab">${cur<0?`${L.qs.length} orders`:`Order ${cur+1} of ${L.qs.length}`}</div></div>`;
+}
+function header(){
+  const L=S.L;
+  $('#hdr').innerHTML = `<button class="logo" data-go="map" aria-label="The Code Kitchen – back to the stations"><span>The Code</span><span>Kitchen</span></button>
+  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}`:'Chapter 8 · Game 4 · Subroutines'}</div>
+  <div class="hright">${L?`<button class="ghost small" id="btnRecap">Briefing</button>`:''}<div class="timer" aria-label="Marks ${totalScore()} out of ${TOTAL}"><span>MARKS</span><b>${totalScore()}<i>/${TOTAL}</i></b></div></div>`;
+  $$('[data-go="map"]').forEach(b=>b.onclick=()=>showMap());
+  const r=$('#btnRecap'); if(r) r.onclick=()=>openRecap(S.L);
+}
+
+/* ---------- welcome: the head chef's program calls a procedure and a function ---------- */
+function showWelcome(){
+  S.L=null; header();
+  app().innerHTML = `<section class="welcome">
+    <div class="hero">
+      <h1>The Code <span>Kitchen</span></h1>
+      <p class="lead">Chapter 8, Game 4: procedures, functions, parameters, local and global variables, and the library routines MOD, DIV, ROUND and RANDOM. Work three stations, then serve the critic: real Paper 2 questions, marked like the mark scheme.</p>
+      <ul class="rules">
+        <li><span class="rk first">✓</span><span>Full marks first time and the dish goes straight out: <b>Service!</b></span></li>
+        <li><span class="rk back">↩</span><span>Get it wrong first time and it is sent back, with a chef's tip and one more go.</span></li>
+        <li><span class="rk notes">✎</span><span>Every answer ends with tasting notes that show each mark point.</span></li>
+      </ul>
+      <button class="big" id="btnStart">Open the kitchen</button>
+    </div>
+    <div class="pass" aria-label="Animation: a main program calls a procedure and a function; the values passed in and returned are shown">
+      <div class="ticket main"><div class="th">Head chef's program</div><pre class="code ac" id="acMain"></pre><div class="vars"><span>Sauce</span><b id="acVar">–</b></div></div>
+      <div class="stations">
+        <div class="station" id="stA"><div class="sh">Procedure</div><pre class="code ac">${['PROCEDURE Chop(Veg : STRING)','    OUTPUT "Chopping ", Veg','ENDPROCEDURE'].map(hl).join('\n')}</pre><div class="badge" id="bA"></div></div>
+        <div class="station" id="stB"><div class="sh">Function</div><pre class="code ac">${['FUNCTION Reduce(Volume : INTEGER) RETURNS INTEGER','    RETURN DIV(Volume, 2)','ENDFUNCTION'].map(hl).join('\n')}</pre><div class="badge" id="bB"></div></div>
+      </div>
+      <div class="screenout"><span>Output</span><div id="acOut"></div></div>
+    </div></section>`;
+  $('#btnStart').onclick = showMap;
+  attract();
+}
+let acTimer=null;
+function attract(){
+  clearTimeout(acTimer);
+  const M=['CALL Chop("Onions")','Sauce ← Reduce(500)','OUTPUT "Sauce: ", Sauce, " ml"'];
+  const main=$('#acMain'), out=$('#acOut'), v=$('#acVar'), A=$('#stA'), B=$('#stB'), bA=$('#bA'), bB=$('#bB'); if(!main) return;
+  const show=i=>{ main.innerHTML=M.map((l,k)=>`<span class="${k===i?'cur':''}">${hl(l)}</span>`).join('\n'); };
+  const clear=()=>{ out.innerHTML=''; v.textContent='–'; A.classList.remove('on'); B.classList.remove('on'); bA.textContent=''; bB.textContent=''; bA.className='badge'; bB.className='badge'; };
+  if(REDUCED){ show(2); A.classList.add('on'); B.classList.add('on'); bA.textContent='Veg ← "Onions"'; bB.textContent='Volume ← 500, RETURN 250'; v.textContent='250'; out.innerHTML='<div>Chopping Onions</div><div>Sauce: 250 ml</div>'; return; }
+  const go=(f,t)=>{ acTimer=setTimeout(()=>{ if(document.body.contains(main)) f(); },t); };
+  const seq=()=>{
+    clear(); show(0);
+    go(()=>{ A.classList.add('on'); bA.textContent='Veg ← "Onions"'; bA.className='badge in';
+      go(()=>{ out.insertAdjacentHTML('beforeend','<div class="new">Chopping Onions</div>');
+        go(()=>{ A.classList.remove('on'); show(1);
+          go(()=>{ B.classList.add('on'); bB.textContent='Volume ← 500'; bB.className='badge in';
+            go(()=>{ bB.textContent='RETURN 250'; bB.className='badge outv';
+              go(()=>{ v.textContent='250'; v.parentNode.classList.add('flash'); B.classList.remove('on');
+                go(()=>{ v.parentNode.classList.remove('flash'); show(2);
+                  go(()=>{ out.insertAdjacentHTML('beforeend','<div class="new">Sauce: 250 ml</div>'); go(seq, 3400); }, 700);
+                }, 900); }, 900); }, 1100); }, 800); }, 700); }, 900); }, 800);
+  };
+  show(-1); go(seq, 600);
+}
+
+/* ---------- stations (map) ---------- */
+function showMap(){
+  S.L=null; header(); clearTimeout(acTimer);
+  const anyDone = LEVELS.some(levelDone);
+  app().innerHTML = `<section class="map"><h2>Choose a station</h2><p class="dim">Work them in order for the best warm-up, or choose any station.</p>
+  <div class="menu">${LEVELS.map((L,i)=>{ const done=levelDone(L), sc=levelScore(L), mx=levelMax(L), started=L.qs.some(q=>S.res[q.id]);
+    return `<article class="dish" style="--lc:${L.color}"><div class="dico">${icon(L.icon,46,L.color)}</div><div class="dbody"><div class="enum">${L.final?'Final course':'Station '+(i+1)}</div><h3>${esc(L.name)}</h3><p>${esc(L.sub)}</p><p class="mstat">${L.qs.length} orders, ${mx} marks${started?`. <b>Served ${sc}/${mx}</b>`:''}</p>
+    <button class="big small" data-l="${i}">${done?'Cook it again':started?'Carry on':'Start cooking'}</button></div></article>`; }).join('')}</div>
+  ${anyDone?`<div class="mapfoot"><button class="ghost" id="btnHS">Review card</button></div>`:''}</section>`;
+  $$('[data-l]').forEach(b=>b.onclick=()=>{ const L=LEVELS[+b.dataset.l]; if(levelDone(L)) resetLevel(L); startLevel(L); });
+  const hs=$('#btnHS'); if(hs) hs.onclick=showResults;
+}
+function resetLevel(L){ L.qs.forEach(q=>delete S.res[q.id]); }
+function startLevel(L){
+  S.L=L; S.combo=0; const first=L.qs.findIndex(q=>!(S.res[q.id]&&S.res[q.id].done));
+  S.qi = first<0?0:first; header();
+  if(!L.qs.some(q=>S.res[q.id])) openRecap(L, ()=>showQ()); else showQ();
+}
+function openRecap(L, after){
+  const d=$('#recap'); $('#recapBody').innerHTML = `<div class="rh" style="--lc:${L.color}">${icon(L.icon,54,L.color)}<div><div class="enum">${L.final?'The critic’s order':'Station briefing'}</div><h2 id="recapTitle">${esc(L.name)}</h2><p>${esc(L.sub)}</p></div></div>`+arrows(fixPre(L.recap));
+  $('#recapGo').textContent = after?'Start cooking':'Back to the station';
+  $('#recapGo').onclick=()=>{ d.close(); if(after) after(); };
+  d.showModal(); $('#recapGo').focus();
+}
+
+/* ---------- a question (an order ticket) ---------- */
+function showQ(){
+  const L=S.L, q=L.qs[S.qi], st=R(q); header();
+  app().innerHTML = `<section class="stage" style="--lc:${L.color}">
+    <div class="sbar"><div class="stitle"><div class="enum">${L.final?'Final course':'Station '+(LEVELS.indexOf(L)+1)}, order ${S.qi+1} of ${L.qs.length}</div><h2>${esc(L.name)}</h2></div>${rail(L,S.qi)}</div>
+    <div class="card"><div class="clip" aria-hidden="true"></div>
+      <div class="tickethead"><span class="tno">Order ${String(S.qi+1).padStart(2,'0')}</span><span class="mk">${q.marks} ${q.marks===1?'mark':'marks'}</span>${st.done?'':`<span class="att" id="att">${st.tries?'Second go':'First go'}</span>`}</div>
+      <div class="cbody">
+      <h3>${esc(q.title)}</h3>
+      ${q.src?`<div class="src">${icon('cloche',18,'#262626')} Real exam question: ${esc(q.src)}</div>`:''}
+      <div class="prompt">${arrows(q.prompt)}</div>
+      <div id="ia" class="ia"></div>
+      <div id="fb" aria-live="polite"></div>
+      <div class="actions" id="acts"></div>
+      </div>
+    </div></section>`;
+  renderInteraction(q, $('#ia'), st, st.done?'review':'edit');
+  if(st.done) showFeedback(q, st, st.last, true); else setActs(q, st);
+  window.scrollTo({top:0, behavior: REDUCED?'auto':'smooth'});
+}
+document.addEventListener('click', e=>{ const im=e.target.closest('.flow img'); if(im) im.closest('.flow').classList.toggle('zoom'); });
+function setActs(q, st){
+  $('#acts').innerHTML = `<button class="big" id="btnCheck">${st.tries?'Check again':'Check answer'}</button><span class="msg" id="msg" role="status"></span>`;
+  $('#btnCheck').onclick = () => check(q, st);
+}
+function check(q, st){
+  if(!answered(q, st.ans)){ $('#msg').textContent=missingMsg(q); flash($('#msg')); return; }
+  const res=mark(q, st.ans); st.tries++; st.best=Math.max(st.best,res.score); st.last=res;
+  if(st.tries===1) st.first = res.score===q.marks;
+  if(res.score===q.marks || st.tries>=2){ st.done=true; if(st.tries===1&&res.score===q.marks) S.combo++; else S.combo=0; renderInteraction(q,$('#ia'),st,'review'); showFeedback(q, st, res, false); const at=$('#att'); if(at) at.remove(); }
+  else {
+    $('#fb').innerHTML = `<div class="banner back"><b>SENT BACK</b><span>${res.score}/${q.marks} so far. You have one more go: read the chef's tip, change your answer and check again.</span></div>
+      <div class="tip">${icon('hat',28,'#22272B')}<div><div class="tiph">Chef's tip</div><p>${arrows(q.hint)}</p></div></div>`;
+    const at=$('#att'); if(at) at.textContent='Second go';
+    setActs(q, st); $('#fb').scrollIntoView({block:'nearest', behavior:REDUCED?'auto':'smooth'});
+  }
+  header(); const L=S.L; $('.rail').outerHTML = rail(L, S.qi);
+}
+function showFeedback(q, st, res, revisit){
+  res = res || mark(q, st.ans);
+  const full = st.best===q.marks; let cls, big, small;
+  if(full && st.first){ cls='first'; big='SERVICE!'; small=`${q.marks}/${q.marks} first time.`+(S.combo>1&&!revisit?` ${S.combo} in a row.`:''); }
+  else if(full){ cls='second'; big='RE-FIRED AND SERVED'; small=`${q.marks}/${q.marks} on your second go.`; }
+  else if(st.best>0){ cls='part'; big=`PART SERVED ${st.best}/${q.marks}`; small='The tasting notes show the points you missed.'; }
+  else { cls='none'; big=`BINNED 0/${q.marks}`; small='The tasting notes show the answer.'; }
+  const L=S.L, last=S.qi===L.qs.length-1;
+  $('#fb').innerHTML = `<div class="banner ${cls}"><b>${big}</b><span>${small}</span></div>
+    <div class="replay"><div class="rph">Tasting notes</div>${res.pts.length>1||q.type!=='mcq'?`<ul class="mps">${res.pts.map(p=>`<li class="${p.ok?'ok':p.opt?'na':'no'}"><span class="mi">${p.ok?'✓':p.opt?'·':'✗'}</span>${arrows(esc(p.t))}</li>`).join('')}</ul>`:''}${arrows(fixPre(q.explain))}</div>`;
+  $('#acts').innerHTML = `${S.qi>0?`<button class="ghost" id="btnPrev">Previous</button>`:''}<button class="big" id="btnNext">${last?'Finish service':'Next order'}</button>`;
+  $('#btnNext').onclick = () => { if(last) stageClear(); else { S.qi++; showQ(); } };
+  const p=$('#btnPrev'); if(p) p.onclick=()=>{ S.qi--; showQ(); };
+  if(!revisit){ $('#fb').scrollIntoView({block:'nearest', behavior:REDUCED?'auto':'smooth'}); }
+}
+function rankOf(pct){ return pct>=85?'Head Chef':pct>=70?'Sous Chef':pct>=50?'Chef de Partie':pct>=30?'Commis Chef':'Kitchen Porter'; }
+function stars(pct){ const n=pct>=85?5:pct>=70?4:pct>=50?3:pct>=30?2:1; return `<span class="stars" aria-label="${n} out of 5 stars">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`; }
+function stageClear(){
+  const L=S.L; const undone=L.qs.findIndex(q=>!(S.res[q.id]&&S.res[q.id].done));
+  if(undone>=0){ S.qi=undone; showQ(); return; }
+  const sc=levelScore(L), mx=levelMax(L), firsts=L.qs.filter(q=>S.res[q.id].first).length;
+  const redo=L.qs.map((q,i)=>({q,i})).filter(o=>S.res[o.q.id].best<o.q.marks);
+  const idx=LEVELS.indexOf(L), next=LEVELS.find((l,i)=>i>idx&&!levelDone(l)) || LEVELS.find(l=>!levelDone(l));
+  app().innerHTML = `<section class="clear" style="--lc:${L.color}"><div class="card center"><div class="clip" aria-hidden="true"></div><div class="cbody">
+    ${icon(L.icon,64,L.color)}<h2>Service complete</h2><p class="bigpts">${sc}<span>/${mx} marks</span></p>
+    <div class="clearrail">${rail(L,-1)}</div>
+    <p>${firsts} of ${L.qs.length} orders served first time.</p>
+    ${redo.length?`<div class="tip left"><div><div class="tiph">Orders to cook again</div><ul>${redo.map(o=>`<li><button class="link" data-q="${o.i}">Order ${o.i+1}: ${esc(o.q.title)}</button> (${S.res[o.q.id].best}/${o.q.marks})</li>`).join('')}</ul></div></div>`:'<p class="dim">Every order served with full marks.</p>'}
+    <div class="actions c">${next?`<button class="big" id="btnNextStage">Next: ${esc(next.name)}</button>`:`<button class="big" id="btnHS2">Review card</button>`}<button class="ghost" data-go="map">All stations</button></div>
+  </div></div></section>`;
+  $$('[data-q]').forEach(b=>b.onclick=()=>{ S.qi=+b.dataset.q; showQ(); });
+  $$('.clear [data-go="map"]').forEach(b=>b.onclick=showMap);
+  const n=$('#btnNextStage'); if(n) n.onclick=()=>startLevel(next);
+  const h=$('#btnHS2'); if(h) h.onclick=showResults;
+  window.scrollTo({top:0});
+}
+function showResults(){
+  S.L=null; header();
+  const tot=totalScore(), played=LEVELS.filter(levelDone);
+  const pmax=played.reduce((a,l)=>a+levelMax(l),0); const pct=pmax?Math.round(100*played.reduce((a,l)=>a+levelScore(l),0)/pmax):0;
+  const firsts=allQs().filter(q=>S.res[q.id]&&S.res[q.id].first).length;
+  const rows=LEVELS.map(L=>{ const done=levelDone(L), sc=levelScore(L), mx=levelMax(L); return `<tr><td class="hsn"><span class="dot" style="background:${L.color}"></span> ${esc(L.name)}</td><td class="num">${done?`${sc}/${mx}`:'—'}</td><td><div class="bar"><i style="width:${done?Math.round(100*sc/mx):0}%;background:${L.color}"></i></div></td><td class="num">${done?L.qs.filter(q=>S.res[q.id].first).length:'—'}</td></tr>`; }).join('');
+  app().innerHTML = `<section class="results"><div class="review">
+    <div class="enum">The Code Kitchen reviewed</div>
+    <h2>Review card</h2>
+    <div class="verdict">${stars(pct)}<div class="rname">${rankOf(pct)}</div><div class="sub">${tot} marks from the stations you have finished (${pct}%)</div></div>
+    <div class="tw"><table class="hs"><thead><tr><th>Station</th><th>Marks</th><th></th><th>First time</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>${firsts} of ${allQs().length} orders served first time. Ranks: Kitchen Porter, Commis Chef 30%, Chef de Partie 50%, Sous Chef 70%, Head Chef 85%.</p>
+    <p class="sub">Scores are not saved. Take a screenshot if your teacher wants to see it.</p>
+    <div class="actions c"><button class="big" data-go="map">All stations</button><button class="ghost" id="btnReset">Start a new service</button></div>
+  </div></section>`;
+  $$('.results [data-go="map"]').forEach(b=>b.onclick=showMap);
+  $('#btnReset').onclick=()=>{ S.res={}; showWelcome(); };
+}
+window.addEventListener('DOMContentLoaded', ()=>{ showWelcome(); });
+window.__BA = { LEVELS, mark, S, norm, showQ, startLevel };
+
+
+</script>
+</body>
+</html>
