@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byte Arcade</title>
+<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Game 1: variables, data types, operators, strings and selection, with real Paper 2 questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Red+Hat+Mono:wght@400;600&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --carpet:#1B1145; --carpet2:#241760; --screen:#0E1534; --screen2:#141D45; --edge:#33397A;
+  --ink:#F3F0FF; --muted:#B4AEE0; --line:#3A3F86;
+  --cyan:#3FE0FF; --pink:#FF5CAD; --orange:#FF9F1C; --violet:#B18CFF; --gold:#FFC93C;
+  --ok:#4BE37A; --bad:#FF5A5A; --silver:#CBD3E8; --bronze:#D9894A;
+  --lc:var(--cyan);
+  --px:'Press Start 2P', ui-monospace, monospace; --body:'Rubik', system-ui, sans-serif; --mono:'Red Hat Mono', ui-monospace, 'Courier New', monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 var(--body);background-color:var(--carpet);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke-width='3' stroke-linecap='round' opacity='.2'%3E%3Cpath d='M10 30 q10 -14 20 0 t20 0' stroke='%23FF5CAD'/%3E%3Cpath d='M95 20 l12 20 l-24 0 z' stroke='%233FE0FF'/%3E%3Ccircle cx='130' cy='95' r='9' stroke='%23FFC93C'/%3E%3Cpath d='M30 110 l14 14 m0 -14 l-14 14' stroke='%23B18CFF'/%3E%3Cpath d='M75 140 q10 -14 20 0 t20 0' stroke='%233FE0FF'/%3E%3Ccircle cx='60' cy='70' r='3' fill='%23FF9F1C' stroke='none'/%3E%3Ccircle cx='145' cy='40' r='3' fill='%23FF5CAD' stroke='none'/%3E%3C/g%3E%3C/svg%3E");}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+code,.mono{font-family:var(--mono);font-size:.95em}
+.arr{font-family:var(--body);font-weight:700}
+.dim{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.px{font-family:var(--px);letter-spacing:.02em}
+h1,h2,h3{line-height:1.2;margin:0}
+.spr{display:block;image-rendering:pixelated;flex:none}
+
+/* header */
+#hdr{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:10px 20px;background:rgba(16,10,44,.92);backdrop-filter:blur(6px);border-bottom:3px solid var(--edge)}
+.logo{font:11px/1.35 var(--px);background:none;border:0;color:var(--gold);text-shadow:2px 2px 0 var(--pink);cursor:pointer;padding:4px 0;text-align:left}
+.hstage{flex:1;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{display:inline-block;width:12px;height:12px;border-radius:2px;flex:none}
+.hright{display:flex;align-items:center;gap:10px}
+.score{display:flex;flex-direction:column;align-items:flex-end;background:#090d24;border:2px solid var(--edge);border-radius:6px;padding:5px 9px}
+.score span{font:8px var(--px);color:var(--muted)}
+.score b{font:13px var(--px);color:var(--gold);margin-top:3px}
+#app{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
+
+/* buttons */
+.big{font-weight:800;font-size:1.05rem;border:0;border-radius:8px;padding:13px 24px;background:var(--lc,var(--gold));color:#140c36;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.45);transition:transform .08s}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.45)}
+.big.small{font-size:.95rem;padding:10px 18px}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--edge);border-radius:8px;padding:11px 18px;cursor:pointer;font-weight:700}
+.ghost:hover{border-color:var(--muted)}
+.ghost.small{padding:6px 12px;font-size:.9rem}
+.link{background:none;border:0;color:var(--lc);text-decoration:underline;cursor:pointer;padding:0;font-weight:700;text-align:left}
+
+/* welcome cabinet */
+.welcome{display:flex;justify-content:center}
+.cab{width:100%;max-width:760px;background:linear-gradient(#2A1C70,#1d1352);border:4px solid #4C3FA8;border-radius:22px 22px 10px 10px;padding:0 22px 26px;box-shadow:0 0 0 6px #120b33,0 30px 60px rgba(0,0,0,.5)}
+.marquee{margin:0 -22px;padding:22px 16px;border-radius:18px 18px 0 0;background:#120b33;border-bottom:4px solid #4C3FA8;text-align:center}
+.marquee h1{font:clamp(22px,6vw,44px)/1.1 var(--px);color:var(--gold);text-shadow:4px 4px 0 var(--pink),8px 8px 0 #3b2a9a}
+.crt{margin:22px 0;background:#050817;border-radius:18px;padding:14px;border:3px solid #0a0f2b;box-shadow:inset 0 0 40px rgba(63,224,255,.15)}
+.attract{position:relative;display:grid;grid-template-columns:1fr 170px;gap:14px;min-height:250px;background:var(--screen);border-radius:12px;padding:16px;overflow:hidden}
+.attract::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px);pointer-events:none}
+.code.ac{margin:0;background:transparent;border:0;font-size:15px;min-height:220px}
+.code.ac .cur::after{content:"▌";color:var(--cyan);animation:blink 1s steps(1) infinite}
+.mem{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.memh{font:9px var(--px);color:var(--muted)}
+.mem .box{border:3px solid var(--cyan);border-radius:6px;padding:8px;text-align:center;background:#0a1030}
+.mem .box span{display:block;font:9px var(--px);color:var(--cyan)}
+.mem .box b{display:block;font:22px var(--px);color:var(--gold);margin-top:8px}
+.lvl{font:13px/1.5 var(--px);color:var(--pink);text-align:center;opacity:0;margin-top:8px}
+.lvl.on{opacity:1;animation:pop .5s ease-out, glow 1.2s ease-in-out infinite alternate}
+.panel .lead{font-size:1.08rem;margin:0 0 12px}
+.rules{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px;color:var(--muted)}
+.rules li{display:flex;align-items:center;gap:10px}
+.rules .spr{display:inline-block}
+@keyframes blink{50%{opacity:0}}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes glow{from{text-shadow:0 0 0 var(--pink)}to{text-shadow:0 0 12px var(--pink)}}
+.flash{animation:fl .45s}
+@keyframes fl{0%{background:rgba(255,201,60,.45)}100%{background:transparent}}
+
+/* map */
+.map h2{font:18px/1.4 var(--px);color:var(--gold);margin-bottom:6px}
+.machines{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.machine{display:flex;flex-direction:column;background:#20175a;border:3px solid var(--lc);border-radius:16px 16px 8px 8px;overflow:hidden;box-shadow:0 0 0 4px #120b33}
+.mscreen{display:grid;place-items:center;height:130px;background:var(--screen);border-bottom:3px solid var(--lc);box-shadow:inset 0 0 30px color-mix(in srgb,var(--lc) 30%,transparent)}
+.mbody{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mbody h3{font-size:1.15rem;color:var(--lc)}
+.mbody p{margin:0;font-size:.92rem;color:var(--muted)}
+.mbody .mstat{margin-top:auto;padding-top:8px;color:var(--ink)}
+.mbody .big{align-self:flex-start;margin-top:6px}
+.mnum{font:9px/1.4 var(--px);color:var(--muted)}
+.mapfoot{margin-top:24px;text-align:center}
+
+/* stage */
+.sbar{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#20175a;border:3px solid var(--lc);border-radius:14px 14px 0 0;flex-wrap:wrap}
+.stitle h2{font-size:1.3rem;color:var(--lc)}
+.coins{list-style:none;display:flex;gap:7px;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+.coin{display:inline-block;width:22px;height:22px;border-radius:50%;background:#0b0f2a;border:3px dashed #4A4378;flex:none}
+.coin.cur{border:3px solid var(--lc);box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.coin.gold{background:radial-gradient(circle at 35% 35%,#fff6c9,var(--gold) 45%,#b88300);border:3px solid #7a5600}
+.coin.silver{background:radial-gradient(circle at 35% 35%,#fff,var(--silver) 45%,#7d879e);border:3px solid #5b6478}
+.coin.bronze{background:radial-gradient(circle at 35% 35%,#ffe1c4,var(--bronze) 45%,#7c4519);border:3px solid #5d330f}
+.coin.none{background:#0b0f2a;border:3px solid var(--bad);position:relative}
+.coin.none::after{content:"";position:absolute;inset:7px 1px;background:var(--bad);transform:rotate(45deg);height:3px;top:7px}
+.rules .coin{width:18px;height:18px}
+.screen{background:var(--screen);border:3px solid var(--edge);border-top:0;border-radius:0 0 14px 14px;padding:22px 24px 26px;position:relative}
+.clear .screen,.results .screen{border-top:3px solid var(--lc);border-radius:14px}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qno{font:12px var(--px);color:#140c36;background:var(--lc);padding:7px 8px;border-radius:4px}
+.qhead h3{font-size:1.25rem}
+.mk{color:var(--muted);font-weight:700}
+.lives{display:flex;gap:4px;margin-left:auto}
+.src{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:.88rem;color:var(--violet);border:1px solid #4b3d96;border-radius:20px;padding:3px 12px 3px 8px}
+.prompt{margin:14px 0 6px;max-width:72ch;font-size:1.05rem}
+.prompt ul{margin:6px 0;padding-left:22px}
+.ia{margin-top:10px}
+
+/* code */
+pre.code{font:15px/1.6 var(--mono);background:#070b20;border:2px solid var(--line);border-left:5px solid var(--lc);border-radius:8px;padding:12px 16px;margin:10px 0;overflow-x:auto;white-space:pre;color:#E6E3FF;max-width:100%}
+.k{color:var(--cyan);font-weight:600}
+.s{color:#FFD27A}
+.n{color:#FF9EC9}
+.c{color:#8D88B8}
+pre.code .arr,code .arr{color:var(--pink)}
+pre.code.fill{line-height:2.3}
+.fw{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.fw select,.fw input{background:#1a2257;border:2px solid var(--lc);border-radius:6px;padding:3px 6px;font:15px var(--mono);color:var(--ink);min-height:34px}
+.fw input{text-align:center}
+.fw select{max-width:min(78vw,420px)}
+.fw.ok select,.fw.ok input{border-color:var(--ok);background:#123a2a}
+.fw.bad select,.fw.bad input{border-color:var(--bad);background:#3a1424}
+.corr{font:13px var(--mono);color:var(--ok);background:#0d2a1f;border-radius:4px;padding:1px 6px;white-space:nowrap}
+
+/* tables */
+.tw{overflow-x:auto;max-width:100%}
+table.tt,table.hs,table.rt{border-collapse:collapse;margin:10px 0}
+.tt th,.tt td{border:2px solid var(--line);padding:8px 12px;text-align:left;vertical-align:middle}
+.tt th{background:#1d2459;font-size:.9rem}
+.tt td.mono{font-family:var(--mono)}
+
+/* options */
+.opts{display:grid;gap:10px;max-width:640px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#1a2257;border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--lc)}
+.opt .let{font:11px var(--px);background:#0a0f2a;border-radius:4px;padding:6px 7px;color:var(--lc)}
+.opt.sel{border-color:var(--lc);background:#253073}
+.opt.ok,.chip.ok,.stmt.ok,.ch.ok{border-color:var(--ok)!important;background:#123a2a!important}
+.opt.bad,.chip.bad,.stmt.bad,.ch.bad{border-color:var(--bad)!important;background:#3a1424!important}
+.chip.miss,.stmt.miss,.ch.miss{border-color:var(--ok)!important;border-style:dashed!important}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#1a2257;border:2px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;min-width:52px}
+.chip.sel{border-color:var(--gold);background:#3a3070;box-shadow:0 0 0 3px rgba(255,201,60,.25)}
+.chip small{display:block;color:var(--ok);font-size:.78rem}
+.cnt{color:var(--gold);font-weight:700}
+.tray{display:flex;flex-wrap:wrap;gap:10px;min-height:50px;padding:10px;border:2px dashed var(--line);border-radius:10px;margin-bottom:12px}
+.bins{display:grid;gap:10px}
+.bins.b5{grid-template-columns:repeat(5,1fr)}
+.bins.b2{grid-template-columns:repeat(2,1fr)}
+.bin{background:#121a45;border:2px solid var(--line);border-radius:10px;min-height:110px;cursor:pointer}
+.bin:hover{border-color:var(--lc)}
+.bin-h{font-weight:800;text-align:center;padding:6px;background:#1d2459;border-radius:8px 8px 0 0;font-family:var(--mono);color:var(--lc)}
+.bin-c{display:flex;flex-direction:column;gap:6px;padding:8px}
+.bin-c .chip{width:100%}
+
+/* tiles */
+.build{background:#070b20;border:2px solid var(--line);border-left:5px solid var(--lc);border-radius:8px;padding:8px;min-height:80px;margin:10px 0}
+.build-h{font:9px var(--px);color:var(--muted);padding:4px 6px 8px}
+.build .empty{padding:6px}
+.bl{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:3px 6px;cursor:pointer}
+.bl:hover:not(:disabled){background:#1a2257}
+.bl code,.bugline code,.tile code{white-space:pre;font-size:15px}
+.ln{font-family:var(--mono);color:#6E69A0;font-size:.85rem;min-width:2ch}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.tile{background:#1a2257;border:2px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;text-align:left;max-width:100%;overflow-x:auto}
+.tile:hover{border-color:var(--lc)}
+
+/* bug hunt */
+.bug{background:#070b20;border:2px solid var(--line);border-radius:8px;padding:6px;overflow-x:auto}
+.bugrow{border-radius:6px;padding:2px}
+.bugrow.flag{background:#2a1d55}
+.bugline{display:flex;gap:12px;width:100%;text-align:left;background:none;border:2px solid transparent;border-radius:6px;padding:4px 8px;cursor:pointer}
+.bugline:hover:not(:disabled){border-color:var(--lc)}
+.bugrow.flag .bugline{border-color:var(--gold)}
+.bugrow.ok .bugline{border-color:var(--ok)}
+.bugrow.bad .bugline,.bugrow.miss .bugline{border-color:var(--bad)}
+.fixsel{display:flex;align-items:center;gap:8px;padding:6px 8px 8px 42px;flex-wrap:wrap}
+.fixsel span{font-size:.85rem;color:var(--muted)}
+.fixsel select{background:#1a2257;border:2px solid var(--gold);border-radius:6px;padding:5px;font:14px var(--mono);max-width:100%}
+.fixans{padding:2px 8px 8px 42px;font-size:.9rem;color:var(--ok)}
+
+/* chars */
+.charrow{margin:12px 0}
+.charlabel{margin-bottom:6px}
+.chars{display:flex;flex-wrap:wrap;gap:6px}
+.ch{width:44px;background:#1a2257;border:2px solid var(--line);border-radius:6px;padding:6px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.ch b{font:18px var(--mono)}
+.ch i{font:9px var(--px);color:var(--muted);font-style:normal;margin-top:4px}
+.ch.sel{border-color:var(--gold);background:#3a3070}
+
+/* builder */
+.stmts{display:grid;gap:8px;max-width:720px}
+.stmt{text-align:left;background:#1a2257;border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.stmt.sel{border-color:var(--gold);background:#3a3070}
+.stmt small{display:block;color:#ffb3b3;margin-top:4px}
+
+/* feedback */
+.actions{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.actions.c{justify-content:center}
+.msg{color:var(--gold);font-weight:700;padding:2px 6px;border-radius:4px}
+.banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px 16px;border-radius:10px;border:3px solid}
+.banner b{font:14px var(--px)}
+.banner.perfect{border-color:var(--ok);background:#0f3324;color:var(--ok)}
+.banner.save{border-color:var(--cyan);background:#0c2c3a;color:var(--cyan)}
+.banner.part{border-color:var(--gold);background:#352a0c;color:var(--gold)}
+.banner.ko,.banner.life{border-color:var(--bad);background:#3a1424;color:#ff9a9a}
+.banner span{color:var(--ink)}
+.banner.perfect b{animation:pop .4s ease-out}
+.tip{margin-top:12px;background:#2b2063;border:2px solid var(--gold);border-radius:10px;padding:12px 16px}
+.tip.left{text-align:left;max-width:560px;margin:16px auto}
+.tip ul{margin:6px 0 0;padding-left:20px}
+.tiph,.rph{font:10px var(--px);color:var(--gold);margin-bottom:6px}
+.tip p{margin:0}
+.replay{margin-top:12px;background:#111a44;border:2px solid var(--line);border-radius:10px;padding:14px 16px}
+.rph{color:var(--cyan)}
+.replay p{margin:8px 0;max-width:75ch}
+.mps{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:4px}
+.mps li{display:flex;gap:10px;align-items:baseline}
+.mi{font-weight:800;width:1.2em;flex:none}
+.mps .ok .mi{color:var(--ok)} .mps .no .mi{color:var(--bad)} .mps .na{color:var(--muted)}
+
+/* clear + results */
+.center{text-align:center}
+.center .spr{margin:0 auto 12px}
+.center h2.px{font-size:clamp(18px,4vw,26px);color:var(--lc);margin-bottom:10px}
+.results h2.px{color:var(--gold)}
+.big-score{font:34px var(--px);color:var(--gold);margin:8px 0 14px}
+.big-score span{font-size:18px;color:var(--muted)}
+.center .coins{justify-content:center;margin:0 auto 10px}
+.rank{margin:12px auto 18px;padding:14px;border:3px solid var(--gold);border-radius:12px;max-width:380px;background:#2b2063}
+.rname{font:18px/1.5 var(--px);color:var(--gold);margin:6px 0}
+table.hs{margin:0 auto;min-width:min(560px,100%)}
+.hs th,.hs td{padding:10px 12px;border-bottom:2px solid var(--line);text-align:left}
+.hs th{font:9px var(--px);color:var(--muted)}
+.hs td.px{font-size:12px;color:var(--gold);white-space:nowrap}
+.hs td.hsn{font-weight:700;white-space:nowrap}
+.bar{width:120px;height:12px;background:#0b0f2a;border:2px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--lc)}
+
+/* recap dialog */
+dialog{max-width:760px;width:calc(100% - 32px);max-height:88vh;overflow:auto;background:var(--screen2);color:var(--ink);border:3px solid var(--edge);border-radius:14px;padding:0}
+dialog::backdrop{background:rgba(6,4,20,.75)}
+#recapBody{padding:20px 24px 8px}
+#recapBody h3{color:var(--gold);font-size:1.05rem;margin:18px 0 6px}
+#recapBody p,#recapBody li{max-width:72ch}
+.rh{display:flex;gap:16px;align-items:center;padding-bottom:12px;border-bottom:3px solid var(--lc)}
+.rh h2{color:var(--lc);font-size:1.4rem;margin:4px 0}
+.rh p{margin:0;color:var(--muted)}
+table.rt td,table.rt th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.rt th{background:#1d2459}
+table.rt code{display:inline-block;margin:0 8px 2px 0}
+table.rt.pos td{text-align:center;font-family:var(--mono);min-width:30px}
+table.rt.pos tr.n td{font-size:.8rem;color:var(--muted)}
+.dfoot{position:sticky;bottom:0;padding:14px 24px;background:var(--screen2);border-top:2px solid var(--edge)}
+
+@media (max-width:860px){ .machines{grid-template-columns:repeat(2,1fr)} .bins.b5{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:560px){
+  #hdr{padding:8px 12px;gap:8px} .logo{font-size:9px} .hstage{font-size:.85rem}
+  #app{padding:16px 16px 50px}
+  .machines{grid-template-columns:1fr}
+  .attract{grid-template-columns:1fr;min-height:0} .code.ac{min-height:200px;font-size:13px}
+  .mem{flex-direction:row;align-items:center} .mem .box{flex:1} .lvl{margin:0;flex:1}
+  .cab{padding:0 14px 20px} .marquee{margin:0 -14px}
+  .screen{padding:16px 14px 20px}
+  .sbar{padding:10px 12px} .coins{margin:4px 0 0;width:100%}
+  .bins.b5{grid-template-columns:repeat(2,1fr)}
+  pre.code{font-size:13.5px;padding:10px 12px}
+  .bl code,.bugline code,.tile code{font-size:13.5px}
+  .fw select{max-width:58vw} .ch{width:36px} .fixsel{padding-left:8px} .fixans{padding-left:8px}
+  .hs td,.hs th{padding:8px 6px} .bar{width:60px}
+  #recapBody{padding:16px} .dfoot{padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<header id="hdr"></header>
+<main id="app"></main>
+<dialog id="recap" aria-labelledby="recapTitle"><div id="recapBody"></div><div class="dfoot"><button class="big" id="recapGo">Start stage</button></div></dialog>
+<script>
+/* Byte Arcade – Chapter 8 Game 1 question data.
+   Every computed value was produced by verify.py first. */
+const TYPES5 = ['INTEGER','REAL','CHAR','STRING','BOOLEAN'];
+const has = (seq, id) => seq.indexOf(id) !== -1;
+const pos = (seq, id) => seq.indexOf(id);
+const anyOf = (seq, ids) => ids.some(i => has(seq, i));
+
+const LEVELS = [
+/* ====================================================== LEVEL 1 */
+{
+  id:'L1', name:'Player Setup', sub:'Variables, constants, data types, input, output and operators',
+  color:'#3FE0FF', sprite:'joy',
+  recap:`
+  <h3>The five data types</h3>
+  <table class="rt"><tr><th>Data type</th><th>Stores</th><th>Examples</th></tr>
+  <tr><td><b>INTEGER</b></td><td>a whole number</td><td><code>156</code> <code>0</code> <code>-54</code></td></tr>
+  <tr><td><b>REAL</b></td><td>a number with a fractional (decimal) part</td><td><code>2.5</code> <code>20.0</code></td></tr>
+  <tr><td><b>CHAR</b></td><td>a single character, in single quotes</td><td><code>'A'</code> <code>'7'</code></td></tr>
+  <tr><td><b>STRING</b></td><td>zero or more characters, in double quotes</td><td><code>"Game Over"</code> <code>""</code></td></tr>
+  <tr><td><b>BOOLEAN</b></td><td>one of two values</td><td><code>TRUE</code> <code>FALSE</code></td></tr></table>
+  <h3>Variables and constants</h3>
+  <pre class="code">${'DECLARE Lives : INTEGER\nCONSTANT MaxLives ← 3'}</pre>
+  <p>A <b>variable</b> is a named store whose value can change while the program runs. A <b>constant</b> is a named store whose value never changes while the program runs. Both are used through their <b>identifier</b>, so give them meaningful names such as <code>PlayerName</code>.</p>
+  <h3>Input, output and assignment</h3>
+  <pre class="code">${'INPUT PlayerName\nScore ← Score + 10\nOUTPUT "Hello ", PlayerName, " you have ", Score'}</pre>
+  <p><b>←</b> assigns a value to a variable. <b>INPUT</b> is followed by the identifier that stores the value. Separate items in an <b>OUTPUT</b> with commas.</p>
+  <h3>Arithmetic operators</h3>
+  <table class="rt"><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+  <tr><td><code>+ - *</code></td><td>add, subtract, multiply</td><td><code>7 + 3 * 2</code> gives 13</td></tr>
+  <tr><td><code>/</code></td><td>divide</td><td><code>10 / 4</code> gives 2.5</td></tr>
+  <tr><td><code>^</code></td><td>raised to the power of</td><td><code>2 ^ 8</code> gives 256</td></tr>
+  <tr><td><code>DIV</code></td><td>whole-number division (quotient)</td><td><code>DIV(31, 7)</code> gives 4</td></tr>
+  <tr><td><code>MOD</code></td><td>remainder after division</td><td><code>MOD(31, 7)</code> gives 3</td></tr></table>
+  <p>Exam papers write these as <code>DIV(31, 7)</code> or <code>31 DIV 7</code>; both mean the same. Work out brackets first, then <code>^</code>, then <code>*</code> and <code>/</code>, then <code>+</code> and <code>-</code>.</p>`,
+  qs:[
+  { id:'1.1', title:'Sort the values by data type', type:'sort', marks:4,
+    prompt:'Each value below is about to be stored in a game. Sort each value into the <b>data type</b> it would be stored as.',
+    note:'Tap a value, then tap a data type.',
+    bins:TYPES5,
+    items:[{t:'42',b:0},{t:'-7',b:0},{t:'20.0',b:1},{t:"'Q'",b:2},{t:"'7'",b:2},{t:'"Game Over"',b:3},{t:'""',b:3},{t:'FALSE',b:4}],
+    perMark:2,
+    hint:'Look at the clues in how each value is written. A decimal point means REAL, even when it ends in .0. Single quotes hold one character. Double quotes always mean STRING, even when there is nothing inside them.',
+    explain:`<p><code>42</code> and <code>-7</code> are whole numbers, so <b>INTEGER</b>. <code>20.0</code> has a decimal part, so <b>REAL</b>. <code>'Q'</code> and <code>'7'</code> are single characters in single quotes, so <b>CHAR</b>; <code>'7'</code> is a character, not a number you can calculate with. <code>"Game Over"</code> and the empty string <code>""</code> are <b>STRING</b>. <code>FALSE</code> is <b>BOOLEAN</b>.</p>`
+  },
+  { id:'1.2', title:'Variable or constant', type:'mcq', marks:1,
+    prompt:'A game program contains this line. Which statement about <code>MaxLives</code> is correct?',
+    code:'CONSTANT MaxLives ← 3',
+    options:['The value of MaxLives can be changed with INPUT MaxLives.','MaxLives stores the string "3".','The value of MaxLives cannot change while the program is running.','MaxLives must be declared as DECLARE MaxLives : CONSTANT'],
+    ans:2,
+    hint:'Think about what makes a constant different from a variable during execution.',
+    explain:`<p>A <b>constant</b> stores a value that never changes during the execution of a program. It is set once with <code>CONSTANT MaxLives ← 3</code>; there are no quotes, so it stores the number 3. To change a value while the program runs you need a <b>variable</b>.</p>`
+  },
+  { id:'1.3', title:'Declare the game variables', type:'fields', marks:5,
+    prompt:'A game needs to store: the player’s name; the number of lives left (a whole number); the speed of the ship, for example <code>2.5</code>; whether the game is paused; and the top level, <code>10</code>, which never changes. Complete the declarations.',
+    code:'DECLARE PlayerName : [[t1]]\nDECLARE Lives : [[t2]]\nDECLARE Speed : [[t3]]\nDECLARE Paused : [[t4]]\n[[k1]] MaxLevel [[k2]] 10',
+    fields:{ t1:{kind:'select',options:TYPES5,ans:'STRING'}, t2:{kind:'select',options:TYPES5,ans:'INTEGER'}, t3:{kind:'select',options:TYPES5,ans:'REAL'}, t4:{kind:'select',options:TYPES5,ans:'BOOLEAN'}, k1:{kind:'select',options:['DECLARE','CONSTANT','INPUT'],ans:'CONSTANT'}, k2:{kind:'select',options:['←','=',':'],ans:'←'} },
+    mps:[ {t:'PlayerName declared as STRING',f:v=>v.t1==='STRING'}, {t:'Lives declared as INTEGER',f:v=>v.t2==='INTEGER'}, {t:'Speed declared as REAL',f:v=>v.t3==='REAL'}, {t:'Paused declared as BOOLEAN',f:v=>v.t4==='BOOLEAN'}, {t:'CONSTANT MaxLevel ← 10',f:v=>v.k1==='CONSTANT'&&v.k2==='←'} ],
+    hint:'A name is several characters. 2.5 has a decimal part. "Paused" can only be yes or no. A value that never changes is a constant, and a constant is given its value with the assignment arrow.',
+    explain:`<pre class="code">${'DECLARE PlayerName : STRING\nDECLARE Lives : INTEGER\nDECLARE Speed : REAL\nDECLARE Paused : BOOLEAN\nCONSTANT MaxLevel ← 10'}</pre><p>A variable is declared with <code>DECLARE &lt;identifier&gt; : &lt;data type&gt;</code>. A constant is set with <code>CONSTANT &lt;identifier&gt; ← &lt;value&gt;</code>.</p>`
+  },
+  { id:'1.4', title:'Operator workout', type:'fields', marks:5,
+    prompt:'Work out the value stored in <code>X</code> after each statement.',
+    table:{ head:['Statement','Value of X'], rows:[ ['X ← DIV(31, 7)','[[a]]'], ['X ← MOD(31, 7)','[[b]]'], ['X ← 2 ^ 5','[[c]]'], ['X ← 10 / 4','[[d]]'], ['X ← 7 + 3 * 2','[[e]]'] ], codeCol:0 },
+    fields:{ a:{kind:'text',norm:'num',ans:['4'],w:5}, b:{kind:'text',norm:'num',ans:['3'],w:5}, c:{kind:'text',norm:'num',ans:['32'],w:5}, d:{kind:'text',norm:'num',ans:['2.5'],w:5}, e:{kind:'text',norm:'num',ans:['13'],w:5} },
+    hint:'DIV gives the whole number of times 7 goes into 31. MOD gives what is left over. ^ means "raised to the power of". Multiplication is done before addition.',
+    explain:`<p><code>DIV(31, 7)</code> = <b>4</b> (7 goes into 31 four whole times). <code>MOD(31, 7)</code> = <b>3</b> (4 × 7 = 28, remainder 3). <code>2 ^ 5</code> = 2 × 2 × 2 × 2 × 2 = <b>32</b>. <code>10 / 4</code> = <b>2.5</b>, because <code>/</code> keeps the decimal part. <code>7 + 3 * 2</code> = 7 + 6 = <b>13</b>, because <code>*</code> is done before <code>+</code>.</p>`
+  },
+  { id:'1.5', title:'Fix the new-player code', type:'bughunt', marks:3,
+    prompt:'This code should set up a new player. There are <b>three</b> errors. Tap each line with an error, then choose its correction.',
+    lines:['DECLARE PlayerName : STRING','DECLARE Lives : INTEGER','CONSTANT MaxLives = 3','OUTPUT "Enter your name"','INPUT "PlayerName"','Lives ← MaxLives','OUTPUT "Hi ", PlayerName, " you have " Lives'],
+    fixes:['CONSTANT MaxLives ← 3','DECLARE MaxLives ← 3','INPUT PlayerName','INPUT PlayerName : STRING','OUTPUT "Hi ", PlayerName, " you have ", Lives','OUTPUT Hi, PlayerName, you have, Lives','Lives = MaxLives'],
+    errors:{3:0,5:2,7:4},
+    hint:'Check three things: how a constant is given its value, what must come straight after INPUT, and what separates the items in an OUTPUT.',
+    explain:`<p><b>Line 03:</b> a constant is given its value with the assignment arrow: <code>CONSTANT MaxLives ← 3</code>.<br><b>Line 05:</b> INPUT is followed by the identifier, not a string in quotes: <code>INPUT PlayerName</code>.<br><b>Line 07:</b> every item in an OUTPUT is separated by a comma: <code>OUTPUT "Hi ", PlayerName, " you have ", Lives</code>.</p><p>Line 06 is correct: <code>←</code> assigns the value of the constant to the variable.</p>`
+  },
+  { id:'1.6', title:'Level timer trace', type:'fields', marks:3,
+    prompt:'A level timer converts seconds into minutes and seconds. Complete the trace for this code.',
+    code:'TotalSeconds ← 135\nMinutes ← DIV(TotalSeconds, 60)\nSeconds ← MOD(TotalSeconds, 60)\nOUTPUT Minutes, " min ", Seconds, " s"',
+    table:{ head:['Minutes','Seconds','OUTPUT'], rows:[['[[m]]','[[s]]','[[o]]']] },
+    fields:{ m:{kind:'text',norm:'num',ans:['2'],w:4}, s:{kind:'text',norm:'num',ans:['15'],w:4}, o:{kind:'text',norm:'loose',ans:['2 min 15 s'],w:12} },
+    hint:'How many whole minutes are there in 135 seconds? What is left over? Then join the four OUTPUT items together in order.',
+    explain:`<p><code>DIV(135, 60)</code> = <b>2</b> whole minutes. <code>MOD(135, 60)</code> = <b>15</b> seconds left over (2 × 60 = 120, 135 − 120 = 15). The OUTPUT joins the items in order: <b>2 min 15 s</b>.</p>`
+  }
+  ]
+},
+/* ====================================================== LEVEL 2 */
+{
+  id:'L2', name:'Name Entry', sub:'String handling: LENGTH, UCASE, LCASE and SUBSTRING',
+  color:'#FF5CAD', sprite:'name',
+  recap:`
+  <h3>Strings and characters</h3>
+  <p>A <b>STRING</b> is written in double quotes, for example <code>"Spaceship"</code>. A <b>CHAR</b> is one character in single quotes, for example <code>'S'</code>. In exam questions the first character of a string is usually in <b>position 1</b>; the question will tell you.</p>
+  <table class="rt pos"><tr><td>S</td><td>p</td><td>a</td><td>c</td><td>e</td><td>s</td><td>h</td><td>i</td><td>p</td></tr><tr class="n"><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr></table>
+  <h3>String functions</h3>
+  <table class="rt"><tr><th>Function</th><th>Returns</th><th>Example</th></tr>
+  <tr><td><code>LENGTH(s)</code></td><td>the number of characters, including spaces and punctuation</td><td><code>LENGTH("Spaceship")</code> gives 9</td></tr>
+  <tr><td><code>UCASE(s)</code></td><td>the string in upper case</td><td><code>UCASE("Spaceship")</code> gives "SPACESHIP"</td></tr>
+  <tr><td><code>LCASE(s)</code></td><td>the string in lower case</td><td><code>LCASE("Spaceship")</code> gives "spaceship"</td></tr>
+  <tr><td><code>SUBSTRING(s, start, length)</code></td><td><i>length</i> characters, beginning at position <i>start</i></td><td><code>SUBSTRING("Spaceship", 6, 4)</code> gives "ship"</td></tr></table>
+  <p>In <code>SUBSTRING</code> the string always comes <b>first</b>, then the start position, then the number of characters.</p>
+  <h3>Use the result</h3>
+  <p>Examiners only give the marks when the result of a string function is <b>assigned</b> to a variable or <b>output</b>:</p>
+  <pre class="code">${'Tag ← UCASE(SUBSTRING(Player, 1, 3))\nOUTPUT LENGTH(Player)'}</pre>
+  <h3>Joining items in OUTPUT</h3>
+  <p>Commas separate the items in an OUTPUT. Nothing is added between them, so put any spaces you need inside the quotes: <code>OUTPUT "Player ", Name</code>.</p>`,
+  qs:[
+  { id:'2.1', title:'LENGTH of a message', type:'fields', marks:1,
+    prompt:'What is output by this statement?',
+    code:'OUTPUT LENGTH("Game Over!")',
+    table:{ head:['Output'], rows:[['[[a]]']] },
+    fields:{ a:{kind:'text',norm:'num',ans:['10'],w:5} },
+    hint:'LENGTH counts every character between the quotes, including the space and the exclamation mark.',
+    explain:`<p><code>G a m e</code> (4) + space (1) + <code>O v e r</code> (4) + <code>!</code> (1) = <b>10</b>. LENGTH counts spaces and punctuation as characters.</p>`
+  },
+  { id:'2.2', title:'Change the case', type:'fields', marks:2,
+    prompt:'Choose the value returned by each function.',
+    table:{ head:['Function','Returns'], rows:[['UCASE("Level 3")','[[u]]'],['LCASE("HighScore")','[[l]]']], codeCol:0 },
+    fields:{ u:{kind:'select',shuffle:1,options:['"LEVEL 3"','"level 3"','"Level 3"','"LEVEL3"'],ans:'"LEVEL 3"'}, l:{kind:'select',shuffle:1,options:['"highscore"','"HIGHSCORE"','"Highscore"','"highScore"'],ans:'"highscore"'} },
+    hint:'UCASE changes every letter to upper case and LCASE changes every letter to lower case. Digits and spaces stay exactly as they are.',
+    explain:`<p><code>UCASE("Level 3")</code> returns <b>"LEVEL 3"</b>: the space and the digit 3 are unchanged. <code>LCASE("HighScore")</code> returns <b>"highscore"</b>: every letter becomes lower case.</p><p>LCASE is useful when checking an answer such as a password or "yes", because the comparison then works <b>regardless</b> of the case the user typed.</p>`
+  },
+  { id:'2.3', title:'Highlight the substring', type:'chars', marks:2,
+    prompt:'Tap the characters that each <code>SUBSTRING</code> returns.',
+    word:'Spaceship',
+    rows:[{label:'SUBSTRING("Spaceship", 6, 4)', ans:[6,7,8,9]},{label:'SUBSTRING("Spaceship", 1, 5)', ans:[1,2,3,4,5]}],
+    hint:'The second value is the start position and the third value is how many characters to take. Count from position 1.',
+    explain:`<p><code>SUBSTRING("Spaceship", 6, 4)</code> starts at position 6 (<b>s</b>) and takes 4 characters: <b>"ship"</b>.<br><code>SUBSTRING("Spaceship", 1, 5)</code> starts at position 1 and takes 5 characters: <b>"Space"</b>.</p>`
+  },
+  { id:'2.4', title:'Extract the code', type:'fields', marks:2,
+    prompt:'Complete the statement so that <code>Code</code> stores <code>"CAD"</code>.',
+    code:'Word ← "ARCADE"\nCode ← SUBSTRING(Word, [[s]], [[n]])',
+    fields:{ s:{kind:'text',norm:'num',ans:['3'],w:3,label:'start'}, n:{kind:'text',norm:'num',ans:['3'],w:3,label:'length'} },
+    mps:[ {t:'Start position 3',f:v=>norm('num',v.s)==='3'}, {t:'Length 3',f:v=>norm('num',v.n)==='3'} ],
+    hint:'Write out ARCADE with a position number under each letter. Where does C appear? How many letters are in CAD?',
+    explain:`<p>A=1, R=2, <b>C=3</b>, A=4, D=5, E=6. "CAD" starts at position <b>3</b> and is <b>3</b> characters long: <code>SUBSTRING(Word, 3, 3)</code>.</p>`
+  },
+  { id:'2.5', title:'Argument order', type:'mcq', marks:1,
+    prompt:'A student wants <code>Initials</code> to store the first two characters of the variable <code>Name</code>. They write the line below, which is wrong. Which line is correct?',
+    code:'Initials ← SUBSTRING(1, 2, Name)',
+    options:['Initials ← SUBSTRING(Name, 2, 1)','Initials ← SUBSTRING(Name, 1, 2)','Initials ← SUBSTRING("Name", 1, 2)','Initials ← SUBSTRING(1, Name, 2)'],
+    ans:1, codeOpts:true,
+    hint:'Which goes first in SUBSTRING: the string, the start position or the length? And does a variable name need quotes?',
+    explain:`<p>The string always comes first: <code>SUBSTRING(Name, 1, 2)</code> starts at position 1 and takes 2 characters. <code>SUBSTRING(Name, 2, 1)</code> would return only the second character. Putting quotes round <code>"Name"</code> would use the word Name instead of the value stored in the variable.</p>`
+  },
+  { id:'2.6', title:'Join the output', type:'mcq', marks:1,
+    prompt:'What is output by this code?',
+    code:'Name ← "Ava"\nScore ← 92\nOUTPUT "Player ", Name, " scored ", Score',
+    options:['Player Name scored Score','PlayerAvascored92','Player , Ava , scored , 92','Player Ava scored 92'],
+    ans:3,
+    hint:'Text in quotes is output exactly as written, including its spaces. A variable without quotes outputs its value. The commas themselves are not output.',
+    explain:`<p>The four items are output in order with nothing added between them: <code>"Player "</code> + <code>Ava</code> + <code>" scored "</code> + <code>92</code> = <b>Player Ava scored 92</b>. The spaces come from inside the quotes.</p>`
+  },
+  { id:'2.7', title:'Player tag trace', type:'fields', marks:3,
+    prompt:'Complete the trace table for this code.',
+    code:'Player ← "pixelPete"\nTag ← UCASE(SUBSTRING(Player, 1, 3))\nSize ← LENGTH(Player)\nOUTPUT Tag, Size',
+    table:{ head:['Tag','Size','OUTPUT'], rows:[['[[t]]','[[s]]','[[o]]']] },
+    fields:{ t:{kind:'text',norm:'out',ans:['PIX'],w:6}, s:{kind:'text',norm:'num',ans:['9'],w:4}, o:{kind:'text',norm:'out',ans:['PIX9'],w:8} },
+    hint:'Work from the inside out: SUBSTRING takes the first 3 characters, then UCASE changes them to upper case. Count every letter of pixelPete. OUTPUT puts nothing between Tag and Size.',
+    explain:`<p><code>SUBSTRING(Player, 1, 3)</code> = "pix", then <code>UCASE</code> gives <b>PIX</b>. <code>LENGTH("pixelPete")</code> = <b>9</b>. The OUTPUT joins the two items with nothing between them: <b>PIX9</b>.</p>`
+  }
+  ]
+},
+/* ====================================================== LEVEL 3 */
+{
+  id:'L3', name:'Choose Your Path', sub:'Selection: IF and CASE statements, relational and logical operators',
+  color:'#FF9F1C', sprite:'sign',
+  recap:`
+  <h3>IF statements</h3>
+  <pre class="code">${'IF Score >= 1000\n  THEN\n    OUTPUT "Level up"\n  ELSE\n    OUTPUT "Keep playing"\nENDIF'}</pre>
+  <p>The <b>condition</b> is either TRUE or FALSE. THEN runs when it is TRUE; ELSE (optional) runs when it is FALSE. Every IF needs a matching <b>ENDIF</b>. An IF inside another IF is a <b>nested</b> IF; the inner ENDIF closes first.</p>
+  <h3>Relational operators</h3>
+  <table class="rt"><tr><td><code>=</code> equal to</td><td><code>&lt;&gt;</code> not equal to</td></tr><tr><td><code>&gt;</code> greater than</td><td><code>&lt;</code> less than</td></tr><tr><td><code>&gt;=</code> greater than or equal to</td><td><code>&lt;=</code> less than or equal to</td></tr></table>
+  <p><code>=</code> compares two values. <code>←</code> assigns a value. Watch the boundary: <code>50 &gt; 50</code> is FALSE but <code>50 &gt;= 50</code> is TRUE.</p>
+  <h3>Logical operators</h3>
+  <p><b>AND</b> is TRUE only when both conditions are TRUE. <b>OR</b> is TRUE when at least one is TRUE. <b>NOT</b> reverses TRUE and FALSE.</p>
+  <h3>CASE statements</h3>
+  <pre class="code">${'CASE OF Choice\n  1 : OUTPUT "Play"\n  2 : OUTPUT "High scores"\n  OTHERWISE OUTPUT "Invalid choice"\nENDCASE'}</pre>
+  <p>CASE compares <b>one variable</b> with a list of separate values. <b>OTHERWISE</b> runs when none of the values match. Use IF when the condition is a range, compares different variables, or uses AND / OR.</p>`,
+  qs:[
+  { id:'3.1', title:'Trace the game-over check', type:'fields', marks:3,
+    prompt:'Choose the output for each set of input values.',
+    code:'INPUT Lives\nINPUT Score\nIF Lives = 0\n  THEN\n    OUTPUT "Game over"\n  ELSE\n    IF Score >= 1000\n      THEN\n        OUTPUT "Level up"\n      ELSE\n        OUTPUT "Keep playing"\n    ENDIF\nENDIF',
+    table:{ head:['Lives','Score','OUTPUT'], rows:[['0','1500','[[a]]'],['2','1000','[[b]]'],['3','999','[[c]]']] },
+    fields:(()=>{const o=['Game over','Level up','Keep playing','(no output)'];return {a:{kind:'select',options:o,ans:'Game over'},b:{kind:'select',options:o,ans:'Level up'},c:{kind:'select',options:o,ans:'Keep playing'}};})(),
+    hint:'The first condition is checked first. If Lives = 0 is TRUE, the inner IF is never reached. Watch the boundary on Score >= 1000.',
+    explain:`<p>Lives = 0 is TRUE, so <b>Game over</b>; the score is never checked. With 2 lives and 1000, <code>1000 &gt;= 1000</code> is TRUE, so <b>Level up</b>. With 3 lives and 999, <code>999 &gt;= 1000</code> is FALSE, so <b>Keep playing</b>.</p>`
+  },
+  { id:'3.2', title:'Bonus boundary', type:'multi', marks:2, pick:2,
+    prompt:'Which <b>two</b> values of <code>Score</code> will output <code>"Bonus"</code>?',
+    code:'IF Score > 50\n  THEN\n    OUTPUT "Bonus"\nENDIF',
+    options:['49','50','51','75'], ans:[2,3],
+    hint:'Is 50 greater than 50?',
+    explain:`<p><code>&gt;</code> means "greater than", so 50 is <b>not</b> included: <code>50 &gt; 50</code> is FALSE. Only <b>51</b> and <b>75</b> output "Bonus". To include 50 the condition would need <code>Score &gt;= 50</code>.</p>`
+  },
+  { id:'3.3', title:'TRUE or FALSE?', type:'fields', marks:4,
+    prompt:'<code>Lives</code> stores 0 and <code>Score</code> stores 700. Is each condition TRUE or FALSE?',
+    table:{ head:['Condition','Result'], rows:[['Lives > 0 AND Score >= 500','[[a]]'],['Lives > 0 OR Score >= 500','[[b]]'],['NOT (Lives > 0)','[[c]]'],['Score <> 700','[[d]]']], codeCol:0 },
+    fields:{ a:{kind:'select',options:['TRUE','FALSE'],ans:'FALSE'}, b:{kind:'select',options:['TRUE','FALSE'],ans:'TRUE'}, c:{kind:'select',options:['TRUE','FALSE'],ans:'TRUE'}, d:{kind:'select',options:['TRUE','FALSE'],ans:'FALSE'} },
+    hint:'Work out each part first: Lives > 0 is FALSE and Score >= 500 is TRUE. Then apply AND, OR or NOT. <> means "not equal to".',
+    explain:`<p><code>Lives &gt; 0</code> is FALSE and <code>Score &gt;= 500</code> is TRUE.<br>FALSE <b>AND</b> TRUE = <b>FALSE</b> (AND needs both TRUE).<br>FALSE <b>OR</b> TRUE = <b>TRUE</b> (OR needs at least one TRUE).<br><b>NOT</b> FALSE = <b>TRUE</b>.<br><code>700 &lt;&gt; 700</code> is <b>FALSE</b>, because the values are equal.</p>`
+  },
+  { id:'3.4', title:'Menu CASE trace', type:'fields', marks:3,
+    prompt:'Choose the output for each value of <code>Choice</code>.',
+    code:'INPUT Choice\nCASE OF Choice\n  1 : OUTPUT "Play"\n  2 : OUTPUT "High scores"\n  3 : OUTPUT "Quit"\n  OTHERWISE OUTPUT "Invalid choice"\nENDCASE',
+    table:{ head:['Choice','OUTPUT'], rows:[['2','[[a]]'],['5','[[b]]'],['0','[[c]]']] },
+    fields:(()=>{const o=['Play','High scores','Quit','Invalid choice','(no output)'];return {a:{kind:'select',options:o,ans:'High scores'},b:{kind:'select',options:o,ans:'Invalid choice'},c:{kind:'select',options:o,ans:'Invalid choice'}};})(),
+    hint:'CASE looks for the value of Choice in the list. If it is not in the list, the OTHERWISE line runs.',
+    explain:`<p>2 matches the line <code>2 : OUTPUT "High scores"</code>. Neither 5 nor 0 is in the list, so the <b>OTHERWISE</b> line runs for both: <b>Invalid choice</b>.</p>`
+  },
+  { id:'3.5', title:'IF or CASE?', type:'sort', marks:2,
+    prompt:'Sort each task by the most appropriate selection statement.',
+    note:'Tap a task, then tap IF or CASE.',
+    bins:['IF','CASE'],
+    items:[{t:'Run menu option 1, 2, 3 or 4 chosen by the player',b:1},{t:'Check whether Score >= 1000 AND Lives > 0',b:0},{t:'Output the name of a day from a day number 1 to 7',b:1},{t:'Check whether a temperature is above 30',b:0}],
+    perMark:2,
+    hint:'CASE compares one variable with a list of separate values. A range (above 30) or a condition using AND needs IF.',
+    explain:`<p><b>CASE</b> suits the menu options and the day number, because one variable is compared with a list of separate values. <b>IF</b> is needed for <code>Score &gt;= 1000 AND Lives &gt; 0</code> (two variables joined with AND) and for "above 30" (a range).</p>`
+  },
+  { id:'3.6', title:'Build the age check', type:'tiles', marks:4,
+    prompt:'Build an algorithm that inputs <code>Age</code>, then outputs <code>"Allowed"</code> if the age is 12 or over, otherwise outputs <code>"Too young"</code>.',
+    tiles:[{id:'T1',t:'INPUT Age'},{id:'T2',t:'IF Age >= 12'},{id:'T3',t:'THEN'},{id:'T4',t:'OUTPUT "Allowed"'},{id:'T5',t:'ELSE'},{id:'T6',t:'OUTPUT "Too young"'},{id:'T7',t:'ENDIF'},{id:'D1',t:'IF Age > 12'},{id:'D2',t:'ENDCASE'},{id:'D3',t:'IF Age ← 12'},{id:'D4',t:'OUTPUT Allowed'}],
+    model:['T1','T2','T3','T4','T5','T6','T7'],
+    mps:[
+      {t:'Age is input before the IF', f:s=>has(s,'T1') && !anyOf(s,['T2','D1','D3']) || has(s,'T1') && pos(s,'T1') < Math.min(...['T2','D1','D3'].map(i=>has(s,i)?pos(s,i):99))},
+      {t:'Correct condition: IF Age >= 12', f:s=>has(s,'T2') && !anyOf(s,['D1','D3'])},
+      {t:'THEN … OUTPUT "Allowed" … ELSE … OUTPUT "Too young" in the right order', f:s=>['T2','T3','T4','T5','T6'].every((x,i,a)=>has(s,x)&&(i===0||pos(s,a[i-1])<pos(s,x))) && !has(s,'D4')},
+      {t:'ENDIF closes the IF statement', f:s=>has(s,'T7') && pos(s,'T7')===s.length-1 && has(s,'T6') && !has(s,'D2')}
+    ],
+    hint:'"12 or over" includes 12. The structure is IF condition, THEN, its statement, ELSE, its statement, ENDIF. Text that is output needs quotes.',
+    explain:`<pre class="code">${'INPUT Age\nIF Age >= 12\n  THEN\n    OUTPUT "Allowed"\n  ELSE\n    OUTPUT "Too young"\nENDIF'}</pre><p><code>&gt;=</code> includes 12; <code>&gt;</code> would wrongly output "Too young" for age 12. <code>←</code> assigns and cannot be used in a condition. An IF statement closes with ENDIF, not ENDCASE.</p>`
+  },
+  { id:'3.7', title:'Fix the lives check', type:'bughunt', marks:3,
+    prompt:'This code should output "Game over" when there are no lives left, otherwise it outputs the number of lives left. There are <b>three</b> errors. Tap each line with an error, then choose its correction.',
+    lines:['INPUT Lives','IF Lives ← 0','  THEN','    OUTPUT "Game over"','  ELSE','    OUTPUT "Lives left: " Lives','ENDCASE'],
+    fixes:['IF Lives = 0','IF Lives == 0','OUTPUT "Lives left: ", Lives','OUTPUT Lives left: , Lives','ENDIF','ENDWHILE'],
+    errors:{2:0,6:2,7:4},
+    hint:'Which operator compares two values in pseudocode? What separates OUTPUT items? Which keyword closes an IF?',
+    explain:`<p><b>Line 02:</b> a condition compares with <code>=</code>; <code>←</code> is assignment: <code>IF Lives = 0</code>. (<code>==</code> is from program code such as Python, not pseudocode.)<br><b>Line 06:</b> separate the OUTPUT items with a comma: <code>OUTPUT "Lives left: ", Lives</code>.<br><b>Line 07:</b> an IF statement is closed with <code>ENDIF</code>.</p>`
+  }
+  ]
+},
+/* ====================================================== FINAL */
+{
+  id:'F', name:'The Exam Boss', sub:'Real Paper 2 questions, marked like the mark scheme',
+  color:'#B18CFF', sprite:'boss', final:true,
+  recap:`
+  <p>Every question in this stage is a <b>real Cambridge Paper 2 question</b>. Each one is marked against its mark-scheme points, and you still get one retry with a tip.</p>
+  <h3>What the examiners said</h3>
+  <ul>
+  <li>DIV and MOD are <b>arithmetic</b> operators. Relational operators (such as <code>&gt;</code> and <code>&lt;=</code>) and logical operators (AND, OR, NOT) are not.</li>
+  <li>A telephone number that starts with <b>+</b> is a <b>string</b>, not an integer.</li>
+  <li>Use the <b>identifiers given in the question</b>, for example <code>Fact</code> or <code>LastName</code>.</li>
+  <li>The result of <code>UCASE</code> or <code>SUBSTRING</code> only gains marks when it is <b>assigned</b> to a variable or <b>output</b>.</li>
+  <li>Write pseudocode, not real program code such as Python.</li>
+  </ul>
+  <h3>Command words</h3>
+  <p><b>Identify</b>: name or select. <b>State</b>: give a short answer. <b>Explain</b>: set out purposes or reasons. <b>Write</b>: give the pseudocode statements.</p>`,
+  qs:[
+  { id:'B1', title:'Selection statement', type:'mcq', marks:1, src:'Nov 2024 Paper 22, Q2',
+    prompt:'Tick one box to complete this sentence.<br>A pseudocode example of a selection statement is',
+    options:['CALL Sorting(Value1, Value2)','DECLARE Count : INTEGER','IF X = 7 THEN Y ← 21 ENDIF','WHILE X <> -1 DO'], ans:2, codeOpts:true,
+    hint:'Selection chooses which statements run, depending on a condition. One of the others is iteration.',
+    explain:`<p><b>C</b>. An IF statement is selection. CALL runs a procedure, DECLARE declares a variable, and WHILE … DO is iteration (a pre-condition loop).</p>`
+  },
+  { id:'B2', title:'Single character data type', type:'mcq', marks:1, src:'June 2026 Paper 22, Q2',
+    prompt:'Tick one box to identify a programming data type used to store a single letter, symbol or number input from the keyboard.',
+    options:['Boolean','char','integer','real'], ans:1,
+    hint:'The key word is "single". Which data type holds exactly one character?',
+    explain:`<p><b>B – char</b>. A char stores one character, which can be a letter, a symbol or a digit, for example <code>'7'</code>.</p>`
+  },
+  { id:'B3', title:'Not arithmetic operators', type:'multi', marks:4, pick:4, src:'June 2026 Paper 21, Q2',
+    prompt:'Identify <b>four</b> operators that are <b>not</b> arithmetic operators from the list.',
+    options:['/','>','<=','+','*','^','AND','DIV','MOD','NOT'], ans:[1,2,6,9], codeOpts:true,
+    hint:'Arithmetic operators work out a number, and that includes DIV and MOD. Look for operators that compare two values or combine conditions.',
+    explain:`<p><b>&gt;</b> and <b>&lt;=</b> are relational operators; <b>AND</b> and <b>NOT</b> are logical operators. One mark for each. The examiners noted that some candidates chose DIV and MOD, but these are arithmetic operators.</p>`
+  },
+  { id:'B4', title:'Data types for student details', type:'fields', marks:3, src:'June 2026 Paper 21, Q3',
+    prompt:'Complete the table by writing the most appropriate data type for each variable described.',
+    table:{ head:['Variable','Description','Example data','Data type'], rows:[['Age','the age of the student','16','[[a]]'],['TelephoneNumber','the telephone number of the student','+44 7846398573','[[b]]'],['Teenager','whether the student is a teenager or not','TRUE','[[c]]']], codeCol:0 },
+    fields:(()=>{const o=['Boolean','char','integer','real','string'];return {a:{kind:'select',options:o,ans:'integer'},b:{kind:'select',options:o,ans:'string'},c:{kind:'select',options:o,ans:'Boolean'}};})(),
+    hint:'Look closely at the example telephone number. Could you store a + sign and a space in a number data type? Would you ever do arithmetic with it?',
+    explain:`<p>Age: <b>integer</b>. TelephoneNumber: <b>string</b>. Teenager: <b>Boolean</b>. The examiners noted that some candidates chose integer for the telephone number, but it starts with a + and contains a space, so it must be a string. Database data types such as "text" were not accepted here, because the question is about programming variables.</p>`
+  },
+  { id:'B5', title:'Using variables and constants', type:'builder', marks:3, pick:3, src:'Nov 2023 Paper 22, Q5',
+    prompt:'Explain how variables and constants should be used when creating and running a program. <span class="dim">Choose the three statements that would earn the most marks.</span>',
+    statements:[
+      {t:'Variables and constants should have meaningful identifiers…', mp:'MP1'},
+      {t:'…so that programmers are able to understand their purpose.', mp:'MP2', needs:'MP1'},
+      {t:'They are both used for data storage.', mp:'MP3'},
+      {t:'Constants store values that never change during the execution of a program.', mp:'MP4'},
+      {t:'Variables store values that can change during the execution of a program.', mp:'MP5'},
+      {t:'A constant can be changed by the user with an INPUT statement.', why:'Wrong: a constant never changes while the program runs.'},
+      {t:'Variables can only be used to store numbers.', why:'Wrong: a variable can store any data type, such as a string or a Boolean.'},
+      {t:'Constants are declared with the keyword DECLARE.', why:'Wrong: constants are set with CONSTANT, for example CONSTANT Pi ← 3.142.'}
+    ],
+    hint:'The mark scheme has a pair of linked points about naming, plus points about what each one stores and whether the value can change.',
+    explain:`<p>Mark-scheme points (max three): meaningful identifiers (MP1) … so programmers can understand their purpose (MP2); both are used for data storage (MP3); constants store values that never change during execution (MP4); variables store values that can change during execution (MP5). MP2 is an expansion, so it only scores alongside MP1. Any three valid points earn full marks.</p>`
+  },
+  { id:'B6', title:'Phrase length and upper case', type:'tiles', marks:3, src:'June 2023 Paper 21, Q8(a)',
+    prompt:'The function <code>LENGTH(Phrase)</code> calculates the length of a string <code>Phrase</code>.<br>Write the pseudocode statements to:<ul><li>store the string "The beginning is the most important part" in Phrase</li><li>calculate and output the length of the string</li><li>output the string in upper case.</li></ul>',
+    tiles:[{id:'T1',t:'Phrase ← "The beginning is the most important part"'},{id:'T2',t:'OUTPUT LENGTH(Phrase)'},{id:'T3',t:'OUTPUT UCASE(Phrase)'},{id:'D1',t:'Phrase ← The beginning is the most important part'},{id:'D2',t:'OUTPUT LEN(Phrase)'},{id:'D3',t:'OUTPUT UPPER(Phrase)'},{id:'D4',t:'UCASE(Phrase)'}],
+    model:['T1','T2','T3'], max:3,
+    mps:[
+      {t:'Storing the string in Phrase', f:s=>has(s,'T1') && !has(s,'D1')},
+      {t:'Correct use of the LENGTH function', f:s=>has(s,'T2') && !has(s,'D2')},
+      {t:'Correct use of the UCASE function', f:s=>has(s,'T3') && !anyOf(s,['D3','D4'])},
+      {t:'Correct outputs of LENGTH and UCASE (after the string is stored)', f:s=>has(s,'T1')&&has(s,'T2')&&has(s,'T3')&&pos(s,'T1')<pos(s,'T2')&&pos(s,'T1')<pos(s,'T3')&&!anyOf(s,['D1','D2','D3','D4'])}
+    ],
+    hint:'A string being stored needs double quotes. The Cambridge function names are LENGTH and UCASE. A result must be output to score.',
+    explain:`<pre class="code">${'Phrase ← "The beginning is the most important part"\nOUTPUT LENGTH(Phrase)\nOUTPUT UCASE(Phrase)'}</pre><p>One mark per point, max three: storing the string in Phrase; correct use of LENGTH; correct use of UCASE; correct outputs of LENGTH and UCASE. LEN and UPPER are program code, not pseudocode, and <code>UCASE(Phrase)</code> on its own line does nothing with the result.</p>`
+  },
+  { id:'B7', title:'Write the output', type:'fields', marks:2, src:'June 2023 Paper 21, Q8(b)',
+    prompt:'Write the output your pseudocode from the last question should produce.',
+    code:'Phrase ← "The beginning is the most important part"\nOUTPUT LENGTH(Phrase)\nOUTPUT UCASE(Phrase)',
+    table:{ head:['Line','Output'], rows:[['1','[[a]]'],['2','[[b]]']] },
+    fields:{ a:{kind:'text',norm:'out',ans:['40'],w:6}, b:{kind:'text',norm:'out',ans:['THE BEGINNING IS THE MOST IMPORTANT PART'],w:30} },
+    hint:'Count every character in the phrase, including the spaces between the words. For line 2, every letter becomes a capital.',
+    explain:`<p>One mark for each correct line: <b>40</b> and <b>THE BEGINNING IS THE MOST IMPORTANT PART</b>. The phrase has 34 letters and 6 spaces, which makes 40 characters.</p>`
+  },
+  { id:'B8', title:'The Mind', type:'fields', marks:5, src:'Nov 2023 Paper 22, Q7',
+    prompt:'The string operation <code>SUBSTRING(Quote, Start, Number)</code> returns a string from <code>Quote</code> beginning at position <code>Start</code> that is <code>Number</code> characters long. The first character in <code>Quote</code> is in position 1.<br>Write pseudocode statements to:<ul><li>store the string "Learning Never Exhausts The Mind" in Quote</li><li>extract and display the words "The Mind" from the string</li><li>output the original string in lower case.</li></ul>',
+    code:'Quote ← [[q]]\nStart ← [[s]]\nNumber ← [[n]]\nOUTPUT SUBSTRING([[p]], Start, Number)\nOUTPUT [[f]](Quote)',
+    fields:{ q:{kind:'select',shuffle:1,options:['"Learning Never Exhausts The Mind"','Learning Never Exhausts The Mind','"The Mind"'],ans:'"Learning Never Exhausts The Mind"'}, s:{kind:'text',norm:'num',ans:['25'],w:3}, n:{kind:'text',norm:'num',ans:['8'],w:3}, p:{kind:'select',shuffle:1,options:['Quote','"Quote"','Start'],ans:'Quote'}, f:{kind:'select',shuffle:1,options:['LCASE','UCASE','LOWER'],ans:'LCASE'} },
+    max:5,
+    mps:[
+      {t:'MP1 storing the string in Quote', f:v=>v.q==='"Learning Never Exhausts The Mind"'},
+      {t:'MP2 correct assignment for Start (25)', f:v=>norm('num',v.s)==='25'},
+      {t:'MP3 correct assignment for Number (8)', f:v=>norm('num',v.n)==='8'},
+      {t:'MP4 SUBSTRING with Quote as the first parameter', f:v=>v.p==='Quote'},
+      {t:'MP5 correct use of LCASE', f:v=>v.f==='LCASE'},
+      {t:'MP6 two correct outputs', f:v=>v.q==='"Learning Never Exhausts The Mind"'&&norm('num',v.s)==='25'&&norm('num',v.n)==='8'&&v.p==='Quote'&&v.f==='LCASE'}
+    ],
+    hint:'Count the positions carefully, spaces included: "Learning " uses positions 1 to 9. "The Mind" is two words and a space. LOWER is program code.',
+    explain:`<pre class="code">${'Quote ← "Learning Never Exhausts The Mind"\nStart ← 25\nNumber ← 8\nOUTPUT SUBSTRING(Quote, Start, Number)\nOUTPUT LCASE(Quote)'}</pre><p>"Learning " (9) + "Never " (6) + "Exhausts " (9) = 24 characters, so "The Mind" starts at position <b>25</b> and is <b>8</b> characters long. Six mark points, max five.</p>`
+  },
+  { id:'B9', title:'CASE for 1 to 4', type:'tiles', marks:5, src:'June 2024 Paper 21, Q5',
+    prompt:'Write the pseudocode statements to perform this task:<ul><li>accept the input of a whole number from 1 to 4 inclusive</li><li>use a CASE statement to output the number (1 to 4 inclusive) that was entered, or output the word "ERROR" if a 1 to 4 inclusive number was not entered.</li></ul>',
+    tiles:[{id:'T1',t:'INPUT Number'},{id:'T2',t:'CASE OF Number'},{id:'T3',t:'1 : OUTPUT Number'},{id:'T4',t:'2 : OUTPUT Number'},{id:'T5',t:'3 : OUTPUT Number'},{id:'T6',t:'4 : OUTPUT Number'},{id:'T7',t:'OTHERWISE OUTPUT "ERROR"'},{id:'T8',t:'ENDCASE'},{id:'D1',t:'ENDIF'},{id:'D2',t:'IF Number >= 1 AND Number <= 4'},{id:'D3',t:'5 : OUTPUT Number'},{id:'D4',t:'OUTPUT "ERROR"'}],
+    model:['T1','T2','T3','T4','T5','T6','T7','T8'],
+    mps:(()=>{const inCase=(s,x)=>has(s,x)&&has(s,'T2')&&has(s,'T8')&&pos(s,'T2')<pos(s,x)&&pos(s,x)<pos(s,'T8');
+      return [
+      {t:'MP1 correct input statement with an appropriate variable', f:s=>has(s,'T1') && (!has(s,'T2') || pos(s,'T1')<pos(s,'T2'))},
+      {t:'MP2 elements of the selection statement present: CASE OF … ENDCASE', f:s=>has(s,'T2')&&has(s,'T8')&&pos(s,'T2')<pos(s,'T8')&&!anyOf(s,['D1','D2'])},
+      {t:'MP3 at least one correct branch in the CASE statement', f:s=>['T3','T4','T5','T6'].some(x=>inCase(s,x))},
+      {t:'MP4 all branches from 1 to 4 correct', f:s=>['T3','T4','T5','T6'].every(x=>inCase(s,x))&&!has(s,'D3')},
+      {t:'MP5 correct use of OTHERWISE with the correct output', f:s=>inCase(s,'T7')&&['T3','T4','T5','T6'].every(x=>!has(s,x)||pos(s,x)<pos(s,'T7'))&&!has(s,'D4')}
+    ];})(),
+    hint:'Input first, then CASE OF Number. List the four values, then the OTHERWISE line, and close with ENDCASE. A CASE statement does not need an IF.',
+    explain:`<pre class="code">${'INPUT Number\nCASE OF Number\n  1 : OUTPUT Number\n  2 : OUTPUT Number\n  3 : OUTPUT Number\n  4 : OUTPUT Number\n  OTHERWISE OUTPUT "ERROR"\nENDCASE'}</pre><p>One mark per point: the input; CASE OF … ENDCASE; at least one correct branch; all branches 1 to 4 correct; OTHERWISE with the correct output. The mark scheme also accepts <code>1 : OUTPUT 1</code> and so on.</p>`
+  },
+  { id:'B10', title:'Username letters', type:'fields', marks:3, src:'June 2026 Paper 21, Q5(b)',
+    prompt:'A computer system creates usernames. For the first name Muhammed and last name Hann the username is MHA492.<br>The last name is input into the variable <code>LastName</code>. Write the pseudocode to:<ul><li>take the first two letters from LastName</li><li>convert the letters to upper case</li><li>store the result in the variable Temp</li></ul>',
+    code:'[[a]] [[f]](SUBSTRING([[g]]))',
+    fields:{ a:{kind:'select',shuffle:1,options:['Temp ←','OUTPUT','INPUT'],ans:'Temp ←'}, f:{kind:'select',shuffle:1,options:['UCASE','LCASE','LENGTH'],ans:'UCASE'}, g:{kind:'select',shuffle:1,options:['LastName, 1, 2','LastName, 2, 1','1, 2, LastName','LastName, 1, 1'],ans:'LastName, 1, 2'} },
+    mps:[
+      {t:'Correct use of UCASE', f:v=>v.f==='UCASE'},
+      {t:'Correct use of SUBSTRING', f:v=>v.g==='LastName, 1, 2'},
+      {t:'Assignment to Temp of an attempt to extract from LastName and/or convert to upper case', f:v=>v.a==='Temp ←'&&(v.f==='UCASE'||v.g==='LastName, 1, 2')}
+    ],
+    hint:'The examiners noted that some candidates did not assign the result to a variable. The string comes first in SUBSTRING.',
+    explain:`<pre class="code">${'Temp ← UCASE(SUBSTRING(LastName, 1, 2))'}</pre><p>For "Hann" this gives <b>"HA"</b>, as in MHA492. The mark scheme also accepts two lines: <code>Temp ← SUBSTRING(LastName, 1, 2)</code> then <code>Temp ← UCASE(Temp)</code>.</p>`
+  },
+  { id:'B11', title:'Find the word program', type:'fields', marks:2, src:'June 2026 Paper 23, Q6(b)',
+    prompt:'The string "I learnt to program in computer science" is stored in the variable <code>Fact</code>.<br>Write the pseudocode statements to use a string function to output the word <b>program</b> taken from the string stored in the variable Fact.',
+    code:'Fact ← "I learnt to program in computer science"\nOUTPUT SUBSTRING([[i]], [[s]], [[n]])',
+    fields:{ i:{kind:'select',shuffle:1,options:['Fact','"Fact"','program'],ans:'Fact'}, s:{kind:'text',norm:'num',ans:['13','12'],w:3,label:'start'}, n:{kind:'text',norm:'num',ans:['7'],w:3,label:'length'} },
+    mps:[
+      {t:'Correct use of SUBSTRING with Fact', f:v=>v.i==='Fact'},
+      {t:'…and two other parameters (13 and 7)', f:v=>['13','12'].includes(norm('num',v.s))&&norm('num',v.n)==='7'}
+    ],
+    hint:'Use the identifier Fact exactly as given. Count the positions: "I learnt to " has 12 characters.',
+    explain:`<pre class="code">${'OUTPUT SUBSTRING(Fact, 13, 7)'}</pre><p>"I learnt to " uses positions 1 to 12, so "program" starts at position <b>13</b> and is <b>7</b> characters long. The mark scheme also accepts 12 and 7 for strings that start at position 0. The examiners noted that some candidates did not use the identifier Fact.</p>`
+  }
+  ]
+}
+];
+
+</script>
+<script>
+/* Byte Arcade engine */
+'use strict';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- answer normalising ---------- */
+function norm(kind, v){
+  v = (v==null?'':String(v)).trim();
+  if(kind==='num'){ v=v.replace(/,/g,''); const n=parseFloat(v); return (v!=='' && /^[-+]?\d*\.?\d+$/.test(v) && !isNaN(n)) ? String(n) : '#'+v; }
+  const unq = v.replace(/^["'“”‘’]+|["'“”‘’]+$/g,'').replace(/\s+/g,' ').trim();
+  if(kind==='out') return unq;
+  if(kind==='loose') return unq.replace(/["'“”\s]/g,'').toLowerCase();
+  return unq;
+}
+function fieldOk(f, v){
+  if(f.kind==='select') return v===f.ans;
+  return f.ans.some(a => norm(f.norm, a) === norm(f.norm, v));
+}
+
+/* ---------- syntax highlight (Cambridge pseudocode) ---------- */
+const KW = new Set('DECLARE CONSTANT INPUT OUTPUT IF THEN ELSE ENDIF CASE OF OTHERWISE ENDCASE AND OR NOT DIV MOD LENGTH SUBSTRING UCASE LCASE INTEGER REAL CHAR STRING BOOLEAN TRUE FALSE WHILE DO ENDWHILE CALL'.split(' '));
+function hl(src){
+  let out=''; const re=/"[^"]*"|'[^']*'|\/\/.*|←|[A-Za-z_]\w*|\d+(?:\.\d+)?|\s+|./g; let m;
+  while((m=re.exec(src))){ const t=m[0];
+    if(t[0]==='"'||t[0]==="'") out+=`<span class="s">${esc(t)}</span>`;
+    else if(t.startsWith('//')) out+=`<span class="c">${esc(t)}</span>`;
+    else if(t==='←') out+='<span class="arr">←</span>';
+    else if(KW.has(t)) out+=`<span class="k">${t}</span>`;
+    else if(/^\d/.test(t)) out+=`<span class="n">${t}</span>`;
+    else out+=esc(t);
+  }
+  return out;
+}
+function arrows(html){ return html.replace(/(?<!class="arr">)←/g,'<span class="arr">←</span>'); }
+function codeBlock(src){ return `<pre class="code">${src.split('\n').map(hl).join('\n')}</pre>`; }
+function fixPre(html){ // highlight any <pre class="code"> written as plain text in data
+  return html.replace(/<pre class="code">([\s\S]*?)<\/pre>/g,(a,b)=>codeBlock(b.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')));
+}
+
+/* ---------- pixel sprites ---------- */
+const SPR = {
+  joy:{w:12,map:['.....rr.....','....rrrr....','....rrrr....','.....rr.....','.....kk.....','.....kk.....','.....kk.....','..bbbbbbbb..','.bbbbbbbbbb.','.bccbbbbyyb.','.bbbbbbbbbb.'],pal:{r:'#FF5A5A',k:'#C9C4F2',b:'#3FE0FF',c:'#FF5CAD',y:'#FFC93C'}},
+  name:{w:17,map:['.ppp..p...p......','p...p.p...p......','ppppp.p...p......','p...p..p.p.......','p...p...p........','.................','wwwww.wwwww.yyyyy'],pal:{p:'#FF5CAD',w:'#F3F0FF',y:'#FFC93C'}},
+  sign:{w:14,map:['......k.......','..oooooooooo..','..ooooooooooo.','..oooooooooo..','......k.......','...cccccccccc.','..ccccccccccc.','...cccccccccc.','......k.......','......k.......','.....kkk......'],pal:{k:'#C9C4F2',o:'#FF9F1C',c:'#3FE0FF'}},
+  boss:{w:14,map:['..v........v..','...v......v...','...vvvvvvvv...','..vvvvvvvvvv..','..vvwwvvwwvv..','..vvwkvvwkvv..','..vvvvvvvvvv..','..vvrrrrrrvv..','..vvvvvvvvvv..','...vv....vv...','..vvv....vvv..'],pal:{v:'#B18CFF',w:'#F3F0FF',k:'#1B1145',r:'#FF5A5A'}},
+  heart:{w:7,map:['.rr.rr.','rrrrrrr','rrrrrrr','.rrrrr.','..rrr..','...r...'],pal:{r:'#FF5A5A'}},
+  heartx:{w:7,map:['.gg.gg.','gg.gggg','ggg.ggg','.gg.gg.','..g.g..','...g...'],pal:{g:'#4A4378'}}
+};
+function sprite(name, px=6, cls=''){
+  const s=SPR[name]; const h=s.map.length; let r='';
+  s.map.forEach((row,y)=>[...row].forEach((c,x)=>{ if(c!=='.') r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${s.pal[c]}"/>`; }));
+  return `<svg class="spr ${cls}" viewBox="0 0 ${s.w} ${h}" width="${s.w*px}" height="${h*px}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+}
+
+/* ---------- state ---------- */
+const S = { L:null, qi:0, res:{}, combo:0 };
+const allQs = () => LEVELS.flatMap(l=>l.qs);
+const TOTAL = allQs().reduce((a,q)=>a+q.marks,0);
+function R(q){ return S.res[q.id] || (S.res[q.id]={tries:0,best:0,first:null,done:false,ans:initAns(q)}); }
+function initAns(q){ return ({mcq:null,multi:[],sort:{},fields:{},tiles:[],bughunt:{},chars:q.rows?q.rows.map(()=>[]):[],builder:[]})[q.type]; }
+function levelScore(L){ return L.qs.reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
+function levelMax(L){ return L.qs.reduce((a,q)=>a+q.marks,0); }
+function levelDone(L){ return L.qs.every(q=>S.res[q.id]&&S.res[q.id].done); }
+function totalScore(){ return allQs().reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
+
+/* ---------- marking ---------- */
+function mark(q, a){
+  const pts=[]; let score=0;
+  const cap = n => Math.min(q.max||q.marks, n);
+  switch(q.type){
+    case 'mcq': score = a===q.ans ? 1 : 0; pts.push({t:'Correct option: '+String.fromCharCode(65+q.ans), ok:score===1}); break;
+    case 'multi': { const c=a.filter(i=>q.ans.includes(i)).length; score=c; q.ans.forEach(i=>pts.push({t:q.options[i], ok:a.includes(i)})); break; }
+    case 'sort': { const c=q.items.filter((it,i)=>a[i]===it.b).length; score=Math.floor(c/(q.perMark||1)); pts.push({t:`${c} of ${q.items.length} sorted correctly (1 mark for every ${q.perMark||1})`, ok:c===q.items.length}); break; }
+    case 'fields': {
+      if(q.mps){ q.mps.forEach(m=>{ const ok=!!m.f(a); pts.push({t:m.t,ok}); if(ok) score++; }); score=cap(score); }
+      else { Object.entries(q.fields).forEach(([k,f])=>{ const ok=fieldOk(f,a[k]); pts.push({t:fieldLabel(q,k)+': '+(f.kind==='select'?f.ans:f.ans[0]), ok}); if(ok) score++; }); }
+      break; }
+    case 'tiles': { q.mps.forEach(m=>{ const ok=!!m.f(a); pts.push({t:m.t,ok}); if(ok) score++; }); score=cap(score); break; }
+    case 'bughunt': { Object.entries(q.errors).forEach(([ln,fx])=>{ const ok=a[ln]===fx; pts.push({t:`Line ${String(ln).padStart(2,'0')}: ${q.fixes[fx]}`, ok}); if(ok) score++; }); break; }
+    case 'chars': { q.rows.forEach((r,i)=>{ const sel=[...a[i]].sort((x,y)=>x-y); const ok=sel.length===r.ans.length&&sel.every((v,j)=>v===r.ans[j]); pts.push({t:r.label+' returns "'+r.ans.map(p=>q.word[p-1]).join('')+'"', ok}); if(ok) score++; }); break; }
+    case 'builder': {
+      const chosen=a.map(i=>q.statements[i]); const mps=new Set(chosen.filter(s=>s.mp).map(s=>s.mp));
+      q.statements.forEach((s,i)=>{ if(!s.mp) return; const picked=a.includes(i); const ok=picked && (!s.needs || mps.has(s.needs)); if(picked||true) pts.push({t:s.t.replace(/…/g,'')+(s.needs&&picked&&!ok?' (only scores with the point it expands)':''), ok, opt:!picked}); if(ok) score++; });
+      score=cap(score); break; }
+  }
+  return {score, pts};
+}
+function fieldLabel(q,k){
+  if(q.table){ for(const row of q.table.rows){ const ci=row.findIndex(c=>c.includes(`[[${k}]]`)); if(ci>=0){ const first=row[0].includes('[[')?q.table.head[ci]:row[0]; return first.replace(/\[\[\w+\]\]/,'').trim()||q.table.head[ci]; } } }
+  return q.fields[k].label||k;
+}
+
+/* ---------- render a question ---------- */
+function renderInteraction(q, box, st, mode){ // mode: 'edit' | 'review'
+  const a = st.ans; const lock = mode==='review';
+  const h = [];
+  if(q.code && q.type!=='fields') h.push(codeBlock(q.code));
+  switch(q.type){
+    case 'mcq': h.push(`<div class="opts" role="radiogroup">`+q.options.map((o,i)=>{ let c=''; if(lock){ if(i===q.ans) c='ok'; else if(a===i) c='bad'; } return `<button class="opt ${a===i?'sel':''} ${c}" data-i="${i}" role="radio" aria-checked="${a===i}" ${lock?'disabled':''}><span class="let">${String.fromCharCode(65+i)}</span><span class="${q.codeOpts?'mono':''}">${q.codeOpts?hl(o):esc(o)}</span></button>`; }).join('')+`</div>`); break;
+    case 'multi': h.push(`<p class="dim">Choose ${q.pick}. <span class="cnt">${a.length}/${q.pick} chosen</span></p><div class="chips">`+q.options.map((o,i)=>{ let c=''; if(lock){ if(q.ans.includes(i)) c=a.includes(i)?'ok':'miss'; else if(a.includes(i)) c='bad'; } return `<button class="chip ${a.includes(i)?'sel':''} ${c}" data-i="${i}" aria-pressed="${a.includes(i)}" ${lock?'disabled':''}><span class="mono">${q.codeOpts?hl(o):esc(o)}</span></button>`; }).join('')+`</div>`); break;
+    case 'sort': {
+      const tray=q.items.map((it,i)=>i).filter(i=>a[i]==null);
+      h.push(`<p class="dim">${q.note}</p><div class="tray">${tray.map(i=>chipSort(q,i,st,lock)).join('')||'<span class="dim">All placed.</span>'}</div><div class="bins b${q.bins.length}">`+q.bins.map((b,bi)=>`<div class="bin" data-b="${bi}" role="button" tabindex="${lock?-1:0}" aria-label="Put the selected item in ${esc(b)}"><div class="bin-h">${esc(b)}</div><div class="bin-c">${q.items.map((it,i)=>i).filter(i=>a[i]===bi).map(i=>chipSort(q,i,st,lock)).join('')}</div></div>`).join('')+`</div>`); break; }
+    case 'fields': h.push(fieldsHTML(q, st, lock)); break;
+    case 'tiles': {
+      const used=new Set(a);
+      h.push(`<p class="dim">Tap the lines in order to build your answer. Only use the lines you need; wrong lines lose marks. Tap a line in your answer to remove it.</p>`);
+      h.push(`<div class="build" aria-label="Your answer"><div class="build-h">Your answer</div>${a.length?indent(a.map(id=>q.tiles.find(t=>t.id===id).t)).map((ln,i)=>`<button class="bl" data-k="${i}" ${lock?'disabled':''}><span class="ln">${String(i+1).padStart(2,'0')}</span><code>${hl(ln)}</code></button>`).join(''):'<div class="dim empty">Tap a line below to start.</div>'}</div>`);
+      h.push(`<div class="bank">${shuffleFixed(q).filter(t=>!used.has(t.id)).map(t=>`<button class="tile" data-id="${t.id}" ${lock?'disabled':''}><code>${hl(t.t)}</code></button>`).join('')}</div>`);
+      if(!lock && a.length) h.push(`<button class="ghost small" data-act="clear">Clear my answer</button>`);
+      break; }
+    case 'bughunt': {
+      const n=Object.keys(q.errors).length, flagged=Object.keys(a).length;
+      h.push(`<p class="dim">Tap up to ${n} lines. <span class="cnt">${flagged}/${n} flagged</span></p><div class="bug">`+q.lines.map((ln,i)=>{ const no=i+1; const f=a[no]!==undefined; let c=''; if(lock){ if(q.errors[no]!==undefined) c=a[no]===q.errors[no]?'ok':'miss'; else if(f) c='bad'; }
+        return `<div class="bugrow ${f?'flag':''} ${c}"><button class="bugline" data-no="${no}" aria-pressed="${f}" ${lock?'disabled':''}><span class="ln">${String(no).padStart(2,'0')}</span><code>${hl(ln)}</code></button>${f?`<label class="fixsel"><span>Correction</span><select data-no="${no}" ${lock?'disabled':''}><option value="">Choose the correction…</option>${seeded(q.fixes.map((fx,fi)=>fi),q.id+'fx').map(fi=>`<option value="${fi}" ${a[no]===fi?'selected':''}>${esc(q.fixes[fi])}</option>`).join('')}</select></label>`:''}${lock&&q.errors[no]!==undefined&&a[no]!==q.errors[no]?`<div class="fixans">Correction: <code>${hl(q.fixes[q.errors[no]])}</code></div>`:''}</div>`; }).join('')+`</div>`); break; }
+    case 'chars': h.push(q.rows.map((r,ri)=>`<div class="charrow"><div class="charlabel"><code>${hl(r.label)}</code></div><div class="chars">${[...q.word].map((c,i)=>{ const p=i+1, on=a[ri].includes(p); let cl=''; if(lock){ if(r.ans.includes(p)) cl=on?'ok':'miss'; else if(on) cl='bad'; } return `<button class="ch ${on?'sel':''} ${cl}" data-r="${ri}" data-p="${p}" aria-pressed="${on}" aria-label="Position ${p}, ${c}" ${lock?'disabled':''}><b>${esc(c)}</b><i>${p}</i></button>`; }).join('')}</div></div>`).join('')); break;
+    case 'builder': h.push(`<p class="dim"><span class="cnt">${a.length}/${q.pick} chosen</span></p><div class="stmts">`+seeded(q.statements.map((s,i)=>i),q.id).map(i=>[q.statements[i],i]).map(([s,i])=>{ const on=a.includes(i); let c=''; if(lock){ if(s.mp) c=on?'ok':'miss'; else if(on) c='bad'; } return `<button class="stmt ${on?'sel':''} ${c}" data-i="${i}" aria-pressed="${on}" ${lock?'disabled':''}>${esc(s.t)}${lock&&on&&s.why?`<small>${esc(s.why)}</small>`:''}</button>`; }).join('')+`</div>`); break;
+  }
+  box.innerHTML = h.join('');
+  if(!lock) wire(q, box, st);
+}
+function chipSort(q,i,st,lock){ const it=q.items[i]; let c=''; if(lock) c=st.ans[i]===it.b?'ok':'bad'; return `<button class="chip ${st.sel===i?'sel':''} ${c}" data-i="${i}" ${lock?'disabled':''}><span class="mono">${hl(it.t)}</span>${lock&&st.ans[i]!==it.b?`<small>→ ${esc(q.bins[it.b])}</small>`:''}</button>`; }
+function seeded(list, key){ const arr=[...list]; let seed=[...key].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+  for(let i=arr.length-1;i>0;i--){ seed=(seed*1103515245+12345)>>>0; const j=seed%(i+1); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr; }
+function shuffleFixed(q){ // deterministic shuffle so tiles are not in answer order
+  const arr=[...q.tiles]; let seed=[...q.id].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;
+  for(let i=arr.length-1;i>0;i--){ seed=(seed*1103515245+12345)>>>0; const j=seed%(i+1); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr;
+}
+function indent(lines){ // display indentation: IF/CASE at 0, THEN/ELSE +2, branch statements +4, CASE values +2
+  const pad=n=>'  '.repeat(Math.max(0,n)); let d=0, inBranch=false; const out=[];
+  for(const raw of lines){ const t=raw.trim();
+    if(t==='ENDIF'||t==='ENDCASE'){ d=Math.max(0,d-1); inBranch=false; out.push(pad(d)+t); continue; }
+    if((t==='THEN'||t==='ELSE')&&d>0){ out.push(pad(d-1)+'  '+t); inBranch=true; continue; }
+    out.push(pad(d)+(inBranch?'  ':'')+t);
+    if(/^IF /.test(t)||/^CASE OF/.test(t)){ d++; inBranch=false; }
+  }
+  return out;
+}
+function fieldsHTML(q, st, lock){
+  const a=st.ans;
+  const ctl = id => { const f=q.fields[id]; const v=a[id]??''; let cls=''; let after='';
+    if(lock){ const ok=fieldOk(f,v); cls=ok?'ok':'bad'; if(!ok) after=`<span class="corr">${esc(f.kind==='select'?f.ans:f.ans[0])}</span>`; }
+    if(f.kind==='select') return `<span class="fw ${cls}"><select data-f="${id}" aria-label="${esc(fieldLabel(q,id))}" ${lock?'disabled':''}><option value="">—</option>${(f.shuffle?seeded(f.options,q.id+id):f.options).map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select>${after}</span>`;
+    return `<span class="fw ${cls}"><input data-f="${id}" value="${esc(v)}" size="${f.w||6}" style="width:${(f.w||6)+2}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(fieldLabel(q,id))}" ${lock?'disabled':''}>${after}</span>`; };
+  const fill = (txt, code) => txt.split(/\[\[(\w+)\]\]/).map((p,i)=> i%2 ? ctl(p) : (code?hl(p):esc(p))).join('');
+  let h='';
+  if(q.code) h+=`<pre class="code fill">${q.code.split('\n').map(l=>fill(l,true)).join('\n')}</pre>`;
+  if(q.table){ const t=q.table; h+=`<div class="tw"><table class="tt"><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,ci)=>`<td class="${ci===t.codeCol||(/^[-+]?[\d.]+$|^\+/.test(c))?'mono':''}">${ci===t.codeCol?fill(c,true):fill(c,false)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
+  return h;
+}
+function wire(q, box, st){
+  const a=st.ans, re=()=>renderInteraction(q, box, st, 'edit');
+  const focusBack = sel => { const el=box.querySelector(sel); if(el) el.focus(); };
+  box.onclick = e => { const b=e.target.closest('button,[role=button]'); if(!b||b.disabled) return;
+    switch(q.type){
+      case 'mcq': st.ans=+b.dataset.i; re(); focusBack(`.opt[data-i="${b.dataset.i}"]`); break;
+      case 'multi': { const i=+b.dataset.i; const k=a.indexOf(i); if(k>=0) a.splice(k,1); else if(a.length<q.pick) a.push(i); else { flash(box.querySelector('.cnt')); return; } re(); focusBack(`.chip[data-i="${i}"]`); break; }
+      case 'sort': {
+        const inBin = b.classList.contains('chip') && b.closest('.bin');
+        if(inBin && st.sel!=null && st.sel!==+b.dataset.i){ a[st.sel]=+inBin.dataset.b; st.sel=null; re(); }
+        else if(b.classList.contains('chip')){ const i=+b.dataset.i; st.sel = st.sel===i?null:i; re(); focusBack(`.chip[data-i="${i}"]`); }
+        else if(b.classList.contains('bin') && st.sel!=null){ a[st.sel]=+b.dataset.b; st.sel=null; re(); }
+        break; }
+      case 'tiles': {
+        if(b.dataset.act==='clear'){ a.length=0; re(); }
+        else if(b.classList.contains('tile')){ a.push(b.dataset.id); re(); }
+        else if(b.classList.contains('bl')){ a.splice(+b.dataset.k,1); re(); }
+        break; }
+      case 'bughunt': if(b.classList.contains('bugline')){ const no=b.dataset.no; const n=Object.keys(q.errors).length;
+        if(a[no]!==undefined) delete a[no]; else if(Object.keys(a).length<n) a[no]=null; else { flash(box.querySelector('.cnt')); return; }
+        re(); const s=box.querySelector(`select[data-no="${no}"]`); (s||box.querySelector(`.bugline[data-no="${no}"]`)).focus(); } break;
+      case 'chars': { const r=+b.dataset.r, p=+b.dataset.p; const k=a[r].indexOf(p); if(k>=0) a[r].splice(k,1); else a[r].push(p); re(); focusBack(`.ch[data-r="${r}"][data-p="${p}"]`); break; }
+      case 'builder': { const i=+b.dataset.i; const k=a.indexOf(i); if(k>=0) a.splice(k,1); else if(a.length<q.pick) a.push(i); else { flash(box.querySelector('.cnt')); return; } re(); focusBack(`.stmt[data-i="${i}"]`); break; }
+    }
+  };
+  box.onkeydown = e => { if(q.type==='sort' && e.target.classList.contains('bin') && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); e.target.click(); } };
+  $$('select[data-no]', box).forEach(s=>s.onchange=()=>{ a[s.dataset.no] = s.value===''?null:+s.value; });
+  $$('[data-f]', box).forEach(el=>{ const h=()=>{ a[el.dataset.f]=el.value; }; el.oninput=h; el.onchange=h; el.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#btnCheck')&&$('#btnCheck').click(); } }; });
+}
+function flash(el){ if(!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+function answered(q, a){
+  switch(q.type){ case 'mcq': return a!==null; case 'multi': return a.length>0; case 'sort': return Object.keys(a).length===q.items.length; case 'fields': return Object.keys(q.fields).every(k=>(a[k]??'')!==''); case 'tiles': return a.length>0; case 'bughunt': return Object.keys(a).length>0 && Object.values(a).every(v=>v!==null); case 'chars': return a.every(r=>r.length>0); case 'builder': return a.length>0; }
+}
+function missingMsg(q){ return ({sort:'Place every item first.',fields:'Fill in every box first.',bughunt:'Choose a correction for each line you flagged.',chars:'Tap at least one character in each row.'})[q.type]||'Choose an answer first.'; }
+
+/* ---------- screens ---------- */
+const app = () => $('#app');
+function header(){
+  const L=S.L;
+  $('#hdr').innerHTML = `<button class="logo" data-go="map" aria-label="Byte Arcade – back to the stage map">BYTE<br>ARCADE</button>
+  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}`:'Chapter 8 · Game 1'}</div>
+  <div class="hright">${L?`<button class="ghost small" id="btnRecap">Recap</button>`:''}<div class="score" aria-label="Marks ${totalScore()} out of ${TOTAL}"><span>MARKS</span><b>${String(totalScore()).padStart(2,'0')}/${TOTAL}</b></div></div>`;
+  $$('[data-go="map"]').forEach(b=>b.onclick=()=>showMap());
+  const r=$('#btnRecap'); if(r) r.onclick=()=>openRecap(S.L);
+}
+function showWelcome(){
+  S.L=null; header();
+  app().innerHTML = `<section class="welcome">
+    <div class="cab">
+      <div class="marquee"><h1>BYTE ARCADE</h1></div>
+      <div class="crt"><div class="attract" id="attract">
+        <pre class="code ac" id="acCode"></pre>
+        <div class="mem"><div class="memh">Memory</div><div class="box"><span>Score</span><b id="acVal">?</b></div><div class="lvl" id="acLvl">LEVEL UP!</div></div>
+      </div></div>
+      <div class="panel">
+        <p class="lead">Chapter 8, Game 1: variables, data types, operators, strings and selection. Clear three practice stages, then take on the Exam Boss: real Paper 2 questions marked like the mark scheme.</p>
+        <ul class="rules">
+          <li>${sprite('heart',3)}${sprite('heart',3)} Two lives per question. Miss on your first go and you get a tip and one more try.</li>
+          <li><span class="coin gold"></span> Gold coin for full marks first time, silver on the retry, bronze for part marks.</li>
+          <li>Every answer gets an instant replay that shows each mark point.</li>
+        </ul>
+        <button class="big" id="btnStart">Press start</button>
+      </div>
+    </div></section>`;
+  $('#btnStart').onclick = showMap;
+  attract();
+}
+let acTimer=null;
+function attract(){
+  clearTimeout(acTimer);
+  const steps=[['DECLARE Score : INTEGER',null],['Score ← 0',0],['Score ← Score + 60',60],['Score ← Score + 60',120],['IF Score >= 100',null],['  THEN',null],['    OUTPUT "LEVEL UP!"','lvl'],['ENDIF',null]];
+  const code=$('#acCode'), val=$('#acVal'), lvl=$('#acLvl'); if(!code) return;
+  if(REDUCED){ code.innerHTML=steps.map(s=>hl(s[0])).join('\n'); val.textContent='120'; lvl.classList.add('on'); return; }
+  let i=0; const lines=[];
+  const tick=()=>{ if(!document.body.contains(code)) return;
+    if(i>=steps.length){ acTimer=setTimeout(()=>{ i=0; lines.length=0; val.textContent='?'; lvl.classList.remove('on'); code.innerHTML=''; tick(); }, 2600); return; }
+    const [t,v]=steps[i]; lines.push(hl(t)); code.innerHTML=lines.map((l,k)=>`<span class="${k===lines.length-1?'cur':''}">${l}</span>`).join('\n');
+    if(typeof v==='number'){ val.textContent=v; flash(val.parentNode); } if(v==='lvl') lvl.classList.add('on');
+    i++; acTimer=setTimeout(tick, 900);
+  };
+  tick();
+}
+function showMap(){
+  S.L=null; header(); clearTimeout(acTimer);
+  const anyDone = LEVELS.some(levelDone);
+  app().innerHTML = `<section class="map"><h2>Choose a machine</h2><p class="dim">Play the stages in order for the best warm-up, or pick any machine.</p>
+  <div class="machines">${LEVELS.map((L,i)=>{ const done=levelDone(L), sc=levelScore(L), mx=levelMax(L), started=L.qs.some(q=>S.res[q.id]);
+    return `<article class="machine" style="--lc:${L.color}"><div class="mscreen">${sprite(L.sprite,7)}</div><div class="mbody"><div class="mnum">${L.final?'Final stage':'Stage '+(i+1)}</div><h3>${esc(L.name)}</h3><p>${esc(L.sub)}</p><p class="mstat">${L.qs.length} questions · ${mx} marks${started?` · <b>${sc}/${mx}</b>`:''}</p>
+    <button class="big small" data-l="${i}">${done?'Play again':started?'Continue':'Play'}</button></div></article>`; }).join('')}</div>
+  ${anyDone?`<div class="mapfoot"><button class="ghost" id="btnHS">High score table</button></div>`:''}</section>`;
+  $$('[data-l]').forEach(b=>b.onclick=()=>{ const L=LEVELS[+b.dataset.l]; if(levelDone(L)) resetLevel(L); startLevel(L); });
+  const hs=$('#btnHS'); if(hs) hs.onclick=showResults;
+}
+function resetLevel(L){ L.qs.forEach(q=>delete S.res[q.id]); }
+function startLevel(L){
+  S.L=L; S.combo=0; const first=L.qs.findIndex(q=>!(S.res[q.id]&&S.res[q.id].done));
+  S.qi = first<0?0:first; header();
+  if(!L.qs.some(q=>S.res[q.id])) openRecap(L, ()=>showQ()); else showQ();
+}
+function openRecap(L, after){
+  const d=$('#recap'); $('#recapBody').innerHTML = `<div class="rh" style="--lc:${L.color}">${sprite(L.sprite,5)}<div><div class="mnum">${L.final?'Boss rules':'How to play'}</div><h2 id="recapTitle">${esc(L.name)}</h2><p>${esc(L.sub)}</p></div></div>`+arrows(fixPre(L.recap));
+  $('#recapGo').textContent = after?'Start stage':'Back to the game';
+  $('#recapGo').onclick=()=>{ d.close(); if(after) after(); };
+  d.showModal(); $('#recapGo').focus();
+}
+function coinRow(L, cur){
+  return `<ol class="coins" aria-label="Progress">${L.qs.map((q,i)=>{ const r=S.res[q.id]; let c='', lab='not yet answered';
+    if(r&&r.done){ c = r.best===q.marks ? (r.first?'gold':'silver') : (r.best>0?'bronze':'none'); lab=`${r.best} of ${q.marks} marks`; }
+    return `<li class="coin ${c} ${i===cur?'cur':''}" title="Question ${i+1}: ${lab}"><span class="sr">Question ${i+1}: ${lab}</span></li>`; }).join('')}</ol>`;
+}
+function showQ(){
+  const L=S.L, q=L.qs[S.qi], st=R(q); header();
+  const lives = st.done ? '' : `<div class="lives" aria-label="${2-st.tries} lives left">${sprite(st.tries>=1?'heartx':'heart',3)}${sprite('heart',3)}</div>`;
+  app().innerHTML = `<section class="stage" style="--lc:${L.color}">
+    <div class="sbar">${sprite(L.sprite,4)}<div class="stitle"><div class="mnum">${L.final?'Final stage':'Stage '+(LEVELS.indexOf(L)+1)} · Question ${S.qi+1} of ${L.qs.length}</div><h2>${esc(L.name)}</h2></div>${coinRow(L,S.qi)}</div>
+    <div class="screen">
+      <div class="qhead"><span class="qno">Q${S.qi+1}</span><h3>${esc(q.title)}</h3><span class="mk">[${q.marks}]</span>${lives}</div>
+      ${q.src?`<div class="src">${sprite('boss',2)} Real exam question: ${esc(q.src)}</div>`:''}
+      <div class="prompt">${arrows(q.prompt)}</div>
+      <div id="ia" class="ia"></div>
+      <div id="fb" aria-live="polite"></div>
+      <div class="actions" id="acts"></div>
+    </div></section>`;
+  renderInteraction(q, $('#ia'), st, st.done?'review':'edit');
+  if(st.done) showFeedback(q, st, st.last, true); else setActs(q, st);
+  window.scrollTo({top:0, behavior: REDUCED?'auto':'smooth'});
+}
+function setActs(q, st){
+  $('#acts').innerHTML = `<button class="big" id="btnCheck">${st.tries?'Check again':'Check answer'}</button><span class="msg" id="msg" role="status"></span>`;
+  $('#btnCheck').onclick = () => check(q, st);
+}
+function check(q, st){
+  if(!answered(q, st.ans)){ $('#msg').textContent=missingMsg(q); flash($('#msg')); return; }
+  const res=mark(q, st.ans); st.tries++; st.best=Math.max(st.best,res.score); st.last=res;
+  if(st.tries===1) st.first = res.score===q.marks;
+  if(res.score===q.marks || st.tries>=2){ st.done=true; if(st.tries===1&&res.score===q.marks) S.combo++; else S.combo=0; renderInteraction(q,$('#ia'),st,'review'); showFeedback(q, st, res, false); }
+  else { // first miss
+    $('#fb').innerHTML = `<div class="banner life">${sprite('heartx',3)} <b>1 LIFE LEFT</b> <span>${res.score}/${q.marks} so far. Read the tip, change your answer and try again.</span></div>
+      <div class="tip"><div class="tiph">⚡ Power-up tip</div><p>${arrows(q.hint)}</p></div>`;
+    const lv=$('.lives'); if(lv) lv.outerHTML=`<div class="lives" aria-label="1 life left">${sprite('heartx',3)}${sprite('heart',3)}</div>`;
+    setActs(q, st); $('#fb').scrollIntoView({block:'nearest', behavior:REDUCED?'auto':'smooth'});
+  }
+  header(); const L=S.L; $('.coins').outerHTML = coinRow(L, S.qi);
+}
+function showFeedback(q, st, res, revisit){
+  res = res || mark(q, st.ans);
+  const full = st.best===q.marks; let cls, big, small;
+  if(full && st.first){ cls='perfect'; big='PERFECT!'; small=`${q.marks}/${q.marks} first time.`+(S.combo>1&&!revisit?` Combo ×${S.combo}`:''); }
+  else if(full){ cls='save'; big='NICE SAVE!'; small=`${q.marks}/${q.marks} on your second try.`; }
+  else if(st.best>0){ cls='part'; big=`BONUS ${st.best}/${q.marks}`; small='Part marks. Check the replay for the points you missed.'; }
+  else { cls='ko'; big=`K.O. 0/${q.marks}`; small='No marks this time. The replay shows the answer.'; }
+  const L=S.L, last=S.qi===L.qs.length-1;
+  $('#fb').innerHTML = `<div class="banner ${cls}"><b>${big}</b> <span>${small}</span></div>
+    <div class="replay"><div class="rph">Instant replay</div>${res.pts.length>1||q.type!=='mcq'?`<ul class="mps">${res.pts.map(p=>`<li class="${p.ok?'ok':p.opt?'na':'no'}"><span class="mi">${p.ok?'✓':p.opt?'·':'✗'}</span>${arrows(esc(p.t))}</li>`).join('')}</ul>`:''}${arrows(fixPre(q.explain))}</div>`;
+  $('#acts').innerHTML = `${S.qi>0?`<button class="ghost" id="btnPrev">Previous</button>`:''}<button class="big" id="btnNext">${last?'Finish stage':'Next question'}</button>`;
+  $('#btnNext').onclick = () => { if(last) stageClear(); else { S.qi++; showQ(); } };
+  const p=$('#btnPrev'); if(p) p.onclick=()=>{ S.qi--; showQ(); };
+  if(!revisit){ $('#fb').scrollIntoView({block:'nearest', behavior:REDUCED?'auto':'smooth'}); }
+}
+function rankOf(pct){ return pct>=85?'Arcade Legend':pct>=70?'Champion':pct>=50?'Pro':pct>=30?'Challenger':'Rookie'; }
+function stageClear(){
+  const L=S.L; const undone=L.qs.findIndex(q=>!(S.res[q.id]&&S.res[q.id].done));
+  if(undone>=0){ S.qi=undone; showQ(); return; }
+  const sc=levelScore(L), mx=levelMax(L), perf=L.qs.filter(q=>S.res[q.id].first).length;
+  const replay=L.qs.map((q,i)=>({q,i})).filter(o=>S.res[o.q.id].best<o.q.marks);
+  const idx=LEVELS.indexOf(L), next=LEVELS.find((l,i)=>i>idx&&!levelDone(l)) || LEVELS.find(l=>!levelDone(l));
+  app().innerHTML = `<section class="clear" style="--lc:${L.color}"><div class="screen center">
+    ${sprite(L.sprite,8)}<h2 class="px">STAGE CLEAR</h2><p class="big-score">${sc}<span>/${mx}</span></p>
+    ${coinRow(L,-1)}<p>${perf} of ${L.qs.length} questions right first time.</p>
+    ${replay.length?`<div class="tip left"><div class="tiph">Questions to replay</div><ul>${replay.map(o=>`<li><button class="link" data-q="${o.i}">Q${o.i+1} ${esc(o.q.title)}</button> (${S.res[o.q.id].best}/${o.q.marks})</li>`).join('')}</ul></div>`:'<p class="dim">Full marks on every question.</p>'}
+    <div class="actions c">${next?`<button class="big" id="btnNextStage">Next: ${esc(next.name)}</button>`:`<button class="big" id="btnHS2">High score table</button>`}<button class="ghost" data-go="map">Stage map</button></div>
+  </div></section>`;
+  $$('[data-q]').forEach(b=>b.onclick=()=>{ S.qi=+b.dataset.q; showQ(); });
+  $$('.clear [data-go="map"]').forEach(b=>b.onclick=showMap);
+  const n=$('#btnNextStage'); if(n) n.onclick=()=>startLevel(next);
+  const h=$('#btnHS2'); if(h) h.onclick=showResults;
+  window.scrollTo({top:0});
+}
+function showResults(){
+  S.L=null; header();
+  const tot=totalScore(), played=LEVELS.filter(l=>l.qs.some(q=>S.res[q.id]&&S.res[q.id].done));
+  const pmax=played.reduce((a,l)=>a+levelMax(l),0); const pct=pmax?Math.round(100*tot/pmax):0;
+  const perf=allQs().filter(q=>S.res[q.id]&&S.res[q.id].first).length;
+  const rows=LEVELS.map((L,i)=>{ const done=levelDone(L), sc=levelScore(L), mx=levelMax(L); return `<tr style="--lc:${L.color}"><td class="hsn"><span class="dot" style="background:${L.color}"></span> ${esc(L.name)}</td><td class="px">${done?`${sc}/${mx}`:'– – –'}</td><td><div class="bar"><i style="width:${done?Math.round(100*sc/mx):0}%"></i></div></td><td class="px">${done?L.qs.filter(q=>S.res[q.id].first).length:'–'}</td></tr>`; }).join('');
+  app().innerHTML = `<section class="results"><div class="screen center">
+    <h2 class="px">HIGH SCORE TABLE</h2>
+    <div class="rank"><div class="mnum">Your rank</div><div class="rname">${rankOf(pct)}</div><div class="dim">${tot} marks from the stages you have finished (${pct}%)</div></div>
+    <div class="tw"><table class="hs"><thead><tr><th>Stage</th><th>Marks</th><th></th><th>Perfects</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>${perf} of ${allQs().length} questions right first time. Ranks: Rookie, Challenger 30%, Pro 50%, Champion 70%, Arcade Legend 85%.</p>
+    <p class="dim">Scores are not saved. Take a screenshot if your teacher wants to see it.</p>
+    <div class="actions c"><button class="big" data-go="map">Stage map</button><button class="ghost" id="btnReset">Start a new game</button></div>
+  </div></section>`;
+  $$('.results [data-go="map"]').forEach(b=>b.onclick=showMap);
+  $('#btnReset').onclick=()=>{ S.res={}; showWelcome(); };
+}
+window.addEventListener('DOMContentLoaded', ()=>{ showWelcome(); });
+/* test hooks */
+window.__BA = { LEVELS, mark, S, norm, showQ, startLevel };
+
+</script>
+</body>
+</html>
