@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGCSE Computer Science 0478 – Chapter Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#16213a;--muted:#5a6478;--bg:#f4f6fb;--card:#fff;--line:#e2e6ef;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  header{background:linear-gradient(135deg,#1b2a4a,#24407a);color:#fff;padding:48px 20px 56px;text-align:center}
+  header h1{font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);margin:0 0 8px;letter-spacing:-.5px}
+  header p{margin:0 auto;max-width:640px;opacity:.85;font-size:17px}
+  .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;letter-spacing:.5px;margin-bottom:16px}
+  main{max-width:1100px;margin:-28px auto 0;padding:0 20px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  a.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 6px rgba(20,30,60,.06);transition:transform .15s,box-shadow .15s}
+  a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,30,60,.14);outline:none}
+  .band{height:8px;background:var(--c)}
+  .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .ch{font-family:Outfit,sans-serif;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--c)}
+  .card h2{font-family:Outfit,sans-serif;font-size:22px;margin:0;line-height:1.2}
+  .topic{font-weight:600;color:var(--ink);font-size:15px}
+  .desc{color:var(--muted);font-size:14px;margin:0;flex:1}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
+  .paper{background:#eef1f7;border-radius:6px;padding:2px 8px;font-weight:600}
+  .play{font-weight:700;color:var(--c)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">CAMBRIDGE IGCSE · 0478</div>
+  <h1>Computer Science Chapter Games</h1>
+  <p>Practise each chapter level by level, then take on real past-paper questions marked like the mark scheme.</p>
+</header>
+<main>
+  <div class="grid">
+    <a class="card" href="ch1-binary-loom/" style="--c:#2E5A87"><div class="band"></div><div class="body">
+      <div class="ch">Chapter 1</div><h2>The Binary Loom</h2><div class="topic">Data Representation</div>
+      <p class="desc">Binary, hexadecimal, shifts, two's complement, text, images, sound and compression.</p>
+      <div class="meta"><span class="paper">Paper 1</span><span class="play">Play →</span></div></div></a>
+
+    <a class="card" href="ch2-packet-post/" style="--c:#1F4E9C"><div class="band"></div><div class="body">
+      <div class="ch">Chapter 2</div><h2>Packet Post</h2><div class="topic">Data Transmission</div>
+      <p class="desc">Packets, packet switching, transmission methods, USB, error detection and encryption.</p>
+      <div class="meta"><span class="paper">Paper 1</span><span class="play">Play →</span></div></div></a>
+
+    <a class="card" href="ch3-repair-bench/" style="--c:#B45A16"><div class="band"></div><div class="body">
+      <div class="ch">Chapter 3</div><h2>The Repair Bench</h2><div class="topic">Hardware</div>
+      <p class="desc">The CPU, performance, embedded systems, input and output devices, storage and networks.</p>
+      <div class="meta"><span class="paper">Paper 1</span><span class="play">Play →</span></div></div></a>
+
+    <a class="card" href="ch4-software-symphony/" style="--c:#8B1E5B"><div class="band"></div><div class="body">
+      <div class="ch">Chapter 4</div><h2>Software Symphony</h2><div class="topic">Software</div>
+      <p class="desc">System and application software, the operating system, interrupts, languages, translators and IDEs.</p>
+      <div class="meta"><span class="paper">Paper 1</span><span class="play">Play →</span></div></div></a>
+
+    <a class="card" href="ch5-citadel-of-the-web/" style="--c:#24508F"><div class="band"></div><div class="body">
+      <div class="ch">Chapter 5</div><h2>Citadel of the Web</h2><div class="topic">The Internet and its Uses</div>
+      <p class="desc">The web, URLs, DNS, HTTPS, cookies, digital currency, cyber security threats and solutions.</p>
+      <div class="meta"><span class="paper">Paper 1</span><span class="play">Play →</span></div></div></a>
+
+    <a class="card" href="ch6-red-planet-outpost/" style="--c:#C2502A"><div class="band"></div><div class="body">
+      <div class="ch">Chapter 6</div><h2>Red Planet Outpost</h2><div class="topic">Automated and Emerging Technologies</div>
+      <p class="desc">Automated systems, sensors and control, robotics and artificial intelligence.</p>
+      <div class="meta"><span class="paper">Paper 1</span><span class="play">Play →</span></div></div></a>
+
+    <a class="card" href="ch7-drawing-office/" style="--c:#1D4E89"><div class="band"></div><div class="body">
+      <div class="ch">Chapter 7 · Game 1</div><h2>The Drawing Office</h2><div class="topic">Algorithm Design – Planning</div>
+      <p class="desc">The development life cycle, decomposition, structure diagrams and flowcharts.</p>
+      <div class="meta"><span class="paper">Paper 2</span><span class="play">Play →</span></div></div></a>
+
+    <a class="card" href="ch7-signal-box/" style="--c:#1E6B4F"><div class="band"></div><div class="body">
+      <div class="ch">Chapter 7 · Game 2</div><h2>The Signal Box</h2><div class="topic">Algorithm Design – Algorithms</div>
+      <p class="desc">Pseudocode, the purpose of an algorithm, standard methods and trace tables.</p>
+      <div class="meta"><span class="paper">Paper 2</span><span class="play">Play →</span></div></div></a>
+
+    <a class="card" href="ch7-code-factory/" style="--c:#7030A0"><div class="band"></div><div class="body">
+      <div class="ch">Chapter 7 · Game 3</div><h2>Code Factory</h2><div class="topic">Algorithm Design – Testing</div>
+      <p class="desc">Validation, verification, test data, and finding and correcting errors.</p>
+      <div class="meta"><span class="paper">Paper 2</span><span class="play">Play →</span></div></div></a>
+
+    <a class="card" href="ch9-data-detective/" style="--c:#C55A11"><div class="band"></div><div class="body">
+      <div class="ch">Chapter 9</div><h2>Data Detective</h2><div class="topic">Databases</div>
+      <p class="desc">Fields, records, data types, primary keys and SQL queries.</p>
+      <div class="meta"><span class="paper">Paper 2</span><span class="play">Play →</span></div></div></a>
+
+    <a class="card" href="ch10-logic-gate-quest/" style="--c:#0F7C7A"><div class="band"></div><div class="body">
+      <div class="ch">Chapter 10</div><h2>Logic Gate Quest</h2><div class="topic">Boolean Logic</div>
+      <p class="desc">Logic gates, logic circuits, truth tables and logic expressions.</p>
+      <div class="meta"><span class="paper">Paper 2</span><span class="play">Play →</span></div></div></a>
+  </div>
+</main>
+<footer>Scores are not saved – refresh a game to start again.</footer>
+</body>
+</html>
