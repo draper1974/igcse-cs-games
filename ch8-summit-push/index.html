@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summit Push</title>
+<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Game 5: file handling, maintainable programs and the 15-mark programming question, with real Paper 2 questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700;800&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --snow:#F2F5F4; --contour:#DCE4E1; --ink:#1C2B36; --muted:#55636C; --line:#C9D3D6; --card:#FFFFFF; --codebg:#F6F8F7; --slate:#1C2B36; --rock:#8A6A4A;
+  --ok:#2E7D4F; --bad:#C0392B; --part:#C98A06; --lc:#B23A23;
+  --display:'Bebas Neue', Impact, 'Arial Narrow', sans-serif; --body:'Manrope', system-ui, sans-serif; --mono:'Ubuntu Mono', 'Consolas', monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.55 var(--body);background-color:var(--snow);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cg fill='none' stroke='%23DCE4E1' stroke-width='1.6'%3E%3Cpath d='M40 150c30-60 120-90 190-70s110 80 70 130-140 60-200 30-90-40-60-90z'/%3E%3Cpath d='M85 150c20-35 85-55 130-40s70 50 40 80-95 35-135 15-50-25-35-55z'/%3E%3Cpath d='M130 150c10-15 45-25 70-15s30 25 15 40-50 15-70 5-25-15-15-30z'/%3E%3Cpath d='M330 60c40-30 110-20 140 20s0 90-60 90-110-20-110-60 10-30 30-50z'/%3E%3Cpath d='M370 80c20-12 55-8 70 10s0 45-30 45-55-10-55-30 5-15 15-25z'/%3E%3Cpath d='M-10 380c80-40 160-20 230 10s150 30 270-20'/%3E%3Cpath d='M-10 420c90-30 170-10 240 20s160 30 260-15'/%3E%3Cpath d='M260 300c50-30 130-20 160 25s-20 85-90 80-110-30-100-65 10-25 30-40z'/%3E%3Cpath d='M300 320c25-15 70-10 85 15s-10 45-50 42-60-15-55-35 5-12 20-22z'/%3E%3Cpath d='M-20 30c60 25 130 10 190-25'/%3E%3C/g%3E%3C/svg%3E")}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lc);outline-offset:2px}
+code,.mono{font-family:var(--mono);font-size:1.06em}
+.arr{font-family:var(--body);font-weight:700}
+.dim,.sub{color:var(--muted)}
+h1,h2,h3{margin:0;line-height:1;font-family:var(--display);font-weight:400;letter-spacing:.02em}
+.ico{display:block;flex:none}
+
+/* header: dark slate with a ridge-line edge */
+#hdr{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:8px 20px 12px;color:#fff;background:var(--slate)}
+#hdr::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:var(--slate);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10'%3E%3Cpath d='M0 0H120V2L104 9 92 4 76 10 60 3 44 8 30 2 16 9 0 3z'/%3E%3C/svg%3E") 0 0/120px 10px repeat-x;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10'%3E%3Cpath d='M0 0H120V2L104 9 92 4 76 10 60 3 44 8 30 2 16 9 0 3z'/%3E%3C/svg%3E") 0 0/120px 10px repeat-x}
+.logo{display:flex;flex-direction:column;line-height:.86;background:none;border:0;cursor:pointer;font:400 20px var(--display);letter-spacing:.06em;text-align:left;padding:2px 0;color:#fff}
+.logo span:last-child{font-size:27px;color:#F08A4B}
+.hstage{flex:1;display:flex;align-items:center;gap:8px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hstage .alt{font:400 14px var(--mono);color:#A9B7BE;margin-left:4px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #fff;flex:none}
+.hright{display:flex;align-items:center;gap:10px}
+.timer{background:#0F1A21;color:#fff;border-radius:8px;padding:4px 12px;text-align:right;border:1px solid #3B4C57}
+.timer span{display:block;font:700 10px var(--body);letter-spacing:.16em;color:#9FB0B9}
+.timer b{font:700 21px/1 var(--mono);color:#9EE2B8}
+.timer b i{font-style:normal;font-size:14px;color:#9FB0B9}
+#app{max-width:1020px;margin:0 auto;padding:30px 20px 60px}
+
+/* buttons */
+.big{font:800 16px var(--body);letter-spacing:.02em;border:0;border-radius:6px;padding:12px 24px;background:var(--lc);color:#fff;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.big:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.big.small{font-size:15px;padding:8px 18px}
+.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:9px 18px;cursor:pointer;font:700 15px var(--body)}
+#hdr .ghost{background:transparent;color:#fff;border-color:#8FA2AC}
+.ghost.small{padding:4px 12px;font-size:14px}
+.link{background:none;border:0;color:var(--lc);text-decoration:underline;cursor:pointer;padding:0;font-weight:700;text-align:left}
+
+/* welcome */
+.welcome{display:grid;grid-template-columns:1fr 1.25fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(64px,10vw,118px);line-height:.84;color:var(--ink)}
+.hero h1 span{display:block;color:var(--lc)}
+.lead{font-size:1.06rem;margin:16px 0 14px;max-width:46ch}
+.rules{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;color:var(--muted)}
+.rules li{display:flex;gap:10px;align-items:flex-start}
+.rk{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px var(--body);color:#fff}
+.rk.first{background:var(--ok)} .rk.back{background:var(--bad)} .rk.notes{background:var(--ink)}
+.register{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:14px;box-shadow:6px 6px 0 #C9D3D6}
+.register > *{min-width:0}
+.th{font:800 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:2px 0 4px}
+.code.ac{margin:0;font-size:14px;padding:8px 10px;line-height:1.7}
+.code.ac .cur{background:#FFE6A3;box-shadow:-4px 0 0 #FFE6A3,4px 0 0 #FFE6A3}
+.fpanel{background:#FBF7EE;border:2px solid var(--rock);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fname{font:700 15px var(--mono)}
+.fmode{font:800 11px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#E1E6E8;color:var(--muted)}
+.fmode.w{background:#B23A23;color:#fff} .fmode.r{background:#2F5F8F;color:#fff}
+.flines{background:#fff;border:1px solid #DCCFB4;min-height:64px;padding:4px 0;font:16px var(--mono);
+  background-image:repeating-linear-gradient(transparent 0 25px,#EFE7D6 25px 26px)}
+.flines .dim{padding:2px 8px;font-size:14px}
+.fl{display:flex;gap:10px;padding:0 8px;line-height:26px}
+.fl i{font-style:normal;color:#A0937A;font-size:13px}
+.fl.new{animation:fl 1s} .fl.rd{background:#DCE9F5}
+.vars{display:flex;justify-content:space-between;align-items:center;border:2px dashed var(--ink);padding:4px 10px;font-family:var(--mono);background:#fff}
+.vars b{font-size:19px}
+.screenout{grid-column:1/-1;background:var(--slate);color:#fff;border-radius:6px;padding:8px 12px;font:16px var(--mono);min-height:58px}
+.screenout span{display:block;font:800 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#9FB0B9}
+.screenout .new{animation:fl 1s}
+.flash{animation:fl .6s}
+@keyframes fl{0%{background:#FFE6A3;color:var(--ink)}100%{background:transparent}}
+
+/* map */
+.maphead{display:grid;grid-template-columns:1fr minmax(0,420px);gap:20px;align-items:end}
+.map h2{font-size:56px}
+.peak{width:100%;height:auto;display:block}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:10px}
+.camp{display:flex;gap:14px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:16px;border-top:8px solid var(--lc)}
+.dico{width:68px;height:68px;border-radius:12px;border:2px solid var(--line);display:grid;place-items:center;flex:none;background:#F6F8F7}
+.dbody{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.dbody h3{font-size:36px;color:var(--lc)}
+.dbody p{margin:0;color:var(--muted)}
+.dbody .mstat{color:var(--ink);margin-top:auto;padding-top:6px}
+.dbody .big{align-self:flex-start;margin-top:4px}
+.enum{font:800 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mapfoot{margin-top:24px;text-align:center}
+
+/* stage */
+.sbar{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.stitle h2{font-size:48px;color:var(--lc)}
+.rail{margin-left:auto;display:flex;flex-direction:column;align-items:center}
+.route{position:relative}
+.route svg{position:absolute;left:0;top:0;overflow:visible}
+.pt{position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;border:2.5px solid #9AA8AE;display:grid;place-items:center;font:700 12px var(--mono);color:var(--muted)}
+.pt b{line-height:1}
+.pt.first{background:var(--ok);border-color:var(--ok);color:#fff}
+.pt.second{background:#7FB993;border-color:#4F9468;color:#fff}
+.pt.part{background:#F3C969;border-color:var(--part);color:#5C3F00}
+.pt.none{background:#F6D9D5;border-color:var(--bad);color:var(--bad)}
+.pt.cur{border-color:var(--lc);box-shadow:0 0 0 4px rgba(178,58,35,.25);transform:scale(1.18);color:var(--ink);z-index:2}
+.raillab{font:800 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.card{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:10px;box-shadow:0 8px 20px rgba(28,43,54,.12);margin-top:10px;overflow:hidden}
+.tickethead{display:flex;align-items:center;gap:14px;padding:10px 24px;background:var(--lc);color:#fff}
+.tno{font:400 24px/1 var(--display);letter-spacing:.06em}
+.tickethead .mk{font-weight:800}
+.tickethead .att{margin-left:auto;font-size:14px;font-weight:700;opacity:.9}
+.cbody{padding:18px 26px 24px}
+.cbody h3{font-size:40px}
+.src{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:.92rem;font-weight:700;background:#FBEDE9;border:1px solid #E6B9AE;border-radius:999px;padding:3px 12px 3px 8px}
+.prompt{margin:12px 0 6px;max-width:74ch;font-size:1.04rem}
+.prompt ul{margin:6px 0;padding-left:22px}
+.ia{margin-top:10px}
+
+/* code */
+pre.code,pre.optcode{font:17px/1.5 var(--mono);background:var(--codebg);border:1.5px solid var(--line);border-left:6px solid var(--lc);border-radius:4px;padding:12px 16px;margin:10px 0;overflow-x:auto;white-space:pre;color:#16222B;max-width:100%}
+pre.optcode{margin:0;border-left-width:3px;font-size:15px;padding:6px 10px;background:#fff}
+.k{color:#7B2A16;font-weight:700}
+.s{color:#1D5A8A}
+.n{color:#6B2F86}
+.c{color:#5F6F66;font-style:italic}
+pre.code .arr,code .arr,pre.optcode .arr{color:#B23A23;font-family:var(--mono);font-weight:700;display:inline-block;width:1ch;text-align:center;transform:scale(1.4)}
+pre.code.fill{line-height:2.4}
+.fw{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.fw select,.fw input{background:#fff;border:2px solid var(--lc);border-radius:4px;padding:2px 6px;font:17px var(--mono);color:var(--ink);min-height:34px}
+.fw input{text-align:center}
+.fw select{max-width:min(78vw,560px)}
+.fw.ok select,.fw.ok input{border-color:var(--ok);background:#E6F2EA}
+.fw.bad select,.fw.bad input{border-color:var(--bad);background:#FAE6E3}
+.corr{font:700 15px var(--mono);color:var(--ok);background:#E6F2EA;padding:1px 6px;white-space:nowrap}
+
+/* tables */
+.tw{overflow-x:auto;max-width:100%}
+table.tt,table.hs,table.rt{border-collapse:collapse;margin:10px 0}
+.tt th,.tt td{border:1.5px solid #C2CDD1;padding:8px 12px;text-align:left;vertical-align:middle;background:#fff}
+.tt th{background:#E9EFEE;font-weight:800}
+.tt td.mono{font-family:var(--mono)}
+.given{font-weight:700}
+.cmk{margin-left:6px;font-family:var(--body)} .cmk.ok{color:var(--ok)} .cmk.no{color:var(--bad)}
+
+/* options */
+.opts{display:grid;gap:10px;max-width:700px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid #C2CDD1;border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--lc)}
+.opt .let{font:700 15px var(--mono);background:var(--ink);color:#fff;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;flex:none}
+.opt.sel{border-color:var(--lc);background:#FBF0EC;box-shadow:inset 5px 0 0 var(--lc)}
+.opt.ok,.chip.ok,.stmt.ok,.ch.ok{border-color:var(--ok)!important;background:#E6F2EA!important}
+.opt.bad,.chip.bad,.stmt.bad,.ch.bad{border-color:var(--bad)!important;background:#FAE6E3!important}
+.chip.miss,.stmt.miss,.ch.miss{border-color:var(--ok)!important;border-style:dashed!important}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border:2px solid #C2CDD1;border-radius:8px;padding:8px 14px;cursor:pointer;text-align:left}
+.chip.sel{border-color:var(--lc);background:#FBF0EC;box-shadow:0 0 0 3px rgba(178,58,35,.16)}
+.chip small{display:block;color:var(--ok);font-size:.8rem}
+.cnt{color:var(--lc);font-weight:800}
+.tray{display:flex;flex-wrap:wrap;gap:10px;min-height:52px;padding:10px;border:2px dashed #B7C3C7;border-radius:8px;margin-bottom:12px;background:#FAFBFB}
+.bins{display:grid;gap:10px}
+.bins.b2{grid-template-columns:repeat(2,1fr)} .bins.b4{grid-template-columns:repeat(4,1fr)}
+.bin{background:#fff;border:2px solid var(--ink);border-radius:8px;min-height:110px;cursor:pointer;overflow:hidden}
+.bin:hover{box-shadow:inset 0 0 0 2px var(--lc)}
+.bin-h{font:700 16px var(--mono);text-align:center;padding:6px;background:var(--slate);color:#fff}
+.bin-c{display:flex;flex-direction:column;gap:6px;padding:8px}
+.bin-c .chip{width:100%}
+
+/* tiles */
+.build{overflow-x:auto;background:var(--codebg);border:1.5px solid var(--line);border-left:6px solid var(--lc);border-radius:4px;padding:8px;min-height:80px;margin:10px 0}
+.build-h{font:800 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:2px 6px 6px}
+.build .empty{padding:6px}
+.bl{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:3px;padding:2px 6px;cursor:pointer}
+.bl:hover:not(:disabled){background:#F3E9E4}
+.bl code,.bugline code,.tile code{white-space:pre;font-size:17px}
+.ln{font-family:var(--mono);color:#8A979C;font-size:.9rem;min-width:2ch}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.tile{background:#fff;border:2px solid #C2CDD1;border-radius:6px;padding:6px 12px;cursor:pointer;text-align:left;max-width:100%;overflow-x:auto}
+.tile:hover{border-color:var(--lc)}
+
+/* bug hunt */
+.bug{background:var(--codebg);border:1.5px solid var(--line);border-radius:4px;padding:6px;overflow-x:auto}
+.bugrow{border-radius:4px;padding:1px}
+.bugrow.flag{background:#FFF1CC}
+.bugline{display:flex;gap:12px;width:100%;text-align:left;background:none;border:2px solid transparent;border-radius:4px;padding:3px 8px;cursor:pointer}
+.bugline:hover:not(:disabled){border-color:var(--lc)}
+.bugrow.flag .bugline{border-color:var(--part)}
+.bugrow.ok .bugline{border-color:var(--ok)}
+.bugrow.bad .bugline,.bugrow.miss .bugline{border-color:var(--bad)}
+.fixsel{display:flex;align-items:center;gap:8px;padding:4px 8px 8px 44px;flex-wrap:wrap}
+.fixsel span{font-size:.9rem;color:var(--muted)}
+.fixsel select{background:#fff;border:2px solid var(--part);border-radius:4px;padding:4px;font:16px var(--mono);max-width:100%}
+.fixans{padding:2px 8px 8px 44px;font-size:.92rem;color:var(--ok)}
+
+/* builder */
+.stmts{display:grid;gap:8px;max-width:780px}
+.stmt{text-align:left;background:#fff;border:2px solid #C2CDD1;border-radius:8px;padding:10px 14px;cursor:pointer}
+.stmt.sel{border-color:var(--lc);background:#FBF0EC}
+.stmt small{display:block;color:var(--bad);margin-top:4px}
+
+/* feedback */
+.actions{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.actions.c{justify-content:center}
+.msg{color:var(--bad);font-weight:800;padding:2px 6px}
+.banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:10px 16px;border-radius:8px;color:#fff}
+.banner b{font:400 32px/1 var(--display);letter-spacing:.04em}
+.banner.first{background:var(--ok)} .banner.second{background:#4F9468}
+.banner.part{background:#A87204} .banner.none,.banner.back{background:var(--bad)}
+.banner.first b{animation:ding .45s ease-out}
+@keyframes ding{0%{transform:translateY(10px);opacity:.3}100%{transform:none;opacity:1}}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:#EEF4F7;border:2px solid #8FB0C4;border-radius:8px;padding:12px 16px}
+.tip.left{text-align:left;max-width:560px;margin:16px auto}
+.tip ul{margin:6px 0 0;padding-left:20px}
+.tiph,.rph{font:400 24px/1.1 var(--display);letter-spacing:.04em;margin-bottom:2px}
+.tip p{margin:0}
+.replay{margin-top:12px;background:#FFFDF8;border:1.5px solid #DCCFB4;border-left:6px solid var(--rock);border-radius:8px;padding:12px 16px}
+.rph{color:var(--rock)}
+.replay p{margin:8px 0;max-width:76ch}
+.mps{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:4px}
+.mps li{display:flex;gap:10px;align-items:baseline}
+.mi{font-weight:800;width:1.2em;flex:none}
+.mps .ok .mi{color:var(--ok)} .mps .no .mi{color:var(--bad)} .mps .na{color:var(--muted)}
+
+/* camp reached + expedition log */
+.center{text-align:center}
+.center .ico{margin:0 auto 6px}
+.clear .card{border-top:8px solid var(--lc)}
+.clear h2{font-size:58px;color:var(--lc)}
+.bigpts{font:400 72px/1 var(--display);margin:8px 0}
+.bigpts span{font:700 22px var(--body);color:var(--muted)}
+.clearrail{display:flex;justify-content:center;margin:8px 0 14px}
+.clearrail .rail{margin:0}
+.review{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:26px;text-align:center;max-width:760px;margin:0 auto;box-shadow:8px 8px 0 #C9D3D6}
+.review h2{font-size:64px;margin:2px 0 10px}
+.verdict{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:12px 0;margin:0 auto 16px;max-width:480px}
+.stars{font-size:34px;color:#B23A23;letter-spacing:6px}
+.stars i{font-style:normal;color:#D5DDE0}
+.rname{font:400 46px/1.05 var(--display);letter-spacing:.04em}
+table.hs{margin:0 auto;min-width:min(600px,100%)}
+.hs th,.hs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.hs th{font:800 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hs td.num{font:700 20px var(--mono);white-space:nowrap}
+.hs td.hsn{font-weight:800;white-space:nowrap}
+.bar{width:150px;height:12px;background:#E9EFEE;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%}
+
+/* recap dialog */
+dialog{max-width:800px;width:calc(100% - 32px);max-height:88vh;overflow:auto;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:0}
+dialog::backdrop{background:rgba(28,43,54,.65)}
+#recapBody{padding:20px 24px 8px}
+#recapBody h3{color:var(--lc);font-size:28px;margin:18px 0 4px}
+#recapBody p,#recapBody li{max-width:72ch}
+.rh{display:flex;gap:16px;align-items:center;padding-bottom:12px;border-bottom:3px solid var(--lc)}
+.rh h2{color:var(--lc);font-size:46px;margin:2px 0}
+.rh p{margin:0;color:var(--muted)}
+table.rt td,table.rt th{border:1.5px solid #C2CDD1;padding:6px 10px;text-align:left;vertical-align:top}
+table.rt th{background:#E9EFEE}
+.scen{background:#F6F8F7;border:1.5px solid var(--line);border-left:6px solid var(--lc);border-radius:4px;padding:4px 16px}
+.scen ul{padding-left:20px}
+.dfoot{position:sticky;bottom:0;padding:14px 24px;background:#fff;border-top:2px solid var(--line)}
+
+@media (max-width:860px){ .welcome{grid-template-columns:1fr} .menu{grid-template-columns:1fr} .register{grid-template-columns:1fr} .maphead{grid-template-columns:1fr} .bins.b4{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){
+  body{font-size:16px}
+  #hdr{padding:6px 12px 10px;gap:10px} .logo{font-size:16px} .logo span:last-child{font-size:21px} .hstage{font-size:14px} .hstage .alt{display:none} .timer b{font-size:16px}
+  #app{padding:20px 16px 50px}
+  .code.ac{font-size:13px}
+  .map h2{font-size:46px}
+  .sbar{gap:8px} .stitle h2{font-size:40px} .rail{margin:0 auto}
+  .cbody{padding:14px 14px 20px} .cbody h3{font-size:32px} .tickethead{padding:8px 14px;gap:10px}
+  pre.code{font-size:15px;padding:10px 12px} .bl code,.bugline code,.tile code{font-size:15px}
+  .bins.b4,.bins.b2{grid-template-columns:1fr}
+  .fw select{max-width:58vw}
+  .fixsel,.fixans{padding-left:8px}
+  .camp{padding:12px} .dico{width:54px;height:54px}
+  .hs td,.hs th{padding:8px 6px} .bar{width:60px} .hs td.num{font-size:15px}
+  .review{padding:18px 12px} .review h2{font-size:50px}
+  .banner b{font-size:28px}
+  #recapBody{padding:16px} .dfoot{padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<header id="hdr"></header>
+<main id="app"></main>
+<dialog id="recap" aria-labelledby="recapTitle"><div id="recapBody"></div><div class="dfoot"><button class="big" id="recapGo">Start climbing</button></div></dialog>
+<script>
+/* Summit Push – Chapter 8 Game 5 question data. Every value and output was computed in verify.py first. */
+const has = (seq, id) => seq.indexOf(id) !== -1;
+const pos = (seq, id) => seq.indexOf(id);
+const anyOf = (seq, ids) => ids.some(i => has(seq, i));
+const between = (s, x, a, b) => has(s,x)&&has(s,a)&&has(s,b)&&pos(s,a)<pos(s,x)&&pos(s,x)<pos(s,b);
+const firstOf = (s, ids) => { const p=ids.filter(i=>has(s,i)); return p.length?p.sort((x,y)=>pos(s,x)-pos(s,y))[0]:null; };
+const inOrder = (s, ids) => ids.every((x,i)=>has(s,x)&&(i===0||pos(s,ids[i-1])<pos(s,x)));
+
+const LEVELS = [
+/* ====================================================== CAMP 1 */
+{
+  id:'L1', name:'Base Camp', sub:'File handling: OPENFILE, READFILE, WRITEFILE and CLOSEFILE',
+  color:'#2E6F57', icon:'tent', alt:'3 500 m',
+  recap:`
+  <h3>Why store data in a file?</h3>
+  <p>Variables are held in RAM, so their values are lost when the program ends. Data stored in a <b>file</b> is a <b>permanent</b> (non-volatile) copy: it is not lost when the program closes or the computer is switched off, it can be <b>used again later</b> by the same program or another program, and it can be <b>transferred</b> to another computer.</p>
+  <h3>The four commands</h3>
+  <table class="rt"><tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>OPENFILE "Names.txt" FOR READ</code></td><td>opens the file so data can be read from it</td></tr>
+  <tr><td><code>OPENFILE "Names.txt" FOR WRITE</code></td><td>opens a <b>new</b> file for writing; anything already in it is <b>lost</b></td></tr>
+  <tr><td><code>READFILE "Names.txt", Name</code></td><td>reads the next line of the file into the variable Name</td></tr>
+  <tr><td><code>WRITEFILE "Names.txt", Name</code></td><td>writes the value of Name to the file as a new line</td></tr>
+  <tr><td><code>CLOSEFILE "Names.txt"</code></td><td>closes the file when you have finished with it</td></tr></table>
+  <h3>A worked example</h3>
+  <pre class="code">${'DECLARE Climber : STRING\nINPUT Climber\nOPENFILE "Log.txt" FOR WRITE\nWRITEFILE "Log.txt", Climber\nCLOSEFILE "Log.txt"\n\nOPENFILE "Log.txt" FOR READ\nREADFILE "Log.txt", Climber\nCLOSEFILE "Log.txt"\nOUTPUT "Last climber: ", Climber'}</pre>
+  <h3>Rules to remember</h3>
+  <ul>
+  <li>Open a file before you use it, and close it afterwards. A file is open for READ <b>or</b> for WRITE, not both: close it and open it again to change mode.</li>
+  <li>The file name goes in quotes, and comes <b>first</b> in READFILE and WRITEFILE, before the variable.</li>
+  <li>In a loop, open the file before the loop and close it after the loop; READFILE or WRITEFILE goes inside.</li>
+  <li>Use the pseudocode commands exactly: <code>CLOSEFILE</code>, not CLOSE.</li>
+  </ul>`,
+  qs:[
+  { id:'1.1', prose:1, title:'Which command?', type:'sort', marks:3,
+    prompt:'Sort each task by the file-handling command that does it.',
+    note:'Tap a task, then tap a command.',
+    bins:['OPENFILE','READFILE','WRITEFILE','CLOSEFILE'],
+    items:[{t:'Get a file ready, saying whether it will be read or written',b:0},{t:'Start a new, empty file to save results in',b:0},{t:'Copy the next line of a file into a variable',b:1},{t:'Load the saved high score when a game starts',b:1},{t:'Save the value held in a variable as a new line',b:2},{t:'Finish with a file once all the data has been saved',b:3}],
+    perMark:2,
+    hint:'Two tasks need the file to be made ready. Loading means reading; saving means writing.',
+    explain:`<p><b>OPENFILE</b> gets the file ready for READ or WRITE; opening FOR WRITE starts a new, empty file. <b>READFILE</b> copies the next line into a variable, so it loads a saved high score. <b>WRITEFILE</b> saves a variable's value as a new line. <b>CLOSEFILE</b> finishes with the file.</p>`
+  },
+  { id:'1.2', title:'Save it, then load it', type:'fields', marks:4,
+    prompt:'This program saves a score to a file, then reads it back and outputs it. Complete the pseudocode.',
+    code:'DECLARE Score : INTEGER\nOPENFILE "Scores.txt" FOR [[a]]\nINPUT Score\n[[b]] "Scores.txt", Score\n[[c]] "Scores.txt"\nOPENFILE "Scores.txt" FOR [[d]]\nREADFILE "Scores.txt", Score\nCLOSEFILE "Scores.txt"\nOUTPUT Score',
+    fields:{ a:{kind:'select',options:['READ','WRITE'],ans:'WRITE',label:'first mode'}, b:{kind:'select',options:['WRITEFILE','READFILE','OUTPUT','INPUT'],ans:'WRITEFILE',label:'save command'}, c:{kind:'select',options:['CLOSEFILE','CLOSE','ENDFILE','STOP'],ans:'CLOSEFILE',label:'close command'}, d:{kind:'select',options:['READ','WRITE'],ans:'READ',label:'second mode'} },
+    hint:'To save, the file must be open for writing. It has to be closed before it can be opened again in the other mode.',
+    explain:`<pre class="code">${'DECLARE Score : INTEGER\nOPENFILE "Scores.txt" FOR WRITE\nINPUT Score\nWRITEFILE "Scores.txt", Score\nCLOSEFILE "Scores.txt"\nOPENFILE "Scores.txt" FOR READ\nREADFILE "Scores.txt", Score\nCLOSEFILE "Scores.txt"\nOUTPUT Score'}</pre><p>If 73 is input, 73 is saved and then read back, so 73 is output. The file is closed after writing and opened again FOR READ, because a file is open in one mode at a time. The examiners noted candidates writing CLOSE instead of CLOSEFILE.</p>`
+  },
+  { id:'1.3', title:'What is in the log?', type:'fields', marks:4,
+    prompt:'Trace this program and answer the questions about the file <code>Log.txt</code>.',
+    code:'DECLARE Value : INTEGER\nOPENFILE "Log.txt" FOR WRITE\nFOR Count ← 1 TO 3\n    Value ← Count * 10\n    WRITEFILE "Log.txt", Value\nNEXT Count\nCLOSEFILE "Log.txt"\n// point A\nOPENFILE "Log.txt" FOR WRITE\nValue ← 99\nWRITEFILE "Log.txt", Value\nCLOSEFILE "Log.txt"\nOPENFILE "Log.txt" FOR READ\nREADFILE "Log.txt", Value\nCLOSEFILE "Log.txt"\nOUTPUT Value',
+    table:{ head:['Question','Answer'], rows:[['How many lines are in Log.txt at point A?','[[a]]'],['What is on the last line of Log.txt at point A?','[[b]]'],['How many lines are in Log.txt when the program ends?','[[c]]'],['What is output?','[[d]]']] },
+    fields:{ a:{kind:'text',norm:'num',ans:['3'],w:4}, b:{kind:'text',norm:'num',ans:['30'],w:4}, c:{kind:'text',norm:'num',ans:['1'],w:4}, d:{kind:'text',norm:'num',ans:['99'],w:4} },
+    hint:'The loop writes one line each time round. Then look closely at the second OPENFILE: what happens to a file that is opened FOR WRITE?',
+    explain:`<p>At point A the file holds three lines: <b>10</b>, <b>20</b> and <b>30</b>, so the last line is <b>30</b>. Opening the file FOR WRITE again creates a new file, so those three lines are <b>lost</b>. Only 99 is written, so the file ends with <b>1</b> line, and READFILE reads <b>99</b>, which is output.</p>`
+  },
+  { id:'1.4', title:'Read the captain’s name', type:'tiles', marks:5,
+    prompt:'The first line of the file <code>Members.txt</code> holds the name of the club captain. Build pseudocode to declare a suitable variable, read the line into it, close the file and output the name with a message.',
+    tiles:[{id:'T1',t:'DECLARE Captain : STRING'},{id:'T2',t:'OPENFILE "Members.txt" FOR READ'},{id:'T3',t:'READFILE "Members.txt", Captain'},{id:'T4',t:'CLOSEFILE "Members.txt"'},{id:'T5',t:'OUTPUT "The captain is ", Captain'},
+           {id:'D1',t:'OPENFILE "Members.txt" FOR WRITE'},{id:'D2',t:'READFILE Captain, "Members.txt"'},{id:'D3',t:'CLOSE "Members.txt"'},{id:'D4',t:'INPUT Captain'},{id:'D5',t:'DECLARE Captain : INTEGER'}],
+    model:['T1','T2','T3','T4','T5'],
+    mps:[
+      {t:'A string variable is declared before it is used', f:s=>has(s,'T1')&&!has(s,'D5')&&['T3','D2'].every(x=>!has(s,x)||pos(s,'T1')<pos(s,x))},
+      {t:'Members.txt is opened FOR READ before reading', f:s=>has(s,'T2')&&!has(s,'D1')&&['T3','D2'].some(x=>has(s,x)&&pos(s,'T2')<pos(s,x))},
+      {t:'READFILE "Members.txt", Captain reads the line into the variable', f:s=>has(s,'T3')&&!anyOf(s,['D2','D4'])&&has(s,'T2')&&pos(s,'T2')<pos(s,'T3')&&(!has(s,'T4')||pos(s,'T3')<pos(s,'T4'))},
+      {t:'The file is closed with CLOSEFILE after reading', f:s=>{ const r=firstOf(s,['T3','D2']); return has(s,'T4')&&!has(s,'D3')&&r&&pos(s,'T4')>pos(s,r); }},
+      {t:'The name is output with a message after it has been read', f:s=>has(s,'T5')&&has(s,'T3')&&pos(s,'T5')>pos(s,'T3')&&!has(s,'D4')}
+    ],
+    hint:'Reading needs the file open FOR READ. In READFILE the file name comes first, then the variable. INPUT reads from the keyboard, not from a file.',
+    explain:`<pre class="code">${'DECLARE Captain : STRING\nOPENFILE "Members.txt" FOR READ\nREADFILE "Members.txt", Captain\nCLOSEFILE "Members.txt"\nOUTPUT "The captain is ", Captain'}</pre><p>A name is text, so the variable is a STRING. Opening the file FOR WRITE would wipe it. The output can also come before CLOSEFILE.</p>`
+  },
+  { id:'1.5', title:'Fix the score saver', type:'bughunt', marks:4,
+    prompt:'This program should input five scores and store each one in the file <code>Scores.txt</code>. There are <b>four</b> errors. Tap each line with an error, then choose its correction.',
+    lines:['DECLARE Score : INTEGER','OPENFILE "Scores.txt" FOR READ','FOR Count ← 1 TO 5','    OUTPUT "Enter score ", Count','    INPUT Count','    WRITEFILE Score, "Scores.txt"','NEXT Count','CLOSE "Scores.txt"'],
+    fixes:['OPENFILE "Scores.txt" FOR WRITE','OPENFILE "Scores.txt"','INPUT Score','INPUT "Score"','WRITEFILE "Scores.txt", Score','READFILE "Scores.txt", Score','CLOSEFILE "Scores.txt"','ENDFILE "Scores.txt"'],
+    errors:{2:0,5:2,6:4,8:6},
+    hint:'Check the mode the file is opened in, which variable is input, the order of the items after WRITEFILE, and the exact closing keyword.',
+    explain:`<p><b>Line 02:</b> the scores are being stored, so <code>OPENFILE "Scores.txt" FOR WRITE</code>.<br><b>Line 05:</b> <code>INPUT Score</code>; inputting into Count would change the loop counter.<br><b>Line 06:</b> the file name comes first: <code>WRITEFILE "Scores.txt", Score</code>.<br><b>Line 08:</b> <code>CLOSEFILE "Scores.txt"</code>.</p><p>OPENFILE and CLOSEFILE are outside the loop, so the file is opened once and all five scores are kept.</p>`
+  }
+  ]
+},
+/* ====================================================== CAMP 2 */
+{
+  id:'L2', name:'The Ridge', sub:'Maintainable programs: identifiers, comments, subroutines and layout',
+  color:'#2F5F8F', icon:'ridge', alt:'5 200 m',
+  recap:`
+  <h3>What is a maintainable program?</h3>
+  <p>A <b>maintainable</b> program is easy for you, or another programmer, to read, understand, correct and update later. The program still has to work; maintainability is about how easy it is to change.</p>
+  <table class="rt"><tr><th>Technique</th><th>Why it helps</th></tr>
+  <tr><td><b>Meaningful identifiers</b> for variables, constants, arrays, procedures and functions</td><td>the purpose is suggested by the name, so a variable can be tracked through the program and sections are easier to find</td></tr>
+  <tr><td><b>Comments</b> using <code>//</code></td><td>describe what each section of code does, so other programmers can understand it and find specific parts</td></tr>
+  <tr><td><b>Procedures and functions</b></td><td>make the program modular; repeated code is avoided, the program is shorter and easier to read, and a subroutine can be called wherever it is needed</td></tr>
+  <tr><td><b>White space and indentation</b></td><td>lay the program out clearly, so the start and end of each IF, CASE and loop are easy to see</td></tr></table>
+  <h3>Before and after</h3>
+  <pre class="code">${'// works out the mean of 30 daily temperatures\nTotal ← 0\nFOR Day ← 1 TO 30\n    Total ← Total + Temperatures[Day]\nNEXT Day\nMean ← Total / 30'}</pre>
+  <h3>Exam tips</h3>
+  <ul>
+  <li><b>Name</b> the technique, then <b>expand</b> it: say what it is used for, or why it helps.</li>
+  <li>Validation, verification and the program development life cycle are <b>not</b> maintainability techniques. Removing blank lines makes a program harder to read, not easier to maintain.</li>
+  </ul>`,
+  qs:[
+  { id:'2.1', title:'Pack for the ridge', type:'multi', marks:4, pick:4,
+    prompt:'Which <b>four</b> techniques help to make a program maintainable?',
+    options:['Use meaningful identifiers for variables, constants, arrays and subroutines','Use comments to explain what each section of code does','Split the program into procedures and functions','Use indentation and white space to lay the code out clearly','Remove blank lines to make the program shorter','Use single-letter variable names so the code is quicker to type','Add validation checks to every input','Write the whole program as one long block of code'], ans:[0,1,2,3],
+    hint:'Think about what makes code easy for someone else to read and change. Validation stops bad data getting in; that is a different job.',
+    explain:`<p>The four techniques are <b>meaningful identifiers</b>, <b>comments</b>, <b>procedures and functions</b>, and <b>white space and indentation</b>. Removing blank lines and single-letter names make code harder to read. Validation checks data; the examiners noted candidates wrongly giving validation and verification as maintainability features.</p>`
+  },
+  { id:'2.2', title:'Name the gear', type:'fields', marks:4,
+    prompt:'This algorithm finds the mean of 30 daily temperatures, but its identifiers are not meaningful. Choose a meaningful identifier for each one.',
+    code:'DECLARE X[1:30] : REAL\nP ← 0\nFOR Y ← 1 TO 30\n    P ← P + X[Y]\nNEXT Y\nQ ← P / 30\nOUTPUT "Mean: ", Q',
+    table:{ head:['Identifier','Meaningful identifier'], rows:[['X','[[a]]'],['P','[[b]]'],['Y','[[c]]'],['Q','[[d]]']], codeCol:0 },
+    fields:(()=>{const o=['Temperatures','Total','Day','Mean','Number','Data'];return {a:{kind:'select',options:o,ans:'Temperatures'},b:{kind:'select',options:o,ans:'Total'},c:{kind:'select',options:o,ans:'Day'},d:{kind:'select',options:o,ans:'Mean'}};})(),
+    hint:'X is the array that holds the readings. P keeps a running total. Y counts through the days. Q is the answer.',
+    explain:`<pre class="code">${'DECLARE Temperatures[1:30] : REAL\nTotal ← 0\nFOR Day ← 1 TO 30\n    Total ← Total + Temperatures[Day]\nNEXT Day\nMean ← Total / 30\nOUTPUT "Mean: ", Mean'}</pre><p>Each name now says what the identifier stores, so the algorithm can be understood without tracing it.</p>`
+  },
+  { id:'2.3', title:'Explain the route markers', type:'builder', marks:4, pick:4,
+    prompt:'Explain how meaningful identifiers and comments make a program easier to maintain. <span class="dim">Choose the four statements that would earn the most marks.</span>',
+    groupMax:{I:2,C:2}, model:[0,1,3,4],
+    statements:[
+      {t:'Give variables, constants, arrays and subroutines meaningful identifiers…', mp:'I1', group:'I'},
+      {t:'…so that the purpose of each one is clear from its name.', mp:'I2', needs:'I1', group:'I'},
+      {t:'…so that a variable can easily be tracked through the program.', mp:'I3', needs:'I1', group:'I'},
+      {t:'Add comments to describe the purpose of each section of code…', mp:'C1', group:'C'},
+      {t:'…so that another programmer can understand the code and quickly find a specific section.', mp:'C2', needs:'C1', group:'C'},
+      {t:'Comments make the program run faster.', why:'Wrong: comments are ignored when the program runs.'},
+      {t:'Meaningful identifiers stop syntax errors from happening.', why:'Wrong: names do not prevent errors.'},
+      {t:'Comments are translated into machine code with the rest of the program.', why:'Wrong: comments are ignored by the translator.'}
+    ],
+    hint:'There are two marks for each technique: one for naming it, one for saying why it helps. An expansion beginning “…” only scores with the point it expands.',
+    explain:`<p>Up to two marks for identifiers (meaningful names… so the purpose is clear, or so a variable can be tracked) and up to two for comments (describe each section… so other programmers can understand the code and find parts). Naming a technique and then expanding it is how the examiners award marks.</p>`
+  },
+  { id:'2.4', title:'Spot the technique', type:'fields', marks:4,
+    prompt:'Each row shows a change made to a program. Choose the maintainability technique it shows.',
+    table:{ head:['Change made to the program','Technique'], rows:[['Total ← Total + Score   replaces   t ← t + s','[[a]]'],['// finds the highest score in the class','[[b]]'],['CALL ShowMenu   replaces the same six lines written out in five places','[[c]]'],['blank lines between sections, and the body of every loop moved four spaces in','[[d]]']], codeCol:0 },
+    fields:(()=>{const o=['meaningful identifiers','comments','procedures and functions','white space and indentation'];return {a:{kind:'select',options:o,ans:'meaningful identifiers'},b:{kind:'select',options:o,ans:'comments'},c:{kind:'select',options:o,ans:'procedures and functions'},d:{kind:'select',options:o,ans:'white space and indentation'}};})(),
+    hint:'Look at what changed in each row: a name, a // line, a subroutine call, or the layout.',
+    explain:`<p><b>Total</b> and <b>Score</b> are meaningful identifiers. A line starting <code>//</code> is a comment. Writing the six lines once as a procedure and calling it removes repeated code. Blank lines and indenting are white space and indentation, which make the start and end of each loop clear.</p>`
+  }
+  ]
+},
+/* ====================================================== CAMP 3 */
+{
+  id:'L3', name:'The Headwall', sub:'The 15-mark question: practice on a real scenario',
+  color:'#7A4A22', icon:'axe', alt:'6 400 m',
+  recap:`
+  <p>The last question on Paper 2 is worth <b>15 marks</b>. You write a whole program for a scenario. It is marked in <b>bands</b>, so this camp is practice: you build and check the parts of a real question from June 2026, Paper 21, Q12.</p>
+  <h3>The scenario</h3>
+  <div class="scen"><p>A weather monitoring station records the number of minutes of sunshine for each day of a month. The 1D array <code>Sunshine[]</code> stores the minutes of sunshine for each day; the index is the day. The 1D array <code>MonthDays[]</code> holds the number of days in each month; the index is the month. 28 is stored in index 2 for February, but February has 29 days in a leap year: a year that divides by 4 with no remainder.</p>
+  <p>Write a program that:</p><ul><li>allows the user to input a year, calculates whether it is a leap year and updates the number of days in February</li><li>allows the user to input the name of one of the first three months: January, February or March</li><li>allows the user to input the minutes of sunshine for each day of the month and validates the input</li><li>calculates the total sunshine for the month in hours and minutes</li><li>finds the highest daily sunshine for the month</li><li>outputs the year, the month, the total sunshine in hours and minutes, and the highest daily sunshine.</li></ul>
+  <p>You must use pseudocode or program code and add comments to explain how your code works. Do not declare any arrays or variables. All inputs and outputs must contain suitable messages.</p></div>
+  <h3>How it is marked</h3>
+  <table class="rt"><tr><th></th><th>AO2: up to 9 marks</th><th>AO3: up to 6 marks</th></tr>
+  <tr><td>What it rewards</td><td>using appropriate programming techniques (input, output, selection, iteration, totalling, validation) and data structures that store all the data required</td><td>a program that is fully commented, uses meaningful identifiers, is in a logical order, is accurate and meets all the requirements</td></tr>
+  <tr><td>Bands</td><td>0 · 1–3 · 4–6 · 7–9</td><td>0 · 1–2 · 3–4 · 5–6</td></tr></table>
+  <h3>What the examiners said</h3>
+  <ul>
+  <li>Use <b>MOD</b> to test for a leap year; DIV gives the wrong result.</li>
+  <li>Loop for the number of days stored in the array for the month, not a fixed number such as 31.</li>
+  <li>Validate with a <b>loop</b>. An IF statement gives only one chance to enter the data correctly.</li>
+  <li>Use DIV and MOD to turn the total minutes into hours and minutes.</li>
+  <li>Comment your code, and put a message before every input and with every output.</li>
+  </ul>`,
+  qs:[
+  { id:'3.1', prose:1, title:'Plan the route', type:'sort', marks:4,
+    prompt:'Before writing, match each task in the sunshine program to the programming technique it needs.',
+    note:'Tap a task, then tap a technique.',
+    bins:['Input or output','Selection','Iteration','Totalling'],
+    items:[{t:'Ask for, and read in, the year',b:0},{t:'Decide whether the year is a leap year',b:1},{t:'Choose the number of days from the month name',b:1},{t:'Repeat once for every day of the month',b:2},{t:'Keep asking for the minutes until they are between 0 and 1440',b:2},{t:'Add each day’s minutes to the running total',b:3},{t:'Keep the largest number of minutes seen so far',b:1},{t:'Display the total in hours and minutes',b:0}],
+    perMark:2,
+    hint:'A decision is selection. Anything that repeats, including asking again until the data is valid, is iteration.',
+    explain:`<p><b>Input or output:</b> read the year; display the total. <b>Selection:</b> the leap year test; choosing the days from the month (CASE or IF); keeping the highest (IF Sun &gt; Max). <b>Iteration:</b> the loop for each day; the validation loop (REPEAT … UNTIL). <b>Totalling:</b> Total ← Total + Sun. The examiners noted candidates using an IF for validation, which only gives one chance to enter the data correctly.</p>`
+  },
+  { id:'3.2', title:'Is it a leap year?', type:'fields', marks:3,
+    prompt:'Complete this part of requirement 1 so that February is given 29 days in a leap year.',
+    code:'OUTPUT "Please enter a year"\nINPUT Year\n// a leap year divides by 4 with no remainder\nIF [[a]](Year, 4) = [[b]]\n  THEN\n    MonthDays[[[c]]] ← 29\n  ELSE\n    MonthDays[2] ← 28\nENDIF',
+    fields:{ a:{kind:'select',options:['MOD','DIV','ROUND','LENGTH'],ans:'MOD',label:'library routine'}, b:{kind:'select',options:['0','1','4'],ans:'0',label:'value compared with'}, c:{kind:'select',options:['2','29','Year','1'],ans:'2',label:'array index'} },
+    hint:'Which library routine gives the remainder? February is month 2.',
+    explain:`<p><code>MOD(Year, 4) = 0</code> is TRUE when there is no remainder: MOD(2028, 4) is 0, so 2028 is a leap year, and MOD(2026, 4) is 2. <code>MonthDays[2]</code> is February. DIV would give 507 for 2028, so the test would never be TRUE; the examiners noted a few candidates using DIV.</p>`
+  },
+  { id:'3.3', title:'The daily loop', type:'tiles', marks:6,
+    prompt:'Build requirement 2. <code>Days</code> already holds the number of days in the chosen month, and <code>Total</code> and <code>Max</code> start at 0. For each day, input and validate the minutes of sunshine (0 to 1440), store them in <code>Sunshine[]</code>, add them to the total and update the highest.',
+    tiles:[{id:'T1',t:'FOR Count ← 1 TO Days'},{id:'T2',t:'REPEAT'},{id:'T3',t:'OUTPUT "Please enter minutes of sunshine for day ", Count'},{id:'T4',t:'INPUT Sun'},{id:'T5',t:'UNTIL Sun >= 0 AND Sun <= 1440'},{id:'T6',t:'Sunshine[Count] ← Sun'},{id:'T7',t:'Total ← Total + Sun'},{id:'T8',t:'IF Sun > Max'},{id:'T9',t:'THEN'},{id:'T10',t:'Max ← Sun'},{id:'T11',t:'ENDIF'},{id:'T12',t:'NEXT Count'},
+           {id:'D1',t:'FOR Count ← 1 TO 31'},{id:'D2',t:'IF Sun >= 0 AND Sun <= 1440'},{id:'D3',t:'UNTIL Sun >= 0 OR Sun <= 1440'},{id:'D4',t:'Total ← Sun'},{id:'D5',t:'UNTIL Sun <> ""'}],
+    model:['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'],
+    mps:[
+      {t:'Loop for every day of the chosen month: FOR Count ← 1 TO Days … NEXT Count', f:s=>has(s,'T1')&&has(s,'T12')&&pos(s,'T1')<pos(s,'T12')&&!has(s,'D1')},
+      {t:'Validation uses a loop: REPEAT … UNTIL around the input', f:s=>{ const u=firstOf(s,['T5','D3','D5']); return has(s,'T2')&&u&&has(s,'T4')&&pos(s,'T2')<pos(s,'T4')&&pos(s,'T4')<pos(s,u)&&!has(s,'D2'); }},
+      {t:'A message is output before each input, inside the validation loop', f:s=>has(s,'T2')&&inOrder(s,['T2','T3','T4'])},
+      {t:'Correct range check: UNTIL Sun >= 0 AND Sun <= 1440', f:s=>has(s,'T5')&&!anyOf(s,['D2','D3','D5'])},
+      {t:'Each valid input is stored in Sunshine[Count] and added to Total', f:s=>{ const u=firstOf(s,['T5','D3','D5'])||'T4'; const end=has(s,'T12')?pos(s,'T12'):1e9; return has(s,'T6')&&has(s,'T7')&&has(s,u)&&!has(s,'D4')&&pos(s,'T6')>pos(s,u)&&pos(s,'T7')>pos(s,u)&&pos(s,'T6')<end&&pos(s,'T7')<end; }},
+      {t:'Highest updated inside the loop: IF Sun > Max THEN Max ← Sun ENDIF', f:s=>{ const end=has(s,'T12')?pos(s,'T12'):1e9; return inOrder(s,['T4','T8','T9','T10','T11'])&&pos(s,'T11')<end; }}
+    ],
+    hint:'The loop must run for Days, not a fixed number. Validation needs a loop that keeps asking until the value is in range, so both conditions must be true: AND. Store, total and compare only after the value is valid.',
+    explain:`<pre class="code">${'// one pass for each day of the chosen month\nFOR Count ← 1 TO Days\n    // validation loop: keep asking until the value is in range\n    REPEAT\n        OUTPUT "Please enter minutes of sunshine for day ", Count\n        INPUT Sun\n    UNTIL Sun >= 0 AND Sun <= 1440\n    Sunshine[Count] ← Sun     // store in the array\n    Total ← Total + Sun       // totalling\n    IF Sun > Max\n      THEN\n        Max ← Sun             // new highest\n    ENDIF\nNEXT Count'}</pre><p>With OR, every number passes the check, so nothing is validated. The examiners noted candidates looping a fixed number of times instead of using the days stored for the month, and using IF for validation.</p>`
+  },
+  { id:'3.4', title:'Hours and minutes', type:'fields', marks:4,
+    prompt:'Requirement 3 needs the total sunshine in hours and minutes. Complete the code, then work out the values stored when <code>Total</code> is 8735.',
+    code:'Hours ← [[a]](Total, 60)\nMinutes ← [[b]](Total, 60)\nOUTPUT "Total sunshine was ", Hours, " hours and ", Minutes, " minutes"',
+    table:{ head:['When Total is 8735','Value'], rows:[['Hours stores','[[c]]'],['Minutes stores','[[d]]']] },
+    fields:{ a:{kind:'select',options:['DIV','MOD','ROUND','RANDOM'],ans:'DIV',label:'Hours routine'}, b:{kind:'select',options:['DIV','MOD','ROUND','RANDOM'],ans:'MOD',label:'Minutes routine'}, c:{kind:'text',norm:'num',ans:['145'],w:5}, d:{kind:'text',norm:'num',ans:['35'],w:5} },
+    hint:'Whole hours: how many times does 60 go into the total? Minutes: what is left over? 145 × 60 = 8700.',
+    explain:`<p><code>DIV(8735, 60)</code> = <b>145</b> whole hours and <code>MOD(8735, 60)</code> = <b>35</b> minutes left over, because 145 × 60 + 35 = 8735. Total / 60 would give a decimal, 145.58…, not hours and minutes.</p>`
+  },
+  { id:'3.5', title:'Check the candidate’s answer', type:'bughunt', marks:4,
+    prompt:'This part of an answer to the sunshine question has <b>four</b> errors of the kind the examiners saw. Tap each line with an error, then choose its correction.',
+    lines:['IF DIV(Year, 4) = 0','  THEN','    MonthDays[2] ← 29','ENDIF','FOR Count ← 1 TO 31','    REPEAT','        OUTPUT "Please enter minutes of sunshine for day ", Count','        INPUT Sun','    UNTIL Sun >= 0 OR Sun <= 1440','    Sunshine[Count] ← Sun','    Total ← Total + Sun','    IF Sun > Max','      THEN','        Max ← Sun','    ENDIF','NEXT Count','Hours ← MOD(Total, 60)','Minutes ← MOD(Total, 60)'],
+    fixes:['IF MOD(Year, 4) = 0','IF Year / 4 = 0','FOR Count ← 1 TO Days','FOR Count ← 1 TO MonthDays','UNTIL Sun >= 0 AND Sun <= 1440','UNTIL Sun > 0 OR Sun < 1440','Hours ← DIV(Total, 60)','Hours ← Total / 60'],
+    errors:{1:0,5:2,9:4,17:6},
+    hint:'Check the leap year routine, the number of times the loop runs, whether the validation could ever reject a value, and how hours are worked out.',
+    explain:`<p><b>Line 01:</b> <code>IF MOD(Year, 4) = 0</code>; DIV(Year, 4) is never 0 for a real year.<br><b>Line 05:</b> <code>FOR Count ← 1 TO Days</code>, using the days stored for the month, not 31.<br><b>Line 09:</b> <code>UNTIL Sun >= 0 AND Sun <= 1440</code>; with OR every value is accepted.<br><b>Line 17:</b> <code>Hours ← DIV(Total, 60)</code>; MOD gives the minutes left over, not the hours.</p>`
+  },
+  { id:'3.6', prose:1, title:'How is it marked?', type:'sort', marks:4,
+    prompt:'The 15-mark question is marked for AO2 (up to 9 marks) and AO3 (up to 6 marks). Sort each descriptor from the top bands of the mark scheme.',
+    note:'Tap a descriptor, then tap AO2 or AO3.',
+    bins:['AO2: techniques and data structures','AO3: quality of the solution'],
+    items:[{t:'The range of programming techniques used is appropriate to the problem',b:0},{t:'All the criteria in the scenario are covered by appropriate programming techniques',b:0},{t:'The data structures chosen are appropriate and store all the data required',b:0},{t:'The program has been fully commented',b:1},{t:'Suitable identifiers with names meaningful to their purpose are used throughout',b:1},{t:'The program is in a logical order',b:1},{t:'The solution is accurate and logically performs all the tasks in the scenario',b:1},{t:'The solution meets all the requirements given in the question',b:1}],
+    perMark:2,
+    hint:'AO2 is about applying the right techniques and data structures. AO3 is about how good the finished program is: comments, names, order, accuracy and requirements.',
+    explain:`<p><b>AO2</b> rewards appropriate programming techniques that cover all the criteria, and data structures that store all the data. <b>AO3</b> rewards full comments, meaningful identifiers, a logical order, accuracy and meeting every requirement. Comments and identifiers alone can earn AO3 marks, so never leave them out.</p>`
+  }
+  ]
+},
+/* ====================================================== SUMMIT */
+{
+  id:'F', name:'The Summit', sub:'Real Paper 2 questions, marked like the mark scheme',
+  color:'#B23A23', icon:'flag', alt:'7 400 m', final:true,
+  recap:`
+  <p>The last push: <b>real Cambridge Paper 2 questions</b>, each marked against its mark-scheme points. The rope still holds once: you get one more go and a guide's tip.</p>
+  <h3>What the examiners said</h3>
+  <ul>
+  <li>Put quotation marks around file names: <code>OPENFILE "Username.txt" FOR WRITE</code>. The 2026 mark schemes penalise missing quotes once.</li>
+  <li>Write the full command words: <b>CLOSEFILE</b>, not CLOSE. Include the variable in WRITEFILE.</li>
+  <li>Use the pseudocode file commands from the syllabus, not real program code.</li>
+  <li>Give a sensible reason for using a file: a permanent copy that can be used again. “So it can be compressed” earns nothing.</li>
+  <li>For maintainability, name a technique and then expand it. Do not write about validation, verification or the development life cycle.</li>
+  </ul>`,
+  qs:[
+  { id:'R1', title:'Store the hotel name', type:'mcq', marks:1, src:'March 2025 Paper 22, Q2', codeOpts:true,
+    prompt:'Tick one box to complete this sentence.<br>The pseudocode to store a hotel name held in the variable <code>Name</code> to a text file is',
+    options:['READFILE Hotels.txt, Name','WRITEFILE Hotels.txt, Name','WRITEFILE Name, Hotels.txt','STOREFILE Hotels.txt, Name'], ans:1,
+    hint:'Storing means writing. Which comes first, the file or the variable?',
+    explain:`<p><b>B</b>: <code>WRITEFILE Hotels.txt, Name</code>. READFILE reads, the file name must come before the variable, and STOREFILE is not a pseudocode command. (Mark schemes before 2026 often left out the quotes around file names.)</p>`
+  },
+  { id:'R2', title:'Why use a file?', type:'builder', marks:2, pick:2, src:'June 2024 Paper 21, Q7(a)',
+    prompt:'Outline why it is useful to store data in a file. <span class="dim">Choose the two statements that would earn the most marks.</span>',
+    model:[0,1],
+    statements:[
+      {t:'Data stored in a file gives a permanent copy, so it is not lost when the program closes…', mp:'MP1'},
+      {t:'…so it can be used again later in the program, or in another program.', mp:'MP2', needs:'MP1'},
+      {t:'The file can be stored elsewhere or transferred to another computer.', mp:'MP3'},
+      {t:'So the data can be compressed.', why:'Wrong: the examiners said this is not an appropriate reason.'},
+      {t:'Data in a file is held in RAM, so it is faster to access.', why:'Wrong: files are kept in secondary storage.'},
+      {t:'A file stops the user from typing in invalid data.', why:'Wrong: that describes validation.'}
+    ],
+    hint:'Think about what happens to variables when a program ends, and what the saved data can then be used for.',
+    explain:`<p>Mark-scheme points (max two): a file gives a permanent copy, preventing the data being lost; … so it can be recalled or used again in a program or another program; it can be stored elsewhere or transferred to another computer.</p>`
+  },
+  { id:'R3', title:'Save the username', type:'tiles', marks:3, src:'June 2026 Paper 21, Q5(c)',
+    prompt:'The new username is stored in the variable <code>NewUsername</code>.<br>Write the pseudocode to store NewUsername to the file Username.txt',
+    tiles:[{id:'T1',t:'OPENFILE "Username.txt" FOR WRITE'},{id:'T2',t:'WRITEFILE "Username.txt", NewUsername'},{id:'T3',t:'CLOSEFILE "Username.txt"'},
+           {id:'D1',t:'OPENFILE Username.txt FOR WRITE'},{id:'D2',t:'CLOSE "Username.txt"'},{id:'D3',t:'WRITEFILE "Username.txt"'},{id:'D4',t:'OPENFILE "Username.txt" FOR READ'},{id:'D5',t:'WRITEFILE NewUsername, "Username.txt"'},{id:'D6',t:'CLOSEFILE Username.txt'}],
+    model:['T1','T2','T3'],
+    mps:[
+      {t:'Correct opening of file', f:s=>{ const o=firstOf(s,['T1','D1']); return o&&!has(s,'D4')&&(!has(s,'T2')||pos(s,o)<pos(s,'T2')); }},
+      {t:'Correct writing to file', f:s=>{ const o=firstOf(s,['T1','D1']); const c=firstOf(s,['T3','D6']); return has(s,'T2')&&!anyOf(s,['D3','D5','D4'])&&o&&pos(s,o)<pos(s,'T2')&&(!c||pos(s,'T2')<pos(s,c)); }},
+      {t:'Correct closing of file', f:s=>{ const c=firstOf(s,['T3','D6']); return c&&!has(s,'D2')&&(!has(s,'T2')||pos(s,c)>pos(s,'T2')); }}
+    ],
+    penalty:s=>anyOf(s,['D1','D6'])?'Quotation marks missing around the file name: penalised once':null,
+    hint:'Storing means the file must be open FOR WRITE. WRITEFILE needs the file name and then the variable. Put quotes around the file name and use the full closing keyword.',
+    explain:`<pre class="code">${'OPENFILE "Username.txt" FOR WRITE\nWRITEFILE "Username.txt", NewUsername\nCLOSEFILE "Username.txt"'}</pre><p>One mark each for opening, writing and closing. Missing quotation marks are penalised once. The examiners noted most candidates left out the quotes, wrote CLOSE instead of CLOSEFILE, or left the variable out of WRITEFILE.</p>`
+  },
+  { id:'R4', title:'Read the quotation', type:'tiles', marks:4, src:'June 2024 Paper 21, Q7(b)',
+    prompt:'The function <code>LENGTH(X)</code> calculates the length of a string X<br>Write the pseudocode statements to:<ul><li>read the contents of the text file Quotation.txt into an appropriate string variable that has been declared</li><li>output the string in upper case and the length of the string.</li></ul>',
+    tiles:[{id:'T1',t:'DECLARE Words : STRING'},{id:'T2',t:'OPENFILE "Quotation.txt" FOR READ'},{id:'T3',t:'READFILE "Quotation.txt", Words'},{id:'T4',t:'OUTPUT UCASE(Words), LENGTH(Words)'},{id:'T5',t:'CLOSEFILE "Quotation.txt"'},
+           {id:'D1',t:'DECLARE Words : INTEGER'},{id:'D2',t:'OPENFILE "Quotation.txt" FOR WRITE'},{id:'D3',t:'WRITEFILE "Quotation.txt", Words'},{id:'D4',t:'OUTPUT UPPER(Words), LEN(Words)'},{id:'D5',t:'INPUT Words'}],
+    model:['T1','T2','T3','T4','T5'],
+    mps:[
+      {t:'MP1 Declaration of a string variable', f:s=>has(s,'T1')&&!has(s,'D1')},
+      {t:'MP2 Correct use of OPENFILE keywords for reading', f:s=>has(s,'T2')&&!has(s,'D2')&&(!has(s,'T3')||pos(s,'T2')<pos(s,'T3'))},
+      {t:'MP3 Correct use of READFILE with string variable', f:s=>has(s,'T3')&&!anyOf(s,['D3','D5'])&&has(s,'T2')&&pos(s,'T2')<pos(s,'T3')},
+      {t:'MP4 Correct use of UCASE and LENGTH functions and output of each', f:s=>has(s,'T4')&&!has(s,'D4')&&has(s,'T3')&&pos(s,'T4')>pos(s,'T3')},
+      {t:'MP5 Correct use of CLOSEFILE', f:s=>has(s,'T5')&&has(s,'T2')&&pos(s,'T5')>pos(s,'T2')&&(!has(s,'T3')||pos(s,'T5')>pos(s,'T3'))}
+    ],
+    hint:'A quotation is text. Open the file FOR READ, read it into the variable, then use the pseudocode functions UCASE and LENGTH.',
+    explain:`<pre class="code">${'DECLARE Words : STRING\nOPENFILE "Quotation.txt" FOR READ\nREADFILE "Quotation.txt", Words\nOUTPUT UCASE(Words), LENGTH(Words)\nCLOSEFILE "Quotation.txt"'}</pre><p>Five mark points, maximum four. If the file holds <b>Be the change</b>, the output is BE THE CHANGE and 13. UPPER and LEN are program code, not pseudocode.</p>`
+  },
+  { id:'R5', title:'Two files', type:'tiles', marks:6, src:'November 2024 Paper 22, Q10',
+    prompt:'The function <code>LENGTH(X)</code> calculates the length of a string X<br>Write the pseudocode statements to:<ul><li>allow a line of text to be input to an appropriate variable</li><li>store this line of text in a text file called Main.txt</li><li>calculate the length of the line of text and output the text in lower case along with its length</li><li>store the lower-case line of text in a text file called Lowercase.txt</li></ul>Make sure that any variables used are declared and that both text files are closed after they have been used.',
+    tiles:[{id:'T1',t:'DECLARE LineOfText : STRING'},{id:'T2',t:'DECLARE LowercaseText : STRING'},{id:'T3',t:'INPUT LineOfText'},{id:'T4',t:'OPENFILE "Main.txt" FOR WRITE'},{id:'T5',t:'WRITEFILE "Main.txt", LineOfText'},{id:'T6',t:'CLOSEFILE "Main.txt"'},{id:'T7',t:'LowercaseText ← LCASE(LineOfText)'},{id:'T8',t:'OUTPUT LowercaseText, LENGTH(LineOfText)'},{id:'T9',t:'OPENFILE "Lowercase.txt" FOR WRITE'},{id:'T10',t:'WRITEFILE "Lowercase.txt", LowercaseText'},{id:'T11',t:'CLOSEFILE "Lowercase.txt"'},
+           {id:'D1',t:'OPENFILE "Main.txt" FOR READ'},{id:'D2',t:'WRITEFILE "Lowercase.txt", LineOfText'},{id:'D3',t:'LowercaseText ← LOWER(LineOfText)'},{id:'D4',t:'CLOSE "Main.txt"'},{id:'D5',t:'LCASE(LineOfText)'}],
+    model:['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11'],
+    mps:[
+      {t:'Declaration of appropriate string variable(s)', f:s=>has(s,'T1')&&(!has(s,'T3')||pos(s,'T1')<pos(s,'T3'))},
+      {t:'Input of a line of text', f:s=>has(s,'T3')},
+      {t:'Correct use of LCASE', f:s=>has(s,'T7')&&!anyOf(s,['D3','D5'])&&has(s,'T3')&&pos(s,'T3')<pos(s,'T7')},
+      {t:'Correct use of LENGTH', f:s=>has(s,'T8')&&has(s,'T3')&&pos(s,'T3')<pos(s,'T8')},
+      {t:'Opening of at least one of the required text files using given names (Main.txt, Lowercase.txt)', f:s=>has(s,'T4')||has(s,'T9')},
+      {t:'Storing of correct line of text to Main.txt', f:s=>has(s,'T5')&&!has(s,'D1')&&inOrder(s,['T3','T5'])&&has(s,'T4')&&pos(s,'T4')<pos(s,'T5')&&(!has(s,'T6')||pos(s,'T5')<pos(s,'T6'))},
+      {t:'Storing of correct lines to Lowercase.txt', f:s=>has(s,'T10')&&!has(s,'D2')&&inOrder(s,['T7','T10'])&&has(s,'T9')&&pos(s,'T9')<pos(s,'T10')&&(!has(s,'T11')||pos(s,'T10')<pos(s,'T11'))},
+      {t:'Closing of both text files', f:s=>has(s,'T6')&&has(s,'T11')&&!has(s,'D4')&&has(s,'T4')&&has(s,'T9')&&pos(s,'T6')>pos(s,'T4')&&pos(s,'T11')>pos(s,'T9')},
+      {t:'Correct output', f:s=>has(s,'T8')&&has(s,'T7')&&pos(s,'T8')>pos(s,'T7')&&!has(s,'D5')}
+    ],
+    hint:'Input first. Each file needs its own OPENFILE … FOR WRITE, WRITEFILE and CLOSEFILE. Work out the lower-case text with LCASE, and store it in a variable before you output it or write it.',
+    explain:`<pre class="code">${'DECLARE LineOfText : STRING\nDECLARE LowercaseText : STRING\nINPUT LineOfText\nOPENFILE "Main.txt" FOR WRITE\nWRITEFILE "Main.txt", LineOfText\nCLOSEFILE "Main.txt"\nLowercaseText ← LCASE(LineOfText)\nOUTPUT LowercaseText, LENGTH(LineOfText)\nOPENFILE "Lowercase.txt" FOR WRITE\nWRITEFILE "Lowercase.txt", LowercaseText\nCLOSEFILE "Lowercase.txt"'}</pre><p>Nine mark points, maximum six. For the input <b>Climb Every Mountain</b>, Main.txt holds the original line, Lowercase.txt holds climb every mountain, and the output is climb every mountain and 20. The examiners said candidates who knew the string handling, file handling and pseudocode in the syllabus did best.</p>`
+  },
+  { id:'R6', title:'Meaningful identifiers', type:'fields', marks:3, src:'November 2024 Paper 21, Q6(c)',
+    prompt:'This algorithm counts the number of zeros stored in an array and totals the non-zero values. Meaningful identifiers have not been used in the algorithm.<br>Suggest suitable meaningful identifiers for the array and the variables.',
+    code:'DECLARE A[1:50] : INTEGER\nDECLARE C : INTEGER\nDECLARE I : INTEGER\nDECLARE T : INTEGER\nI ← 0\nT ← 0\nFOR C ← 1 TO 50\n    IF A[C] = 0\n      THEN\n        T ← T + 1\n      ELSE\n        I ← I + A[C]\n    ENDIF\nNEXT C',
+    table:{ head:['Identifier','Meaningful identifier'], rows:[['The array: A','[[a]]'],['C','[[b]]'],['I','[[c]]'],['T','[[d]]']], codeCol:0 },
+    fields:(()=>{const o=['Numbers','Index','Total','ZeroCount','Flag','Value'];return {a:{kind:'select',options:o,ans:'Numbers'},b:{kind:'select',options:o,ans:'Index'},c:{kind:'select',options:o,ans:'Total'},d:{kind:'select',options:o,ans:'ZeroCount'}};})(),
+    mps:[
+      {t:'One mark for a meaningful identifier for the array', f:v=>v.a==='Numbers'},
+      {t:'One mark for 2 meaningful identifiers for the variables', f:v=>[v.b==='Index',v.c==='Total',v.d==='ZeroCount'].filter(Boolean).length>=2},
+      {t:'Two marks for 3 meaningful identifiers for the variables', f:v=>v.b==='Index'&&v.c==='Total'&&v.d==='ZeroCount'}
+    ],
+    hint:'Trace what each variable does. Which one goes up by 1 when a zero is found? Which one adds up the values? Which one picks out each element?',
+    explain:`<p>C picks out each element, so it is an <b>Index</b>. I adds up the non-zero values, so it is a <b>Total</b>. T goes up by 1 for each zero, so it is a count of zeros, such as <b>ZeroCount</b>. A holds the numbers, so <b>Numbers</b>. The mark scheme gives MyArray, Index, Total and Counter as examples; any name that shows the purpose is credited.</p>`
+  },
+  { id:'R7', title:'Procedures and functions', type:'builder', marks:3, pick:3, src:'June 2024 Paper 21, Q2(c)',
+    prompt:'Outline the role of procedures and functions in creating a program that is easier to maintain. <span class="dim">Choose the three statements that would earn the most marks.</span>',
+    model:[0,1,3],
+    statements:[
+      {t:'Procedures and functions divide the program into smaller, manageable segments…', mp:'MP1'},
+      {t:'…making it more readable, easier to understand and easier to debug.', mp:'MP2', needs:'MP1'},
+      {t:'Procedures and functions with meaningful names help to provide documentation for the program.', mp:'MP3'},
+      {t:'They can be re-used in the program or in other programs, and run from a single line.', mp:'MP4'},
+      {t:'They can reduce or eliminate repeated code.', mp:'MP5'},
+      {t:'Procedures and functions make the program run faster.', why:'Wrong: this is not about maintenance, and is not true.'},
+      {t:'A function stops a program from having logic errors.', why:'Wrong: subroutines can still contain errors.'},
+      {t:'Procedures must always return a value to the main program.', why:'Wrong: that describes a function.'}
+    ],
+    hint:'Think about size, re-use and repetition. An expansion beginning “…” only scores with the point it expands.',
+    explain:`<p>Mark-scheme points (max three): divide the program into smaller manageable segments… making it more readable, easier to understand or debug; meaningful names help to document the program; can be re-used or run from a single line; reduce or eliminate repeated code.</p>`
+  },
+  { id:'R8', title:'Two techniques', type:'builder', marks:6, pick:6, src:'June 2026 Paper 23, Q9',
+    prompt:'Outline <b>two</b> techniques that can be used to create a maintainable program. <span class="dim">Choose the six statements that would earn the most marks.</span>',
+    groupMax:{C:3,I:3,P:3,W:3}, maxGroups:2, groupName:{C:'C1',I:'I1',P:'P1',W:'W1'}, model:[0,1,2,6,7,8],
+    statements:[
+      {t:'Use of commenting…', mp:'C1', group:'C'},
+      {t:'…to describe sections of code and their purpose.', mp:'C2', group:'C'},
+      {t:'…to make the code easier for other programmers to understand, and specific parts easier to find.', mp:'C3', group:'C'},
+      {t:'Use of meaningful identifiers…', mp:'I1', group:'I'},
+      {t:'…so that the purpose of a variable, constant, array or procedure is suggested by its name.', mp:'I3', group:'I'},
+      {t:'…so that specific sections of the program are easier to find and identify.', mp:'I4', group:'I'},
+      {t:'Use of procedures and functions…', mp:'P1', group:'P'},
+      {t:'…so that the overall program is modular.', mp:'P2', group:'P'},
+      {t:'…so that repeated code is avoided.', mp:'P3', group:'P'},
+      {t:'…so that a subroutine can be called anywhere it is needed, with different parameters.', mp:'P6', group:'P'},
+      {t:'Use of white space and indentation…', mp:'W1', group:'W'},
+      {t:'…so that the program is laid out clearly and is more readable.', mp:'W2', group:'W'},
+      {t:'…so that the beginning and end of selection statements and loops are clear.', mp:'W3', group:'W'},
+      {t:'Use validation so that only sensible data can be entered.', why:'Wrong: validation is not a maintainability technique.'},
+      {t:'Follow the stages of the program development life cycle.', why:'Wrong: the examiners said some candidates mistook this for a question about the life cycle.'},
+      {t:'Remove blank lines so that the program is shorter.', why:'Wrong: this makes the program harder to read.'}
+    ],
+    hint:'Marks come from only two techniques, up to three for each. Name each technique, then add expansions for the same technique.',
+    explain:`<p>Maximum six marks from any two techniques, up to three per technique, and up to two if the technique is not named. Comments, meaningful identifiers, procedures and functions, and white space and indentation are all accepted. The examiners noted that some candidates named two techniques but did not expand on them.</p>`
+  }
+  ]
+}
+];
+
+</script>
+<script>
+/* Summit Push engine */
+'use strict';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- answer normalising ---------- */
+function norm(kind, v){
+  v = (v==null?'':String(v)).trim();
+  if(kind==='num'){ v=v.replace(/,/g,''); const n=parseFloat(v); return (v!=='' && /^[-+]?\d*\.?\d+$/.test(v) && !isNaN(n)) ? String(n) : '#'+v; }
+  const unq = v.replace(/^["'“”‘’]+|["'“”‘’]+$/g,'').replace(/\s+/g,' ').trim();
+  if(kind==='seq'){ const m=v.match(/-?\d+(?:\.\d+)?/g); return m?m.map(x=>String(parseFloat(x))).join(','):'#'; }
+  if(kind==='out') return unq;
+  if(kind==='loose') return unq.replace(/["'“”\s]/g,'').toLowerCase();
+  return unq;
+}
+function fieldOk(f, v){
+  if(f.kind==='select') return v===f.ans;
+  return f.ans.some(a => norm(f.norm, a) === norm(f.norm, v));
+}
+
+/* ---------- syntax highlight (Cambridge pseudocode) ---------- */
+const KW = new Set('DECLARE CONSTANT INPUT OUTPUT IF THEN ELSE ENDIF CASE OF OTHERWISE ENDCASE AND OR NOT DIV MOD LENGTH SUBSTRING UCASE LCASE INTEGER REAL CHAR STRING BOOLEAN TRUE FALSE WHILE DO ENDWHILE CALL FOR TO STEP NEXT REPEAT UNTIL ROUND RANDOM ARRAY PROCEDURE ENDPROCEDURE FUNCTION ENDFUNCTION RETURNS RETURN OPENFILE READFILE WRITEFILE CLOSEFILE READ WRITE'.split(' '));
+function hl(src){
+  let out=''; const re=/"[^"]*"|'[^']*'|\/\/.*|←|[A-Za-z_]\w*|\d+(?:\.\d+)?|\s+|./g; let m;
+  while((m=re.exec(src))){ const t=m[0];
+    if(t[0]==='"'||t[0]==="'") out+=`<span class="s">${esc(t)}</span>`;
+    else if(t.startsWith('//')) out+=`<span class="c">${esc(t)}</span>`;
+    else if(t==='←') out+='<span class="arr">←</span>';
+    else if(KW.has(t)) out+=`<span class="k">${t}</span>`;
+    else if(/^\d/.test(t)) out+=`<span class="n">${t}</span>`;
+    else out+=esc(t);
+  }
+  return out;
+}
+function arrows(html){ return html.replace(/(?<!class="arr">)←/g,'<span class="arr">←</span>'); }
+function codeBlock(src){ return `<pre class="code">${src.split('\n').map(hl).join('\n')}</pre>`; }
+function fixPre(html){ // highlight any <pre class="code"> written as plain text in data
+  return html.replace(/<pre class="code">([\s\S]*?)<\/pre>/g,(a,b)=>codeBlock(b.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')));
+}
+
+/* ---------- event icons (flat SVG) ---------- */
+const ICONS = {
+  tent:'<path d="M4 40 L24 8 L44 40z" fill="currentColor"/><path d="M24 8 L24 40" stroke="#fff" stroke-width="2" opacity=".5"/><path d="M18 40 L24 27 L30 40z" fill="#fff"/><path d="M2 41 H46" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+  ridge:'<path d="M2 40 L14 18 L20 26 L30 8 L46 40z" fill="currentColor"/><path d="M26 15 L30 8 L34 16 L31 14 L28 17z" fill="#fff"/><path d="M11 23 L14 18 L17 22 L14 21z" fill="#fff"/>',
+  axe:'<path d="M14 42 L32 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M22 6 Q32 2 42 10 Q34 9 30 12 L26 10 Q24 8 22 6z" fill="currentColor"/><path d="M28 14 L22 24" stroke="currentColor" stroke-width="3"/>',
+  flag:'<path d="M2 42 L20 14 L28 24 L34 16 L46 42z" fill="currentColor" opacity=".35"/><path d="M20 30 V4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M21 5 H38 L33 10 L38 15 H21z" fill="currentColor"/>',
+  compass:'<circle cx="24" cy="24" r="19" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M24 9 L29 24 L24 39 L19 24z" fill="currentColor"/><path d="M24 9 L29 24 H19z" fill="#C4432B"/><circle cx="24" cy="24" r="2.5" fill="#fff"/>'
+};
+function icon(name, size=40, color){ return `<svg class="ico" viewBox="0 0 48 48" width="${size}" height="${size}" style="color:${color||'currentColor'}" aria-hidden="true">${ICONS[name]}</svg>`; }
+
+/* ---------- state ---------- */
+const S = { L:null, qi:0, res:{}, combo:0 };
+const allQs = () => LEVELS.flatMap(l=>l.qs);
+const TOTAL = allQs().reduce((a,q)=>a+q.marks,0);
+function R(q){ return S.res[q.id] || (S.res[q.id]={tries:0,best:0,first:null,done:false,ans:initAns(q)}); }
+function initAns(q){ return ({mcq:null,multi:[],sort:{},fields:{},tiles:[],bughunt:{},chars:Array.isArray(q.rows)?q.rows.map(()=>[]):[],builder:[],trace:{},cellpick:{}})[q.type]; }
+function levelScore(L){ return L.qs.reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
+function levelMax(L){ return L.qs.reduce((a,q)=>a+q.marks,0); }
+function levelDone(L){ return L.qs.every(q=>S.res[q.id]&&S.res[q.id].done); }
+function totalScore(){ return allQs().reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
+
+/* ---------- marking ---------- */
+function mark(q, a){
+  const pts=[]; let score=0;
+  const cap = n => Math.min(q.max||q.marks, n);
+  switch(q.type){
+    case 'mcq': score = a===q.ans ? 1 : 0; pts.push({t:'Correct option: '+String.fromCharCode(65+q.ans), ok:score===1}); break;
+    case 'multi': { const c=a.filter(i=>q.ans.includes(i)).length; score=c; q.ans.forEach(i=>pts.push({t:q.options[i], ok:a.includes(i)})); break; }
+    case 'sort': { const c=q.items.filter((it,i)=>a[i]===it.b).length; score=Math.floor(c/(q.perMark||1)); pts.push({t:`${c} of ${q.items.length} sorted correctly (1 mark for every ${q.perMark||1})`, ok:c===q.items.length}); break; }
+    case 'fields': {
+      if(q.mps){ q.mps.forEach(m=>{ const ok=!!m.f(a); pts.push({t:m.t,ok}); if(ok) score++; }); score=cap(score); }
+      else { Object.entries(q.fields).forEach(([k,f])=>{ const ok=fieldOk(f,a[k]); pts.push({t:fieldLabel(q,k)+': '+(f.kind==='select'?f.ans:f.ans[0]), ok}); if(ok) score++; }); }
+      break; }
+    case 'tiles': { q.mps.forEach(m=>{ const ok=!!m.f(a); pts.push({t:m.t,ok}); if(ok) score++; }); score=cap(score); if(q.penalty){ const pn=q.penalty(a); if(pn){ score=Math.max(0,score-1); pts.push({t:pn, ok:false}); } } break; }
+    case 'bughunt': { Object.entries(q.errors).forEach(([ln,fx])=>{ const ok=[].concat(fx).includes(a[ln]); pts.push({t:`Line ${String(ln).padStart(2,'0')}: ${q.fixes[[].concat(fx)[0]]}`, ok}); if(ok) score++; }); score=cap(score); break; }
+    case 'cellpick': { q.targets.forEach((t,i)=>{ const ok=a[i]===t.r+','+t.c; pts.push({t:`${t.label} is row ${t.r}, column ${t.c}`, ok}); if(ok) score++; }); break; }
+    case 'trace': { q.cols.forEach((c,ci)=>{ const ok=traceCol(q,a,ci); pts.push({t:`${c} column: ${q.expect[ci].join(', ')}`, ok}); if(ok) score++; }); score=cap(score); break; }
+    case 'chars': { q.rows.forEach((r,i)=>{ const sel=[...a[i]].sort((x,y)=>x-y); const ok=sel.length===r.ans.length&&sel.every((v,j)=>v===r.ans[j]); pts.push({t:r.label+' returns "'+r.ans.map(p=>q.word[p-1]).join('')+'"', ok}); if(ok) score++; }); break; }
+    case 'builder': {
+      const chosen=a.map(i=>q.statements[i]); const mps=new Set(chosen.filter(s=>s.mp).map(s=>s.mp)); const gc={};
+      q.statements.forEach((s,i)=>{ if(!s.mp) return; const picked=a.includes(i); const ok=picked && (!s.needs || mps.has(s.needs)); if(picked||true) pts.push({t:s.t.replace(/…/g,'')+(s.needs&&picked&&!ok?' (only scores with the point it expands)':''), ok, opt:!picked}); if(ok){ score++; if(s.group){ gc[s.group]=(gc[s.group]||0)+1; } } });
+      if(q.groupMax){
+        const gs=Object.entries(gc).map(([g,n])=>{ let m=q.groupMax[g]||n; if(q.groupName&&q.groupName[g]&&!mps.has(q.groupName[g])) m=Math.min(m,2); return [g,Math.min(n,m),n]; });
+        if(q.groupName) gs.forEach(([g,v,n])=>{ if(!mps.has(q.groupName[g])&&n>2) pts.push({t:'Technique not named, so this technique is capped at 2 marks', ok:false}); });
+        gs.sort((x,y)=>y[1]-x[1]);
+        let use=gs; if(q.maxGroups&&gs.length>q.maxGroups){ use=gs.slice(0,q.maxGroups); pts.push({t:`Marks only come from ${q.maxGroups} techniques, so points from a third technique do not score`, ok:false}); }
+        score=use.reduce((t,x)=>t+x[1],0) + q.statements.filter((s,i)=>a.includes(i)&&s.mp&&!s.group&&(!s.needs||mps.has(s.needs))).length; }
+      score=cap(score); break; }
+  }
+  return {score, pts};
+}
+function arrHTML(A){ return `<figure class="arrfig"><figcaption><code>${esc(A.name)}</code></figcaption><div class="arr1d">${A.values.map((v,i)=>`<div class="box"><b>${esc(v)}</b><i>${i+1}</i></div>`).join('')}</div></figure>`; }
+function gridHTML(G, q, st, lock){
+  const pick=q&&q.type==='cellpick'; const a=st?st.ans:{};
+  const lab=(r,c)=>{ if(!pick) return ''; const k=r+','+c; return q.targets.map((t,i)=>a[i]===k?`<span class="tag ${lock?(t.r===r&&t.c===c?'ok':'bad'):''}">${String.fromCharCode(65+i)}</span>`:'').join('')+(lock?q.targets.map((t,i)=>t.r===r&&t.c===c&&a[i]!==k?`<span class="tag miss">${String.fromCharCode(65+i)}</span>`:'').join(''):''); };
+  const nc=G.rows[0].length;
+  return `<figure class="gridfig ${G.small?'small':''}"><figcaption><code>${esc(G.name)}</code> <span class="dim">row index down the side, column index across the top</span></figcaption><div class="tw"><table class="bay"><thead><tr><th class="corner"></th>${[...Array(nc).keys()].map(c=>`<th>${c+1}</th>`).join('')}</tr></thead><tbody>${G.rows.map((row,ri)=>`<tr><th>${ri+1}</th>${row.map((v,ci)=>{ const r=ri+1,c=ci+1; return pick?`<td><button class="cell" data-rc="${r},${c}" aria-label="Row ${r}, column ${c}, value ${esc(v)}" ${lock?'disabled':''}><b>${esc(v)}</b>${lab(r,c)}</button></td>`:`<td><div class="cell"><b>${esc(v)}</b></div></td>`; }).join('')}</tr>`).join('')}</tbody></table></div></figure>`;
+}
+function traceCell(q,a,r,c){ const k=r+','+c; return q.given&&q.given[k]!=null ? q.given[k] : (a[k]||''); }
+function collapse(arr){ return arr.filter((v,i)=>i===0||v!==arr[i-1]); }
+function traceCol(q,a,ci){
+  const nk=(q.colNorm&&q.colNorm[ci])||'out';
+  const got=collapse([...Array(q.rows).keys()].map(r=>traceCell(q,a,r,ci).trim()).filter(v=>v!=='').map(v=>norm(nk,v)));
+  const exp=collapse(q.expect[ci].map(v=>norm(nk,v)));
+  return got.length===exp.length && got.every((v,i)=>v===exp[i]);
+}
+function fieldLabel(q,k){
+  if(q.table){ for(const row of q.table.rows){ const ci=row.findIndex(c=>c.includes(`[[${k}]]`)); if(ci>=0){ const first=row[0].includes('[[')?q.table.head[ci]:row[0]; return first.replace(/\[\[\w+\]\]/,'').trim()||q.table.head[ci]; } } }
+  return q.fields[k].label||k;
+}
+
+/* ---------- render a question ---------- */
+function renderInteraction(q, box, st, mode){ // mode: 'edit' | 'review'
+  const a = st.ans; const lock = mode==='review';
+  const h = [];
+  const figs=[];
+  if(q.img) figs.push(`<figure class="flow"><img src="${q.img}" alt="${esc(q.imgAlt||'')}" tabindex="0"><figcaption class="dim">Tap the flowchart to enlarge it.</figcaption></figure>`);
+  if(q.arr) figs.push(arrHTML(q.arr));
+  if(q.grid && q.type!=='cellpick') figs.push(gridHTML(q.grid));
+  if(figs.length) h.push(figs.length>1?`<div class="figrow">${figs.join('')}</div>`:figs[0]);
+  if(q.code && q.type!=='fields') h.push(codeBlock(q.code));
+  switch(q.type){
+    case 'mcq': h.push(`<div class="opts" role="radiogroup">`+q.options.map((o,i)=>{ let c=''; if(lock){ if(i===q.ans) c='ok'; else if(a===i) c='bad'; } return `<button class="opt ${a===i?'sel':''} ${c}" data-i="${i}" role="radio" aria-checked="${a===i}" ${lock?'disabled':''}><span class="let">${String.fromCharCode(65+i)}</span>${q.codeOpts&&o.includes('\n')?`<pre class="optcode">${o.split('\n').map(hl).join('\n')}</pre>`:`<span class="${q.codeOpts?'mono':''}">${q.codeOpts?hl(o):esc(o)}</span>`}</button>`; }).join('')+`</div>`); break;
+    case 'multi': h.push(`<p class="dim">Choose ${q.pick}. <span class="cnt">${a.length}/${q.pick} chosen</span></p><div class="chips">`+q.options.map((o,i)=>{ let c=''; if(lock){ if(q.ans.includes(i)) c=a.includes(i)?'ok':'miss'; else if(a.includes(i)) c='bad'; } return `<button class="chip ${a.includes(i)?'sel':''} ${c}" data-i="${i}" aria-pressed="${a.includes(i)}" ${lock?'disabled':''}><span class="${q.codeOpts?'mono':''}">${q.codeOpts?hl(o):esc(o)}</span></button>`; }).join('')+`</div>`); break;
+    case 'sort': {
+      const tray=q.items.map((it,i)=>i).filter(i=>a[i]==null);
+      h.push(`<p class="dim">${q.note}</p><div class="tray">${tray.map(i=>chipSort(q,i,st,lock)).join('')||'<span class="dim">All placed.</span>'}</div><div class="bins b${q.bins.length}">`+q.bins.map((b,bi)=>`<div class="bin" data-b="${bi}" role="button" tabindex="${lock?-1:0}" aria-label="Put the selected item in ${esc(b)}"><div class="bin-h">${esc(b)}</div><div class="bin-c">${q.items.map((it,i)=>i).filter(i=>a[i]===bi).map(i=>chipSort(q,i,st,lock)).join('')}</div></div>`).join('')+`</div>`); break; }
+    case 'fields': h.push(fieldsHTML(q, st, lock)); break;
+    case 'tiles': {
+      const used=new Set(a);
+      h.push(`<p class="dim">Tap the lines in order to build your answer. Only use the lines you need; wrong lines lose marks. Tap a line in your answer to remove it.</p>`);
+      h.push(`<div class="build" aria-label="Your answer"><div class="build-h">Your answer</div>${a.length?indent(a.map(id=>q.tiles.find(t=>t.id===id).t)).map((ln,i)=>`<button class="bl" data-k="${i}" ${lock?'disabled':''}><span class="ln">${String(i+1).padStart(2,'0')}</span><code>${hl(ln)}</code></button>`).join(''):'<div class="dim empty">Tap a line below to start.</div>'}</div>`);
+      h.push(`<div class="bank">${shuffleFixed(q).filter(t=>!used.has(t.id)).map(t=>`<button class="tile" data-id="${t.id}" ${lock?'disabled':''}><code>${hl(t.t)}</code></button>`).join('')}</div>`);
+      if(!lock && a.length) h.push(`<button class="ghost small" data-act="clear">Clear my answer</button>`);
+      break; }
+    case 'bughunt': {
+      const n=q.maxFlags||Object.keys(q.errors).length, flagged=Object.keys(a).length;
+      h.push(`<p class="dim">Tap up to ${n} lines. <span class="cnt">${flagged}/${n} flagged</span></p><div class="bug">`+q.lines.map((ln,i)=>{ const no=i+1; const f=a[no]!==undefined; let c=''; if(lock){ if(q.errors[no]!==undefined) c=[].concat(q.errors[no]).includes(a[no])?'ok':'miss'; else if(f) c='bad'; }
+        return `<div class="bugrow ${f?'flag':''} ${c}"><button class="bugline" data-no="${no}" aria-pressed="${f}" ${lock?'disabled':''}><span class="ln">${String(no).padStart(2,'0')}</span><code>${hl(ln)}</code></button>${f?`<label class="fixsel"><span>Correction</span><select data-no="${no}" ${lock?'disabled':''}><option value="">Choose the correction…</option>${seeded(q.fixes.map((fx,fi)=>fi),q.id+'fx').map(fi=>`<option value="${fi}" ${a[no]===fi?'selected':''}>${esc(q.fixes[fi])}</option>`).join('')}</select></label>`:''}${lock&&q.errors[no]!==undefined&&![].concat(q.errors[no]).includes(a[no])?`<div class="fixans">Correction: <code>${hl(q.fixes[[].concat(q.errors[no])[0]])}</code></div>`:''}</div>`; }).join('')+`</div>`); break; }
+    case 'chars': h.push(q.rows.map((r,ri)=>`<div class="charrow"><div class="charlabel"><code>${hl(r.label)}</code></div><div class="chars">${[...q.word].map((c,i)=>{ const p=i+1, on=a[ri].includes(p); let cl=''; if(lock){ if(r.ans.includes(p)) cl=on?'ok':'miss'; else if(on) cl='bad'; } return `<button class="ch ${on?'sel':''} ${cl}" data-r="${ri}" data-p="${p}" aria-pressed="${on}" aria-label="Position ${p}, ${c}" ${lock?'disabled':''}><b>${esc(c)}</b><i>${p}</i></button>`; }).join('')}</div></div>`).join('')); break;
+    case 'cellpick': {
+      if(st.cur==null) st.cur=q.targets.findIndex((t,i)=>a[i]==null); if(st.cur<0) st.cur=0;
+      h.push(`<div class="targets">${q.targets.map((t,i)=>{ let c=''; if(lock) c=a[i]===t.r+','+t.c?'ok':'bad'; return `<button class="chip tgt ${!lock&&st.cur===i?'sel':''} ${c}" data-t="${i}" aria-pressed="${!lock&&st.cur===i}" ${lock?'disabled':''}><span class="tl">${String.fromCharCode(65+i)}</span> <code>${hl(t.label)}</code>${a[i]?' ✓':''}</button>`; }).join('')}</div>`+gridHTML(q.grid,q,st,lock));
+      break; }
+    case 'trace': {
+      const okc=lock?q.cols.map((c,ci)=>traceCol(q,a,ci)):null;
+      h.push(`<p class="dim">Write each new value on a new row. You do not need to repeat a value that has not changed. Spare rows can stay empty.</p><div class="tw"><table class="tt trace"><thead><tr>${q.cols.map((c,ci)=>`<th class="${q.wide===ci?'wide':''}">${esc(c)}${lock?`<span class="cmk ${okc[ci]?'ok':'no'}">${okc[ci]?'✓':'✗'}</span>`:''}</th>`).join('')}</tr></thead><tbody>${[...Array(q.rows).keys()].map(r=>`<tr>${q.cols.map((c,ci)=>{ const k=r+','+ci; const g=q.given&&q.given[k]!=null; return `<td>${g?`<span class="given">${esc(q.given[k])}</span>`:`<input data-t="${k}" value="${esc(a[k]||'')}" aria-label="${esc(c)}, row ${r+1}" autocomplete="off" autocapitalize="off" spellcheck="false" ${lock?'disabled':''}>`}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`);
+      break; }
+    case 'builder': h.push(`<p class="dim"><span class="cnt">${a.length}/${q.pick} chosen</span></p><div class="stmts">`+seeded(q.statements.map((s,i)=>i),q.id).map(i=>[q.statements[i],i]).map(([s,i])=>{ const on=a.includes(i); let c=''; if(lock){ if(s.mp) c=on?'ok':'miss'; else if(on) c='bad'; } return `<button class="stmt ${on?'sel':''} ${c}" data-i="${i}" aria-pressed="${on}" ${lock?'disabled':''}>${esc(s.t)}${lock&&on&&s.why?`<small>${esc(s.why)}</small>`:''}</button>`; }).join('')+`</div>`); break;
+  }
+  box.innerHTML = h.join('');
+  if(!lock) wire(q, box, st);
+}
+function chipSort(q,i,st,lock){ const it=q.items[i]; let c=''; if(lock) c=st.ans[i]===it.b?'ok':'bad'; return `<button class="chip ${st.sel===i?'sel':''} ${c}" data-i="${i}" ${lock?'disabled':''}><span class="${q.prose?'':'mono'}">${q.prose?esc(it.t):hl(it.t)}</span>${lock&&st.ans[i]!==it.b?`<small>→ ${esc(q.bins[it.b])}</small>`:''}</button>`; }
+function seeded(list, key){ const arr=[...list]; let seed=[...key].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+  for(let i=arr.length-1;i>0;i--){ seed=(seed*1103515245+12345)>>>0; const j=seed%(i+1); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr; }
+function shuffleFixed(q){ // deterministic shuffle so tiles are not in answer order
+  const arr=[...q.tiles]; let seed=[...q.id].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;
+  for(let i=arr.length-1;i>0;i--){ seed=(seed*1103515245+12345)>>>0; const j=seed%(i+1); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr;
+}
+function indent(lines){ // IF: THEN/ELSE +2, branch +4; CASE values +2; loop bodies +4
+  const pad=n=>' '.repeat(Math.max(0,n)); let d=0; const st=[]; const out=[];
+  for(const raw of lines){ const t=raw.trim();
+    if(/^(ENDIF|ENDCASE|NEXT\b|ENDWHILE|UNTIL\b|ENDPROCEDURE|ENDFUNCTION)/.test(t)){ const k=st.pop(); d=k?k.base:0; out.push(pad(d)+t); continue; }
+    if((t==='THEN'||t==='ELSE')&&st.length&&st[st.length-1].kind==='IF'){ const k=st[st.length-1]; out.push(pad(k.base+2)+t); d=k.base+4; continue; }
+    out.push(pad(d)+t);
+    if(/^IF /.test(t)){ st.push({kind:'IF',base:d}); d=d+2; }
+    else if(/^CASE OF/.test(t)){ st.push({kind:'CASE',base:d}); d=d+2; }
+    else if(/^(FOR |WHILE |REPEAT$|PROCEDURE |FUNCTION )/.test(t)){ st.push({kind:'LOOP',base:d}); d=d+4; }
+  }
+  return out;
+}
+function fieldsHTML(q, st, lock){
+  const a=st.ans;
+  const ctl = id => { const f=q.fields[id]; const v=a[id]??''; let cls=''; let after='';
+    if(lock){ const ok=fieldOk(f,v); cls=ok?'ok':'bad'; if(!ok) after=`<span class="corr">${esc(f.kind==='select'?f.ans:f.ans[0])}</span>`; }
+    if(f.kind==='select') return `<span class="fw ${cls}"><select data-f="${id}" aria-label="${esc(fieldLabel(q,id))}" ${lock?'disabled':''}><option value="">—</option>${(f.shuffle?seeded(f.options,q.id+id):f.options).map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select>${after}</span>`;
+    return `<span class="fw ${cls}"><input data-f="${id}" value="${esc(v)}" size="${f.w||6}" style="width:${(f.w||6)+2}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(fieldLabel(q,id))}" ${lock?'disabled':''}>${after}</span>`; };
+  const fill = (txt, code) => txt.split(/\[\[(\w+)\]\]/).map((p,i)=> i%2 ? ctl(p) : (code?hl(p):esc(p))).join('');
+  let h='';
+  if(q.code) h+=`<pre class="code ${q.code.includes('[[')?'fill':''}">${q.code.split('\n').map(l=>fill(l,true)).join('\n')}</pre>`;
+  if(q.table){ const t=q.table; h+=`<div class="tw"><table class="tt"><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,ci)=>`<td class="${[].concat(t.codeCol).includes(ci)||(/^[-+]?[\d.]+$|^\+/.test(c))?'mono':''}">${[].concat(t.codeCol).includes(ci)?fill(c,true):fill(c,false)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
+  return h;
+}
+function wire(q, box, st){
+  const a=st.ans, re=()=>renderInteraction(q, box, st, 'edit');
+  const focusBack = sel => { const el=box.querySelector(sel); if(el) el.focus(); };
+  box.onclick = e => { const b=e.target.closest('button,[role=button]'); if(!b||b.disabled) return;
+    switch(q.type){
+      case 'mcq': st.ans=+b.dataset.i; re(); focusBack(`.opt[data-i="${b.dataset.i}"]`); break;
+      case 'multi': { const i=+b.dataset.i; const k=a.indexOf(i); if(k>=0) a.splice(k,1); else if(a.length<q.pick) a.push(i); else { flash(box.querySelector('.cnt')); return; } re(); focusBack(`.chip[data-i="${i}"]`); break; }
+      case 'sort': {
+        const inBin = b.classList.contains('chip') && b.closest('.bin');
+        if(inBin && st.sel!=null && st.sel!==+b.dataset.i){ a[st.sel]=+inBin.dataset.b; st.sel=null; re(); }
+        else if(b.classList.contains('chip')){ const i=+b.dataset.i; st.sel = st.sel===i?null:i; re(); focusBack(`.chip[data-i="${i}"]`); }
+        else if(b.classList.contains('bin') && st.sel!=null){ a[st.sel]=+b.dataset.b; st.sel=null; re(); }
+        break; }
+      case 'tiles': {
+        if(b.dataset.act==='clear'){ a.length=0; re(); }
+        else if(b.classList.contains('tile')){ a.push(b.dataset.id); re(); }
+        else if(b.classList.contains('bl')){ a.splice(+b.dataset.k,1); re(); }
+        break; }
+      case 'bughunt': if(b.classList.contains('bugline')){ const no=b.dataset.no; const n=q.maxFlags||Object.keys(q.errors).length;
+        if(a[no]!==undefined) delete a[no]; else if(Object.keys(a).length<n) a[no]=null; else { flash(box.querySelector('.cnt')); return; }
+        re(); const s=box.querySelector(`select[data-no="${no}"]`); (s||box.querySelector(`.bugline[data-no="${no}"]`)).focus(); } break;
+      case 'chars': { const r=+b.dataset.r, p=+b.dataset.p; const k=a[r].indexOf(p); if(k>=0) a[r].splice(k,1); else a[r].push(p); re(); focusBack(`.ch[data-r="${r}"][data-p="${p}"]`); break; }
+      case 'cellpick': {
+        if(b.classList.contains('tgt')){ st.cur=+b.dataset.t; re(); focusBack(`.tgt[data-t="${st.cur}"]`); }
+        else if(b.classList.contains('cell')){ const k=b.dataset.rc; a[st.cur]=k; const nxt=q.targets.findIndex((t,i)=>a[i]==null); st.cur = nxt<0?st.cur:nxt; re(); focusBack(`.cell[data-rc="${k}"]`); }
+        break; }
+      case 'builder': { const i=+b.dataset.i; const k=a.indexOf(i); if(k>=0) a.splice(k,1); else if(a.length<q.pick) a.push(i); else { flash(box.querySelector('.cnt')); return; } re(); focusBack(`.stmt[data-i="${i}"]`); break; }
+    }
+  };
+  box.onkeydown = e => { if(q.type==='sort' && e.target.classList.contains('bin') && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); e.target.click(); } };
+  $$('select[data-no]', box).forEach(s=>s.onchange=()=>{ a[s.dataset.no] = s.value===''?null:+s.value; });
+  $$('[data-t]', box).forEach(el=>{ el.oninput=()=>{ a[el.dataset.t]=el.value; }; });
+  $$('[data-f]', box).forEach(el=>{ const h=()=>{ a[el.dataset.f]=el.value; }; el.oninput=h; el.onchange=h; el.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#btnCheck')&&$('#btnCheck').click(); } }; });
+}
+function flash(el){ if(!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+function answered(q, a){
+  switch(q.type){ case 'mcq': return a!==null; case 'multi': return a.length>0; case 'sort': return Object.keys(a).length===q.items.length; case 'fields': return Object.keys(q.fields).every(k=>(a[k]??'')!==''); case 'tiles': return a.length>0; case 'bughunt': return Object.keys(a).length>0 && Object.values(a).every(v=>v!==null); case 'chars': return a.every(r=>r.length>0); case 'builder': return a.length>0; case 'cellpick': return q.targets.every((t,i)=>a[i]!=null); case 'trace': return q.cols.every((c,ci)=>[...Array(q.rows).keys()].some(r=>traceCell(q,a,r,ci).trim()!=='')); }
+}
+function missingMsg(q){ return ({sort:'Place every item first.',fields:'Fill in every box first.',bughunt:'Choose a correction for each line you flagged.',chars:'Tap at least one character in each row.',trace:'Write at least one value in every column first.',cellpick:'Place every label first.'})[q.type]||'Choose an answer first.'; }
+
+/* ---------- screens (Summit Push) ---------- */
+const app = () => $('#app');
+function qState(q){ const r=S.res[q.id]; if(!r||!r.done) return 'todo'; return r.best===q.marks?(r.first?'first':'second'):(r.best>0?'part':'none'); }
+const STATE_TXT = {first:'clean ascent',second:'topped out on the second go',part:'part way up',none:'turned back',todo:'still to climb'};
+/* progress: pitches on a rope line climbing to a summit flag */
+function rail(L, cur){
+  const n=L.qs.length, gap=32, step=7, W=n*gap+30, H=n*step+34;
+  const X=i=>14+i*gap, Y=i=>H-14-i*step;
+  const lab=L.qs.map((q,i)=>`Question ${i+1}: ${STATE_TXT[qState(q)]}`).join('; ');
+  const pts=L.qs.map((q,i)=>`${X(i)},${Y(i)}`).concat([`${X(n)-6},${Y(n)-2}`]).join(' ');
+  const doneAll=L.qs.every(q=>qState(q)!=='todo');
+  return `<div class="rail" role="img" aria-label="Progress. ${esc(lab)}"><div class="route" style="width:${W}px;height:${H}px">
+    <svg width="${W}" height="${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#8A6A4A" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <g transform="translate(${X(n)-6},${Y(n)-2})"><path d="M0 0 V-22" stroke="#1C2B36" stroke-width="2.5" stroke-linecap="round"/><path d="M1 -21 H14 L10 -17 L14 -13 H1z" fill="${doneAll?'#2E7D4F':'#B8C2C6'}"/></g></svg>
+    ${L.qs.map((q,i)=>{ const s=qState(q); return `<span class="pt ${s} ${i===cur?'cur':''}" style="left:${X(i)-12}px;top:${Y(i)-12}px"><b>${s==='first'||s==='second'?'✓':s==='none'?'✗':s==='part'?'½':i+1}</b></span>`; }).join('')}
+  </div><div class="raillab">${cur<0?`${n} pitches`:`Pitch ${cur+1} of ${n}`}</div></div>`;
+}
+function header(){
+  const L=S.L;
+  $('#hdr').innerHTML = `<button class="logo" data-go="map" aria-label="Summit Push – back to the camps"><span>Summit</span><span>Push</span></button>
+  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}<span class="alt">${esc(L.alt)}</span>`:'Chapter 8 · Game 5 · Files and maintainable programs'}</div>
+  <div class="hright">${L?`<button class="ghost small" id="btnRecap">Route card</button>`:''}<div class="timer" aria-label="Marks ${totalScore()} out of ${TOTAL}"><span>MARKS</span><b>${totalScore()}<i>/${TOTAL}</i></b></div></div>`;
+  $$('[data-go="map"]').forEach(b=>b.onclick=()=>showMap());
+  const r=$('#btnRecap'); if(r) r.onclick=()=>openRecap(S.L);
+}
+
+/* ---------- welcome: the summit register is written to a file, then read back ---------- */
+function showWelcome(){
+  S.L=null; header();
+  app().innerHTML = `<section class="welcome">
+    <div class="hero">
+      <h1>Summit <span>Push</span></h1>
+      <p class="lead">Chapter 8, Game 5: file handling, maintainable programs and the 15-mark programming question. Climb through three camps, then make the summit push: real Paper 2 questions, marked like the mark scheme.</p>
+      <ul class="rules">
+        <li><span class="rk first">✓</span><span>Full marks first time is a <b>clean ascent</b>.</span></li>
+        <li><span class="rk back">↩</span><span>Slip on the first go and the rope holds: you get a guide's tip and one more go.</span></li>
+        <li><span class="rk notes">✎</span><span>Every answer ends with route notes that show each mark point.</span></li>
+      </ul>
+      <button class="big" id="btnStart">Start the climb</button>
+    </div>
+    <div class="register" aria-label="Animation: a climber's name is written to the file SummitLog.txt, the file is closed, then it is opened for reading and the name is read back and output">
+      <div class="rpanel"><div class="th">Program</div><pre class="code ac" id="acMain"></pre></div>
+      <div class="fpanel"><div class="fh"><span class="fname">SummitLog.txt</span><span class="fmode" id="acMode">closed</span></div><div class="flines" id="acFile"><div class="dim">(empty)</div></div>
+        <div class="vars"><span>Entry</span><b id="acVar">–</b></div></div>
+      <div class="screenout"><span>Output</span><div id="acOut"></div></div>
+    </div></section>`;
+  $('#btnStart').onclick = showMap;
+  attract();
+}
+let acTimer=null;
+function attract(){
+  clearTimeout(acTimer);
+  const M=['Climber ← "Amara"','OPENFILE "SummitLog.txt" FOR WRITE','WRITEFILE "SummitLog.txt", Climber','CLOSEFILE "SummitLog.txt"','OPENFILE "SummitLog.txt" FOR READ','READFILE "SummitLog.txt", Entry','CLOSEFILE "SummitLog.txt"','OUTPUT "Signed in: ", Entry'];
+  const main=$('#acMain'), out=$('#acOut'), v=$('#acVar'), fl=$('#acFile'), md=$('#acMode'); if(!main) return;
+  const show=i=>{ main.innerHTML=M.map((l,k)=>`<span class="${k===i?'cur':''}">${hl(l)}</span>`).join('\n'); };
+  const mode=t=>{ md.textContent=t; md.className='fmode '+(t==='closed'?'':t==='open FOR WRITE'?'w':'r'); };
+  const file=(lines,hi)=>{ fl.innerHTML=lines.length?lines.map((x,i)=>`<div class="fl ${hi===i?'new':''} ${hi===-2?'rd':''}"><i>${i+1}</i>${esc(x)}</div>`).join(''):'<div class="dim">(empty)</div>'; };
+  if(REDUCED){ show(7); mode('closed'); file(['Amara']); v.textContent='"Amara"'; out.innerHTML='<div>Signed in: Amara</div>'; return; }
+  const steps=[
+    ()=>{ show(0); },
+    ()=>{ show(1); mode('open FOR WRITE'); file([]); },
+    ()=>{ show(2); file(['Amara'],0); },
+    ()=>{ show(3); mode('closed'); },
+    ()=>{ show(4); mode('open FOR READ'); },
+    ()=>{ show(5); file(['Amara'],-2); v.textContent='"Amara"'; v.parentNode.classList.add('flash'); },
+    ()=>{ show(6); mode('closed'); v.parentNode.classList.remove('flash'); file(['Amara']); },
+    ()=>{ show(7); out.innerHTML='<div class="new">Signed in: Amara</div>'; }
+  ];
+  let k=0;
+  const tick=()=>{ if(!document.body.contains(main)) return;
+    if(k===0){ out.innerHTML=''; v.textContent='–'; mode('closed'); file(['Ben']); }
+    steps[k](); k=(k+1)%steps.length; acTimer=setTimeout(tick, k===0?3600:1100); };
+  show(-1); file(['Ben']); acTimer=setTimeout(tick, 700);
+}
+
+/* ---------- camps (map) ---------- */
+function peak(){
+  const pos=[[60,170],[170,120],[270,72],[352,26]];
+  return `<svg class="peak" viewBox="0 0 420 200" aria-hidden="true"><path d="M0 200 L70 150 L120 160 L210 80 L250 96 L352 18 L420 120 L420 200z" fill="#C9D3D6"/><path d="M352 18 L330 52 L344 46 L352 58 L362 44 L376 52z" fill="#fff"/><path d="M210 80 L196 98 L208 94 L216 102 L224 92z" fill="#fff"/>
+    <polyline points="${pos.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#8A6A4A" stroke-width="3" stroke-dasharray="7 5"/>
+    ${LEVELS.map((L,i)=>{ const [x,y]=pos[i], d=levelDone(L); return `<g transform="translate(${x},${y})"><circle r="11" fill="${d?L.color:'#fff'}" stroke="${L.color}" stroke-width="3"/>${d?'<path d="M-5 0 L-1 4 L6 -4" stroke="#fff" stroke-width="3" fill="none"/>':`<text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="${L.color}">${i+1}</text>`}</g>`; }).join('')}</svg>`;
+}
+function showMap(){
+  S.L=null; header(); clearTimeout(acTimer);
+  const anyDone = LEVELS.some(levelDone);
+  app().innerHTML = `<section class="map"><div class="maphead"><div><h2>Choose a camp</h2><p class="dim">Climb them in order for the best warm-up, or start at any camp.</p></div>${peak()}</div>
+  <div class="menu">${LEVELS.map((L,i)=>{ const done=levelDone(L), sc=levelScore(L), mx=levelMax(L), started=L.qs.some(q=>S.res[q.id]);
+    return `<article class="camp" style="--lc:${L.color}"><div class="dico">${icon(L.icon,44,L.color)}</div><div class="dbody"><div class="enum">${L.final?'The summit':'Camp '+(i+1)} · ${esc(L.alt)}</div><h3>${esc(L.name)}</h3><p>${esc(L.sub)}</p><p class="mstat">${L.qs.length} pitches, ${mx} marks${started?`. <b>Climbed ${sc}/${mx}</b>`:''}</p>
+    <button class="big small" data-l="${i}">${done?'Climb it again':started?'Carry on':'Start climbing'}</button></div></article>`; }).join('')}</div>
+  ${anyDone?`<div class="mapfoot"><button class="ghost" id="btnHS">Expedition log</button></div>`:''}</section>`;
+  $$('[data-l]').forEach(b=>b.onclick=()=>{ const L=LEVELS[+b.dataset.l]; if(levelDone(L)) resetLevel(L); startLevel(L); });
+  const hs=$('#btnHS'); if(hs) hs.onclick=showResults;
+}
+function resetLevel(L){ L.qs.forEach(q=>delete S.res[q.id]); }
+function startLevel(L){
+  S.L=L; S.combo=0; const first=L.qs.findIndex(q=>!(S.res[q.id]&&S.res[q.id].done));
+  S.qi = first<0?0:first; header();
+  if(!L.qs.some(q=>S.res[q.id])) openRecap(L, ()=>showQ()); else showQ();
+}
+function openRecap(L, after){
+  const d=$('#recap'); $('#recapBody').innerHTML = `<div class="rh" style="--lc:${L.color}">${icon(L.icon,54,L.color)}<div><div class="enum">${L.final?'Summit briefing':'Route card'} · ${esc(L.alt)}</div><h2 id="recapTitle">${esc(L.name)}</h2><p>${esc(L.sub)}</p></div></div>`+arrows(fixPre(L.recap));
+  $('#recapGo').textContent = after?'Start climbing':'Back to the climb';
+  $('#recapGo').onclick=()=>{ d.close(); if(after) after(); };
+  d.showModal(); $('#recapGo').focus();
+}
+
+/* ---------- a question (a pitch) ---------- */
+function showQ(){
+  const L=S.L, q=L.qs[S.qi], st=R(q); header();
+  app().innerHTML = `<section class="stage" style="--lc:${L.color}">
+    <div class="sbar"><div class="stitle"><div class="enum">${L.final?'The summit':'Camp '+(LEVELS.indexOf(L)+1)}, pitch ${S.qi+1} of ${L.qs.length}</div><h2>${esc(L.name)}</h2></div>${rail(L,S.qi)}</div>
+    <div class="card">
+      <div class="tickethead"><span class="tno">Pitch ${String(S.qi+1).padStart(2,'0')}</span><span class="mk">${q.marks} ${q.marks===1?'mark':'marks'}</span>${st.done?'':`<span class="att" id="att">${st.tries?'Second go':'First go'}</span>`}</div>
+      <div class="cbody">
+      <h3>${esc(q.title)}</h3>
+      ${q.src?`<div class="src">${icon('flag',18,'#B23A23')} Real exam question: ${esc(q.src)}</div>`:''}
+      <div class="prompt">${arrows(q.prompt)}</div>
+      <div id="ia" class="ia"></div>
+      <div id="fb" aria-live="polite"></div>
+      <div class="actions" id="acts"></div>
+      </div>
+    </div></section>`;
+  renderInteraction(q, $('#ia'), st, st.done?'review':'edit');
+  if(st.done) showFeedback(q, st, st.last, true); else setActs(q, st);
+  window.scrollTo({top:0, behavior: REDUCED?'auto':'smooth'});
+}
+document.addEventListener('click', e=>{ const im=e.target.closest('.flow img'); if(im) im.closest('.flow').classList.toggle('zoom'); });
+function setActs(q, st){
+  $('#acts').innerHTML = `<button class="big" id="btnCheck">${st.tries?'Check again':'Check answer'}</button><span class="msg" id="msg" role="status"></span>`;
+  $('#btnCheck').onclick = () => check(q, st);
+}
+function check(q, st){
+  if(!answered(q, st.ans)){ $('#msg').textContent=missingMsg(q); flash($('#msg')); return; }
+  const res=mark(q, st.ans); st.tries++; st.best=Math.max(st.best,res.score); st.last=res;
+  if(st.tries===1) st.first = res.score===q.marks;
+  if(res.score===q.marks || st.tries>=2){ st.done=true; if(st.tries===1&&res.score===q.marks) S.combo++; else S.combo=0; renderInteraction(q,$('#ia'),st,'review'); showFeedback(q, st, res, false); const at=$('#att'); if(at) at.remove(); }
+  else {
+    $('#fb').innerHTML = `<div class="banner back"><b>SLIP! THE ROPE HELD</b><span>${res.score}/${q.marks} so far. You have one more go: read the guide's tip, change your answer and check again.</span></div>
+      <div class="tip">${icon('compass',30,'#1C2B36')}<div><div class="tiph">Guide's tip</div><p>${arrows(q.hint)}</p></div></div>`;
+    const at=$('#att'); if(at) at.textContent='Second go';
+    setActs(q, st); $('#fb').scrollIntoView({block:'nearest', behavior:REDUCED?'auto':'smooth'});
+  }
+  header(); const L=S.L; $('.rail').outerHTML = rail(L, S.qi);
+}
+function showFeedback(q, st, res, revisit){
+  res = res || mark(q, st.ans);
+  const full = st.best===q.marks; let cls, big, small;
+  if(full && st.first){ cls='first'; big='CLEAN ASCENT!'; small=`${q.marks}/${q.marks} first time.`+(S.combo>1&&!revisit?` ${S.combo} clean pitches in a row.`:''); }
+  else if(full){ cls='second'; big='TOPPED OUT ON THE SECOND GO'; small=`${q.marks}/${q.marks} on your second go.`; }
+  else if(st.best>0){ cls='part'; big=`PART WAY UP ${st.best}/${q.marks}`; small='The route notes show the points you missed.'; }
+  else { cls='none'; big=`TURNED BACK 0/${q.marks}`; small='The route notes show the answer.'; }
+  const L=S.L, last=S.qi===L.qs.length-1;
+  $('#fb').innerHTML = `<div class="banner ${cls}"><b>${big}</b><span>${small}</span></div>
+    <div class="replay"><div class="rph">Route notes</div>${res.pts.length>1||q.type!=='mcq'?`<ul class="mps">${res.pts.map(p=>`<li class="${p.ok?'ok':p.opt?'na':'no'}"><span class="mi">${p.ok?'✓':p.opt?'·':'✗'}</span>${arrows(esc(p.t))}</li>`).join('')}</ul>`:''}${arrows(fixPre(q.explain))}</div>`;
+  $('#acts').innerHTML = `${S.qi>0?`<button class="ghost" id="btnPrev">Previous</button>`:''}<button class="big" id="btnNext">${last?(L.final?'Reach the summit':'Reach camp'):'Next pitch'}</button>`;
+  $('#btnNext').onclick = () => { if(last) stageClear(); else { S.qi++; showQ(); } };
+  const p=$('#btnPrev'); if(p) p.onclick=()=>{ S.qi--; showQ(); };
+  if(!revisit){ $('#fb').scrollIntoView({block:'nearest', behavior:REDUCED?'auto':'smooth'}); }
+}
+function rankOf(pct){ return pct>=85?'Summiteer':pct>=70?'Mountaineer':pct>=50?'Climber':pct>=30?'Scrambler':'Hill Walker'; }
+function peaks(pct){ const n=pct>=85?5:pct>=70?4:pct>=50?3:pct>=30?2:1; return `<span class="stars" aria-label="${n} out of 5 peaks">${'▲'.repeat(n)}<i>${'▲'.repeat(5-n)}</i></span>`; }
+function stageClear(){
+  const L=S.L; const undone=L.qs.findIndex(q=>!(S.res[q.id]&&S.res[q.id].done));
+  if(undone>=0){ S.qi=undone; showQ(); return; }
+  const sc=levelScore(L), mx=levelMax(L), firsts=L.qs.filter(q=>S.res[q.id].first).length;
+  const redo=L.qs.map((q,i)=>({q,i})).filter(o=>S.res[o.q.id].best<o.q.marks);
+  const idx=LEVELS.indexOf(L), next=LEVELS.find((l,i)=>i>idx&&!levelDone(l)) || LEVELS.find(l=>!levelDone(l));
+  app().innerHTML = `<section class="clear" style="--lc:${L.color}"><div class="card center"><div class="cbody">
+    ${icon(L.icon,64,L.color)}<h2>${L.final?'Summit reached':esc(L.name)+' reached'}</h2><p class="bigpts">${sc}<span>/${mx} marks</span></p>
+    <div class="clearrail">${rail(L,-1)}</div>
+    <p>${firsts} of ${L.qs.length} pitches climbed clean, first time.</p>
+    ${redo.length?`<div class="tip left"><div><div class="tiph">Pitches to climb again</div><ul>${redo.map(o=>`<li><button class="link" data-q="${o.i}">Pitch ${o.i+1}: ${esc(o.q.title)}</button> (${S.res[o.q.id].best}/${o.q.marks})</li>`).join('')}</ul></div></div>`:'<p class="dim">Every pitch climbed with full marks.</p>'}
+    <div class="actions c">${next?`<button class="big" id="btnNextStage">Next: ${esc(next.name)}</button>`:`<button class="big" id="btnHS2">Expedition log</button>`}<button class="ghost" data-go="map">All camps</button></div>
+  </div></div></section>`;
+  $$('[data-q]').forEach(b=>b.onclick=()=>{ S.qi=+b.dataset.q; showQ(); });
+  $$('.clear [data-go="map"]').forEach(b=>b.onclick=showMap);
+  const n=$('#btnNextStage'); if(n) n.onclick=()=>startLevel(next);
+  const h=$('#btnHS2'); if(h) h.onclick=showResults;
+  window.scrollTo({top:0});
+}
+function showResults(){
+  S.L=null; header();
+  const tot=totalScore(), played=LEVELS.filter(levelDone);
+  const pmax=played.reduce((a,l)=>a+levelMax(l),0); const pct=pmax?Math.round(100*played.reduce((a,l)=>a+levelScore(l),0)/pmax):0;
+  const firsts=allQs().filter(q=>S.res[q.id]&&S.res[q.id].first).length;
+  const rows=LEVELS.map(L=>{ const done=levelDone(L), sc=levelScore(L), mx=levelMax(L); return `<tr><td class="hsn"><span class="dot" style="background:${L.color}"></span> ${esc(L.name)}</td><td class="num">${done?`${sc}/${mx}`:'—'}</td><td><div class="bar"><i style="width:${done?Math.round(100*sc/mx):0}%;background:${L.color}"></i></div></td><td class="num">${done?L.qs.filter(q=>S.res[q.id].first).length:'—'}</td></tr>`; }).join('');
+  app().innerHTML = `<section class="results"><div class="review">
+    <div class="enum">Summit Push</div>
+    <h2>Expedition log</h2>
+    <div class="verdict">${peaks(pct)}<div class="rname">${rankOf(pct)}</div><div class="sub">${tot} marks from the camps you have finished (${pct}%)</div></div>
+    <div class="tw"><table class="hs"><thead><tr><th>Camp</th><th>Marks</th><th></th><th>Clean</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>${firsts} of ${allQs().length} pitches climbed clean, first time. Ranks: Hill Walker, Scrambler 30%, Climber 50%, Mountaineer 70%, Summiteer 85%.</p>
+    <p class="sub">Scores are not saved. Take a screenshot if your teacher wants to see it.</p>
+    <div class="actions c"><button class="big" data-go="map">All camps</button><button class="ghost" id="btnReset">Start a new expedition</button></div>
+  </div></section>`;
+  $$('.results [data-go="map"]').forEach(b=>b.onclick=showMap);
+  $('#btnReset').onclick=()=>{ S.res={}; showWelcome(); };
+}
+window.addEventListener('DOMContentLoaded', ()=>{ showWelcome(); });
+window.__BA = { LEVELS, mark, S, norm, showQ, startLevel };
+
+
+</script>
+</body>
+</html>
