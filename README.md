@@ -1,6 +1,6 @@
 # IGCSE Computer Science (0478) – Chapter Games
 
-One self-contained HTML game per chapter (three for Chapter 7). The hub page (`index.html`) links to every game; each game lives in its own folder as `index.html`.
+One self-contained HTML game per chapter (three for Chapter 7, five for Chapter 8). The hub page (`index.html`) links to every game; each game lives in its own folder as `index.html`.
 
 | Folder | Game | Chapter |
 |---|---|---|
@@ -13,11 +13,16 @@ One self-contained HTML game per chapter (three for Chapter 7). The hub page (`i
 | `ch7-drawing-office/` | The Drawing Office | 7 Algorithm Design (planning) |
 | `ch7-signal-box/` | The Signal Box | 7 Algorithm Design (algorithms) |
 | `ch7-code-factory/` | Code Factory | 7 Algorithm Design (testing) |
+| `ch8-byte-arcade/` | Byte Arcade | 8 Programming (foundations) |
+| `ch8-track-day/` | Track Day | 8 Programming (loops) |
+| `ch8-port-of-arrays/` | Port of Arrays | 8 Programming (nesting and arrays) |
+| `ch8-code-kitchen/` | The Code Kitchen | 8 Programming (subroutines) |
+| `ch8-summit-push/` | Summit Push | 8 Programming (files and the 15-mark question) |
 | `ch9-data-detective/` | Data Detective | 9 Databases |
 | `ch10-logic-gate-quest/` | Logic Gate Quest | 10 Boolean Logic |
 
 ## Adding a new game
-1. Create a new lowercase folder, e.g. `ch8-byte-arcade/`.
+1. Create a new lowercase folder, e.g. `ch11-new-game/`.
 2. Put the game file in it and rename it to `index.html`.
 3. Add a card for it in the root `index.html`.
 
