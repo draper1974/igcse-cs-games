@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Port of Arrays</title>
+<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Game 3: nested statements, 1D arrays and 2D arrays, with real Paper 2 questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Overpass+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --quay:#E7EBEE; --quay2:#DCE2E7; --ink:#1C2B3F; --muted:#526072; --line:#C3CCD5; --card:#FFFFFF; --navy:#1C2B3F; --codebg:#F3F6F8;
+  --ok:#2E8540; --bad:#C0392B; --part:#D98E04; --lc:#1F6FB2;
+  --body:'Archivo', system-ui, sans-serif; --mono:'Overpass Mono', ui-monospace, 'Courier New', monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:16.5px/1.55 var(--body);background-color:var(--quay);
+  background-image:linear-gradient(var(--quay2) 2px,transparent 2px),linear-gradient(90deg,var(--quay2) 2px,transparent 2px);background-size:120px 60px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lc);outline-offset:2px}
+code,.mono{font-family:var(--mono);font-size:.94em}
+.arr{font-family:var(--body);font-weight:700}
+.dim,.sub{color:var(--muted)}
+h1,h2,h3{margin:0;line-height:1.12;font-family:var(--body);font-stretch:125%;font-weight:800;letter-spacing:-.01em}
+.ico{display:block;flex:none}
+
+/* header: harbour edge */
+#hdr{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:8px 20px;color:#fff;background:var(--navy);border-bottom:5px solid #E3B505}
+.logo{display:flex;flex-direction:column;line-height:1;background:none;border:0;color:#fff;cursor:pointer;font:800 15px var(--body);font-stretch:125%;text-align:left;padding:2px 0;letter-spacing:.04em}
+.logo span:last-child{color:#E3B505;font-size:19px}
+.hstage{flex:1;display:flex;align-items:center;gap:8px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{display:inline-block;width:12px;height:12px;border-radius:2px;border:2px solid #fff;flex:none}
+.hright{display:flex;align-items:center;gap:10px}
+.board{background:#0F1828;border:2px solid #3A4A63;border-radius:4px;padding:4px 10px;text-align:right}
+.board span{display:block;font:700 10px var(--mono);letter-spacing:.08em;color:#9FB0C6}
+.board b{font:700 20px/1 var(--mono);color:#E3B505}
+.board b i{font-style:normal;font-size:14px;color:#B9A15A}
+#app{max-width:1020px;margin:0 auto;padding:24px 20px 60px}
+
+/* buttons */
+.big{font:800 16px var(--body);font-stretch:112%;border:0;border-radius:3px;padding:12px 22px;background:var(--lc);color:#fff;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.big:active{transform:translateY(1px)}
+.big.small{font-size:15px;padding:9px 16px}
+[style*="E3B505"] .big,.ybox[style*="E3B505"] .big{color:var(--ink)}
+.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:3px;padding:10px 18px;cursor:pointer;font:700 15px var(--body)}
+#hdr .ghost{background:transparent;color:#fff;border-color:#8FA2BC}
+.ghost.small{padding:4px 12px;font-size:14px}
+.link{background:none;border:0;color:var(--lc);text-decoration:underline;cursor:pointer;padding:0;font-weight:700;text-align:left}
+
+/* container styling shared by cards */
+.ribs{display:flex;align-items:center;gap:14px;padding:9px 18px;color:#fff;background:var(--lc) repeating-linear-gradient(90deg,transparent 0 9px,rgba(0,0,0,.16) 9px 12px,rgba(255,255,255,.08) 12px 14px)}
+.ribs .code{font:800 18px var(--body);font-stretch:125%;letter-spacing:.06em;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+[style*="E3B505"] .ribs{color:var(--ink)} [style*="E3B505"] .ribs .code{text-shadow:none}
+.cc{position:absolute;width:12px;height:12px;background:var(--ink);border-radius:1px}
+.cc.tl{left:-2px;top:-2px}.cc.tr{right:-2px;top:-2px}.cc.bl{left:-2px;bottom:-2px}.cc.br{right:-2px;bottom:-2px}
+
+/* welcome */
+.welcome{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,78px);font-stretch:125%;font-weight:900;line-height:.95;color:var(--ink)}
+.hero h1 span{display:block;color:#D35F12}
+.lead{font-size:1.08rem;margin:16px 0 14px;max-width:46ch}
+.rules{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;color:var(--muted)}
+.rules li{display:flex;gap:10px;align-items:flex-start}
+.rk{width:22px;height:18px;flex:none;margin-top:3px;display:grid;place-items:center;font:700 12px var(--mono);color:#fff;border-radius:2px}
+.rk.first{background:var(--ok)} .rk.drop{background:var(--bad)} .rk.man{background:var(--ink)}
+.quay{background:#fff;border:2px solid var(--ink);padding:14px;position:relative}
+.yard{position:relative;padding-top:56px;background:linear-gradient(#CFE2F0,#EAF2F8 70%);border:1px solid var(--line)}
+.gantry{position:absolute;left:0;right:0;top:8px;height:10px;background:#E3B505;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.trolley{position:absolute;top:-6px;left:calc(12.5% - 22px);width:44px;transition:left .38s ease-in-out}
+.trolley::before{content:"";display:block;height:14px;background:var(--ink);border-radius:2px}
+.cable{width:2px;height:20px;margin:0 auto;background:var(--ink);transition:height .3s}
+.spreader{height:6px;background:var(--ink);margin:0 4px}
+.trolley.drop .cable{height:34px}
+.baygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 10px 12px;background:#9AA5B1;border-top:4px solid var(--ink)}
+.slotc{height:42px;border:2px dashed rgba(28,43,63,.35);display:grid;place-items:center;font:700 13px var(--mono);color:#fff}
+.slotc.full{border:2px solid var(--ink);background-image:repeating-linear-gradient(90deg,transparent 0 7px,rgba(0,0,0,.18) 7px 9px)!important;animation:land .3s ease-out}
+.slotc span{background:rgba(28,43,63,.65);padding:0 5px;border-radius:2px}
+@keyframes land{0%{transform:translateY(-14px)}100%{transform:none}}
+.acrow{display:grid;grid-template-columns:1.75fr 1fr;gap:12px;margin-top:12px;align-items:start}
+.code.ac{margin:0;font-size:14px}
+.code.ac .cur{background:#FFE48A;box-shadow:-4px 0 0 #FFE48A,4px 0 0 #FFE48A}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.readout div{background:var(--navy);color:#fff;padding:6px 8px;border-radius:2px}
+.readout .wide{grid-column:1/-1}
+.readout span{display:block;font:700 10px var(--mono);color:#9FB0C6;letter-spacing:.06em}
+.readout b{font:700 18px var(--mono);color:#E3B505}
+.readout .wide b{font-size:13px}
+.flash{animation:fl .5s}
+@keyframes fl{0%{background:#FFE48A}100%{background:transparent}}
+
+/* map */
+.map h2{font-size:36px}
+.yards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:16px}
+.ybox{position:relative;background:#fff;border:2px solid var(--ink);display:flex;flex-direction:column}
+.ybox .ribs{justify-content:space-between;padding:12px 18px}
+.bbody{padding:14px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bbody h3{font-size:24px;color:var(--ink)}
+.bbody p{margin:0;color:var(--muted)}
+.bbody .mstat{color:var(--ink);margin-top:auto;padding-top:6px}
+.bbody .big{align-self:flex-start;margin-top:6px}
+.enum{font:700 12px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:none}
+.mapfoot{margin-top:24px;text-align:center}
+
+/* stage */
+.sbar{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.stitle h2{font-size:30px;color:var(--lc)}
+[style*="E3B505"] .stitle h2{color:#8A6A00}
+.ship{margin-left:auto;display:flex;flex-direction:column;align-items:center;min-width:240px}
+.deck{display:flex;gap:3px;padding:0 18px;position:relative}
+.slot{width:24px;height:20px;border:2px dashed #8E9AA7;background:rgba(255,255,255,.6);display:grid;place-items:center;font:700 11px var(--mono);color:#fff;position:relative}
+.slot.first{background:var(--ok);border:2px solid var(--ink)} .slot.second{background:#6FB37E;border:2px solid var(--ink)}
+.slot.part{background:var(--part);border:2px solid var(--ink)} .slot.none{border-color:var(--bad);color:var(--bad);background:#fff}
+.slot.cur{border:2px solid var(--lc);background:#fff}
+.slot.cur::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:16px;background:var(--ink);transform:translateX(-1px)}
+.slot.cur::after{content:"";position:absolute;left:50%;bottom:calc(100% + 14px);width:22px;height:5px;background:#E3B505;border:1px solid var(--ink);transform:translateX(-50%)}
+.hull{width:100%;height:24px;background:var(--ink);clip-path:polygon(0 0,100% 0,92% 100%,8% 100%);display:grid;place-items:center}
+.hull span{font:700 11px var(--mono);color:#fff}
+.card{position:relative;background:var(--card);border:2px solid var(--ink)}
+.card .ribs .mk{font-weight:700;opacity:.95}
+.card .ribs .att{margin-left:auto;font:700 13px var(--mono);background:rgba(0,0,0,.22);padding:2px 8px;border-radius:2px}
+[style*="E3B505"] .card .ribs .att{background:rgba(255,255,255,.5)}
+.cbody{padding:20px 24px 24px}
+.cbody h3{font-size:26px}
+.src{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:.9rem;font-weight:600;color:#6E5500;background:#FFF6D2;border:1px solid #E6D08A;padding:3px 12px 3px 8px}
+.prompt{margin:12px 0 6px;max-width:74ch;font-size:1.04rem}
+.prompt ul{margin:6px 0;padding-left:22px}
+.ia{margin-top:10px}
+
+/* arrays */
+.arrfig,.gridfig,.flow{margin:12px 0}
+.arrfig figcaption,.gridfig figcaption{font-size:.9rem;margin-bottom:4px}
+.arr1d{display:flex;flex-wrap:wrap;gap:4px}
+.arr1d .box,.arr1d .box{position:static}
+.arr1d > div{width:62px;border:2px solid var(--ink);display:flex;flex-direction:column;background:#fff}
+.arr1d > div b{display:block;text-align:center;font:700 15px var(--mono);padding:8px 2px;background:#E3EEF8 repeating-linear-gradient(90deg,transparent 0 7px,rgba(31,111,178,.12) 7px 9px)}
+.arr1d > div i{display:block;text-align:center;font:600 12px var(--mono);font-style:normal;background:var(--ink);color:#fff}
+table.bay{border-collapse:separate;border-spacing:4px}
+table.bay th{font:700 13px var(--mono);color:var(--muted);padding:0 6px}
+table.bay td{padding:0}
+.bay .cell{min-width:54px;height:40px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;gap:4px;background:#DFF0EE repeating-linear-gradient(90deg,transparent 0 7px,rgba(14,124,123,.14) 7px 9px);font:700 15px var(--mono);padding:0 6px;position:relative}
+.gridfig.small .cell{height:30px;font-size:13px;min-width:44px}
+button.cell{cursor:pointer}
+button.cell:hover:not(:disabled){outline:3px solid var(--lc);outline-offset:-1px}
+.tag{font:800 12px var(--body);background:var(--ink);color:#fff;border-radius:2px;padding:0 5px}
+.tag.ok{background:var(--ok)} .tag.bad{background:var(--bad)} .tag.miss{background:#fff;color:var(--ok);border:2px dashed var(--ok)}
+.targets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.tl{font:800 13px var(--body);background:var(--ink);color:#fff;padding:0 6px;border-radius:2px}
+.figrow{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.flow.zoom{flex-basis:100%}
+.flow img{max-width:min(100%,470px);height:auto;border:1px solid var(--line);cursor:zoom-in;display:block;background:#fff}
+.flow.zoom img{max-width:100%;cursor:zoom-out}
+
+/* code */
+pre.code,pre.optcode{font:15px/1.6 var(--mono);background:var(--codebg);border:1.5px solid var(--line);border-left:6px solid var(--lc);padding:12px 16px;margin:10px 0;overflow-x:auto;white-space:pre;color:#18222F;max-width:100%}
+pre.optcode{margin:0;border-left-width:3px;font-size:14px;padding:6px 10px;background:#fff}
+.k{color:#1B4F8A;font-weight:700}
+.s{color:#9A4A00}
+.n{color:#A3175C}
+.c{color:#6B7280;font-style:italic}
+pre.code .arr,code .arr,pre.optcode .arr{color:#D35F12}
+pre.code.fill{line-height:2.4}
+.fw{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.fw select,.fw input{background:#fff;border:2px solid var(--lc);border-radius:2px;padding:2px 6px;font:15px var(--mono);color:var(--ink);min-height:34px}
+.fw input{text-align:center}
+.fw select{max-width:min(78vw,520px)}
+.fw.ok select,.fw.ok input{border-color:var(--ok);background:#E6F3E8}
+.fw.bad select,.fw.bad input{border-color:var(--bad);background:#FBE9E7}
+.corr{font:600 13px var(--mono);color:var(--ok);background:#E6F3E8;padding:1px 6px;white-space:nowrap}
+
+/* tables */
+.tw{overflow-x:auto;max-width:100%}
+table.tt,table.hs,table.rt{border-collapse:collapse;margin:10px 0}
+.tt th,.tt td{border:1.5px solid #B5C0CB;padding:8px 12px;text-align:left;vertical-align:middle;background:#fff}
+.tt th{background:#E9EEF3;font-weight:700}
+.tt td.mono{font-family:var(--mono)}
+.tt.trace th,.tt.trace td{text-align:center;padding:4px 6px;font-family:var(--mono)}
+.tt.trace th{font-weight:700;font-size:14px;min-width:84px}
+.tt.trace th.wide{min-width:300px}
+.tt.trace input{width:100%;min-width:64px;border:1.5px solid #C3CCD5;padding:5px 4px;text-align:center;font:15px var(--mono);background:#FBFCFD}
+.tt.trace input:focus{border-color:var(--lc)}
+.given{font-weight:700}
+.cmk{margin-left:6px;font-family:var(--body)} .cmk.ok{color:var(--ok)} .cmk.no{color:var(--bad)}
+.tt.model td{text-align:center;font-family:var(--mono);padding:3px 12px}
+.tt.model th{font-family:var(--mono);padding:3px 12px}
+
+/* options */
+.opts{display:grid;gap:10px;max-width:700px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid #B5C0CB;padding:10px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--lc)}
+.opt .let{font:800 15px var(--body);background:var(--ink);color:#fff;width:28px;height:28px;display:grid;place-items:center;flex:none}
+.opt.sel{border-color:var(--lc);background:#EAF2FA;box-shadow:inset 5px 0 0 var(--lc)}
+.opt.ok,.chip.ok,.stmt.ok,.ch.ok{border-color:var(--ok)!important;background:#E6F3E8!important}
+.opt.bad,.chip.bad,.stmt.bad,.ch.bad{border-color:var(--bad)!important;background:#FBE9E7!important}
+.chip.miss,.stmt.miss,.ch.miss{border-color:var(--ok)!important;border-style:dashed!important}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border:2px solid #B5C0CB;padding:8px 14px;cursor:pointer;text-align:left}
+.chip.sel{border-color:var(--lc);background:#EAF2FA;box-shadow:0 0 0 3px rgba(31,111,178,.15)}
+.chip small{display:block;color:var(--ok);font-size:.8rem}
+.cnt{color:var(--lc);font-weight:700}
+
+/* tiles */
+.build{background:var(--codebg);border:1.5px solid var(--line);border-left:6px solid var(--lc);padding:8px;min-height:80px;margin:10px 0}
+.build-h{font:700 12px var(--mono);color:var(--muted);padding:2px 6px 6px;letter-spacing:.06em}
+.build .empty{padding:6px}
+.bl{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;padding:2px 6px;cursor:pointer}
+.bl:hover:not(:disabled){background:#E4EDF6}
+.bl code,.bugline code,.tile code{white-space:pre;font-size:15px}
+.ln{font-family:var(--mono);color:#8994A1;font-size:.85rem;min-width:2ch}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.tile{background:#fff;border:2px solid #B5C0CB;padding:6px 12px;cursor:pointer;text-align:left;max-width:100%;overflow-x:auto}
+.tile:hover{border-color:var(--lc)}
+
+/* bug hunt */
+.bug{background:var(--codebg);border:1.5px solid var(--line);padding:6px;overflow-x:auto}
+.bugrow{padding:1px}
+.bugrow.flag{background:#FFF2C6}
+.bugline{display:flex;gap:12px;width:100%;text-align:left;background:none;border:2px solid transparent;padding:3px 8px;cursor:pointer}
+.bugline:hover:not(:disabled){border-color:var(--lc)}
+.bugrow.flag .bugline{border-color:var(--part)}
+.bugrow.ok .bugline{border-color:var(--ok)}
+.bugrow.bad .bugline,.bugrow.miss .bugline{border-color:var(--bad)}
+.fixsel{display:flex;align-items:center;gap:8px;padding:4px 8px 8px 44px;flex-wrap:wrap}
+.fixsel span{font-size:.9rem;color:var(--muted)}
+.fixsel select{background:#fff;border:2px solid var(--part);padding:4px;font:14px var(--mono);max-width:100%}
+.fixans{padding:2px 8px 8px 44px;font-size:.92rem;color:var(--ok)}
+
+/* feedback */
+.actions{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.actions.c{justify-content:center}
+.msg{color:var(--bad);font-weight:700;padding:2px 6px}
+.banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:10px 16px;background:#fff;border:2px solid var(--ink);border-left:14px solid}
+.banner b{font:900 20px var(--body);font-stretch:125%;letter-spacing:.02em}
+.banner.first{border-left-color:var(--ok)} .banner.first b{color:var(--ok)}
+.banner.second{border-left-color:#6FB37E} .banner.second b{color:#2F7A43}
+.banner.part{border-left-color:var(--part)} .banner.part b{color:#9A6500}
+.banner.none,.banner.drop{border-left-color:var(--bad)} .banner.none b,.banner.drop b{color:var(--bad)}
+.banner.first b{animation:land .35s ease-out}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:#FFF6D2;border:2px solid #E3B505;padding:12px 16px}
+.tip.left{text-align:left;max-width:560px;margin:16px auto}
+.tip ul{margin:6px 0 0;padding-left:20px}
+.tiph,.rph{font:800 16px var(--body);font-stretch:112%;margin-bottom:2px}
+.tip p{margin:0}
+.replay{margin-top:12px;background:#fff;border:2px dashed var(--ink);padding:12px 16px}
+.rph{color:var(--lc)}
+[style*="E3B505"] .rph{color:#8A6A00}
+.replay p{margin:8px 0;max-width:76ch}
+.mps{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:4px}
+.mps li{display:flex;gap:10px;align-items:baseline}
+.mi{font-weight:800;width:1.2em;flex:none}
+.mps .ok .mi{color:var(--ok)} .mps .no .mi{color:var(--bad)} .mps .opt{color:var(--muted)}
+
+/* ship sails + log */
+.center{text-align:center}
+.clear h2{font-size:40px;color:var(--ink)}
+.bigpts{font:900 50px/1 var(--body);font-stretch:125%;margin:8px 0}
+.bigpts span{font-size:20px;color:var(--muted);font-stretch:100%}
+.clearship{display:flex;justify-content:center;margin:10px 0}
+.clearship .ship{margin:0}
+.log{position:relative;background:#FFFDF6;border:2px solid var(--ink);padding:24px 28px;box-shadow:8px 8px 0 rgba(28,43,63,.18)}
+.loghead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px double var(--ink);padding-bottom:12px;margin-bottom:12px}
+.loghead h2{font-size:40px}
+.stampbox{border:4px solid #B2362A;color:#B2362A;padding:6px 16px;transform:rotate(-4deg);text-align:center}
+.stampbox .enum{color:#B2362A}
+.rname{font:900 24px/1.1 var(--body);font-stretch:125%;text-transform:uppercase}
+table.hs{min-width:min(620px,100%)}
+.hs th,.hs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.hs th{font:700 12px var(--mono);letter-spacing:.06em;color:var(--muted)}
+.hs td.num{font:700 18px var(--mono);white-space:nowrap}
+.hs td.hsn{font-weight:700;white-space:nowrap}
+.bar{width:150px;height:12px;background:#E6EBF0;border:1px solid var(--line)}
+.bar i{display:block;height:100%}
+
+/* recap dialog */
+dialog{max-width:780px;width:calc(100% - 32px);max-height:88vh;overflow:auto;background:#fff;color:var(--ink);border:2px solid var(--ink);padding:0}
+dialog::backdrop{background:rgba(28,43,63,.6)}
+#recapBody{padding:0 0 8px}
+#recapBody > *:not(.rh){margin-left:24px;margin-right:24px}
+#recapBody h3{color:var(--lc);font-size:20px;margin-top:18px;margin-bottom:4px}
+[style*="E3B505"] #recapBody h3{color:#8A6A00}
+#recapBody p,#recapBody li{max-width:72ch}
+.rh{display:flex;gap:16px;align-items:center;padding:14px 24px;color:#fff;background:var(--lc) repeating-linear-gradient(90deg,transparent 0 9px,rgba(0,0,0,.16) 9px 12px)}
+.rh .enum{color:rgba(255,255,255,.85)}
+.rh h2{font-size:30px;margin:2px 0}
+.rh p{margin:0;opacity:.9}
+.rh[style*="E3B505"]{color:var(--ink)} .rh[style*="E3B505"] .enum{color:var(--ink)}
+table.rt td,table.rt th{border:1.5px solid #B5C0CB;padding:6px 10px;text-align:left}
+table.rt th{background:#E9EEF3}
+.dfoot{position:sticky;bottom:0;padding:14px 24px;background:#fff;border-top:2px solid var(--line)}
+
+@media (max-width:860px){ .welcome{grid-template-columns:1fr} .yards{grid-template-columns:1fr} }
+@media (max-width:560px){
+  body{font-size:16px}
+  #hdr{padding:6px 12px;gap:10px} .logo{font-size:12px} .logo span:last-child{font-size:15px} .hstage{font-size:14px} .board b{font-size:16px} .board span{font-size:8px}
+  #app{padding:16px 16px 50px}
+  .acrow{grid-template-columns:1fr} .code.ac{font-size:13px} .slotc{height:34px;font-size:11px}
+  .sbar{gap:10px} .stitle h2{font-size:24px} .ship{margin:0 auto;min-width:0;width:100%}
+  .slot{width:20px;height:18px}
+  .cbody{padding:16px 14px 20px} .cbody h3{font-size:22px} .ribs{padding:8px 12px;gap:10px} .ribs .code{font-size:15px}
+  pre.code{font-size:13.5px;padding:10px 12px} .bl code,.bugline code,.tile code{font-size:13.5px}
+  .fw select{max-width:58vw}
+  .fixsel,.fixans{padding-left:8px}
+  .arr1d > div{width:52px} .arr1d > div b{font-size:13px}
+  .bay .cell{min-width:44px;height:36px;font-size:13px}
+  .tt.trace th.wide{min-width:220px}
+  .hs td,.hs th{padding:8px 6px} .bar{width:60px} .hs td.num{font-size:15px}
+  .log{padding:18px 14px} .loghead h2{font-size:30px}
+  #recapBody > *:not(.rh){margin-left:16px;margin-right:16px} .dfoot{padding:12px 16px} .rh{padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<header id="hdr"></header>
+<main id="app"></main>
+<dialog id="recap" aria-labelledby="recapTitle"><div id="recapBody"></div><div class="dfoot"><button class="big" id="recapGo">Enter the yard</button></div></dialog>
+<script>
+/* Port of Arrays – Chapter 8 Game 3 question data. Every value, trace and total was computed in verify.py first. */
+const has = (seq, id) => seq.indexOf(id) !== -1;
+const pos = (seq, id) => seq.indexOf(id);
+const anyOf = (seq, ids) => ids.some(i => has(seq, i));
+const between = (s, x, a, b) => has(s,x)&&has(s,a)&&has(s,b)&&pos(s,a)<pos(s,x)&&pos(s,x)<pos(s,b);
+const BAY = [[12,18,25,9],[30,14,22,17],[8,27,11,20]];
+
+/* tiles for 1.5 (two THEN, two ELSE and two ENDIF lines, so it is marked on the text of the lines) */
+const T15 = [{id:'I1',t:'INPUT Weight'},{id:'I2',t:'INPUT Hazard'},{id:'F1',t:'IF Weight > 30'},{id:'H1',t:'THEN'},{id:'O1',t:'OUTPUT "Too heavy"'},{id:'E1',t:'ELSE'},
+  {id:'F2',t:'IF Hazard = TRUE'},{id:'H2',t:'THEN'},{id:'O2',t:'OUTPUT "Hazard bay"'},{id:'E2',t:'ELSE'},{id:'O3',t:'OUTPUT "Main bay"'},{id:'N1',t:'ENDIF'},{id:'N2',t:'ENDIF'},
+  {id:'D1',t:'IF Weight >= 30'},{id:'D2',t:'ENDCASE'},{id:'D3',t:'OUTPUT Hazard bay'}];
+const tx = s => s.map(id => (T15.find(t=>t.id===id)||{t:''}).t);
+const MODEL15 = ['INPUT Weight','INPUT Hazard','IF Weight > 30','THEN','OUTPUT "Too heavy"','ELSE','IF Hazard = TRUE','THEN','OUTPUT "Hazard bay"','ELSE','OUTPUT "Main bay"','ENDIF','ENDIF'];
+
+const LEVELS = [
+/* ====================================================== YARD 1 */
+{
+  id:'L1', name:'The Stacking Yard', sub:'Nested statements: IF inside IF, loops inside loops',
+  color:'#D35F12', icon:'stack',
+  recap:`
+  <h3>Nested selection</h3>
+  <pre class="code">${'IF Weight > 0\n  THEN\n    IF Weight <= 30\n      THEN\n        OUTPUT "Accepted"\n      ELSE\n        OUTPUT "Overweight"\n    ENDIF\n  ELSE\n    OUTPUT "Invalid"\nENDIF'}</pre>
+  <p>A <b>nested</b> statement is a statement inside another statement. The inner IF is only reached when the outer condition is TRUE. Every IF has its own <b>ENDIF</b>, and the <b>inner ENDIF closes first</b>. Exam questions use up to <b>three levels</b> of nesting.</p>
+  <h3>Nested iteration</h3>
+  <pre class="code">${'FOR Stack ← 1 TO 4\n    FOR Tier ← 1 TO 3\n        OUTPUT Stack, "-", Tier\n    NEXT Tier\nNEXT Stack'}</pre>
+  <p>The <b>inner loop runs completely</b> for every single pass of the outer loop. Here the OUTPUT runs 4 × 3 = <b>12</b> times. The inner loop's NEXT comes first; give each loop its own counter.</p>
+  <p>If the inner loop's end value uses the outer counter, for example <code>FOR Tier ← 1 TO Stack</code>, add up the passes instead: 1 + 2 + 3 …</p>`,
+  qs:[
+  { id:'1.1', title:'Sort the container weights', type:'fields', marks:4,
+    prompt:'Choose the output of this three-level nested IF for each weight (in tonnes).',
+    code:'INPUT Weight\nIF Weight > 0\n  THEN\n    IF Weight <= 30\n      THEN\n        IF Weight >= 20\n          THEN\n            OUTPUT "Heavy"\n          ELSE\n            OUTPUT "Standard"\n        ENDIF\n      ELSE\n        OUTPUT "Overweight"\n    ENDIF\n  ELSE\n    OUTPUT "Invalid"\nENDIF',
+    table:{ head:['Weight','OUTPUT'], rows:[['12','[[a]]'],['20','[[b]]'],['31','[[c]]'],['-5','[[d]]']] },
+    fields:(()=>{const o=['Heavy','Standard','Overweight','Invalid'];return {a:{kind:'select',options:o,ans:'Standard'},b:{kind:'select',options:o,ans:'Heavy'},c:{kind:'select',options:o,ans:'Overweight'},d:{kind:'select',options:o,ans:'Invalid'}};})(),
+    hint:'Start with the outer IF. Only go inside when its condition is TRUE. Check the boundaries carefully: 20 >= 20 is TRUE.',
+    explain:`<p><b>12:</b> 12 &gt; 0 and 12 &lt;= 30 are TRUE, 12 &gt;= 20 is FALSE, so <b>Standard</b>.<br><b>20:</b> 20 &gt;= 20 is TRUE, so <b>Heavy</b>.<br><b>31:</b> 31 &lt;= 30 is FALSE, so the middle ELSE gives <b>Overweight</b>.<br><b>−5:</b> −5 &gt; 0 is FALSE, so the outer ELSE gives <b>Invalid</b> and the inner IFs are never tested.</p>`
+  },
+  { id:'1.2', title:'How many lifts?', type:'fields', marks:4,
+    prompt:'How many times is the statement inside the inner loop executed?',
+    table:{ head:['Outer loop','Inner loop','Times executed'], rows:[['FOR A ← 1 TO 4','FOR B ← 1 TO 3','[[a]]'],['FOR A ← 1 TO 5','FOR B ← 2 TO 4','[[b]]'],['FOR A ← 1 TO 3','FOR B ← 1 TO A','[[c]]'],['FOR A ← 2 TO 10 STEP 2','FOR B ← 1 TO 2','[[d]]']], codeCol:[0,1] },
+    fields:{ a:{kind:'text',norm:'num',ans:['12'],w:4}, b:{kind:'text',norm:'num',ans:['15'],w:4}, c:{kind:'text',norm:'num',ans:['6'],w:4}, d:{kind:'text',norm:'num',ans:['10'],w:4} },
+    hint:'Multiply the number of outer passes by the number of inner passes. In the third loop the inner loop changes each time: it runs 1 time, then 2, then 3.',
+    explain:`<p>4 × 3 = <b>12</b>. 5 × 3 = <b>15</b> (2 to 4 is 3 values). 1 + 2 + 3 = <b>6</b>, because the inner loop runs A times. STEP 2 from 2 to 10 gives 5 passes, so 5 × 2 = <b>10</b>.</p>`
+  },
+  { id:'1.3', title:'Trace the crane', type:'trace', marks:3,
+    prompt:'Complete the trace table for this algorithm.',
+    code:'FOR Row ← 1 TO 3\n    FOR Col ← 1 TO 2\n        OUTPUT Row * 10 + Col\n    NEXT Col\nNEXT Row',
+    cols:['Row','Col','OUTPUT'], rows:7,
+    expect:[['1','2','3'],['1','2','1','2','1','2'],['11','12','21','22','31','32']], colNorm:['num','num','num'],
+    hint:'For each value of Row, Col goes 1 then 2. Work out Row × 10 + Col every time.',
+    explain:`<table class="tt model"><tr><th>Row</th><th>Col</th><th>OUTPUT</th></tr><tr><td>1</td><td>1</td><td>11</td></tr><tr><td></td><td>2</td><td>12</td></tr><tr><td>2</td><td>1</td><td>21</td></tr><tr><td></td><td>2</td><td>22</td></tr><tr><td>3</td><td>1</td><td>31</td></tr><tr><td></td><td>2</td><td>32</td></tr></table><p>The inner loop finishes completely (Col 1, 2) before Row changes. One mark for each correct column.</p>`
+  },
+  { id:'1.4', title:'Fix the heavy count', type:'bughunt', marks:4,
+    prompt:'This algorithm should input the weights of the containers in 4 stacks of 5 and count how many weigh more than 25 tonnes. There are <b>four</b> errors. Tap each line with an error, then choose its correction.',
+    lines:['Heavy ← 1','FOR Stack ← 1 TO 4','    FOR Tier ← 1 TO 5','        INPUT Weight','        IF Weight > 25','          THEN','            Heavy ← Heavy + 1','        ENDWHILE','    NEXT Stack','NEXT Tier','OUTPUT "Heavy containers: ", Heavy'],
+    fixes:['Heavy ← 0','Heavy ← Weight','ENDIF','ENDFOR','NEXT Tier','NEXT Weight','NEXT Stack','NEXT Row'],
+    errors:{1:0,8:2,9:4,10:6},
+    hint:'Where should a count start? Which keyword closes an IF? With nested loops, the inner loop must be closed first.',
+    explain:`<p><b>Line 01:</b> a counter starts at 0: <code>Heavy ← 0</code>.<br><b>Line 08:</b> the IF closes with <code>ENDIF</code>.<br><b>Lines 09 and 10:</b> the inner loop (Tier) is closed first, so <code>NEXT Tier</code> then <code>NEXT Stack</code>.</p>`
+  },
+  { id:'1.5', title:'Build the bay check', type:'tiles', marks:4, tilesRef:'T15',
+    prompt:'Build an algorithm that inputs <code>Weight</code> and <code>Hazard</code> (TRUE or FALSE). If the weight is over 30, output "Too heavy". Otherwise, if Hazard is TRUE output "Hazard bay", otherwise output "Main bay". Use a nested IF.',
+    tiles:T15, model:['I1','I2','F1','H1','O1','E1','F2','H2','O2','E2','O3','N1','N2'],
+    mps:[
+      {t:'Both values input before the first IF', f:s=>{const t=tx(s), f=t.findIndex(x=>x.startsWith('IF'));return t.includes('INPUT Weight')&&t.includes('INPUT Hazard')&&f>t.indexOf('INPUT Weight')&&f>t.indexOf('INPUT Hazard');}},
+      {t:'Outer IF Weight > 30 THEN OUTPUT "Too heavy"', f:s=>{const t=tx(s),i=t.indexOf('IF Weight > 30');return i>=0&&t[i+1]==='THEN'&&t[i+2]==='OUTPUT "Too heavy"'&&!t.includes('IF Weight >= 30');}},
+      {t:'Inner IF in the outer ELSE: "Hazard bay" if TRUE, otherwise "Main bay"', f:s=>{const t=tx(s),i=t.indexOf('IF Hazard = TRUE');return i>0&&t[i-1]==='ELSE'&&t.slice(i,i+5).join('|')==='IF Hazard = TRUE|THEN|OUTPUT "Hazard bay"|ELSE|OUTPUT "Main bay"'&&!t.includes('OUTPUT Hazard bay');}},
+      {t:'Two ENDIFs close the IFs, inner first, at the end', f:s=>{const t=tx(s);return t.filter(x=>x==='ENDIF').length===2&&t[t.length-1]==='ENDIF'&&t[t.length-2]==='ENDIF'&&!t.includes('ENDCASE');}}
+    ],
+    hint:'The second IF goes inside the ELSE of the first IF. Two IFs need two ENDIFs, and both come at the end.',
+    explain:`<pre class="code">${'INPUT Weight\nINPUT Hazard\nIF Weight > 30\n  THEN\n    OUTPUT "Too heavy"\n  ELSE\n    IF Hazard = TRUE\n      THEN\n        OUTPUT "Hazard bay"\n      ELSE\n        OUTPUT "Main bay"\n    ENDIF\nENDIF'}</pre><p>"Over 30" means <code>&gt; 30</code>; <code>&gt;= 30</code> would wrongly reject a 30-tonne container. Outputs of text need quotes.</p>`
+  },
+  { id:'1.6', title:'True about nesting', type:'multi', marks:3, pick:3,
+    prompt:'Which <b>three</b> statements are true?',
+    options:['The inner loop runs completely for every pass of the outer loop.','The outer loop’s NEXT is written before the inner loop’s NEXT.','With FOR A ← 1 TO 4 and FOR B ← 1 TO 3, the inner statements run 12 times.','Two nested IF statements can share one ENDIF.','IGCSE exam questions use up to three levels of nesting.','A nested loop should use the same counter as the outer loop.'], ans:[0,2,4],
+    hint:'Think about what has to close first, and how many ENDIFs a nested IF needs.',
+    explain:`<p>True: the inner loop runs completely each time; 4 × 3 = 12; up to three levels of nesting are used in the exam.<br>False: the <b>inner</b> NEXT comes first; every IF needs its own ENDIF; each loop needs its own counter.</p>`
+  }
+  ]
+},
+/* ====================================================== YARD 2 */
+{
+  id:'L2', name:'Container Row', sub:'One-dimensional (1D) arrays: declare, index, read and write with a loop',
+  color:'#1F6FB2', icon:'row',
+  recap:`
+  <h3>What is an array?</h3>
+  <p>An <b>array</b> is a data structure that stores a collection of data of the <b>same data type</b> under one identifier. Each value is an <b>element</b>, found by its <b>index</b>.</p>
+  <div class="arr1d" aria-hidden="true">${[18.5,22.0,9.75,30.2].map((v,i)=>`<div class="box"><b>${v}</b><i>${i+1}</i></div>`).join('')}</div>
+  <h3>Declaring a 1D array</h3>
+  <pre class="code">${'DECLARE Weights : ARRAY[1:12] OF REAL'}</pre>
+  <p>The values in the brackets are the <b>lower bound</b> and the <b>upper bound</b>. The first index can be 0 or 1; the question tells you, and most use 1.</p>
+  <h3>Reading and writing</h3>
+  <pre class="code">${'Weights[3] ← 9.75          // write\nOUTPUT Weights[3]          // read\nFOR Index ← 1 TO 12\n    INPUT Weights[Index]   // a variable as the index\nNEXT Index'}</pre>
+  <p>Using the loop counter as the index lets one loop visit every element. An index outside the bounds, such as <code>Weights[13]</code> or <code>Weights[0]</code> here, is an error.</p>
+  <h3>Highest with its position</h3>
+  <p>Start with element 1, loop from 2, and when a value is higher store both the value and the <b>index</b>.</p>`,
+  qs:[
+  { id:'2.1', title:'Declare the arrays', type:'fields', marks:4,
+    prompt:'Complete the declarations: <code>Weights</code> stores the weights of 12 containers, for example 18.5, and <code>Codes</code> stores 8 container codes, for example "PORT4021".',
+    code:'DECLARE Weights : ARRAY[[[a]]:[[b]]] OF [[c]]\nDECLARE Codes : ARRAY[1:8] OF [[d]]',
+    fields:{ a:{kind:'text',norm:'num',ans:['1'],w:3,label:'lower bound'}, b:{kind:'text',norm:'num',ans:['12'],w:3,label:'upper bound'}, c:{kind:'select',options:['INTEGER','REAL','CHAR','STRING','BOOLEAN'],ans:'REAL',label:'data type of Weights'}, d:{kind:'select',options:['INTEGER','REAL','CHAR','STRING','BOOLEAN'],ans:'STRING',label:'data type of Codes'} },
+    hint:'12 containers starting at index 1. A weight such as 18.5 has a decimal part. A code mixes letters and digits.',
+    explain:`<pre class="code">${'DECLARE Weights : ARRAY[1:12] OF REAL\nDECLARE Codes : ARRAY[1:8] OF STRING'}</pre><p>Every element of an array has the same data type, so the whole array is declared with one type.</p>`
+  },
+  { id:'2.2', title:'Read the row', type:'fields', marks:4,
+    prompt:'The array <code>Weights</code> holds these values.',
+    arr:{name:'Weights', values:[18.5,22.0,9.75,30.2,14.0,27.5]},
+    table:{ head:['Question','Answer'], rows:[['Weights[3]','[[a]]'],['Weights[6]','[[b]]'],['Weights[2] + Weights[5]','[[c]]'],['The index of the heaviest container','[[d]]']], codeCol:0 },
+    fields:{ a:{kind:'text',norm:'num',ans:['9.75'],w:6}, b:{kind:'text',norm:'num',ans:['27.5'],w:6}, c:{kind:'text',norm:'num',ans:['36'],w:6}, d:{kind:'text',norm:'num',ans:['4'],w:6} },
+    hint:'The number in the square brackets is the index (the position), not the value. Index 1 is the first box.',
+    explain:`<p><code>Weights[3]</code> = <b>9.75</b>; <code>Weights[6]</code> = <b>27.5</b>; 22.0 + 14.0 = <b>36</b>. The heaviest is 30.2, which is at index <b>4</b>.</p>`
+  },
+  { id:'2.3', title:'Trace the cargo total', type:'trace', marks:4,
+    prompt:'The array <code>Load</code> holds the values shown. Complete the trace table.',
+    arr:{name:'Load', values:[12,25,8,31,20]},
+    code:'Total ← 0\nOver ← 0\nFOR Index ← 1 TO 5\n    Total ← Total + Load[Index]\n    IF Load[Index] > 20\n      THEN\n        Over ← Over + 1\n    ENDIF\nNEXT Index\nOUTPUT Total, " ", Over',
+    cols:['Index','Total','Over','OUTPUT'], rows:7, given:{'0,1':'0','0,2':'0'},
+    expect:[['1','2','3','4','5'],['0','12','37','45','76','96'],['0','1','2'],['96 2']], colNorm:['num','num','num','loose'],
+    hint:'Load[Index] is the value in the box at that index. 20 is not greater than 20.',
+    explain:`<table class="tt model"><tr><th>Index</th><th>Total</th><th>Over</th><th>OUTPUT</th></tr><tr><td></td><td>0</td><td>0</td><td></td></tr><tr><td>1</td><td>12</td><td></td><td></td></tr><tr><td>2</td><td>37</td><td>1</td><td></td></tr><tr><td>3</td><td>45</td><td></td><td></td></tr><tr><td>4</td><td>76</td><td>2</td><td></td></tr><tr><td>5</td><td>96</td><td></td><td></td></tr><tr><td></td><td></td><td></td><td>96 2</td></tr></table><p>Only 25 and 31 are greater than 20. One mark for each correct column.</p>`
+  },
+  { id:'2.4', title:'Load the row', type:'tiles', marks:3,
+    prompt:'Build an algorithm that inputs the weights of 10 containers and stores them in the array <code>Weights[1:10]</code>.',
+    tiles:[{id:'T1',t:'FOR Index ← 1 TO 10'},{id:'T2',t:'OUTPUT "Enter the weight of container ", Index'},{id:'T3',t:'INPUT Weights[Index]'},{id:'T4',t:'NEXT Index'},
+           {id:'D1',t:'INPUT Weights'},{id:'D2',t:'INPUT Weights[10]'},{id:'D3',t:'FOR Index ← 0 TO 10'},{id:'D4',t:'NEXT Weights'}],
+    model:['T1','T2','T3','T4'],
+    mps:[
+      {t:'Loop from 1 to 10, closed with NEXT Index', f:s=>has(s,'T1')&&has(s,'T4')&&pos(s,'T1')<pos(s,'T4')&&!anyOf(s,['D3','D4'])},
+      {t:'Input inside the loop', f:s=>['T3','D1','D2'].some(x=>between(s,x,'T1','T4'))},
+      {t:'Stored using the loop counter as the index: Weights[Index]', f:s=>between(s,'T3','T1','T4')&&!anyOf(s,['D1','D2'])}
+    ],
+    hint:'The loop counter changes each pass, so use it as the index. INPUT Weights[10] would put every value in the same element.',
+    explain:`<pre class="code">${'FOR Index ← 1 TO 10\n    OUTPUT "Enter the weight of container ", Index\n    INPUT Weights[Index]\nNEXT Index'}</pre><p>The prompt is good practice but is not needed for these marks. 0 TO 10 would try to use <code>Weights[0]</code>, which is outside the bounds.</p>`
+  },
+  { id:'2.5', title:'Fix the heaviest finder', type:'bughunt', marks:3,
+    prompt:'This algorithm should find the heaviest load in <code>Loads[1:6]</code> and output its position. There are <b>three</b> errors. Tap each line with an error, then choose its correction.',
+    arr:{name:'Loads', values:[14,22,9,30,17,26]},
+    lines:['DECLARE Loads : ARRAY[1:6] OF INTEGER','Highest ← Loads[0]','Position ← 1','FOR Index ← 2 TO 6','    IF Loads[Index] < Highest','      THEN','        Highest ← Loads[Index]','        Position ← Loads[Index]','    ENDIF','NEXT Index','OUTPUT "Heaviest is container ", Position'],
+    fixes:['Highest ← Loads[1]','Highest ← 0','IF Loads[Index] > Highest','IF Loads[Index] > Position','Position ← Index','Position ← Highest','FOR Index ← 1 TO 7'],
+    errors:{2:0,5:2,8:4},
+    hint:'Is index 0 inside the bounds 1:6? Which way round should the comparison be for the heaviest? Position should store where the value was found.',
+    explain:`<p><b>Line 02:</b> start with the first element: <code>Highest ← Loads[1]</code>; index 0 is outside the bounds.<br><b>Line 05:</b> for the heaviest, <code>IF Loads[Index] &gt; Highest</code>.<br><b>Line 08:</b> store the index, not the value: <code>Position ← Index</code>.</p><p>Corrected, it outputs <b>4</b> (30 tonnes).</p>`
+  },
+  { id:'2.6', title:'Search the codes', type:'fields', marks:3,
+    prompt:'The array <code>Codes[1:8]</code> holds container codes. Complete this linear search, which stops as soon as the code is found.',
+    code:'INPUT Target\nFound ← FALSE\nIndex ← 1\nWHILE Found = FALSE AND Index <= 8 DO\n    IF Codes[Index] = Target\n      THEN\n        Found ← [[a]]\n      ELSE\n        Index ← [[b]]\n    ENDIF\nENDWHILE\nIF Found = TRUE\n  THEN\n    OUTPUT "Found at position ", [[c]]\n  ELSE\n    OUTPUT "Not found"\nENDIF',
+    fields:{ a:{kind:'select',options:['TRUE','FALSE','Target'],ans:'TRUE'}, b:{kind:'select',shuffle:1,options:['Index + 1','Index - 1','1'],ans:'Index + 1'}, c:{kind:'select',shuffle:1,options:['Index','Target','Codes[Index + 1]'],ans:'Index'} },
+    hint:'When the code matches, the flag must stop the loop. When it does not, move on to the next element. The position is the index.',
+    explain:`<p><code>Found ← TRUE</code> ends the WHILE loop; <code>Index ← Index + 1</code> moves to the next element; and the position output is <code>Index</code>. Because Index only goes up when the code does not match, it still holds the position where the code was found.</p>`
+  },
+  { id:'2.7', title:'Out of bounds', type:'mcq', marks:1,
+    prompt:'<code>DECLARE Bays : ARRAY[1:20] OF STRING</code> and <code>Index</code> stores 10. Which statement causes an error?',
+    options:['Bays[20] ← "EMPTY"','Bays[Index] ← "EMPTY"','OUTPUT Bays[21]','OUTPUT Bays[Index + 1]'], ans:2, codeOpts:true,
+    hint:'Which index is outside the bounds 1 to 20?',
+    explain:`<p><code>Bays[21]</code> is beyond the upper bound of 20, so it is an error. <code>Bays[Index]</code> is <code>Bays[10]</code> and <code>Bays[Index + 1]</code> is <code>Bays[11]</code>, which are both valid.</p>`
+  }
+  ]
+},
+/* ====================================================== YARD 3 */
+{
+  id:'L3', name:'The Bay Plan', sub:'Two-dimensional (2D) arrays: [row, column] and nested loops',
+  color:'#0E7C7B', icon:'grid',
+  recap:`
+  <h3>2D arrays</h3>
+  <p>A <b>two-dimensional (2D) array</b> stores data in rows and columns, like a container bay. Every element needs <b>two indexes</b>: the <b>row first</b>, then the <b>column</b>.</p>
+  <pre class="code">${'DECLARE Bay : ARRAY[1:3, 1:4] OF INTEGER   // 3 rows, 4 columns, 12 elements\nBay[2, 3] ← 22                             // row 2, column 3\nOUTPUT Bay[3, 1]'}</pre>
+  <h3>Visiting every element</h3>
+  <pre class="code">${'FOR Row ← 1 TO 3\n    FOR Col ← 1 TO 4\n        OUTPUT Bay[Row, Col]\n    NEXT Col\nNEXT Row'}</pre>
+  <p>Use <b>nested iteration</b>: the outer loop picks the row and the inner loop moves along every column in that row. Use the loop counters as the indexes.</p>
+  <h3>Row and column totals</h3>
+  <p>For a total of each row, set the row total to 0 <b>inside the outer loop</b> (before the inner loop) and output it after the inner loop. For one column, a single loop over the rows is enough: <code>Total ← Total + Bay[Row, 2]</code>.</p>`,
+  qs:[
+  { id:'3.1', title:'Find the slots', type:'cellpick', marks:3,
+    prompt:'Tap a label, then tap the element of <code>Bay</code> that it refers to.',
+    grid:{name:'Bay', rows:BAY},
+    targets:[{label:'Bay[2, 3]',r:2,c:3},{label:'Bay[3, 1]',r:3,c:1},{label:'Bay[1, 4]',r:1,c:4}],
+    hint:'The first index is the row (across), the second index is the column (down).',
+    explain:`<p><code>Bay[2, 3]</code> is row 2, column 3: <b>22</b>. <code>Bay[3, 1]</code> is row 3, column 1: <b>8</b>. <code>Bay[1, 4]</code> is row 1, column 4: <b>9</b>. A common error is to swap the row and the column.</p>`
+  },
+  { id:'3.2', title:'Declare the ship', type:'fields', marks:4,
+    prompt:'A ship stores container codes in 6 rows and 10 columns. Complete the declaration and state how many elements the array has.',
+    code:'DECLARE Ship : ARRAY[1:[[a]], 1:[[b]]] OF [[c]]',
+    table:{ head:['Number of elements'], rows:[['[[d]]']] },
+    fields:{ a:{kind:'text',norm:'num',ans:['6'],w:3,label:'rows'}, b:{kind:'text',norm:'num',ans:['10'],w:3,label:'columns'}, c:{kind:'select',options:['INTEGER','REAL','CHAR','STRING','BOOLEAN'],ans:'STRING',label:'data type'}, d:{kind:'text',norm:'num',ans:['60'],w:4,label:'number of elements'} },
+    hint:'Rows first, then columns. A container code is text. Rows × columns gives the number of elements.',
+    explain:`<pre class="code">${'DECLARE Ship : ARRAY[1:6, 1:10] OF STRING'}</pre><p>6 × 10 = <b>60</b> elements, all of the same data type.</p>`
+  },
+  { id:'3.3', title:'Read the bay', type:'fields', marks:3,
+    prompt:'Use the values in <code>Bay</code> to answer each question.',
+    grid:{name:'Bay', rows:BAY},
+    table:{ head:['Statement','Output'], rows:[['OUTPUT Bay[2, 1]','[[a]]'],['OUTPUT Bay[1, 2] + Bay[3, 2]','[[b]]'],['Bay[3, 4] ← Bay[3, 4] + 5 then OUTPUT Bay[3, 4]','[[c]]']], codeCol:0 },
+    fields:{ a:{kind:'text',norm:'num',ans:['30'],w:5}, b:{kind:'text',norm:'num',ans:['45'],w:5}, c:{kind:'text',norm:'num',ans:['25'],w:5} },
+    hint:'Find the row first, then move along to the column. The last statement changes a value before it is output.',
+    explain:`<p><code>Bay[2, 1]</code> = <b>30</b>. <code>Bay[1, 2] + Bay[3, 2]</code> = 18 + 27 = <b>45</b>. <code>Bay[3, 4]</code> was 20; adding 5 stores <b>25</b>.</p>`
+  },
+  { id:'3.4', title:'Row totals', type:'fields', marks:3,
+    prompt:'What does this algorithm output for each row of <code>Bay</code>?',
+    grid:{name:'Bay', rows:BAY},
+    code:'FOR Row ← 1 TO 3\n    RowTotal ← 0\n    FOR Col ← 1 TO 4\n        RowTotal ← RowTotal + Bay[Row, Col]\n    NEXT Col\n    OUTPUT "Row ", Row, ": ", RowTotal\nNEXT Row',
+    table:{ head:['Output line','RowTotal'], rows:[['Row 1','[[a]]'],['Row 2','[[b]]'],['Row 3','[[c]]']] },
+    fields:{ a:{kind:'text',norm:'num',ans:['64'],w:5}, b:{kind:'text',norm:'num',ans:['83'],w:5}, c:{kind:'text',norm:'num',ans:['66'],w:5} },
+    hint:'RowTotal is reset to 0 for each row, then the inner loop adds the four values in that row.',
+    explain:`<p>Row 1: 12 + 18 + 25 + 9 = <b>64</b>. Row 2: 30 + 14 + 22 + 17 = <b>83</b>. Row 3: 8 + 27 + 11 + 20 = <b>66</b>. Setting RowTotal to 0 inside the outer loop is what keeps the rows separate.</p>`
+  },
+  { id:'3.5', title:'Column 2 total', type:'tiles', marks:4,
+    prompt:'Build an algorithm that outputs the total of the values in <b>column 2</b> of <code>Bay[1:3, 1:4]</code>.',
+    grid:{name:'Bay', rows:BAY},
+    tiles:[{id:'T1',t:'Total ← 0'},{id:'T2',t:'FOR Row ← 1 TO 3'},{id:'T3',t:'Total ← Total + Bay[Row, 2]'},{id:'T4',t:'NEXT Row'},{id:'T5',t:'OUTPUT "Column 2 total: ", Total'},
+           {id:'D1',t:'Total ← Total + Bay[2, Row]'},{id:'D2',t:'FOR Row ← 1 TO 4'},{id:'D3',t:'NEXT Col'},{id:'D4',t:'Total ← Total + Bay[Row, Col]'}],
+    model:['T1','T2','T3','T4','T5'],
+    mps:[
+      {t:'Total initialised to 0 before the loop', f:s=>has(s,'T1')&&(has(s,'T2')||has(s,'D2'))&&pos(s,'T1')<Math.max(pos(s,'T2'),pos(s,'D2'))},
+      {t:'Loop through rows 1 to 3, closed with NEXT Row', f:s=>has(s,'T2')&&has(s,'T4')&&pos(s,'T2')<pos(s,'T4')&&!anyOf(s,['D2','D3'])},
+      {t:'Adds Bay[Row, 2] inside the loop', f:s=>between(s,'T3','T2','T4')&&!anyOf(s,['D1','D4'])},
+      {t:'Total output after the loop', f:s=>has(s,'T5')&&has(s,'T4')&&pos(s,'T5')>pos(s,'T4')}
+    ],
+    hint:'Only one column, so only one loop: the row changes, the column stays 2. Row comes first in the brackets.',
+    explain:`<pre class="code">${'Total ← 0\nFOR Row ← 1 TO 3\n    Total ← Total + Bay[Row, 2]\nNEXT Row\nOUTPUT "Column 2 total: ", Total'}</pre><p>This outputs 18 + 14 + 27 = <b>59</b>. <code>Bay[2, Row]</code> would add up row 2 instead, and only 3 of its 4 values.</p>`
+  },
+  { id:'3.6', title:'Fix the bay scan', type:'bughunt', marks:3,
+    prompt:'This algorithm should count how many containers in <code>Bay[1:3, 1:4]</code> weigh more than 20 tonnes. There are <b>three</b> errors. Tap each line with an error, then choose its correction.',
+    grid:{name:'Bay', rows:BAY},
+    lines:['DECLARE Bay : ARRAY[1:3, 1:4] OF INTEGER','Count ← 0','FOR Row ← 1 TO 3','    FOR Col ← 1 TO 4','        IF Bay[Col, Row] > 20','          THEN','            Count ← Count + 1','        ENDIF','    NEXT Row','NEXT Col','OUTPUT Count'],
+    fixes:['IF Bay[Row, Col] > 20','IF Bay[Row] > 20','NEXT Col','NEXT Count','NEXT Row','ENDFOR','FOR Row ← 1 TO 4'],
+    errors:{5:0,9:2,10:4},
+    hint:'Row always comes first in the brackets. The inner loop must be closed before the outer loop.',
+    explain:`<p><b>Line 05:</b> <code>Bay[Row, Col]</code>; with Col first, <code>Bay[4, 1]</code> would be outside the 3 rows.<br><b>Lines 09 and 10:</b> close the inner loop first: <code>NEXT Col</code>, then <code>NEXT Row</code>.</p><p>Corrected, it outputs <b>4</b> (25, 30, 22 and 27).</p>`
+  },
+  { id:'3.7', title:'Fill the grid', type:'fields', marks:3,
+    prompt:'Write the value stored in each element of <code>Grid[1:3, 1:4]</code> after this algorithm runs. One mark for each completely correct row.',
+    code:'FOR Row ← 1 TO 3\n    FOR Col ← 1 TO 4\n        Grid[Row, Col] ← Row + Col\n    NEXT Col\nNEXT Row',
+    table:{ head:['','Col 1','Col 2','Col 3','Col 4'], rows:[['Row 1','[[a1]]','[[a2]]','[[a3]]','[[a4]]'],['Row 2','[[b1]]','[[b2]]','[[b3]]','[[b4]]'],['Row 3','[[c1]]','[[c2]]','[[c3]]','[[c4]]']] },
+    fields:(()=>{const o={};[[2,3,4,5],[3,4,5,6],[4,5,6,7]].forEach((r,ri)=>r.forEach((v,ci)=>{o['abc'[ri]+(ci+1)]={kind:'text',norm:'num',ans:[String(v)],w:2,label:`Grid[${ri+1}, ${ci+1}]`};}));return o;})(),
+    mps:[1,2,3].map(r=>({t:`Row ${r}: ${[1,2,3,4].map(c=>r+c).join(', ')}`, f:v=>[1,2,3,4].every(c=>norm('num',v['abc'[r-1]+c])===String(r+c))})),
+    hint:'Each element stores its row number plus its column number. Grid[2, 3] is 2 + 3.',
+    explain:`<p>Row 1: 2, 3, 4, 5. Row 2: 3, 4, 5, 6. Row 3: 4, 5, 6, 7. The nested loops visit every element once, row by row, and the counters are used as the indexes.</p>`
+  },
+  { id:'3.8', title:'One row at a time', type:'mcq', marks:1,
+    prompt:'Which algorithm outputs every element of <code>Bay[1:3, 1:4]</code>, <b>one row at a time</b>?',
+    options:['FOR Col ← 1 TO 4\n    FOR Row ← 1 TO 3\n        OUTPUT Bay[Row, Col]\n    NEXT Row\nNEXT Col','FOR Row ← 1 TO 3\n    FOR Col ← 1 TO 4\n        OUTPUT Bay[Row, Col]\n    NEXT Col\nNEXT Row','FOR Index ← 1 TO 12\n    OUTPUT Bay[Index]\nNEXT Index','FOR Row ← 1 TO 3\n    FOR Col ← 1 TO 4\n        OUTPUT Bay[Row, Col]\n    NEXT Row\nNEXT Col'], ans:1, codeOpts:true,
+    hint:'The outer loop decides what changes slowly. For one row at a time, the row must change slowly.',
+    explain:`<p><b>B</b>: the outer loop picks the row and the inner loop outputs every column in it. A outputs one column at a time. C uses one index, which a 2D array cannot do. D closes the outer loop first, which is not valid.</p>`
+  }
+  ]
+},
+/* ====================================================== FINAL */
+{
+  id:'F', name:'The Customs Inspection', sub:'Real Paper 2 questions, marked like the mark scheme',
+  color:'#E3B505', icon:'stamp', final:true,
+  recap:`
+  <p>Every question here is a <b>real Cambridge Paper 2 question</b>, marked against its mark-scheme points. You still get a second lift and a dock master's tip.</p>
+  <h3>What the examiners said</h3>
+  <ul>
+  <li>Set a total to zero <b>before</b> the loop, and calculate and output an average <b>after</b> it.</li>
+  <li>Close a FOR loop with NEXT only; do not add ENDFOR as well.</li>
+  <li>In "find the errors" questions, some candidates changed lines that were already correct. Check a line really is wrong before you flag it.</li>
+  <li>Give a correction for every line you identify; a line number on its own earns nothing.</li>
+  <li>"State the name of this type of algorithm" means a standard method, such as <b>linear search</b>, not "pseudocode".</li>
+  <li>Use pseudocode, not Python, for nested iteration.</li>
+  </ul>`,
+  qs:[
+  { id:'X1', title:'Same data type', type:'mcq', marks:1, src:'June 2023 Paper 21, Q2',
+    prompt:'Tick one box to show the name of the data structure used to store a collection of data of the same data type.',
+    options:['Array','Constant','Function','Variable'], ans:0,
+    hint:'Which one holds many values under one identifier?',
+    explain:`<p><b>A – Array</b>. A constant and a variable each store a single value; a function is a subroutine that returns a value.</p>`
+  },
+  { id:'X2', title:'Places to store data', type:'multi', marks:3, pick:3, src:'Nov 2023 Paper 21, Q4',
+    prompt:'Circle the <b>three</b> words representing places where data may be stored.',
+    options:['array','constant','dimension','input','output','procedure','variable'], ans:[0,1,6],
+    hint:'Which of these are named stores that hold values? Input and output move data; a procedure is a subroutine.',
+    explain:`<p><b>array</b>, <b>constant</b> and <b>variable</b>, one mark each. A dimension is a property of an array, not a store. The examiners noted that most candidates found two, but only a few found all three.</p>`
+  },
+  { id:'X3', title:'Average of 50 numbers', type:'tiles', marks:5, src:'March 2023 Paper 22, Q2(b)',
+    prompt:'Write an algorithm in pseudocode, using a single loop, to output the average of 50 numbers that have been stored in the array <code>Number[]</code>',
+    tiles:[{id:'T1',t:'Total ← 0'},{id:'T2',t:'FOR Count ← 1 TO 50'},{id:'T3',t:'Total ← Total + Number[Count]'},{id:'T4',t:'NEXT Count'},{id:'T5',t:'Average ← Total / 50'},{id:'T6',t:'OUTPUT "The average is ", Average'},
+           {id:'D1',t:'ENDFOR'},{id:'D2',t:'Total ← Total + Count'},{id:'D3',t:'Total ← Number[Count]'},{id:'D4',t:'OUTPUT ("The average is ", Average)'}],
+    model:['T1','T2','T3','T4','T5','T6'],
+    mps:[
+      {t:'Initialisation of the total to zero before the loop', f:s=>has(s,'T1')&&has(s,'T2')&&pos(s,'T1')<pos(s,'T2')},
+      {t:'Appropriate loop controls', f:s=>has(s,'T2')&&has(s,'T4')&&pos(s,'T2')<pos(s,'T4')&&!has(s,'D1')},
+      {t:'Totalling statement inside the loop, using the array Number[] with an index', f:s=>between(s,'T3','T2','T4')&&!anyOf(s,['D2','D3'])},
+      {t:'Calculation of the average outside the loop', f:s=>has(s,'T5')&&has(s,'T4')&&pos(s,'T5')>pos(s,'T4')},
+      {t:'Output of the average outside the loop', f:s=>has(s,'T6')&&has(s,'T5')&&pos(s,'T6')>pos(s,'T5')&&!has(s,'D4')}
+    ],
+    hint:'Total first, then the loop. Add Number[Count], not Count. The average is worked out once, after NEXT.',
+    explain:`<pre class="code">${'Total ← 0\nFOR Count ← 1 TO 50\n    Total ← Total + Number[Count]\nNEXT Count\nAverage ← Total / 50\nOUTPUT "The average is ", Average'}</pre><p>The examiners noted three common errors: not setting the total to zero before the loop, using ENDFOR as well as NEXT, and adding extra brackets to the OUTPUT statement.</p>`
+  },
+  { id:'X4', title:'Phonetic alphabet trace', type:'trace', marks:4, src:'June 2023 Paper 21, Q7(a)',
+    prompt:'The flowchart represents an algorithm. The table represents the 2D array <code>Word[]</code> which stores the first half of the phonetic alphabet used for radio transmission. For example, <code>Word[10, 1]</code> is ‘J’.<br>Complete the trace table for the algorithm by using the input data: <b>F, Y, D, N</b>',
+    img:'data:image/png;base64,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', imgAlt:'Flowchart: START. Pointer ← 1. INPUT Letter. Decision: IS Word[Pointer, 1] = Letter? If No: Pointer ← Pointer + 1 and back to the decision. If Yes: OUTPUT "Letter ", Letter, " is represented by ", Word[Pointer, 2]. OUTPUT "Another Letter? (Y or N)". INPUT Choice. Decision: IS Choice = \'Y\'? If Yes, back to Pointer ← 1. If No, STOP.',
+    grid:{name:'Word', rows:[['A','Alpha'],['B','Bravo'],['C','Charlie'],['D','Delta'],['E','Echo'],['F','Foxtrot'],['G','Golf'],['H','Hotel'],['I','India'],['J','Juliet'],['K','Kilo'],['L','Lima'],['M','Mike']], small:true},
+    cols:['Pointer','Letter','Choice','OUTPUT'], rows:14, wide:3,
+    expect:[['1','2','3','4','5','6','1','2','3','4'],['F','D'],['Y','N'],['Letter F is represented by Foxtrot','Another Letter? (Y or N)','Letter D is represented by Delta','Another Letter? (Y or N)']], colNorm:['num','loose','loose','loose'],
+    hint:'Pointer goes up by 1 until Word[Pointer, 1] matches the letter. After Y, the flowchart goes back to Pointer ← 1. Both OUTPUT boxes write something.',
+    explain:`<table class="tt model"><tr><th>Pointer</th><th>Letter</th><th>Choice</th><th>OUTPUT</th></tr><tr><td>1</td><td>F</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td>Letter F is represented by Foxtrot</td></tr><tr><td></td><td></td><td></td><td>Another Letter? (Y or N)</td></tr><tr><td></td><td></td><td>Y</td><td></td></tr><tr><td>1</td><td>D</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td>Letter D is represented by Delta</td></tr><tr><td></td><td></td><td></td><td>Another Letter? (Y or N)</td></tr><tr><td></td><td></td><td>N</td><td></td></tr></table><p>One mark per correct column. Capitals and spaces in the OUTPUT column are not marked here.</p>`
+  },
+  { id:'X5', title:'Highest, total and average', type:'bughunt', marks:5, src:'March 2025 Paper 22, Q6(a)',
+    prompt:'This pseudocode algorithm is intended to allow 1000 positive integers to be input and stored in a one-dimensional (1D) array. The integers are added together as they are input and the highest value is identified. At the end of the algorithm, the highest number, the total and the average of the numbers are output.<br>Identify the line numbers of <b>five</b> errors in the pseudocode and suggest a correction for each error.',
+    lines:['DECLARE Numbers : ARRAY[1:1000] OF INTEGER','DECLARE Highest : STRING','DECLARE Count : INTEGER','DECLARE Total : INTEGER','Highest ← 1500','Total ← 0','FOR Count ← 1 TO 1000','    INPUT Numbers[Count]','    Total ← Total + Count','    IF Numbers[Count] > Total','      THEN','        Highest ← Numbers[Count]','    ENDIF','NEXT Count','OUTPUT "The highest number is ", Highest','OUTPUT "The total is ", Total','OUTPUT "The average is ", Average / 1000'],
+    fixes:['DECLARE Highest : INTEGER','DECLARE Highest : REAL','Highest ← 0','Highest ← 1000','Total ← Total + Numbers[Count]','Total ← Numbers[Count]','IF Numbers[Count] > Highest','IF Numbers[Count] > Count','OUTPUT "The average is ", Total / 1000','OUTPUT "The average is ", Highest / 1000'],
+    errors:{2:0,5:2,9:4,10:6,17:8},
+    hint:'Check the data type of Highest, where Highest should start for positive integers, what is being added to the total, what each number is compared with, and what the average is calculated from.',
+    explain:`<p><b>Line 02:</b> <code>DECLARE Highest : INTEGER</code>.<br><b>Line 05:</b> <code>Highest ← 0</code>.<br><b>Line 09:</b> <code>Total ← Total + Numbers[Count]</code>.<br><b>Line 10:</b> <code>IF Numbers[Count] &gt; Highest</code>.<br><b>Line 17:</b> <code>OUTPUT "The average is ", Total / 1000</code>.</p><p>Starting Highest at 0 works here because the integers are positive.</p>`
+  },
+  { id:'X6', title:'Find the customer', type:'bughunt', marks:4, src:'June 2026 Paper 22, Q5(a)',
+    prompt:'The purpose of this pseudocode algorithm is to find the name of a customer using an account ID, which contains letters and numbers. The name of the customer and the account ID are stored in the prepopulated 2D array <code>Accounts[]</code>. For example, <code>Accounts[1, 1]</code> contains the account ID of the first customer and <code>Accounts[1, 2]</code> contains the name of the first customer.<br>Identify the line numbers of <b>four</b> errors in the pseudocode and suggest corrections.',
+    lines:['DECLARE Accounts : ARRAY[1:1000, 1:2] OF STRING','DECLARE Row : INTEGER','DECLARE AccountID : INTEGER','OUTPUT "Please enter an account ID "','OUTPUT AccountID','FOR Row ← 1 TO 1000','    CASE OF AccountID = Accounts[Row, 1]','      THEN','        OUTPUT "The customer’s name is ", Accounts[1, 2]','    ENDIF','NEXT Row'],
+    fixes:['DECLARE AccountID : STRING','DECLARE AccountID : REAL','INPUT AccountID','INPUT "Please enter an account ID "','IF AccountID = Accounts[Row, 1]','WHILE AccountID = Accounts[Row, 1]','OUTPUT "The customer’s name is ", Accounts[Row, 2]','OUTPUT "The customer’s name is ", Accounts[2, Row]','DECLARE Accounts : ARRAY[1:2, 1:1000] OF STRING'],
+    errors:{3:0,5:2,7:4,9:6},
+    hint:'The account ID contains letters and numbers. A value must be input before it is searched for. THEN and ENDIF belong to IF. The name is in the same row as the ID that matched.',
+    explain:`<p><b>Line 03:</b> <code>DECLARE AccountID : STRING</code>.<br><b>Line 05:</b> <code>INPUT AccountID</code>.<br><b>Line 07:</b> <code>IF AccountID = Accounts[Row, 1]</code>.<br><b>Line 09:</b> <code>OUTPUT "The customer’s name is ", Accounts[Row, 2]</code>.</p><p>The examiners noted that some candidates identified lines that were already correct, such as line 01.</p>`
+  },
+  { id:'X7', title:'Name the algorithm', type:'mcq', marks:1, src:'June 2026 Paper 22, Q5(b)',
+    prompt:'State the name given to the type of algorithm in the last question, which checks each row of <code>Accounts[]</code> in turn for the account ID.',
+    options:['Bubble sort','Linear search','Totalling','Pseudocode'], ans:1,
+    hint:'It looks at each element in turn until it finds a match.',
+    explain:`<p><b>Linear search</b> (sequential search was also accepted). The examiners noted answers such as "pseudocode", or describing a process such as inputting data, which are not types of algorithm.</p>`
+  },
+  { id:'X8', title:'Output every name', type:'tiles', marks:4, src:'March 2026 Paper 22, Q5(b)',
+    prompt:'The last names and first names of 200 people are stored in separate columns of the 2D array <code>Names[]</code>, declared as <code>ARRAY[1:200, 1:2] OF STRING</code>. The last names are stored in column 1.<br>Write the pseudocode for an algorithm, using <b>nested iteration</b>, to output the contents of <code>Names[]</code>',
+    tiles:[{id:'T1',t:'FOR Row ← 1 TO 200'},{id:'T2',t:'FOR Column ← 1 TO 2'},{id:'T3',t:'OUTPUT Names[Row, Column]'},{id:'T4',t:'NEXT Column'},{id:'T5',t:'NEXT Row'},
+           {id:'D1',t:'FOR Column ← 1 TO 200'},{id:'D2',t:'OUTPUT Names[Column, Row]'},{id:'D3',t:'OUTPUT Names[1, 2]'},{id:'D4',t:'ENDFOR'}],
+    model:['T1','T2','T3','T4','T5'],
+    mps:[
+      {t:'Outer loop with correct limits', f:s=>has(s,'T1')&&has(s,'T5')&&pos(s,'T1')<pos(s,'T5')&&(!has(s,'T2')||pos(s,'T1')<pos(s,'T2'))&&!has(s,'D4')},
+      {t:'Inner loop with correct limits', f:s=>has(s,'T2')&&has(s,'T4')&&between(s,'T2','T1','T5')&&between(s,'T4','T2','T5')&&!has(s,'D1')},
+      {t:'Output of both corresponding elements before moving to the next name', f:s=>(between(s,'T3','T2','T4')||between(s,'D2','T2','T4'))&&has(s,'T1')},
+      {t:'… using an appropriate variable / loop counter for all array indices', f:s=>between(s,'T3','T2','T4')&&!anyOf(s,['D2','D3'])}
+    ],
+    hint:'Outer loop: the 200 rows. Inner loop: the 2 columns. Inner NEXT first. Use both counters as the indexes, row first.',
+    explain:`<pre class="code">${'FOR Row ← 1 TO 200\n    FOR Column ← 1 TO 2\n        OUTPUT Names[Row, Column]\n    NEXT Column\nNEXT Row'}</pre><p>One mark per point. The examiners noted that some candidates mixed Python into their nested loops.</p>`
+  },
+  { id:'X9', title:'Search the contacts', type:'bughunt', marks:5, max:5, src:'Nov 2025 Paper 22, Q2(a)',
+    prompt:'This pseudocode algorithm is intended to input a first name from a user and search for it in a 2D array. If the name is found, the algorithm outputs all the remaining details for that name. The algorithm will continue to allow other names to be entered for searching, until the user input stops it.<br>Identify the line numbers of <b>five</b> errors in the pseudocode and suggest a correction for each error. <span class="dim">The mark scheme lists six possible errors, so you can flag up to six; any five correct earn full marks.</span>',
+    lines:['DECLARE Contacts : ARRAY[1:500, 1:4] OF REAL','DECLARE Row : INTEGER','DECLARE Column : INTEGER','DECLARE Continue : BOOLEAN','DECLARE Stop : BOOLEAN','DECLARE FirstName : STRING','Continue ← TRUE','Stop ← FALSE','WHILE Continue','    Row ← 1','    OUTPUT "Enter a first name "','    OUTPUT FirstName','    REPEAT','        IF Contacts[Row, 1] = FirstName','          THEN','            FOR Column ← 1 TO 4','                OUTPUT Contacts[Row, 1]','            NEXT Column','            Stop ← TRUE','          ELSE','            Row ← Row + 1','        ENDIF','    NEXT Stop OR Row > 500','    OUTPUT "Search for another name? (Y or N)"','    INPUT Answer','    IF Answer = \'N\' OR Answer = \'n\'','      THEN','        Continue ← TRUE','    ENDIF','ENDWHILE'],
+    fixes:['DECLARE Contacts : ARRAY[1:500, 1:4] OF STRING','DECLARE Contacts : ARRAY[1:4, 1:500] OF REAL','INPUT FirstName','INPUT "Enter a first name "','OUTPUT Contacts[Row, Column]','OUTPUT Contacts[Column, Row]','UNTIL Stop OR Row > 500','ENDWHILE Stop OR Row > 500','DECLARE Answer : CHAR (before line 25)','INPUT Answer : CHAR','Continue ← FALSE','Stop ← FALSE'],
+    errors:{1:0,12:2,17:4,23:6,25:8,28:10}, maxFlags:6,
+    hint:'Names are text. A name must be input before it is searched for. The inner FOR loop should use its counter. REPEAT ends with UNTIL. One variable is used but never declared. Entering N should stop the outer loop.',
+    explain:`<p>The mark scheme lists six errors; any five earn full marks.<br><b>Line 01:</b> <code>… OF STRING</code>. <b>Line 12:</b> <code>INPUT FirstName</code>. <b>Line 17:</b> <code>OUTPUT Contacts[Row, Column]</code>. <b>Line 23:</b> <code>UNTIL Stop OR Row &gt; 500</code>. <b>Line 25:</b> Answer is not declared: add <code>DECLARE Answer : CHAR</code> before line 25. <b>Line 28:</b> <code>Continue ← FALSE</code>.</p>`
+  }
+  ]
+}
+];
+
+</script>
+<script>
+/* Port of Arrays engine */
+'use strict';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- answer normalising ---------- */
+function norm(kind, v){
+  v = (v==null?'':String(v)).trim();
+  if(kind==='num'){ v=v.replace(/,/g,''); const n=parseFloat(v); return (v!=='' && /^[-+]?\d*\.?\d+$/.test(v) && !isNaN(n)) ? String(n) : '#'+v; }
+  const unq = v.replace(/^["'“”‘’]+|["'“”‘’]+$/g,'').replace(/\s+/g,' ').trim();
+  if(kind==='seq'){ const m=v.match(/-?\d+(?:\.\d+)?/g); return m?m.map(x=>String(parseFloat(x))).join(','):'#'; }
+  if(kind==='out') return unq;
+  if(kind==='loose') return unq.replace(/["'“”\s]/g,'').toLowerCase();
+  return unq;
+}
+function fieldOk(f, v){
+  if(f.kind==='select') return v===f.ans;
+  return f.ans.some(a => norm(f.norm, a) === norm(f.norm, v));
+}
+
+/* ---------- syntax highlight (Cambridge pseudocode) ---------- */
+const KW = new Set('DECLARE CONSTANT INPUT OUTPUT IF THEN ELSE ENDIF CASE OF OTHERWISE ENDCASE AND OR NOT DIV MOD LENGTH SUBSTRING UCASE LCASE INTEGER REAL CHAR STRING BOOLEAN TRUE FALSE WHILE DO ENDWHILE CALL FOR TO STEP NEXT REPEAT UNTIL ROUND RANDOM ARRAY'.split(' '));
+function hl(src){
+  let out=''; const re=/"[^"]*"|'[^']*'|\/\/.*|←|[A-Za-z_]\w*|\d+(?:\.\d+)?|\s+|./g; let m;
+  while((m=re.exec(src))){ const t=m[0];
+    if(t[0]==='"'||t[0]==="'") out+=`<span class="s">${esc(t)}</span>`;
+    else if(t.startsWith('//')) out+=`<span class="c">${esc(t)}</span>`;
+    else if(t==='←') out+='<span class="arr">←</span>';
+    else if(KW.has(t)) out+=`<span class="k">${t}</span>`;
+    else if(/^\d/.test(t)) out+=`<span class="n">${t}</span>`;
+    else out+=esc(t);
+  }
+  return out;
+}
+function arrows(html){ return html.replace(/(?<!class="arr">)←/g,'<span class="arr">←</span>'); }
+function codeBlock(src){ return `<pre class="code">${src.split('\n').map(hl).join('\n')}</pre>`; }
+function fixPre(html){ // highlight any <pre class="code"> written as plain text in data
+  return html.replace(/<pre class="code">([\s\S]*?)<\/pre>/g,(a,b)=>codeBlock(b.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')));
+}
+
+/* ---------- event icons (flat SVG) ---------- */
+const ICONS = {
+  stack:'<rect x="6" y="30" width="16" height="12" fill="currentColor"/><rect x="26" y="30" width="16" height="12" fill="currentColor" opacity=".75"/><rect x="16" y="16" width="16" height="12" fill="currentColor" opacity=".9"/><path d="M24 2 v10 M20 12 h8" stroke="#1C2B3F" stroke-width="3"/>',
+  row:'<rect x="3" y="18" width="13" height="14" fill="currentColor"/><rect x="18" y="18" width="13" height="14" fill="currentColor" opacity=".8"/><rect x="33" y="18" width="12" height="14" fill="currentColor" opacity=".6"/><text x="9.5" y="44" font-size="8" text-anchor="middle" fill="#1C2B3F" font-family="monospace">1</text><text x="24.5" y="44" font-size="8" text-anchor="middle" fill="#1C2B3F" font-family="monospace">2</text><text x="39" y="44" font-size="8" text-anchor="middle" fill="#1C2B3F" font-family="monospace">3</text>',
+  grid:'<g fill="currentColor"><rect x="4" y="6" width="12" height="10"/><rect x="18" y="6" width="12" height="10" opacity=".7"/><rect x="32" y="6" width="12" height="10"/><rect x="4" y="19" width="12" height="10" opacity=".7"/><rect x="18" y="19" width="12" height="10"/><rect x="32" y="19" width="12" height="10" opacity=".7"/><rect x="4" y="32" width="12" height="10"/><rect x="18" y="32" width="12" height="10" opacity=".7"/><rect x="32" y="32" width="12" height="10"/></g>',
+  stamp:'<rect x="17" y="4" width="14" height="16" rx="4" fill="#1C2B3F"/><rect x="9" y="20" width="30" height="8" rx="2" fill="#1C2B3F"/><rect x="5" y="32" width="38" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 38 h24" stroke="currentColor" stroke-width="3"/>',
+  hook:'<path d="M24 2 v18" stroke="currentColor" stroke-width="4"/><path d="M24 20 a8 8 0 1 0 8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="16" y="2" width="16" height="6" fill="currentColor"/>'
+};
+function icon(name, size=40, color){ return `<svg class="ico" viewBox="0 0 48 48" width="${size}" height="${size}" style="color:${color||'currentColor'}" aria-hidden="true">${ICONS[name]}</svg>`; }
+
+/* ---------- state ---------- */
+const S = { L:null, qi:0, res:{}, combo:0 };
+const allQs = () => LEVELS.flatMap(l=>l.qs);
+const TOTAL = allQs().reduce((a,q)=>a+q.marks,0);
+function R(q){ return S.res[q.id] || (S.res[q.id]={tries:0,best:0,first:null,done:false,ans:initAns(q)}); }
+function initAns(q){ return ({mcq:null,multi:[],sort:{},fields:{},tiles:[],bughunt:{},chars:Array.isArray(q.rows)?q.rows.map(()=>[]):[],builder:[],trace:{},cellpick:{}})[q.type]; }
+function levelScore(L){ return L.qs.reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
+function levelMax(L){ return L.qs.reduce((a,q)=>a+q.marks,0); }
+function levelDone(L){ return L.qs.every(q=>S.res[q.id]&&S.res[q.id].done); }
+function totalScore(){ return allQs().reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
+
+/* ---------- marking ---------- */
+function mark(q, a){
+  const pts=[]; let score=0;
+  const cap = n => Math.min(q.max||q.marks, n);
+  switch(q.type){
+    case 'mcq': score = a===q.ans ? 1 : 0; pts.push({t:'Correct option: '+String.fromCharCode(65+q.ans), ok:score===1}); break;
+    case 'multi': { const c=a.filter(i=>q.ans.includes(i)).length; score=c; q.ans.forEach(i=>pts.push({t:q.options[i], ok:a.includes(i)})); break; }
+    case 'sort': { const c=q.items.filter((it,i)=>a[i]===it.b).length; score=Math.floor(c/(q.perMark||1)); pts.push({t:`${c} of ${q.items.length} sorted correctly (1 mark for every ${q.perMark||1})`, ok:c===q.items.length}); break; }
+    case 'fields': {
+      if(q.mps){ q.mps.forEach(m=>{ const ok=!!m.f(a); pts.push({t:m.t,ok}); if(ok) score++; }); score=cap(score); }
+      else { Object.entries(q.fields).forEach(([k,f])=>{ const ok=fieldOk(f,a[k]); pts.push({t:fieldLabel(q,k)+': '+(f.kind==='select'?f.ans:f.ans[0]), ok}); if(ok) score++; }); }
+      break; }
+    case 'tiles': { q.mps.forEach(m=>{ const ok=!!m.f(a); pts.push({t:m.t,ok}); if(ok) score++; }); score=cap(score); break; }
+    case 'bughunt': { Object.entries(q.errors).forEach(([ln,fx])=>{ const ok=[].concat(fx).includes(a[ln]); pts.push({t:`Line ${String(ln).padStart(2,'0')}: ${q.fixes[[].concat(fx)[0]]}`, ok}); if(ok) score++; }); score=cap(score); break; }
+    case 'cellpick': { q.targets.forEach((t,i)=>{ const ok=a[i]===t.r+','+t.c; pts.push({t:`${t.label} is row ${t.r}, column ${t.c}`, ok}); if(ok) score++; }); break; }
+    case 'trace': { q.cols.forEach((c,ci)=>{ const ok=traceCol(q,a,ci); pts.push({t:`${c} column: ${q.expect[ci].join(', ')}`, ok}); if(ok) score++; }); score=cap(score); break; }
+    case 'chars': { q.rows.forEach((r,i)=>{ const sel=[...a[i]].sort((x,y)=>x-y); const ok=sel.length===r.ans.length&&sel.every((v,j)=>v===r.ans[j]); pts.push({t:r.label+' returns "'+r.ans.map(p=>q.word[p-1]).join('')+'"', ok}); if(ok) score++; }); break; }
+    case 'builder': {
+      const chosen=a.map(i=>q.statements[i]); const mps=new Set(chosen.filter(s=>s.mp).map(s=>s.mp));
+      q.statements.forEach((s,i)=>{ if(!s.mp) return; const picked=a.includes(i); const ok=picked && (!s.needs || mps.has(s.needs)); if(picked||true) pts.push({t:s.t.replace(/…/g,'')+(s.needs&&picked&&!ok?' (only scores with the point it expands)':''), ok, opt:!picked}); if(ok) score++; });
+      score=cap(score); break; }
+  }
+  return {score, pts};
+}
+function arrHTML(A){ return `<figure class="arrfig"><figcaption><code>${esc(A.name)}</code></figcaption><div class="arr1d">${A.values.map((v,i)=>`<div class="box"><b>${esc(v)}</b><i>${i+1}</i></div>`).join('')}</div></figure>`; }
+function gridHTML(G, q, st, lock){
+  const pick=q&&q.type==='cellpick'; const a=st?st.ans:{};
+  const lab=(r,c)=>{ if(!pick) return ''; const k=r+','+c; return q.targets.map((t,i)=>a[i]===k?`<span class="tag ${lock?(t.r===r&&t.c===c?'ok':'bad'):''}">${String.fromCharCode(65+i)}</span>`:'').join('')+(lock?q.targets.map((t,i)=>t.r===r&&t.c===c&&a[i]!==k?`<span class="tag miss">${String.fromCharCode(65+i)}</span>`:'').join(''):''); };
+  const nc=G.rows[0].length;
+  return `<figure class="gridfig ${G.small?'small':''}"><figcaption><code>${esc(G.name)}</code> <span class="dim">row index down the side, column index across the top</span></figcaption><div class="tw"><table class="bay"><thead><tr><th class="corner"></th>${[...Array(nc).keys()].map(c=>`<th>${c+1}</th>`).join('')}</tr></thead><tbody>${G.rows.map((row,ri)=>`<tr><th>${ri+1}</th>${row.map((v,ci)=>{ const r=ri+1,c=ci+1; return pick?`<td><button class="cell" data-rc="${r},${c}" aria-label="Row ${r}, column ${c}, value ${esc(v)}" ${lock?'disabled':''}><b>${esc(v)}</b>${lab(r,c)}</button></td>`:`<td><div class="cell"><b>${esc(v)}</b></div></td>`; }).join('')}</tr>`).join('')}</tbody></table></div></figure>`;
+}
+function traceCell(q,a,r,c){ const k=r+','+c; return q.given&&q.given[k]!=null ? q.given[k] : (a[k]||''); }
+function collapse(arr){ return arr.filter((v,i)=>i===0||v!==arr[i-1]); }
+function traceCol(q,a,ci){
+  const nk=(q.colNorm&&q.colNorm[ci])||'out';
+  const got=collapse([...Array(q.rows).keys()].map(r=>traceCell(q,a,r,ci).trim()).filter(v=>v!=='').map(v=>norm(nk,v)));
+  const exp=collapse(q.expect[ci].map(v=>norm(nk,v)));
+  return got.length===exp.length && got.every((v,i)=>v===exp[i]);
+}
+function fieldLabel(q,k){
+  if(q.table){ for(const row of q.table.rows){ const ci=row.findIndex(c=>c.includes(`[[${k}]]`)); if(ci>=0){ const first=row[0].includes('[[')?q.table.head[ci]:row[0]; return first.replace(/\[\[\w+\]\]/,'').trim()||q.table.head[ci]; } } }
+  return q.fields[k].label||k;
+}
+
+/* ---------- render a question ---------- */
+function renderInteraction(q, box, st, mode){ // mode: 'edit' | 'review'
+  const a = st.ans; const lock = mode==='review';
+  const h = [];
+  const figs=[];
+  if(q.img) figs.push(`<figure class="flow"><img src="${q.img}" alt="${esc(q.imgAlt||'')}" tabindex="0"><figcaption class="dim">Tap the flowchart to enlarge it.</figcaption></figure>`);
+  if(q.arr) figs.push(arrHTML(q.arr));
+  if(q.grid && q.type!=='cellpick') figs.push(gridHTML(q.grid));
+  if(figs.length) h.push(figs.length>1?`<div class="figrow">${figs.join('')}</div>`:figs[0]);
+  if(q.code && q.type!=='fields') h.push(codeBlock(q.code));
+  switch(q.type){
+    case 'mcq': h.push(`<div class="opts" role="radiogroup">`+q.options.map((o,i)=>{ let c=''; if(lock){ if(i===q.ans) c='ok'; else if(a===i) c='bad'; } return `<button class="opt ${a===i?'sel':''} ${c}" data-i="${i}" role="radio" aria-checked="${a===i}" ${lock?'disabled':''}><span class="let">${String.fromCharCode(65+i)}</span>${q.codeOpts&&o.includes('\n')?`<pre class="optcode">${o.split('\n').map(hl).join('\n')}</pre>`:`<span class="${q.codeOpts?'mono':''}">${q.codeOpts?hl(o):esc(o)}</span>`}</button>`; }).join('')+`</div>`); break;
+    case 'multi': h.push(`<p class="dim">Choose ${q.pick}. <span class="cnt">${a.length}/${q.pick} chosen</span></p><div class="chips">`+q.options.map((o,i)=>{ let c=''; if(lock){ if(q.ans.includes(i)) c=a.includes(i)?'ok':'miss'; else if(a.includes(i)) c='bad'; } return `<button class="chip ${a.includes(i)?'sel':''} ${c}" data-i="${i}" aria-pressed="${a.includes(i)}" ${lock?'disabled':''}><span class="mono">${q.codeOpts?hl(o):esc(o)}</span></button>`; }).join('')+`</div>`); break;
+    case 'sort': {
+      const tray=q.items.map((it,i)=>i).filter(i=>a[i]==null);
+      h.push(`<p class="dim">${q.note}</p><div class="tray">${tray.map(i=>chipSort(q,i,st,lock)).join('')||'<span class="dim">All placed.</span>'}</div><div class="bins b${q.bins.length}">`+q.bins.map((b,bi)=>`<div class="bin" data-b="${bi}" role="button" tabindex="${lock?-1:0}" aria-label="Put the selected item in ${esc(b)}"><div class="bin-h">${esc(b)}</div><div class="bin-c">${q.items.map((it,i)=>i).filter(i=>a[i]===bi).map(i=>chipSort(q,i,st,lock)).join('')}</div></div>`).join('')+`</div>`); break; }
+    case 'fields': h.push(fieldsHTML(q, st, lock)); break;
+    case 'tiles': {
+      const used=new Set(a);
+      h.push(`<p class="dim">Tap the lines in order to build your answer. Only use the lines you need; wrong lines lose marks. Tap a line in your answer to remove it.</p>`);
+      h.push(`<div class="build" aria-label="Your answer"><div class="build-h">Your answer</div>${a.length?indent(a.map(id=>q.tiles.find(t=>t.id===id).t)).map((ln,i)=>`<button class="bl" data-k="${i}" ${lock?'disabled':''}><span class="ln">${String(i+1).padStart(2,'0')}</span><code>${hl(ln)}</code></button>`).join(''):'<div class="dim empty">Tap a line below to start.</div>'}</div>`);
+      h.push(`<div class="bank">${shuffleFixed(q).filter(t=>!used.has(t.id)).map(t=>`<button class="tile" data-id="${t.id}" ${lock?'disabled':''}><code>${hl(t.t)}</code></button>`).join('')}</div>`);
+      if(!lock && a.length) h.push(`<button class="ghost small" data-act="clear">Clear my answer</button>`);
+      break; }
+    case 'bughunt': {
+      const n=q.maxFlags||Object.keys(q.errors).length, flagged=Object.keys(a).length;
+      h.push(`<p class="dim">Tap up to ${n} lines. <span class="cnt">${flagged}/${n} flagged</span></p><div class="bug">`+q.lines.map((ln,i)=>{ const no=i+1; const f=a[no]!==undefined; let c=''; if(lock){ if(q.errors[no]!==undefined) c=[].concat(q.errors[no]).includes(a[no])?'ok':'miss'; else if(f) c='bad'; }
+        return `<div class="bugrow ${f?'flag':''} ${c}"><button class="bugline" data-no="${no}" aria-pressed="${f}" ${lock?'disabled':''}><span class="ln">${String(no).padStart(2,'0')}</span><code>${hl(ln)}</code></button>${f?`<label class="fixsel"><span>Correction</span><select data-no="${no}" ${lock?'disabled':''}><option value="">Choose the correction…</option>${seeded(q.fixes.map((fx,fi)=>fi),q.id+'fx').map(fi=>`<option value="${fi}" ${a[no]===fi?'selected':''}>${esc(q.fixes[fi])}</option>`).join('')}</select></label>`:''}${lock&&q.errors[no]!==undefined&&![].concat(q.errors[no]).includes(a[no])?`<div class="fixans">Correction: <code>${hl(q.fixes[[].concat(q.errors[no])[0]])}</code></div>`:''}</div>`; }).join('')+`</div>`); break; }
+    case 'chars': h.push(q.rows.map((r,ri)=>`<div class="charrow"><div class="charlabel"><code>${hl(r.label)}</code></div><div class="chars">${[...q.word].map((c,i)=>{ const p=i+1, on=a[ri].includes(p); let cl=''; if(lock){ if(r.ans.includes(p)) cl=on?'ok':'miss'; else if(on) cl='bad'; } return `<button class="ch ${on?'sel':''} ${cl}" data-r="${ri}" data-p="${p}" aria-pressed="${on}" aria-label="Position ${p}, ${c}" ${lock?'disabled':''}><b>${esc(c)}</b><i>${p}</i></button>`; }).join('')}</div></div>`).join('')); break;
+    case 'cellpick': {
+      if(st.cur==null) st.cur=q.targets.findIndex((t,i)=>a[i]==null); if(st.cur<0) st.cur=0;
+      h.push(`<div class="targets">${q.targets.map((t,i)=>{ let c=''; if(lock) c=a[i]===t.r+','+t.c?'ok':'bad'; return `<button class="chip tgt ${!lock&&st.cur===i?'sel':''} ${c}" data-t="${i}" aria-pressed="${!lock&&st.cur===i}" ${lock?'disabled':''}><span class="tl">${String.fromCharCode(65+i)}</span> <code>${hl(t.label)}</code>${a[i]?' ✓':''}</button>`; }).join('')}</div>`+gridHTML(q.grid,q,st,lock));
+      break; }
+    case 'trace': {
+      const okc=lock?q.cols.map((c,ci)=>traceCol(q,a,ci)):null;
+      h.push(`<p class="dim">Write each new value on a new row. You do not need to repeat a value that has not changed. Spare rows can stay empty.</p><div class="tw"><table class="tt trace"><thead><tr>${q.cols.map((c,ci)=>`<th class="${q.wide===ci?'wide':''}">${esc(c)}${lock?`<span class="cmk ${okc[ci]?'ok':'no'}">${okc[ci]?'✓':'✗'}</span>`:''}</th>`).join('')}</tr></thead><tbody>${[...Array(q.rows).keys()].map(r=>`<tr>${q.cols.map((c,ci)=>{ const k=r+','+ci; const g=q.given&&q.given[k]!=null; return `<td>${g?`<span class="given">${esc(q.given[k])}</span>`:`<input data-t="${k}" value="${esc(a[k]||'')}" aria-label="${esc(c)}, row ${r+1}" autocomplete="off" autocapitalize="off" spellcheck="false" ${lock?'disabled':''}>`}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`);
+      break; }
+    case 'builder': h.push(`<p class="dim"><span class="cnt">${a.length}/${q.pick} chosen</span></p><div class="stmts">`+seeded(q.statements.map((s,i)=>i),q.id).map(i=>[q.statements[i],i]).map(([s,i])=>{ const on=a.includes(i); let c=''; if(lock){ if(s.mp) c=on?'ok':'miss'; else if(on) c='bad'; } return `<button class="stmt ${on?'sel':''} ${c}" data-i="${i}" aria-pressed="${on}" ${lock?'disabled':''}>${esc(s.t)}${lock&&on&&s.why?`<small>${esc(s.why)}</small>`:''}</button>`; }).join('')+`</div>`); break;
+  }
+  box.innerHTML = h.join('');
+  if(!lock) wire(q, box, st);
+}
+function chipSort(q,i,st,lock){ const it=q.items[i]; let c=''; if(lock) c=st.ans[i]===it.b?'ok':'bad'; return `<button class="chip ${st.sel===i?'sel':''} ${c}" data-i="${i}" ${lock?'disabled':''}><span class="mono">${hl(it.t)}</span>${lock&&st.ans[i]!==it.b?`<small>→ ${esc(q.bins[it.b])}</small>`:''}</button>`; }
+function seeded(list, key){ const arr=[...list]; let seed=[...key].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+  for(let i=arr.length-1;i>0;i--){ seed=(seed*1103515245+12345)>>>0; const j=seed%(i+1); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr; }
+function shuffleFixed(q){ // deterministic shuffle so tiles are not in answer order
+  const arr=[...q.tiles]; let seed=[...q.id].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;
+  for(let i=arr.length-1;i>0;i--){ seed=(seed*1103515245+12345)>>>0; const j=seed%(i+1); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr;
+}
+function indent(lines){ // IF: THEN/ELSE +2, branch +4; CASE values +2; loop bodies +4
+  const pad=n=>' '.repeat(Math.max(0,n)); let d=0; const st=[]; const out=[];
+  for(const raw of lines){ const t=raw.trim();
+    if(/^(ENDIF|ENDCASE|NEXT\b|ENDWHILE|UNTIL\b)/.test(t)){ const k=st.pop(); d=k?k.base:0; out.push(pad(d)+t); continue; }
+    if((t==='THEN'||t==='ELSE')&&st.length&&st[st.length-1].kind==='IF'){ const k=st[st.length-1]; out.push(pad(k.base+2)+t); d=k.base+4; continue; }
+    out.push(pad(d)+t);
+    if(/^IF /.test(t)){ st.push({kind:'IF',base:d}); d=d+2; }
+    else if(/^CASE OF/.test(t)){ st.push({kind:'CASE',base:d}); d=d+2; }
+    else if(/^(FOR |WHILE |REPEAT$)/.test(t)){ st.push({kind:'LOOP',base:d}); d=d+4; }
+  }
+  return out;
+}
+function fieldsHTML(q, st, lock){
+  const a=st.ans;
+  const ctl = id => { const f=q.fields[id]; const v=a[id]??''; let cls=''; let after='';
+    if(lock){ const ok=fieldOk(f,v); cls=ok?'ok':'bad'; if(!ok) after=`<span class="corr">${esc(f.kind==='select'?f.ans:f.ans[0])}</span>`; }
+    if(f.kind==='select') return `<span class="fw ${cls}"><select data-f="${id}" aria-label="${esc(fieldLabel(q,id))}" ${lock?'disabled':''}><option value="">—</option>${(f.shuffle?seeded(f.options,q.id+id):f.options).map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select>${after}</span>`;
+    return `<span class="fw ${cls}"><input data-f="${id}" value="${esc(v)}" size="${f.w||6}" style="width:${(f.w||6)+2}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(fieldLabel(q,id))}" ${lock?'disabled':''}>${after}</span>`; };
+  const fill = (txt, code) => txt.split(/\[\[(\w+)\]\]/).map((p,i)=> i%2 ? ctl(p) : (code?hl(p):esc(p))).join('');
+  let h='';
+  if(q.code) h+=`<pre class="code fill">${q.code.split('\n').map(l=>fill(l,true)).join('\n')}</pre>`;
+  if(q.table){ const t=q.table; h+=`<div class="tw"><table class="tt"><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,ci)=>`<td class="${[].concat(t.codeCol).includes(ci)||(/^[-+]?[\d.]+$|^\+/.test(c))?'mono':''}">${[].concat(t.codeCol).includes(ci)?fill(c,true):fill(c,false)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
+  return h;
+}
+function wire(q, box, st){
+  const a=st.ans, re=()=>renderInteraction(q, box, st, 'edit');
+  const focusBack = sel => { const el=box.querySelector(sel); if(el) el.focus(); };
+  box.onclick = e => { const b=e.target.closest('button,[role=button]'); if(!b||b.disabled) return;
+    switch(q.type){
+      case 'mcq': st.ans=+b.dataset.i; re(); focusBack(`.opt[data-i="${b.dataset.i}"]`); break;
+      case 'multi': { const i=+b.dataset.i; const k=a.indexOf(i); if(k>=0) a.splice(k,1); else if(a.length<q.pick) a.push(i); else { flash(box.querySelector('.cnt')); return; } re(); focusBack(`.chip[data-i="${i}"]`); break; }
+      case 'sort': {
+        const inBin = b.classList.contains('chip') && b.closest('.bin');
+        if(inBin && st.sel!=null && st.sel!==+b.dataset.i){ a[st.sel]=+inBin.dataset.b; st.sel=null; re(); }
+        else if(b.classList.contains('chip')){ const i=+b.dataset.i; st.sel = st.sel===i?null:i; re(); focusBack(`.chip[data-i="${i}"]`); }
+        else if(b.classList.contains('bin') && st.sel!=null){ a[st.sel]=+b.dataset.b; st.sel=null; re(); }
+        break; }
+      case 'tiles': {
+        if(b.dataset.act==='clear'){ a.length=0; re(); }
+        else if(b.classList.contains('tile')){ a.push(b.dataset.id); re(); }
+        else if(b.classList.contains('bl')){ a.splice(+b.dataset.k,1); re(); }
+        break; }
+      case 'bughunt': if(b.classList.contains('bugline')){ const no=b.dataset.no; const n=q.maxFlags||Object.keys(q.errors).length;
+        if(a[no]!==undefined) delete a[no]; else if(Object.keys(a).length<n) a[no]=null; else { flash(box.querySelector('.cnt')); return; }
+        re(); const s=box.querySelector(`select[data-no="${no}"]`); (s||box.querySelector(`.bugline[data-no="${no}"]`)).focus(); } break;
+      case 'chars': { const r=+b.dataset.r, p=+b.dataset.p; const k=a[r].indexOf(p); if(k>=0) a[r].splice(k,1); else a[r].push(p); re(); focusBack(`.ch[data-r="${r}"][data-p="${p}"]`); break; }
+      case 'cellpick': {
+        if(b.classList.contains('tgt')){ st.cur=+b.dataset.t; re(); focusBack(`.tgt[data-t="${st.cur}"]`); }
+        else if(b.classList.contains('cell')){ const k=b.dataset.rc; a[st.cur]=k; const nxt=q.targets.findIndex((t,i)=>a[i]==null); st.cur = nxt<0?st.cur:nxt; re(); focusBack(`.cell[data-rc="${k}"]`); }
+        break; }
+      case 'builder': { const i=+b.dataset.i; const k=a.indexOf(i); if(k>=0) a.splice(k,1); else if(a.length<q.pick) a.push(i); else { flash(box.querySelector('.cnt')); return; } re(); focusBack(`.stmt[data-i="${i}"]`); break; }
+    }
+  };
+  box.onkeydown = e => { if(q.type==='sort' && e.target.classList.contains('bin') && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); e.target.click(); } };
+  $$('select[data-no]', box).forEach(s=>s.onchange=()=>{ a[s.dataset.no] = s.value===''?null:+s.value; });
+  $$('[data-t]', box).forEach(el=>{ el.oninput=()=>{ a[el.dataset.t]=el.value; }; });
+  $$('[data-f]', box).forEach(el=>{ const h=()=>{ a[el.dataset.f]=el.value; }; el.oninput=h; el.onchange=h; el.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#btnCheck')&&$('#btnCheck').click(); } }; });
+}
+function flash(el){ if(!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+function answered(q, a){
+  switch(q.type){ case 'mcq': return a!==null; case 'multi': return a.length>0; case 'sort': return Object.keys(a).length===q.items.length; case 'fields': return Object.keys(q.fields).every(k=>(a[k]??'')!==''); case 'tiles': return a.length>0; case 'bughunt': return Object.keys(a).length>0 && Object.values(a).every(v=>v!==null); case 'chars': return a.every(r=>r.length>0); case 'builder': return a.length>0; case 'cellpick': return q.targets.every((t,i)=>a[i]!=null); case 'trace': return q.cols.every((c,ci)=>[...Array(q.rows).keys()].some(r=>traceCell(q,a,r,ci).trim()!=='')); }
+}
+function missingMsg(q){ return ({sort:'Place every item first.',fields:'Fill in every box first.',bughunt:'Choose a correction for each line you flagged.',chars:'Tap at least one character in each row.',trace:'Write at least one value in every column first.',cellpick:'Place every label first.'})[q.type]||'Choose an answer first.'; }
+
+/* ---------- screens (Port of Arrays) ---------- */
+const app = () => $('#app');
+function qState(q){ const r=S.res[q.id]; if(!r||!r.done) return 'todo'; return r.best===q.marks?(r.first?'first':'second'):(r.best>0?'part':'none'); }
+const STATE_TXT = {first:'loaded first time',second:'loaded on the second lift',part:'part load',none:'left on the quay',todo:'still on the quay'};
+/* progress: a ship with one deck slot per question; the crane hook hangs over the current slot */
+function shipRow(L, cur){
+  const lab=L.qs.map((q,i)=>`Question ${i+1}: ${STATE_TXT[qState(q)]}`).join('; ');
+  return `<div class="ship" role="img" aria-label="Progress. ${esc(lab)}"><div class="deck">${L.qs.map((q,i)=>{ const s=qState(q); return `<span class="slot ${s} ${i===cur?'cur':''}">${s==='first'||s==='second'?'✓':s==='none'?'✗':s==='part'?'½':''}</span>`; }).join('')}</div><div class="hull"><span>${cur<0?`${L.qs.length} containers`:`Slot ${cur+1} of ${L.qs.length}`}</span></div></div>`;
+}
+function header(){
+  const L=S.L;
+  $('#hdr').innerHTML = `<button class="logo" data-go="map" aria-label="Port of Arrays – back to the yards"><span>PORT OF</span><span>ARRAYS</span></button>
+  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}`:'Chapter 8 · Game 3 · Nesting and arrays'}</div>
+  <div class="hright">${L?`<button class="ghost small" id="btnRecap">Briefing</button>`:''}<div class="board" aria-label="Marks ${totalScore()} out of ${TOTAL}"><span>MARKS LOADED</span><b>${totalScore()}<i>/${TOTAL}</i></b></div></div>`;
+  $$('[data-go="map"]').forEach(b=>b.onclick=()=>showMap());
+  const r=$('#btnRecap'); if(r) r.onclick=()=>openRecap(S.L);
+}
+
+/* ---------- welcome: nested loops fill a 3 × 4 bay ---------- */
+function showWelcome(){
+  S.L=null; header();
+  app().innerHTML = `<section class="welcome">
+    <div class="hero">
+      <h1>Port of <span>Arrays</span></h1>
+      <p class="lead">Chapter 8, Game 3: nested statements, 1D arrays and 2D arrays. Work through three yards, then clear the Customs Inspection: real Paper 2 questions, marked like the mark scheme.</p>
+      <ul class="rules">
+        <li><span class="rk first">✓</span>Full marks first time and the container is loaded straight onto the ship.</li>
+        <li><span class="rk drop">!</span>Drop it on the first lift and the dock master gives you a tip and a second lift.</li>
+        <li><span class="rk man">≡</span>Every answer ends with a manifest check that shows each mark point.</li>
+      </ul>
+      <button class="big" id="btnStart">Open the port</button>
+    </div>
+    <div class="quay" aria-label="Animation: nested FOR loops fill a 3 by 4 two-dimensional array, one row at a time">
+      <div class="yard"><div class="gantry"><div class="trolley" id="trolley"><div class="cable"></div><div class="spreader"></div></div></div>
+        <div class="baygrid" id="acGrid">${[1,2,3].map(r=>[1,2,3,4].map(c=>`<div class="slotc" data-rc="${r},${c}"></div>`).join('')).join('')}</div></div>
+      <div class="acrow"><pre class="code ac" id="acCode"></pre><div class="readout"><div><span>Row</span><b id="acR">–</b></div><div><span>Col</span><b id="acC">–</b></div><div class="wide"><span>Last write</span><b id="acW">–</b></div></div></div>
+    </div></section>`;
+  $('#btnStart').onclick = showMap;
+  attract();
+}
+let acTimer=null;
+function attract(){
+  clearTimeout(acTimer);
+  const L=['FOR Row ← 1 TO 3','    FOR Col ← 1 TO 4','        Bay[Row, Col] ← "BOX"','    NEXT Col','NEXT Row'];
+  const code=$('#acCode'), grid=$('#acGrid'), tr=$('#trolley'); if(!code) return;
+  const show=i=>{ code.innerHTML=L.map((l,k)=>`<span class="${k===i?'cur':''}">${hl(l)}</span>`).join('\n'); };
+  const cols=['#D35F12','#1F6FB2','#0E7C7B','#E3B505'];
+  const put=(r,c)=>{ const el=grid.querySelector(`[data-rc="${r},${c}"]`); el.classList.add('full'); el.style.background=cols[(r+c)%4]; el.innerHTML=`<span>${r},${c}</span>`; };
+  const moveTo=(c)=>{ tr.style.left=`calc(${(c-0.5)*25}% - 22px)`; };
+  if(REDUCED){ show(4); for(let r=1;r<=3;r++) for(let c=1;c<=4;c++) put(r,c); $('#acR').textContent='3'; $('#acC').textContent='4'; $('#acW').textContent='Bay[3, 4] ← "BOX"'; return; }
+  let r=1,c=0;
+  const reset=()=>{ grid.querySelectorAll('.slotc').forEach(el=>{ el.classList.remove('full'); el.style.background=''; el.innerHTML=''; }); r=1; c=0; $('#acR').textContent='–'; $('#acC').textContent='–'; $('#acW').textContent='–'; };
+  const step=()=>{ if(!document.body.contains(code)) return;
+    if(c===0){ show(0); $('#acR').textContent=r; c=1; acTimer=setTimeout(step,500); return; }
+    show(1); $('#acC').textContent=c; moveTo(c);
+    acTimer=setTimeout(()=>{ show(2); tr.classList.add('drop'); acTimer=setTimeout(()=>{ put(r,c); tr.classList.remove('drop'); $('#acW').textContent=`Bay[${r}, ${c}] ← "BOX"`;
+      acTimer=setTimeout(()=>{ show(3);
+        if(c<4){ c++; acTimer=setTimeout(step,250); }
+        else { acTimer=setTimeout(()=>{ show(4); if(r<3){ r++; c=0; acTimer=setTimeout(step,450); } else { acTimer=setTimeout(()=>{ reset(); show(-1); acTimer=setTimeout(step,800); }, 3200); } }, 350); }
+      }, 250); }, 380); }, 420);
+  };
+  show(-1); acTimer=setTimeout(step,700);
+}
+
+/* ---------- yards (map) ---------- */
+function showMap(){
+  S.L=null; header(); clearTimeout(acTimer);
+  const anyDone = LEVELS.some(levelDone);
+  app().innerHTML = `<section class="map"><h2>Choose a yard</h2><p class="dim">Work through them in order for the best warm-up, or choose any yard.</p>
+  <div class="yards">${LEVELS.map((L,i)=>{ const done=levelDone(L), sc=levelScore(L), mx=levelMax(L), started=L.qs.some(q=>S.res[q.id]);
+    return `<article class="ybox" style="--lc:${L.color}"><div class="ribs"><span class="code">${L.final?'CUSTOMS':'YARD '+(i+1)}</span>${icon(L.icon,40,'#fff')}</div><div class="bbody"><h3>${esc(L.name)}</h3><p>${esc(L.sub)}</p><p class="mstat">${L.qs.length} questions, ${mx} marks${started?`. <b>Loaded ${sc}/${mx}</b>`:''}</p>
+    <button class="big small" data-l="${i}">${done?'Work it again':started?'Carry on':'Enter the yard'}</button></div><i class="cc tl"></i><i class="cc tr"></i><i class="cc bl"></i><i class="cc br"></i></article>`; }).join('')}</div>
+  ${anyDone?`<div class="mapfoot"><button class="ghost" id="btnHS">Port log</button></div>`:''}</section>`;
+  $$('[data-l]').forEach(b=>b.onclick=()=>{ const L=LEVELS[+b.dataset.l]; if(levelDone(L)) resetLevel(L); startLevel(L); });
+  const hs=$('#btnHS'); if(hs) hs.onclick=showResults;
+}
+function resetLevel(L){ L.qs.forEach(q=>delete S.res[q.id]); }
+function startLevel(L){
+  S.L=L; S.combo=0; const first=L.qs.findIndex(q=>!(S.res[q.id]&&S.res[q.id].done));
+  S.qi = first<0?0:first; header();
+  if(!L.qs.some(q=>S.res[q.id])) openRecap(L, ()=>showQ()); else showQ();
+}
+function openRecap(L, after){
+  const d=$('#recap'); $('#recapBody').innerHTML = `<div class="rh" style="--lc:${L.color}"><div class="rhi">${icon(L.icon,52,'#fff')}</div><div><div class="enum">${L.final?'Customs briefing':'Harbour briefing'}</div><h2 id="recapTitle">${esc(L.name)}</h2><p>${esc(L.sub)}</p></div></div>`+arrows(fixPre(L.recap));
+  $('#recapGo').textContent = after?'Enter the yard':'Back to the yard';
+  $('#recapGo').onclick=()=>{ d.close(); if(after) after(); };
+  d.showModal(); $('#recapGo').focus();
+}
+
+/* ---------- a question ---------- */
+function showQ(){
+  const L=S.L, q=L.qs[S.qi], st=R(q); header();
+  app().innerHTML = `<section class="stage" style="--lc:${L.color}">
+    <div class="sbar"><div class="stitle"><div class="enum">${L.final?'Customs Inspection':'Yard '+(LEVELS.indexOf(L)+1)}, question ${S.qi+1} of ${L.qs.length}</div><h2>${esc(L.name)}</h2></div>${shipRow(L,S.qi)}</div>
+    <div class="card"><div class="ribs"><span class="code">Q${S.qi+1}</span><span class="mk">${q.marks} ${q.marks===1?'mark':'marks'}</span>${st.done?'':`<span class="att" id="att">${st.tries?'Second lift':'First lift'}</span>`}</div>
+      <div class="cbody">
+      <h3>${esc(q.title)}</h3>
+      ${q.src?`<div class="src">${icon('stamp',18,'#8A6A00')} Real exam question: ${esc(q.src)}</div>`:''}
+      <div class="prompt">${arrows(q.prompt)}</div>
+      <div id="ia" class="ia"></div>
+      <div id="fb" aria-live="polite"></div>
+      <div class="actions" id="acts"></div>
+      </div><i class="cc tl"></i><i class="cc tr"></i><i class="cc bl"></i><i class="cc br"></i>
+    </div></section>`;
+  renderInteraction(q, $('#ia'), st, st.done?'review':'edit');
+  if(st.done) showFeedback(q, st, st.last, true); else setActs(q, st);
+  window.scrollTo({top:0, behavior: REDUCED?'auto':'smooth'});
+}
+document.addEventListener('click', e=>{ const im=e.target.closest('.flow img'); if(im) im.closest('.flow').classList.toggle('zoom'); });
+document.addEventListener('keydown', e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.flow img')){ e.preventDefault(); e.target.closest('.flow').classList.toggle('zoom'); } });
+function setActs(q, st){
+  $('#acts').innerHTML = `<button class="big" id="btnCheck">${st.tries?'Check again':'Check answer'}</button><span class="msg" id="msg" role="status"></span>`;
+  $('#btnCheck').onclick = () => check(q, st);
+}
+function check(q, st){
+  if(!answered(q, st.ans)){ $('#msg').textContent=missingMsg(q); flash($('#msg')); return; }
+  const res=mark(q, st.ans); st.tries++; st.best=Math.max(st.best,res.score); st.last=res;
+  if(st.tries===1) st.first = res.score===q.marks;
+  if(res.score===q.marks || st.tries>=2){ st.done=true; if(st.tries===1&&res.score===q.marks) S.combo++; else S.combo=0; renderInteraction(q,$('#ia'),st,'review'); showFeedback(q, st, res, false); const at=$('#att'); if(at) at.remove(); }
+  else {
+    $('#fb').innerHTML = `<div class="banner drop"><b>DROPPED</b><span>${res.score}/${q.marks} so far. You have one more lift: read the dock master's tip, change your answer and check again.</span></div>
+      <div class="tip">${icon('hook',26,'#1C2B3F')}<div><div class="tiph">Dock master's tip</div><p>${arrows(q.hint)}</p></div></div>`;
+    const at=$('#att'); if(at) at.textContent='Second lift';
+    setActs(q, st); $('#fb').scrollIntoView({block:'nearest', behavior:REDUCED?'auto':'smooth'});
+  }
+  header(); const L=S.L; $('.ship').outerHTML = shipRow(L, S.qi);
+}
+function showFeedback(q, st, res, revisit){
+  res = res || mark(q, st.ans);
+  const full = st.best===q.marks; let cls, big, small;
+  if(full && st.first){ cls='first'; big='LOADED!'; small=`${q.marks}/${q.marks} first time.`+(S.combo>1&&!revisit?` ${S.combo} in a row.`:''); }
+  else if(full){ cls='second'; big='LOADED ON THE SECOND LIFT'; small=`${q.marks}/${q.marks}.`; }
+  else if(st.best>0){ cls='part'; big=`PART LOAD ${st.best}/${q.marks}`; small='The manifest check shows the points you missed.'; }
+  else { cls='none'; big=`LEFT ON THE QUAY 0/${q.marks}`; small='The manifest check shows the answer.'; }
+  const L=S.L, last=S.qi===L.qs.length-1;
+  $('#fb').innerHTML = `<div class="banner ${cls}"><b>${big}</b><span>${small}</span></div>
+    <div class="replay"><div class="rph">Manifest check</div>${res.pts.length>1||q.type!=='mcq'?`<ul class="mps">${res.pts.map(p=>`<li class="${p.ok?'ok':p.opt?'opt':'no'}"><span class="mi">${p.ok?'✓':p.opt?'·':'✗'}</span>${arrows(esc(p.t))}</li>`).join('')}</ul>`:''}${arrows(fixPre(q.explain))}</div>`;
+  $('#acts').innerHTML = `${S.qi>0?`<button class="ghost" id="btnPrev">Previous</button>`:''}<button class="big" id="btnNext">${last?'Finish the yard':'Next question'}</button>`;
+  $('#btnNext').onclick = () => { if(last) stageClear(); else { S.qi++; showQ(); } };
+  const p=$('#btnPrev'); if(p) p.onclick=()=>{ S.qi--; showQ(); };
+  if(!revisit){ $('#fb').scrollIntoView({block:'nearest', behavior:REDUCED?'auto':'smooth'}); }
+}
+function rankOf(pct){ return pct>=85?'Port Director':pct>=70?'Harbour Master':pct>=50?'Berth Planner':pct>=30?'Crane Operator':'Deckhand'; }
+function stageClear(){
+  const L=S.L; const undone=L.qs.findIndex(q=>!(S.res[q.id]&&S.res[q.id].done));
+  if(undone>=0){ S.qi=undone; showQ(); return; }
+  const sc=levelScore(L), mx=levelMax(L), firsts=L.qs.filter(q=>S.res[q.id].first).length;
+  const redo=L.qs.map((q,i)=>({q,i})).filter(o=>S.res[o.q.id].best<o.q.marks);
+  const idx=LEVELS.indexOf(L), next=LEVELS.find((l,i)=>i>idx&&!levelDone(l)) || LEVELS.find(l=>!levelDone(l));
+  app().innerHTML = `<section class="clear" style="--lc:${L.color}"><div class="card center"><div class="ribs"><span class="code">${L.final?'CUSTOMS':'YARD '+(idx+1)}</span></div><div class="cbody">
+    <h2>The ship sails</h2><p class="bigpts">${sc}<span>/${mx} marks loaded</span></p>
+    <div class="clearship">${shipRow(L,-1)}</div>
+    <p>${firsts} of ${L.qs.length} containers loaded first time.</p>
+    ${redo.length?`<div class="tip left"><div><div class="tiph">Containers to reload</div><ul>${redo.map(o=>`<li><button class="link" data-q="${o.i}">Q${o.i+1} ${esc(o.q.title)}</button> (${S.res[o.q.id].best}/${o.q.marks})</li>`).join('')}</ul></div></div>`:'<p class="dim">Every container loaded with full marks.</p>'}
+    <div class="actions c">${next?`<button class="big" id="btnNextStage">Next: ${esc(next.name)}</button>`:`<button class="big" id="btnHS2">Port log</button>`}<button class="ghost" data-go="map">All yards</button></div>
+  </div><i class="cc tl"></i><i class="cc tr"></i><i class="cc bl"></i><i class="cc br"></i></div></section>`;
+  $$('[data-q]').forEach(b=>b.onclick=()=>{ S.qi=+b.dataset.q; showQ(); });
+  $$('.clear [data-go="map"]').forEach(b=>b.onclick=showMap);
+  const n=$('#btnNextStage'); if(n) n.onclick=()=>startLevel(next);
+  const h=$('#btnHS2'); if(h) h.onclick=showResults;
+  window.scrollTo({top:0});
+}
+function showResults(){
+  S.L=null; header();
+  const tot=totalScore(), played=LEVELS.filter(levelDone);
+  const pmax=played.reduce((a,l)=>a+levelMax(l),0); const pct=pmax?Math.round(100*played.reduce((a,l)=>a+levelScore(l),0)/pmax):0;
+  const firsts=allQs().filter(q=>S.res[q.id]&&S.res[q.id].first).length;
+  const rows=LEVELS.map(L=>{ const done=levelDone(L), sc=levelScore(L), mx=levelMax(L); return `<tr><td class="hsn"><span class="dot" style="background:${L.color}"></span> ${esc(L.name)}</td><td class="num">${done?`${sc}/${mx}`:'—'}</td><td><div class="bar"><i style="width:${done?Math.round(100*sc/mx):0}%;background:${L.color}"></i></div></td><td class="num">${done?L.qs.filter(q=>S.res[q.id].first).length:'—'}</td></tr>`; }).join('');
+  app().innerHTML = `<section class="results"><div class="log">
+    <div class="loghead"><h2>Port log</h2><div class="stampbox"><div class="enum">Rank</div><div class="rname">${rankOf(pct)}</div></div></div>
+    <p class="sub">${tot} marks from the yards you have finished (${pct}%).</p>
+    <div class="tw"><table class="hs"><thead><tr><th>Yard</th><th>Marks</th><th></th><th>First time</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>${firsts} of ${allQs().length} containers loaded first time. Ranks: Deckhand, Crane Operator 30%, Berth Planner 50%, Harbour Master 70%, Port Director 85%.</p>
+    <p class="sub">Scores are not saved. Take a screenshot if your teacher wants to see it.</p>
+    <div class="actions c"><button class="big" data-go="map">All yards</button><button class="ghost" id="btnReset">Start a new shift</button></div>
+  </div></section>`;
+  $$('.results [data-go="map"]').forEach(b=>b.onclick=showMap);
+  $('#btnReset').onclick=()=>{ S.res={}; showWelcome(); };
+}
+window.addEventListener('DOMContentLoaded', ()=>{ showWelcome(); });
+window.__BA = { LEVELS, mark, S, norm, showQ, startLevel };
+
+
+</script>
+</body>
+</html>
