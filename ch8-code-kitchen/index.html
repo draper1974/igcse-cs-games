@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Code Kitchen</title>
-<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Part 4: procedures, functions, parameters, local and global variables and library routines, with real Paper 2 questions.">
+<title>The Code Kitchen – Chapter 8 · Part 4 · Subroutines</title>
+<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 · Part 4: procedures, functions, parameters, local and global variables and library routines, with exam-style Paper 2 questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -286,13 +286,16 @@ table.rt th{background:#EEF0EC}
   #recapBody{padding:16px} .dfoot{padding:12px 16px}
 }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+.cbadge{margin:14px 0 0;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.saved{margin:0 0 14px;font-weight:700}
+.mbest{margin:0;font-weight:700}
 </style>
 
-<meta name="description" content="Chapter 8 · Part 4: The Code Kitchen. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta name="description" content="Chapter 8 · Part 4: The Code Kitchen. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Computer Science Revision Hub">
-<meta property="og:title" content="The Code Kitchen">
-<meta property="og:description" content="Chapter 8 · Part 4: The Code Kitchen. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:title" content="The Code Kitchen – Chapter 8 · Part 4 · Subroutines">
+<meta property="og:description" content="Chapter 8 · Part 4: The Code Kitchen. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
 <meta property="og:url" content="https://draper1974.github.io/igcse-cs-games/ch8-code-kitchen/">
 <meta property="og:image" content="https://draper1974.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -321,13 +324,13 @@ table.rt th{background:#EEF0EC}
 </head>
 <body>
 <nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 8 · Part 4 · The Code Kitchen</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch8-summit-push/" title="Next: Chapter 8 · Part 5 – Summit Push"><span><span class="cshub-long">Next: </span>Summit Push</span> →</a></nav>
-<script>window.CSHUB={"course": "igcse", "folder": "ch8-code-kitchen", "key": "cshub-igcse-ch8-code-kitchen-v1"};</script>
+<script>window.CSHUB={"course": "igcse", "folder": "ch8-code-kitchen", "key": "code-kitchen-ch8-v1", "legacy": ["cshub-igcse-ch8-code-kitchen-v1"]};</script>
 
 <header id="hdr"></header>
 <main id="app"></main>
 <dialog id="recap" aria-labelledby="recapTitle"><div id="recapBody"></div><div class="dfoot"><button class="big" id="recapGo">Start cooking</button></div></dialog>
 <script>
-/* The Code Kitchen – Chapter 8 Part 4 question data. Every value and output was computed in verify.py first. */
+/* The Code Kitchen – Chapter 8 · Part 4 question data. Every value and output was computed in verify.py first. */
 const has = (seq, id) => seq.indexOf(id) !== -1;
 const pos = (seq, id) => seq.indexOf(id);
 const anyOf = (seq, ids) => ids.some(i => has(seq, i));
@@ -383,7 +386,7 @@ const LEVELS = [
       {t:'Called with CALL Order(4, "Curry"), after the definition', f:s=>has(s,'T4')&&has(s,'T3')&&pos(s,'T4')>pos(s,'T3')&&!anyOf(s,['D3','D4'])}
     ],
     hint:'Give each parameter a data type. A procedure is run with the keyword CALL, and the values must be in the same order as the parameters.',
-    explain:`<pre class="code">${'PROCEDURE Order(Table : INTEGER, Dish : STRING)\n    OUTPUT "Table ", Table, ": ", Dish\nENDPROCEDURE\n\nCALL Order(4, "Curry")'}</pre><p><code>CALL Order("Curry", 4)</code> would put "Curry" into Table. The examiners noted candidates missing out CALL, or writing the procedure heading when they were asked to call it.</p>`
+    explain:`<pre class="code">${'PROCEDURE Order(Table : INTEGER, Dish : STRING)\n    OUTPUT "Table ", Table, ": ", Dish\nENDPROCEDURE\n\nCALL Order(4, "Curry")'}</pre><p><code>CALL Order("Curry", 4)</code> would put "Curry" into Table. A common mistake is to miss out CALL, or to write the procedure heading when the question asks you to call it.</p>`
   },
   { id:'1.5', title:'Fix the bill', type:'bughunt', marks:3,
     prompt:'This code should output the total cost for an item ordered 3 times, then for an item at 2.00 ordered 5 times. There are <b>three</b> errors. Tap each line with an error, then choose its correction.',
@@ -427,7 +430,7 @@ const LEVELS = [
     code:'FUNCTION Discount(Price : REAL) [[a]] REAL\n    [[b]] Price * 0.9\n[[c]]\n\nNewPrice ← [[d]]',
     fields:{ a:{kind:'select',options:['RETURNS','RETURN','AS','OF'],ans:'RETURNS'}, b:{kind:'select',options:['RETURN','RETURNS','OUTPUT','CALL'],ans:'RETURN'}, c:{kind:'select',options:['ENDFUNCTION','ENDPROCEDURE','ENDRETURN'],ans:'ENDFUNCTION'}, d:{kind:'select',shuffle:1,options:['Discount(12.00)','CALL Discount(12.00)','Discount','RETURN Discount(12.00)'],ans:'Discount(12.00)'} },
     hint:'The header uses RETURNS to give the data type; the body uses RETURN to send the value back. A function call is used inside an assignment, without CALL.',
-    explain:`<pre class="code">${'FUNCTION Discount(Price : REAL) RETURNS REAL\n    RETURN Price * 0.9\nENDFUNCTION\n\nNewPrice ← Discount(12.00)'}</pre><p>NewPrice stores 10.8. The examiners have noted candidates wrongly writing CALL before a function call.</p>`
+    explain:`<pre class="code">${'FUNCTION Discount(Price : REAL) RETURNS REAL\n    RETURN Price * 0.9\nENDFUNCTION\n\nNewPrice ← Discount(12.00)'}</pre><p>NewPrice stores 10.8. A common mistake is to write CALL before a function call.</p>`
   },
   { id:'2.3', title:'How many portions?', type:'fields', marks:4,
     prompt:'This function works out how many trays of food to prepare. What value does each call return?',
@@ -450,7 +453,7 @@ const LEVELS = [
       {t:'Correct function call: Big ← Larger(7, 12)', f:s=>has(s,'T9')&&has(s,'T8')&&pos(s,'T9')>pos(s,'T8')&&!has(s,'D3')}
     ],
     hint:'A function sends its answer back with RETURN, not OUTPUT. Every parameter needs a data type. Store the value the call gives back; do not use CALL.',
-    explain:`<pre class="code">${'FUNCTION Larger(A : INTEGER, B : INTEGER) RETURNS INTEGER\n    IF A > B\n      THEN\n        RETURN A\n      ELSE\n        RETURN B\n    ENDIF\nENDFUNCTION\n\nBig ← Larger(7, 12)'}</pre><p>Big stores <b>12</b>. The examiners have noted candidates using OUTPUT instead of RETURN and leaving out the parameters' data types.</p>`
+    explain:`<pre class="code">${'FUNCTION Larger(A : INTEGER, B : INTEGER) RETURNS INTEGER\n    IF A > B\n      THEN\n        RETURN A\n      ELSE\n        RETURN B\n    ENDIF\nENDFUNCTION\n\nBig ← Larger(7, 12)'}</pre><p>Big stores <b>12</b>. Common mistakes are using OUTPUT instead of RETURN and leaving out the parameters' data types.</p>`
   },
   { id:'2.5', title:'Local or global?', type:'sort', marks:3,
     prompt:'Sort each identifier in this code.',
@@ -550,119 +553,128 @@ const LEVELS = [
 },
 /* ====================================================== FINAL */
 {
-  id:'F', name:'The Critic’s Table', sub:'Real Paper 2 questions, marked like the mark scheme',
+  id:'F', name:'The Critic’s Table', sub:'Exam-style Paper 2 questions, with full mark points',
   color:'#262626', icon:'cloche', final:true,
   recap:`
-  <p>The critic has ordered <b>real Cambridge Paper 2 questions</b>, each one marked against its mark-scheme points. You still get one send-back and a chef's tip.</p>
-  <h3>What the examiners said</h3>
+  <p>The critic has ordered <b>exam-style Paper 2 questions</b>, each with full mark points. You still get one send-back and a chef's tip.</p>
+  <h3>Chef's notes before you serve</h3>
   <ul>
-  <li>When asked to <b>use</b> a procedure, write the call, <code>CALL Average(25, 50)</code>, not the procedure heading.</li>
+  <li>When a question asks you to <b>use</b> a procedure, write the call, such as <code>CALL ServeTable(7, 3)</code>, not the procedure heading.</li>
   <li>Give every parameter, and every function, a <b>data type</b>.</li>
-  <li>A function sends its value back with <b>RETURN</b>, not OUTPUT, and is called without CALL: <code>Value ← Power(A, B)</code>.</li>
-  <li>State what MOD and DIV <b>do</b>, and give pseudocode examples: <code>X ← MOD(10, 3)</code>.</li>
-  <li>For a random whole number from 1 to 1000, use <code>RANDOM() * 999 + 1</code>, not * 1000 + 1, and do not write real program code.</li>
-  <li>Explain <b>why</b> procedures and parameters are used, not only what they are.</li>
+  <li>A function sends its value back with <b>RETURN</b>, not OUTPUT, and is called inside an assignment without CALL: <code>Space ← TrayArea(L, W)</code>.</li>
+  <li>Say what MOD and DIV <b>do</b>, and give a pseudocode example with both values in brackets: <code>Extra ← MOD(Guests, 4)</code>.</li>
+  <li>For a random whole number from A to B, multiply RANDOM() by <b>B − A</b>, round, then add A. Write pseudocode, not real program code.</li>
+  <li>When asked to explain, say <b>why</b> procedures and parameters are used, not only what they are.</li>
   </ul>`,
   qs:[
-  { id:'R1', title:'Passing a value', type:'mcq', marks:1, src:'Nov 2023 Paper 21, Q2',
-    prompt:'Tick one box to show how a value can be passed to a procedure.',
-    options:['function','parameter','return','subroutine'], ans:1,
-    hint:'It goes in the brackets after the procedure name.',
-    explain:`<p><b>B – parameter</b>. A parameter passes a value into a procedure or function. A return sends a value back from a function.</p>`
+  { id:'R1', title:'Into the brackets', type:'mcq', marks:1, src:'exam-style',
+    prompt:'A program contains the statement <code>CALL Plate("Soup", 4)</code><br>Tick one box to show the name given to the values "Soup" and 4 that are passed to the procedure.',
+    options:['constants','parameters','return values','global variables'], ans:1,
+    hint:'They are handed to the procedure in the brackets when it is called.',
+    explain:`<p><b>B – parameters</b>. Values in the brackets of a call are passed to the procedure as parameters. A return value is sent back <i>from</i> a function, so it does not apply to a procedure.</p>`,
+    checks:[{name:'return values',a:2,expect:0}]
   },
-  { id:'R2', title:'Programming concepts', type:'fields', marks:4, src:'June 2024 Paper 21, Q2(a)',
-    prompt:'Four descriptions of programming concepts and five programming concepts are shown. Link each description to the most appropriate programming concept. Not all programming concepts will be used.',
-    table:{ head:['Description','Programming concept'], rows:[['a subroutine that may <b>not</b> return a value','[[a]]'],['a value that is declared and used within a specific procedure','[[b]]'],['a value that a procedure expects you to supply when it is called','[[c]]'],['a subroutine that will always return a value','[[d]]']] },
-    fields:(()=>{const o=['function','procedure','parameter','global variable','local variable'];return {a:{kind:'select',options:o,ans:'procedure'},b:{kind:'select',options:o,ans:'local variable'},c:{kind:'select',options:o,ans:'parameter'},d:{kind:'select',options:o,ans:'function'}};})(),
-    hint:'Declared inside one procedure means it can only be used there. Supplied when it is called means it goes in the brackets.',
-    explain:`<p>may not return a value → <b>procedure</b>; declared and used within a specific procedure → <b>local variable</b>; supplied when it is called → <b>parameter</b>; always returns a value → <b>function</b>. Global variable is not used.</p>`
+  { id:'R2', title:'Name the concept', type:'fields', marks:4, src:'exam-style',
+    prompt:'Four descriptions and five programming concepts are shown. Link each description to the most appropriate programming concept. Not all programming concepts will be used.',
+    table:{ head:['Description','Programming concept'], rows:[['a variable that can be used anywhere in the program','[[a]]'],['a subroutine that gives one value back to the statement that called it','[[b]]'],['a variable that only exists while the subroutine it is declared in is running','[[c]]'],['a named block of statements, run with CALL, that does not give a value back','[[d]]']] },
+    fields:(()=>{const o=['function','procedure','parameter','global variable','local variable'];return {a:{kind:'select',options:o,ans:'global variable'},b:{kind:'select',options:o,ans:'function'},c:{kind:'select',options:o,ans:'local variable'},d:{kind:'select',options:o,ans:'procedure'}};})(),
+    hint:'Anywhere in the program means global. Gives a value back means a function. Run with CALL and no value back means a procedure.',
+    explain:`<p>used anywhere → <b>global variable</b>; gives one value back → <b>function</b>; only exists while its subroutine runs → <b>local variable</b>; run with CALL, no value back → <b>procedure</b>. Parameter is not used.</p>`,
+    checks:[{name:'two right',a:{a:'global variable',b:'function',c:'parameter',d:'function'},expect:2},{name:'local/global swapped',a:{a:'local variable',b:'function',c:'global variable',d:'procedure'},expect:2}]
   },
-  { id:'R3', title:'Use the Average procedure', type:'fields', marks:2, src:'June 2024 Paper 21, Q2(b)',
-    prompt:'Write the pseudocode to use a procedure named <code>Average</code> that passes the values 25 and 50 to the procedure.',
+  { id:'R3', title:'Call the ServeTable procedure', type:'fields', marks:2, src:'exam-style',
+    prompt:'The procedure <code>ServeTable</code> has two parameters: the table number and the number of diners.<br>Write the pseudocode statement to use the procedure for table number 7 with 3 diners.',
     code:'[[a]] [[b]]',
-    fields:{ a:{kind:'select',shuffle:1,options:['CALL','PROCEDURE','RETURN','OUTPUT'],ans:'CALL'}, b:{kind:'select',shuffle:1,options:['Average(25, 50)','Average(25 AND 50)','Average 25, 50','Average(Num1 : INTEGER, Num2 : INTEGER)'],ans:'Average(25, 50)'} },
-    mps:[ {t:'Correct key word: CALL',f:v=>v.a==='CALL'}, {t:'Procedure name with correct parameters: Average(25, 50)',f:v=>v.b==='Average(25, 50)'} ],
-    hint:'You are using the procedure, not defining it. The values go in brackets, separated by a comma.',
-    explain:`<pre class="code">${'CALL Average(25, 50)'}</pre><p>The examiners noted that many candidates wrote the procedure heading instead of the call.</p>`
+    fields:{ a:{kind:'select',shuffle:1,options:['CALL','PROCEDURE','RETURN','OUTPUT'],ans:'CALL'}, b:{kind:'select',shuffle:1,options:['ServeTable(7, 3)','ServeTable(3, 7)','ServeTable(7 AND 3)','ServeTable(TableNo : INTEGER, Diners : INTEGER)'],ans:'ServeTable(7, 3)'} },
+    mps:[ {t:'The keyword CALL is used to run the procedure',f:v=>v.a==='CALL'}, {t:'The procedure name with 7 and 3 in brackets, in the same order as the parameters',f:v=>v.b==='ServeTable(7, 3)'} ],
+    hint:'You are running the procedure, not defining it. The values go in brackets in the same order as the parameters: table number first.',
+    explain:`<pre class="code">${'CALL ServeTable(7, 3)'}</pre><p>A common mistake is to write the procedure heading, with data types, when the question asks you to use the procedure. Swapping the values would send 3 as the table number.</p>`,
+    checks:[{name:'values swapped',a:{a:'CALL',b:'ServeTable(3, 7)'},expect:1},{name:'heading written',a:{a:'PROCEDURE',b:'ServeTable(TableNo : INTEGER, Diners : INTEGER)'},expect:0}]
   },
-  { id:'R4', title:'MOD and DIV', type:'fields', marks:4, src:'June 2025 Paper 21, Q5',
-    prompt:'Two library routines used in programming are MOD and DIV. State the purpose of each of the library routines. Give one example pseudocode statement for each of the library routines.',
+  { id:'R4', title:'MOD and DIV at the door', type:'fields', marks:4, src:'exam-style',
+    prompt:'A restaurant seats guests at tables of 4. The program uses the library routines MOD and DIV.<br>State the purpose of each library routine. Give one example pseudocode statement for each routine that uses the variable <code>Guests</code>.',
     table:{ head:['Library routine','Purpose','Example pseudocode statement'], rows:[['MOD','[[a]]','[[b]]'],['DIV','[[c]]','[[d]]']], codeCol:0 },
-    fields:(()=>{const p=['returns the remainder of a division calculation','integer division: returns the quotient of a division','rounds a number to a given number of decimal places','divides and keeps the decimal part']; const e=['X ← MOD(10, 3)','Y ← DIV(10, 3)','X ← 10 MOD','Y ← DIV 10 / 3'];
-      return {a:{kind:'select',options:p,ans:'returns the remainder of a division calculation'},b:{kind:'select',options:e,ans:'X ← MOD(10, 3)'},c:{kind:'select',options:p,ans:'integer division: returns the quotient of a division'},d:{kind:'select',options:e,ans:'Y ← DIV(10, 3)'}};})(),
-    hint:'One gives what is left over; the other gives the whole number of times. Pseudocode library routines put both values in brackets.',
-    explain:`<p><b>MOD</b> returns the remainder of a division calculation, for example <code>X ← MOD(10, 3)</code> (X = 1). <b>DIV</b> is integer division: it returns the quotient, for example <code>Y ← DIV(10, 3)</code> (Y = 3). The examiners noted that most candidates knew the purposes, but only a few gave correct pseudocode examples.</p>`
+    fields:(()=>{const p=['gives the remainder after one number is divided by another','gives the whole number of times one number divides into another','rounds a value to a set number of decimal places','gives a random number between 0 and 1']; const e=['Extra ← MOD(Guests, 4)','Tables ← DIV(Guests, 4)','Extra ← Guests MOD','Tables ← DIV Guests / 4'];
+      return {a:{kind:'select',options:p,ans:'gives the remainder after one number is divided by another'},b:{kind:'select',options:e,ans:'Extra ← MOD(Guests, 4)'},c:{kind:'select',options:p,ans:'gives the whole number of times one number divides into another'},d:{kind:'select',options:e,ans:'Tables ← DIV(Guests, 4)'}};})(),
+    hint:'One gives what is left over; the other gives how many whole times. In pseudocode both values go in the brackets, separated by a comma.',
+    explain:`<p><b>MOD</b> gives the remainder, for example <code>Extra ← MOD(Guests, 4)</code>: 30 guests leaves Extra = 2. <b>DIV</b> gives the whole-number result of a division, for example <code>Tables ← DIV(Guests, 4)</code>: 30 guests gives Tables = 7. A common mistake is to know what the routines do but not write a working pseudocode statement.</p>`,
+    checks:[{name:'purposes right, examples swapped',a:{a:'gives the remainder after one number is divided by another',b:'Tables ← DIV(Guests, 4)',c:'gives the whole number of times one number divides into another',d:'Extra ← MOD(Guests, 4)'},expect:2},{name:'bad syntax examples',a:{a:'gives the remainder after one number is divided by another',b:'Extra ← Guests MOD',c:'gives the whole number of times one number divides into another',d:'Tables ← DIV Guests / 4'},expect:2}]
   },
-  { id:'R5', title:'Why procedures and parameters?', type:'builder', marks:4, pick:4, src:'Nov 2023 Paper 22, Q8',
+  { id:'R5', title:'Why procedures and parameters?', type:'builder', marks:4, pick:4, src:'exam-style',
     prompt:'Explain why a programmer would use procedures and parameters when writing a program. <span class="dim">Choose the four statements that would earn the most marks.</span>',
-    groupMax:{P:3,R:3}, model:[0,1,4,6],
+    groupMax:{P:3,R:3}, model:[0,1,4,5],
     statements:[
-      {t:'Procedures let a collection of programming statements be written under a single identifier.', mp:'MP1', group:'P'},
-      {t:'Procedures can be re-used within the program, or in other programs.', mp:'MP2', group:'P'},
-      {t:'Program creation is faster, and different programmers can work on different procedures.', mp:'MP3', group:'P'},
-      {t:'Programs are shorter, with less duplicated code, so they are easier to maintain.', mp:'MP4', group:'P'},
-      {t:'Parameters pass values from the main program to a procedure…', mp:'MP5', group:'R'},
-      {t:'…so that the values can be used inside the procedure.', mp:'MP6', needs:'MP5', group:'R'},
-      {t:'Parameters allow a procedure to be re-used with different data.', mp:'MP7', group:'R'},
-      {t:'Procedures always return a value to the main program.', why:'Wrong: that describes a function.'},
-      {t:'Parameters are global variables that every procedure can change.', why:'Wrong: parameters are local to their subroutine.'},
-      {t:'A procedure is a value that never changes.', why:'Wrong: that is a constant.'}
+      {t:'A procedure groups a set of statements under one name, so the task only has to be written once…', mp:'P1', group:'P'},
+      {t:'…and it can then be run from anywhere in the program with a single CALL statement.', mp:'P2', needs:'P1', group:'P'},
+      {t:'Each procedure can be tested on its own, so errors are easier to find and fix.', mp:'P3', group:'P'},
+      {t:'Splitting a program into procedures lets different programmers write different parts at the same time.', mp:'P4', group:'P'},
+      {t:'Parameters send values into a procedure when it is called…', mp:'R1', group:'R'},
+      {t:'…so the same procedure can work with different data each time it is used.', mp:'R2', needs:'R1', group:'R'},
+      {t:'Parameters mean a procedure does not rely on global variables, so it can be copied into another program.', mp:'R3', group:'R'},
+      {t:'Parameters make the program run faster.', why:'Wrong: speed is not the reason for using parameters.'},
+      {t:'A procedure must send a value back with RETURN.', why:'Wrong: that describes a function.'},
+      {t:'Parameters are values that can never change.', why:'Wrong: that describes a constant.'}
     ],
-    hint:'The mark scheme has up to three points about procedures and up to three about parameters, and the total is out of four. Include both. The examiners wanted reasons why, not just definitions.',
-    explain:`<p>Mark-scheme points: procedures, max three (single identifier; re-use; faster creation and teamwork; shorter, easier to maintain); parameters, max three (pass values to a procedure… so they can be used in it; re-use with different data). The total is out of four. The "…so that" point only scores with the point it expands.</p>`
+    hint:'Up to three marks can come from procedures and up to three from parameters, but the total is four, so include both. Give reasons why, not just definitions.',
+    explain:`<p>Mark points: procedures, up to three (statements grouped under one name and written once… run anywhere with CALL; tested on their own; shared between programmers); parameters, up to three (send values in… so the procedure works with different data; no reliance on global variables). The total is out of four. A "…" point only scores with the point it expands.</p>`,
+    checks:[{name:'procedures only',a:[0,1,2,3],expect:3},{name:'expansion without its point',a:[1,2,3,7],expect:2},{name:'one of each',a:[2,6,8,9],expect:2}]
   },
-  { id:'R6', title:'The Power function', type:'tiles', marks:5, src:'June 2026 Paper 21, Q11',
-    prompt:'The function <code>Power(FirstNumber, SecondNumber)</code> returns the value of FirstNumber raised to the power of SecondNumber. FirstNumber and SecondNumber are integers.<br>Write pseudocode statements to:<ul><li>define the function</li><li>call the function with the variables A and B and store the return value in the variable Value</li></ul>',
-    tiles:[{id:'T1',t:'FUNCTION Power(FirstNumber : INTEGER, SecondNumber : INTEGER) RETURNS INTEGER'},{id:'T2',t:'RETURN FirstNumber ^ SecondNumber'},{id:'T3',t:'ENDFUNCTION'},{id:'T4',t:'Value ← Power(A, B)'},
-           {id:'D1',t:'FUNCTION Power(FirstNumber, SecondNumber) RETURNS INTEGER'},{id:'D2',t:'PROCEDURE Power(FirstNumber : INTEGER, SecondNumber : INTEGER)'},{id:'D3',t:'OUTPUT FirstNumber ^ SecondNumber'},{id:'D4',t:'CALL Power(A, B)'},{id:'D5',t:'RETURN FirstNumber * SecondNumber'}],
+  { id:'R6', title:'The TrayArea function', type:'tiles', marks:5, src:'exam-style',
+    prompt:'The function <code>TrayArea(Length, Width)</code> returns the area of a baking tray: its length multiplied by its width. Length and Width are whole numbers.<br>Write pseudocode statements to:<ul><li>define the function</li><li>call the function with the variables L and W and store the return value in the variable Space</li></ul>',
+    tiles:[{id:'T1',t:'FUNCTION TrayArea(Length : INTEGER, Width : INTEGER) RETURNS INTEGER'},{id:'T2',t:'RETURN Length * Width'},{id:'T3',t:'ENDFUNCTION'},{id:'T4',t:'Space ← TrayArea(L, W)'},
+           {id:'D1',t:'FUNCTION TrayArea(Length, Width) RETURNS INTEGER'},{id:'D2',t:'PROCEDURE TrayArea(Length : INTEGER, Width : INTEGER)'},{id:'D3',t:'OUTPUT Length * Width'},{id:'D4',t:'CALL TrayArea(L, W)'},{id:'D5',t:'RETURN Length + Width'}],
     model:['T1','T2','T3','T4'],
     mps:[
-      {t:'Defining FUNCTION Power with ENDFUNCTION and RETURNS INTEGER/REAL', f:s=>(has(s,'T1')||has(s,'D1'))&&has(s,'T3')&&!has(s,'D2')},
-      {t:'Defining the parameters correctly', f:s=>has(s,'T1')&&!anyOf(s,['D1','D2'])},
-      {t:'Correct calculation', f:s=>has(s,'T2')&&!has(s,'D5')||has(s,'D3')&&!has(s,'D5')&&!has(s,'T2')},
-      {t:'Return the calculated value', f:s=>(has(s,'T1')||has(s,'D1'))&&between(s,'T2',has(s,'T1')?'T1':'D1','T3')&&!has(s,'D3')},
-      {t:'Correct function call', f:s=>has(s,'T4')&&!has(s,'D4')}
+      {t:'Function header and ENDFUNCTION, with RETURNS INTEGER', f:s=>(has(s,'T1')||has(s,'D1'))&&has(s,'T3')&&!has(s,'D2')},
+      {t:'Both parameters named, each with a data type', f:s=>has(s,'T1')&&!anyOf(s,['D1','D2'])},
+      {t:'Area worked out as Length * Width', f:s=>(has(s,'T2')||has(s,'D3'))&&!has(s,'D5')},
+      {t:'The area is sent back with RETURN inside the function', f:s=>(has(s,'T1')||has(s,'D1'))&&between(s,'T2',has(s,'T1')?'T1':'D1','T3')&&!has(s,'D3')},
+      {t:'Function called inside an assignment: Space ← TrayArea(L, W)', f:s=>has(s,'T4')&&!has(s,'D4')}
     ],
-    hint:'Give both parameters a data type. ^ means "raised to the power of". Send the answer back with RETURN, and store the call in Value without CALL.',
-    explain:`<pre class="code">${'FUNCTION Power(FirstNumber : INTEGER, SecondNumber : INTEGER) RETURNS INTEGER\n    RETURN FirstNumber ^ SecondNumber\nENDFUNCTION\n\nValue ← Power(A, B)'}</pre><p>The mark scheme also accepts a loop that multiplies FirstNumber by itself. The examiners noted candidates leaving out RETURN, leaving out the parameters' data types, using OUTPUT instead of RETURN, and using CALL for the function call.</p>`
+    hint:'Give both parameters a data type. Send the answer back with RETURN, and store the call in Space without CALL.',
+    explain:`<pre class="code">${'FUNCTION TrayArea(Length : INTEGER, Width : INTEGER) RETURNS INTEGER\n    RETURN Length * Width\nENDFUNCTION\n\nSpace ← TrayArea(L, W)'}</pre><p>If L is 30 and W is 40, Space stores 1200. Common mistakes are leaving out RETURN or the parameters' data types, using OUTPUT instead of RETURN, and putting CALL in front of a function.</p>`,
+    checks:[{name:'no data types + CALL',a:['D1','T2','T3','D4'],expect:3},{name:'OUTPUT not RETURN',a:['T1','D3','T3','T4'],expect:4},{name:'procedure version',a:['D2','D3','T3','D4'],expect:1}]
   },
-  { id:'R7', title:'Odd or even', type:'tiles', marks:6, src:'June 2025 Paper 21, Q9(b)',
-    prompt:'The variables A and B are used in a program. A holds a whole number and B holds text.<br>The function <code>Odds(X)</code> returns ‘Odd’ if the value of X is an odd number and returns ‘Even’ if the value of X is an even number.<br>Write pseudocode statements to:<ul><li>define the function</li><li>call the function using parameter A and store the return item in variable B</li></ul>',
-    tiles:[{id:'T1',t:'FUNCTION Odds(X : INTEGER) RETURNS STRING'},{id:'T2',t:'IF MOD(X, 2) = 0'},{id:'T3',t:'THEN'},{id:'T4',t:'RETURN "Even"'},{id:'T5',t:'ELSE'},{id:'T6',t:'RETURN "Odd"'},{id:'T7',t:'ENDIF'},{id:'T8',t:'ENDFUNCTION'},{id:'T9',t:'B ← Odds(A)'},
-           {id:'D1',t:'FUNCTION Odds(X : INTEGER) RETURNS INTEGER'},{id:'D2',t:'FUNCTION Odd(X) RETURNS STRING'},{id:'D3',t:'OUTPUT "Even"'},{id:'D4',t:'CALL Odds(A)'},{id:'D5',t:'IF DIV(X, 2) = 1'}],
+  { id:'R7', title:'Large or regular?', type:'tiles', marks:6, src:'exam-style',
+    prompt:'The variables G and Size are used in a program. G holds a whole number of grams and Size holds text.<br>The function <code>Portion(Grams)</code> returns "Large" if the value of Grams is 400 or more, and returns "Regular" otherwise.<br>Write pseudocode statements to:<ul><li>define the function</li><li>call the function using G as the parameter and store the return value in Size</li></ul>',
+    tiles:[{id:'T1',t:'FUNCTION Portion(Grams : INTEGER) RETURNS STRING'},{id:'T2',t:'IF Grams >= 400'},{id:'T3',t:'THEN'},{id:'T4',t:'RETURN "Large"'},{id:'T5',t:'ELSE'},{id:'T6',t:'RETURN "Regular"'},{id:'T7',t:'ENDIF'},{id:'T8',t:'ENDFUNCTION'},{id:'T9',t:'Size ← Portion(G)'},
+           {id:'D1',t:'FUNCTION Portion(Grams : INTEGER) RETURNS INTEGER'},{id:'D2',t:'FUNCTION Portions(Grams) RETURNS STRING'},{id:'D3',t:'OUTPUT "Large"'},{id:'D4',t:'CALL Portion(G)'},{id:'D5',t:'IF Grams > 400'}],
     model:['T1','T2','T3','T4','T5','T6','T7','T8','T9'],
     mps:[
-      {t:'Using FUNCTION and ENDFUNCTION and RETURNS STRING', f:s=>(has(s,'T1')||has(s,'D2'))&&has(s,'T8')&&!has(s,'D1')},
-      {t:'Naming the function Odds', f:s=>(has(s,'T1')||has(s,'D1'))&&!has(s,'D2')},
-      {t:'Defining the parameter correctly', f:s=>(has(s,'T1')||has(s,'D1'))&&!has(s,'D2')},
-      {t:'Determining if odd/even using MOD (or DIV/ROUND) with the parameter', f:s=>has(s,'T2')&&!has(s,'D5')},
-      {t:'Correctly returning ‘Odd’ and ‘Even’', f:s=>has(s,'T2')&&['T3','T4','T5','T6','T7'].every((x,i,arr)=>has(s,x)&&pos(s,x)>pos(s,i===0?'T2':arr[i-1]))&&!has(s,'D3')},
-      {t:'Correct function call', f:s=>has(s,'T9')&&!has(s,'D4')}
+      {t:'FUNCTION … ENDFUNCTION with RETURNS STRING', f:s=>(has(s,'T1')||has(s,'D2'))&&has(s,'T8')&&!has(s,'D1')},
+      {t:'The function is named Portion', f:s=>(has(s,'T1')||has(s,'D1'))&&!has(s,'D2')},
+      {t:'The parameter Grams is given the data type INTEGER', f:s=>(has(s,'T1')||has(s,'D1'))&&!has(s,'D2')},
+      {t:'Correct test, so that 400 counts as Large: Grams >= 400', f:s=>has(s,'T2')&&!has(s,'D5')},
+      {t:'"Large" and "Regular" sent back with RETURN in the right branches', f:s=>has(s,'T2')&&['T3','T4','T5','T6','T7'].every((x,i,arr)=>has(s,x)&&pos(s,x)>pos(s,i===0?'T2':arr[i-1]))&&!has(s,'D3')},
+      {t:'Function called and the result stored: Size ← Portion(G)', f:s=>has(s,'T9')&&!has(s,'D4')}
     ],
-    hint:'B holds text, so the function returns a STRING. An even number has remainder 0 when divided by 2. Send each answer back with RETURN and store the call in B.',
-    explain:`<pre class="code">${'FUNCTION Odds(X : INTEGER) RETURNS STRING\n    IF MOD(X, 2) = 0\n      THEN\n        RETURN "Even"\n      ELSE\n        RETURN "Odd"\n    ENDIF\nENDFUNCTION\n\nB ← Odds(A)'}</pre><p>One mark per point, out of 6. The examiners noted that most candidates struggled with writing a function with a parameter.</p>`
+    hint:'Size holds text, so the function returns a STRING. 400 g counts as Large, so use >=. Send each answer back with RETURN and store the call in Size.',
+    explain:`<pre class="code">${'FUNCTION Portion(Grams : INTEGER) RETURNS STRING\n    IF Grams >= 400\n      THEN\n        RETURN "Large"\n      ELSE\n        RETURN "Regular"\n    ENDIF\nENDFUNCTION\n\nSize ← Portion(G)'}</pre><p>Portion(400) and Portion(650) return "Large"; Portion(399) returns "Regular". With &gt; instead of &gt;=, exactly 400 g would wrongly be Regular.</p>`,
+    checks:[{name:'RETURNS INTEGER',a:['D1','T2','T3','T4','T5','T6','T7','T8','T9'],expect:5},{name:'> instead of >=',a:['T1','D5','T3','T4','T5','T6','T7','T8','T9'],expect:4},{name:'CALL',a:['T1','T2','T3','T4','T5','T6','T7','T8','D4'],expect:5}]
   },
-  { id:'R8', title:'The Time procedure', type:'tiles', marks:4, src:'Nov 2025 Paper 21, Q10(b)',
-    prompt:'The variables Seconds and Minutes are used in a program. Seconds holds the number of seconds as a whole number and Minutes holds the number of minutes as a whole number.<br>The procedure <code>Time(TotalSeconds)</code> takes the number of seconds as a parameter. The procedure converts the value held in the parameter into minutes and seconds and outputs the result.<br>Write this procedure in pseudocode.',
-    tiles:[{id:'T1',t:'PROCEDURE Time(TotalSeconds : INTEGER)'},{id:'T2',t:'Minutes ← DIV(TotalSeconds, 60)'},{id:'T3',t:'Seconds ← MOD(TotalSeconds, 60)'},{id:'T4',t:'OUTPUT "The number of minutes is ", Minutes'},{id:'T5',t:'OUTPUT "The number of seconds is ", Seconds'},{id:'T6',t:'ENDPROCEDURE'},
-           {id:'D1',t:'Minutes ← MOD(TotalSeconds, 60)'},{id:'D2',t:'Seconds ← DIV(TotalSeconds, 60)'},{id:'D3',t:'ENDFUNCTION'},{id:'D4',t:'RETURN Minutes'}],
+  { id:'R8', title:'The PackCakes procedure', type:'tiles', marks:4, src:'exam-style',
+    prompt:'A bakery packs cakes in boxes of 12. The variables Boxes and Loose are used in the program.<br>The procedure <code>PackCakes(Cakes)</code> takes the number of cakes as a parameter. It works out how many full boxes can be filled and how many cakes are left over, and outputs both results.<br>Write this procedure in pseudocode.',
+    tiles:[{id:'T1',t:'PROCEDURE PackCakes(Cakes : INTEGER)'},{id:'T2',t:'Boxes ← DIV(Cakes, 12)'},{id:'T3',t:'Loose ← MOD(Cakes, 12)'},{id:'T4',t:'OUTPUT "Full boxes: ", Boxes'},{id:'T5',t:'OUTPUT "Cakes left over: ", Loose'},{id:'T6',t:'ENDPROCEDURE'},
+           {id:'D1',t:'Boxes ← MOD(Cakes, 12)'},{id:'D2',t:'Loose ← DIV(Cakes, 12)'},{id:'D3',t:'ENDFUNCTION'},{id:'D4',t:'RETURN Boxes'}],
     model:['T1','T2','T3','T4','T5','T6'],
     mps:[
-      {t:'PROCEDURE and ENDPROCEDURE naming the procedure Time with its parameter', f:s=>has(s,'T1')&&has(s,'T6')&&pos(s,'T1')<pos(s,'T6')&&!has(s,'D3')},
-      {t:'Correctly calculating minutes', f:s=>has(s,'T2')&&!has(s,'D1')},
-      {t:'Correctly calculating seconds', f:s=>has(s,'T3')&&!has(s,'D2')},
-      {t:'Output the minutes and seconds', f:s=>{const m=has(s,'T2')?'T2':has(s,'D1')?'D1':null, c=has(s,'T3')?'T3':has(s,'D2')?'D2':null; return ['T4','T5'].every(x=>between(s,x,'T1','T6'))&&m&&c&&pos(s,'T4')>pos(s,m)&&pos(s,'T5')>pos(s,c)&&!has(s,'D4');}}
+      {t:'PROCEDURE PackCakes with its parameter, closed with ENDPROCEDURE', f:s=>has(s,'T1')&&has(s,'T6')&&pos(s,'T1')<pos(s,'T6')&&!has(s,'D3')},
+      {t:'Full boxes worked out with DIV(Cakes, 12)', f:s=>has(s,'T2')&&!has(s,'D1')},
+      {t:'Cakes left over worked out with MOD(Cakes, 12)', f:s=>has(s,'T3')&&!has(s,'D2')},
+      {t:'Both results output inside the procedure, after they are worked out', f:s=>{const m=has(s,'T2')?'T2':has(s,'D1')?'D1':null, c=has(s,'T3')?'T3':has(s,'D2')?'D2':null; return ['T4','T5'].every(x=>between(s,x,'T1','T6'))&&m&&c&&pos(s,'T4')>pos(s,m)&&pos(s,'T5')>pos(s,c)&&!has(s,'D4');}}
     ],
-    hint:'Whole minutes: DIV by 60. Seconds left over: MOD by 60. A procedure outputs the result; it does not need to return anything.',
-    explain:`<pre class="code">${'PROCEDURE Time(TotalSeconds : INTEGER)\n    Minutes ← DIV(TotalSeconds, 60)\n    Seconds ← MOD(TotalSeconds, 60)\n    OUTPUT "The number of minutes is ", Minutes\n    OUTPUT "The number of seconds is ", Seconds\nENDPROCEDURE'}</pre><p>The examiners noted that most candidates could write a procedure and use DIV or MOD.</p>`
+    hint:'Full boxes: DIV by 12. Cakes left over: MOD by 12. A procedure outputs its results; it does not return a value.',
+    explain:`<pre class="code">${'PROCEDURE PackCakes(Cakes : INTEGER)\n    Boxes ← DIV(Cakes, 12)\n    Loose ← MOD(Cakes, 12)\n    OUTPUT "Full boxes: ", Boxes\n    OUTPUT "Cakes left over: ", Loose\nENDPROCEDURE'}</pre><p>For 50 cakes the procedure outputs 4 full boxes and 2 cakes left over.</p>`,
+    checks:[{name:'DIV and MOD swapped',a:['T1','D1','D2','T4','T5','T6'],expect:2},{name:'RETURN added',a:['T1','T2','T3','T4','T5','D4','T6'],expect:3}]
   },
-  { id:'R9', title:'A random number to 1000', type:'fields', marks:2, src:'June 2026 Paper 21, Q5(a)',
-    prompt:'A computer system creates usernames. It generates a random whole number between 1 and 1000 inclusive.<br>Write the pseudocode to generate a whole random number between 1 and 1000 inclusive and store it in the variable <code>GeneratedNumber</code>',
+  { id:'R9', title:'A random table code', type:'fields', marks:2, src:'exam-style',
+    prompt:'A booking system gives each booking a random whole number between 10 and 60 inclusive.<br>Write the pseudocode to generate a random whole number between 10 and 60 inclusive and store it in the variable <code>Ticket</code>',
     code:'[[a]] [[b]]',
-    fields:{ a:{kind:'select',shuffle:1,options:['GeneratedNumber ←','OUTPUT','INPUT GeneratedNumber ←'],ans:'GeneratedNumber ←'}, b:{kind:'select',shuffle:1,options:['ROUND(RANDOM() * 999, 0) + 1','RANDOM() * 1000 + 1','RANDOM(1000)','random.randint(1, 1000)'],ans:'ROUND(RANDOM() * 999, 0) + 1'} },
-    mps:[ {t:'Correct use of RANDOM() * 999 + 1',f:v=>v.b==='ROUND(RANDOM() * 999, 0) + 1'}, {t:'Assignment to GeneratedNumber in an attempt to randomise a number',f:v=>v.a==='GeneratedNumber ←'&&v.b!=='random.randint(1, 1000)'} ],
-    hint:'RANDOM() is between 0 and 1. What must you multiply by, and add, to reach 1 to 1000? Python is not pseudocode.',
-    explain:`<pre class="code">${'GeneratedNumber ← ROUND(RANDOM() * 999, 0) + 1'}</pre><p>The mark scheme gives <code>RANDOM() * 999 + 1</code> and allows ROUND when it gives the correct answer, as here: 0 × 999 + 1 = 1 and 1 × 999 + 1 = 1000. The examiners noted candidates using 1000 instead of 999 and then adding 1, and some writing real program code.</p>`
+    fields:{ a:{kind:'select',shuffle:1,options:['Ticket ←','OUTPUT','INPUT Ticket ←'],ans:'Ticket ←'}, b:{kind:'select',shuffle:1,options:['ROUND(RANDOM() * 50, 0) + 10','ROUND(RANDOM() * 60, 0) + 10','RANDOM(10, 60)','random.randint(10, 60)'],ans:'ROUND(RANDOM() * 50, 0) + 10'} },
+    mps:[ {t:'RANDOM() scaled to the right range: ROUND(RANDOM() * 50, 0) + 10',f:v=>v.b==='ROUND(RANDOM() * 50, 0) + 10'}, {t:'The result of a pseudocode random-number expression is assigned to Ticket',f:v=>v.a==='Ticket ←'&&v.b!=='random.randint(10, 60)'} ],
+    hint:'RANDOM() gives a number from 0 to 1. Multiply by the size of the range (60 − 10), round to a whole number, then add the smallest value. Python is not pseudocode.',
+    explain:`<pre class="code">${'Ticket ← ROUND(RANDOM() * 50, 0) + 10'}</pre><p>0 × 50 + 10 = 10 and 1 × 50 + 10 = 60. Multiplying by 60 would give values up to 70. A common mistake is to write real program code, such as random.randint, which is not pseudocode.</p>`,
+    checks:[{name:'range too big',a:{a:'Ticket ←',b:'ROUND(RANDOM() * 60, 0) + 10'},expect:1},{name:'program code',a:{a:'Ticket ←',b:'random.randint(10, 60)'},expect:0}]
   }
   ]
 }
@@ -730,6 +742,26 @@ function R(q){ return S.res[q.id] || (S.res[q.id]={tries:0,best:0,first:null,don
 function initAns(q){ return ({mcq:null,multi:[],sort:{},fields:{},tiles:[],bughunt:{},chars:Array.isArray(q.rows)?q.rows.map(()=>[]):[],builder:[],trace:{},cellpick:{}})[q.type]; }
 function levelScore(L){ return L.qs.reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
 function levelMax(L){ return L.qs.reduce((a,q)=>a+q.marks,0); }
+/* ---------- saved progress (Revision Hub standard shape) ---------- */
+const LEVEL_IDS = {L1:1, L2:2, L3:3, F:99};
+window.W = {
+  key: 'code-kitchen-ch8-v1',
+  legacyKeys: [],
+  levels: LEVELS.map(L=>({ id: LEVEL_IDS[L.id], max: levelMax(L) }))
+};
+const SAVE = { best:{} };
+function loadProgress(){ try{ const v=JSON.parse(localStorage.getItem(window.W.key)||'null'); if(v&&v.best&&typeof v.best==='object') SAVE.best=v.best; }catch(e){} }
+function levelKey(L){ return String(LEVEL_IDS[L.id]); }
+function hasSaved(L){ return Object.prototype.hasOwnProperty.call(SAVE.best, levelKey(L)); }
+function savedBest(L){ return +SAVE.best[levelKey(L)]||0; }
+function savedTotal(){ return LEVELS.reduce((a,L)=>a+savedBest(L),0); }
+function saveProgress(){
+  let changed=false;
+  LEVELS.forEach(L=>{ const k=levelKey(L), sc=levelScore(L), tried=L.qs.some(q=>S.res[q.id]&&S.res[q.id].tries>0);
+    if(sc>(+SAVE.best[k]||0) || (!hasSaved(L)&&tried)){ SAVE.best[k]=Math.max(+SAVE.best[k]||0, sc); changed=true; } });
+  if(changed){ try{ localStorage.setItem(window.W.key, JSON.stringify({best:SAVE.best})); }catch(e){} }
+}
+loadProgress();
 function levelDone(L){ return L.qs.every(q=>S.res[q.id]&&S.res[q.id].done); }
 function totalScore(){ return allQs().reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
 
@@ -783,7 +815,7 @@ function renderInteraction(q, box, st, mode){ // mode: 'edit' | 'review'
   const a = st.ans; const lock = mode==='review';
   const h = [];
   const figs=[];
-  if(q.img) figs.push(`<figure class="flow"><img src="${q.img}" alt="${esc(q.imgAlt||'')}" tabindex="0"><figcaption class="dim">Tap the flowchart to enlarge it.</figcaption></figure>`);
+  if(q.img) figs.push(`<figure class="flow"><img src=${JSON.stringify(String(q.img))} alt="${esc(q.imgAlt||'')}" tabindex="0"><figcaption class="dim">Tap the flowchart to enlarge it.</figcaption></figure>`);
   if(q.arr) figs.push(arrHTML(q.arr));
   if(q.grid && q.type!=='cellpick') figs.push(gridHTML(q.grid));
   if(figs.length) h.push(figs.length>1?`<div class="figrow">${figs.join('')}</div>`:figs[0]);
@@ -917,7 +949,9 @@ function showWelcome(){
   app().innerHTML = `<section class="welcome">
     <div class="hero">
       <h1>The Code <span>Kitchen</span></h1>
-      <p class="lead">Chapter 8, Part 4: procedures, functions, parameters, local and global variables, and the library routines MOD, DIV, ROUND and RANDOM. Work three stations, then serve the critic: real Paper 2 questions, marked like the mark scheme.</p>
+      <p class="cbadge">IGCSE Computer Science 0478 · Chapter 8 · Part 4</p>
+      <p class="lead">Chapter 8, Part 4: procedures, functions, parameters, local and global variables, and the library routines MOD, DIV, ROUND and RANDOM. Work three stations, then serve the critic: exam-style questions with full mark points.</p>
+      <p class="saved">${Object.keys(SAVE.best).length?`Your saved best: <b>${savedTotal()}/${TOTAL}</b> marks. `:''}Your progress is saved in this browser.</p>
       <ul class="rules">
         <li><span class="rk first">✓</span><span>Full marks first time and the dish goes straight out: <b>Service!</b></span></li>
         <li><span class="rk back">↩</span><span>Get it wrong first time and it is sent back, with a chef's tip and one more go.</span></li>
@@ -966,7 +1000,7 @@ function showMap(){
   const anyDone = LEVELS.some(levelDone);
   app().innerHTML = `<section class="map"><h2>Choose a station</h2><p class="dim">Work them in order for the best warm-up, or choose any station.</p>
   <div class="menu">${LEVELS.map((L,i)=>{ const done=levelDone(L), sc=levelScore(L), mx=levelMax(L), started=L.qs.some(q=>S.res[q.id]);
-    return `<article class="dish" style="--lc:${L.color}"><div class="dico">${icon(L.icon,46,L.color)}</div><div class="dbody"><div class="enum">${L.final?'Final course':'Station '+(i+1)}</div><h3>${esc(L.name)}</h3><p>${esc(L.sub)}</p><p class="mstat">${L.qs.length} orders, ${mx} marks${started?`. <b>Served ${sc}/${mx}</b>`:''}</p>
+    return `<article class="dish" style="--lc:${L.color}"><div class="dico">${icon(L.icon,46,L.color)}</div><div class="dbody"><div class="enum">${L.final?'Final course':'Station '+(i+1)}</div><h3>${esc(L.name)}</h3><p>${esc(L.sub)}</p>${hasSaved(L)?`<p class="mbest">Best saved: <b>${savedBest(L)}/${mx}</b>${savedBest(L)===mx?' ✓':''}</p>`:''}<p class="mstat">${L.qs.length} orders, ${mx} marks${started?`. <b>Served ${sc}/${mx}</b>`:''}</p>
     <button class="big small" data-l="${i}">${done?'Cook it again':started?'Carry on':'Start cooking'}</button></div></article>`; }).join('')}</div>
   ${anyDone?`<div class="mapfoot"><button class="ghost" id="btnHS">Review card</button></div>`:''}</section>`;
   $$('[data-l]').forEach(b=>b.onclick=()=>{ const L=LEVELS[+b.dataset.l]; if(levelDone(L)) resetLevel(L); startLevel(L); });
@@ -994,7 +1028,7 @@ function showQ(){
       <div class="tickethead"><span class="tno">Order ${String(S.qi+1).padStart(2,'0')}</span><span class="mk">${q.marks} ${q.marks===1?'mark':'marks'}</span>${st.done?'':`<span class="att" id="att">${st.tries?'Second go':'First go'}</span>`}</div>
       <div class="cbody">
       <h3>${esc(q.title)}</h3>
-      ${q.src?`<div class="src">${icon('cloche',18,'#262626')} Real exam question: ${esc(q.src)}</div>`:''}
+      ${q.src?`<div class="src">${icon('cloche',18,'#262626')} Exam-style question</div>`:''}
       <div class="prompt">${arrows(q.prompt)}</div>
       <div id="ia" class="ia"></div>
       <div id="fb" aria-live="polite"></div>
@@ -1012,7 +1046,7 @@ function setActs(q, st){
 }
 function check(q, st){
   if(!answered(q, st.ans)){ $('#msg').textContent=missingMsg(q); flash($('#msg')); return; }
-  const res=mark(q, st.ans); st.tries++; st.best=Math.max(st.best,res.score); st.last=res;
+  const res=mark(q, st.ans); st.tries++; st.best=Math.max(st.best,res.score); st.last=res; saveProgress();
   if(st.tries===1) st.first = res.score===q.marks;
   if(res.score===q.marks || st.tries>=2){ st.done=true; if(st.tries===1&&res.score===q.marks) S.combo++; else S.combo=0; renderInteraction(q,$('#ia'),st,'review'); showFeedback(q, st, res, false); const at=$('#att'); if(at) at.remove(); }
   else {
@@ -1071,7 +1105,7 @@ function showResults(){
     <div class="verdict">${stars(pct)}<div class="rname">${rankOf(pct)}</div><div class="sub">${tot} marks from the stations you have finished (${pct}%)</div></div>
     <div class="tw"><table class="hs"><thead><tr><th>Station</th><th>Marks</th><th></th><th>First time</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p>${firsts} of ${allQs().length} orders served first time. Ranks: Kitchen Porter, Commis Chef 30%, Chef de Partie 50%, Sous Chef 70%, Head Chef 85%.</p>
-    <p class="sub">Your progress is saved in this browser. Take a screenshot if your teacher wants to see it.</p>
+    <p class="sub">Your progress is saved in this browser. Best saved across all levels: ${savedTotal()}/${TOTAL} marks.</p>
     <div class="actions c"><button class="big" data-go="map">All stations</button><button class="ghost" id="btnReset">Start a new service</button></div>
   </div></section>`;
   $$('.results [data-go="map"]').forEach(b=>b.onclick=showMap);
@@ -1090,19 +1124,16 @@ var C=window.CSHUB, P='cshub-progress';
 function report(sum){ try{ var all=JSON.parse(localStorage.getItem(P)||'{}')||{}, id=C.course+'/'+C.folder;
   if(sum&&(sum.a>0||sum.s>0)){ sum.t=Date.now(); all[id]=sum; } else delete all[id];
   localStorage.setItem(P,JSON.stringify(all)); }catch(e){} }
-function get(){return {res:S.res};}
-function restore(d){Object.assign(S.res,d.res||{});}
-function after(){}
-function summary(){var v=Object.values(S.res),a=0,s=0;v.forEach(function(r){if(r&&r.done){a++;s+=+(r.best)||0;}});return {s:s,m:TOTAL,a:a,q:allQs().length,u:'questions'};}
+function LEVELS(){ return W.levels; }
 
-try{ var raw=localStorage.getItem(C.key); if(raw) restore(JSON.parse(raw)); }catch(e){}
+function store(){ try{ return (JSON.parse(localStorage.getItem(C.key))||{}).best||{}; }catch(e){ return {}; } }
+function summary(){ var b=store(), s=0, a=0, m=0, n=0;
+  LEVELS().forEach(function(L){ n++; m+=L.max; var v=b[L.id]; if(typeof v==='number'&&v>0){ a++; s+=Math.min(v,L.max); } });
+  return {s:s,m:m,a:a,q:n,u:'levels'}; }
 var last=null;
-function tick(){ if(window.__cshubReset) return; try{ var d=get(), s=d?JSON.stringify(d):null;
-  if(s!==last){ last=s; if(s) localStorage.setItem(C.key,s); report(summary()); } }catch(e){} }
-C.clear=function(){ try{ localStorage.removeItem(C.key); }catch(e){} };
-try{ after(); }catch(e){}
-tick(); setInterval(tick,1500); addEventListener('pagehide',tick);
-document.addEventListener('visibilitychange',function(){ if(document.hidden) tick(); });
+function tick(){ if(window.__cshubReset) return; try{ var s=localStorage.getItem(C.key); if(s!==last){ last=s; report(summary()); } }catch(e){} }
+C.clear=function(){ try{ localStorage.removeItem(C.key); (C.legacy||[]).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} };
+tick(); setInterval(tick,2000); addEventListener('pagehide',tick);
 
 })();
 
