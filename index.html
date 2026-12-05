@@ -51,8 +51,11 @@
   .filters button:hover{background:rgba(255,255,255,.2)}
   .filters button[aria-pressed="true"]{background:#fff;color:#1b2a4a;border-color:#fff}
   .filters button:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
-  .mine{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;margin:18px auto 0;font-size:15px;opacity:.95}
-  .mine .track{width:180px;height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+  .mine{display:grid;justify-content:center;gap:8px;margin:18px auto 0;font-size:15px;opacity:.95}
+  .mine-h{text-align:center}
+  .mine .prow{display:grid;grid-template-columns:auto minmax(90px,180px) 3.2em;gap:12px;align-items:center}
+  .mine .pn{text-align:right}
+  .mine .track{height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
   .mine .fill{height:100%;background:#7FD1AE;border-radius:4px}
   .prog{margin-top:8px}
   .prog .track{height:6px;border-radius:3px;background:#eef1f7;overflow:hidden}
@@ -173,10 +176,25 @@ footer .disc{display:block;margin-top:6px;font-size:12px}
     var play = a.querySelector('.play'); if (play && p.a < p.q) play.textContent = 'Continue →'; else if (play) play.textContent = 'Review →';
   });
   if (started) {
-    var all = Math.round(pctSum / cards.length);
+    // one row per paper: average of that paper's resources (unstarted count as 0)
+    var byPaper = {}, order = [];
+    cards.forEach(function (a) {
+      var t = a.querySelector('.paper').textContent.trim();
+      if (!byPaper[t]) { byPaper[t] = { n: 0, sum: 0, started: 0 }; order.push(t); }
+      var p = prog[COURSE + '/' + a.getAttribute('href').replace(/\/$/, '')];
+      byPaper[t].n++;
+      if (p && p.m) { byPaper[t].started++; byPaper[t].sum += Math.min(100, 100 * p.s / p.m); }
+    });
+    order.sort();
     var m = document.createElement('div'); m.className = 'mine';
-    m.innerHTML = '<span>Your progress: <b>' + started + ' of ' + cards.length + '</b> started</span>' +
-      '<span class="track" aria-hidden="true"><span class="fill" style="display:block;width:' + Math.max(all, 2) + '%"></span></span><span><b>' + all + '%</b> of the course</span>';
+    var h = '<div class="mine-h">Your progress: <b>' + started + ' of ' + cards.length + '</b> started</div>';
+    order.forEach(function (t) {
+      var g = byPaper[t], pct = Math.round(g.sum / g.n);
+      h += '<div class="prow"><span class="pn">' + t + ' progress</span>' +
+        '<span class="track" role="progressbar" aria-label="' + t + ' progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span class="fill" style="display:block;width:' + Math.max(pct, 2) + '%"></span></span>' +
+        '<span class="pp"><b>' + pct + '%</b></span></div>';
+    });
+    m.innerHTML = h;
     document.querySelector('header').appendChild(m);
   }
   // Paper filters (only when the hub has more than one paper)
