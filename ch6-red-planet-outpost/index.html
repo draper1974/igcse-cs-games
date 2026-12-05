@@ -208,8 +208,42 @@ select:focus,input:focus{outline:3px solid color-mix(in srgb,var(--lv) 40%,trans
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+
+<meta name="description" content="Chapter 6: Red Planet Outpost. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Computer Science Revision Hub">
+<meta property="og:title" content="Red Planet Outpost – Mission Control">
+<meta property="og:description" content="Chapter 6: Red Planet Outpost. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:url" content="https://draper1974.github.io/igcse-cs-games/ch6-red-planet-outpost/">
+<meta property="og:image" content="https://draper1974.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
+<style id="cshub-style">
+#cshub-bar,#cshub-bar *{all:revert;box-sizing:border-box}
+#cshub-bar{display:flex!important;align-items:center;gap:10px;position:relative;z-index:2147483000;margin:0;padding:0 14px;min-height:42px;
+  background:#16213a;color:#fff;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
+#cshub-bar .cshub-a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
+#cshub-bar .cshub-a:hover,#cshub-bar .cshub-a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+#cshub-bar .cshub-a:focus-visible{box-shadow:0 0 0 2px #FFD27A}
+#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#AEB8CC;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#AEB8CC;font:500 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:7px 8px;border-radius:8px;white-space:nowrap}
+#cshub-bar .cshub-reset:hover,#cshub-bar .cshub-reset:focus-visible{color:#fff;background:rgba(255,255,255,.14);outline:none}
+#cshub-bar .cshub-next{background:#2B4C8C}
+#cshub-bar .cshub-short{display:none}
+#cshub-bar .cshub-next>span{max-width:260px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
+@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 8px;gap:4px}
+  #cshub-bar .cshub-next>span{max-width:120px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
+@media print{#cshub-bar{display:none!important}}
+</style>
 </head>
 <body>
+<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 6 · Red Planet Outpost</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch7-drawing-office/" title="Next: Chapter 7 · Part 1 – The Drawing Office"><span><span class="cshub-long">Next: </span>The Drawing Office</span> →</a></nav>
+<script>window.CSHUB={"course": "igcse", "folder": "ch6-red-planet-outpost", "key": "cshub-igcse-ch6-red-planet-outpost-v1"};</script>
+
 <header class="top"><div class="in">
   <button class="logo" id="homeBtn" aria-label="Back to the mission map">
     <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#B4532F" stroke="#2A1C17" stroke-width="2"/><circle cx="20" cy="20" r="18" fill="none" stroke="#FFFCF8" stroke-width="1.5" stroke-dasharray="2 3" transform="scale(.82) translate(4.4 4.4)"/><path d="M8 26 Q20 18 32 26" fill="none" stroke="#FFD9B8" stroke-width="2"/><rect x="14" y="13" width="12" height="6" rx="2" fill="#FFFCF8"/><circle cx="16" cy="21" r="2" fill="#2A1C17"/><circle cx="24" cy="21" r="2" fill="#2A1C17"/><line x1="23" y1="13" x2="25" y2="8" stroke="#FFFCF8" stroke-width="1.5"/></svg>
@@ -747,7 +781,7 @@ function showWelcome(){
      <li>Three practice sectors, then a final of <b>real Paper 1</b> questions.</li>
      <li>Wrong first time? You get a <b>Flight note</b> and one more try. A full-marks retry still scores full marks.</li>
      <li>After each question, read the <b>Mission log</b> to see each mark point.</li>
-     <li>The <b>Mission brief</b> button recaps each sector. Scores are not saved.</li></ul>
+     <li>The <b>Mission brief</b> button recaps each sector. Your progress is saved in this browser.</li></ul>
     <button class="btn pri" id="startBtn">Go to the mission map →</button></div>
    <div>${sceneSVG()}<p class="muted" style="font-size:14px;margin-top:6px">Watch the dome: sensor → microprocessor → actuator, on a loop.</p></div></div>`;
   $("#startBtn").onclick=showMap; runScene(); scrollTop();
@@ -1037,6 +1071,35 @@ explain2(q,box){
 };
 
 updatePts(); showWelcome();
+</script>
+
+<script id="cshub-progress">
+(function(){
+
+var C=window.CSHUB, P='cshub-progress';
+function report(sum){ try{ var all=JSON.parse(localStorage.getItem(P)||'{}')||{}, id=C.course+'/'+C.folder;
+  if(sum&&(sum.a>0||sum.s>0)){ sum.t=Date.now(); all[id]=sum; } else delete all[id];
+  localStorage.setItem(P,JSON.stringify(all)); }catch(e){} }
+function get(){return {scores:S.scores};}
+function restore(d){Object.assign(S.scores,d.scores||{});}
+function after(){updatePts();showWelcome();}
+function summary(){var v=Object.values(S.scores),s=0;v.forEach(function(r){s+=+r.score||0});return {s:s,m:TOTAL,a:v.length,q:allQs().length,u:'questions'};}
+
+try{ var raw=localStorage.getItem(C.key); if(raw) restore(JSON.parse(raw)); }catch(e){}
+var last=null;
+function tick(){ if(window.__cshubReset) return; try{ var d=get(), s=d?JSON.stringify(d):null;
+  if(s!==last){ last=s; if(s) localStorage.setItem(C.key,s); report(summary()); } }catch(e){} }
+C.clear=function(){ try{ localStorage.removeItem(C.key); }catch(e){} };
+try{ after(); }catch(e){}
+tick(); setInterval(tick,1500); addEventListener('pagehide',tick);
+document.addEventListener('visibilitychange',function(){ if(document.hidden) tick(); });
+
+})();
+
+(function(){var b=document.querySelector('#cshub-bar .cshub-reset');if(!b)return;b.addEventListener('click',function(){
+ if(!confirm('Reset your progress in this resource? Your saved answers and scores here will be cleared.'))return;
+ window.__cshubReset=true; var C=window.CSHUB; try{ if(C.clear) C.clear(); var all=JSON.parse(localStorage.getItem('cshub-progress')||'{}'); delete all[C.course+'/'+C.folder]; localStorage.setItem('cshub-progress',JSON.stringify(all)); }catch(e){}
+ location.reload(); });})();
 </script>
 </body>
 </html>
