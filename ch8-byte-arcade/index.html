@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Byte Arcade</title>
-<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Part 1: variables, data types, operators, strings and selection, with real Paper 2 questions.">
+<title>Byte Arcade – Chapter 8 · Part 1 · Foundations</title>
+<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 · Part 1: variables, data types, operators, strings and selection, with exam-style Paper 2 questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Red+Hat+Mono:wght@400;600&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -163,7 +163,7 @@ table.tt,table.hs,table.rt{border-collapse:collapse;margin:10px 0}
 .bin-c .chip{width:100%}
 
 /* tiles */
-.build{background:#070b20;border:2px solid var(--line);border-left:5px solid var(--lc);border-radius:8px;padding:8px;min-height:80px;margin:10px 0}
+.build{background:#070b20;border:2px solid var(--line);border-left:5px solid var(--lc);border-radius:8px;padding:8px;min-height:80px;margin:10px 0;overflow-x:auto;max-width:100%}
 .build-h{font:9px var(--px);color:var(--muted);padding:4px 6px 8px}
 .build .empty{padding:6px}
 .bl{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:3px 6px;cursor:pointer}
@@ -280,13 +280,16 @@ table.rt.pos tr.n td{font-size:.8rem;color:var(--muted)}
   #recapBody{padding:16px} .dfoot{padding:12px 16px}
 }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+.cbadge{margin:14px 0 0;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.saved{margin:0 0 14px;font-weight:700}
+.mbest{margin:0;font-weight:700}
 </style>
 
-<meta name="description" content="Chapter 8 · Part 1: Byte Arcade. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta name="description" content="Chapter 8 · Part 1: Byte Arcade. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Computer Science Revision Hub">
-<meta property="og:title" content="Byte Arcade">
-<meta property="og:description" content="Chapter 8 · Part 1: Byte Arcade. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:title" content="Byte Arcade – Chapter 8 · Part 1 · Foundations">
+<meta property="og:description" content="Chapter 8 · Part 1: Byte Arcade. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
 <meta property="og:url" content="https://draper1974.github.io/igcse-cs-games/ch8-byte-arcade/">
 <meta property="og:image" content="https://draper1974.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -315,13 +318,13 @@ table.rt.pos tr.n td{font-size:.8rem;color:var(--muted)}
 </head>
 <body>
 <nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 8 · Part 1 · Byte Arcade</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch8-track-day/" title="Next: Chapter 8 · Part 2 – Track Day"><span><span class="cshub-long">Next: </span>Track Day</span> →</a></nav>
-<script>window.CSHUB={"course": "igcse", "folder": "ch8-byte-arcade", "key": "cshub-igcse-ch8-byte-arcade-v1"};</script>
+<script>window.CSHUB={"course": "igcse", "folder": "ch8-byte-arcade", "key": "byte-arcade-ch8-v1", "legacy": ["cshub-igcse-ch8-byte-arcade-v1"]};</script>
 
 <header id="hdr"></header>
 <main id="app"></main>
 <dialog id="recap" aria-labelledby="recapTitle"><div id="recapBody"></div><div class="dfoot"><button class="big" id="recapGo">Start stage</button></div></dialog>
 <script>
-/* Byte Arcade – Chapter 8 Part 1 question data.
+/* Byte Arcade – Chapter 8 · Part 1 question data.
    Every computed value was produced by verify.py first. */
 const TYPES5 = ['INTEGER','REAL','CHAR','STRING','BOOLEAN'];
 const has = (seq, id) => seq.indexOf(id) !== -1;
@@ -422,7 +425,7 @@ const LEVELS = [
   <tr><td><code>SUBSTRING(s, start, length)</code></td><td><i>length</i> characters, beginning at position <i>start</i></td><td><code>SUBSTRING("Spaceship", 6, 4)</code> gives "ship"</td></tr></table>
   <p>In <code>SUBSTRING</code> the string always comes <b>first</b>, then the start position, then the number of characters.</p>
   <h3>Use the result</h3>
-  <p>Examiners only give the marks when the result of a string function is <b>assigned</b> to a variable or <b>output</b>:</p>
+  <p>The result of a string function only counts when it is <b>assigned</b> to a variable or <b>output</b>:</p>
   <pre class="code">${'Tag ← UCASE(SUBSTRING(Player, 1, 3))\nOUTPUT LENGTH(Player)'}</pre>
   <h3>Joining items in OUTPUT</h3>
   <p>Commas separate the items in an OUTPUT. Nothing is added between them, so put any spaces you need inside the quotes: <code>OUTPUT "Player ", Name</code>.</p>`,
@@ -564,135 +567,147 @@ const LEVELS = [
 },
 /* ====================================================== FINAL */
 {
-  id:'F', name:'The Exam Boss', sub:'Real Paper 2 questions, marked like the mark scheme',
+  id:'F', name:'The Exam Boss', sub:'Exam-style Paper 2 questions, with full mark points',
   color:'#B18CFF', sprite:'boss', final:true,
   recap:`
-  <p>Every question in this stage is a <b>real Cambridge Paper 2 question</b>. Each one is marked against its mark-scheme points, and you still get one retry with a tip.</p>
-  <h3>What the examiners said</h3>
+  <p>Every question in this stage is an <b>exam-style Paper 2 question</b>, with full mark points. You still get one retry with a tip.</p>
+  <h3>Boss tips</h3>
   <ul>
-  <li>DIV and MOD are <b>arithmetic</b> operators. Relational operators (such as <code>&gt;</code> and <code>&lt;=</code>) and logical operators (AND, OR, NOT) are not.</li>
-  <li>A telephone number that starts with <b>+</b> is a <b>string</b>, not an integer.</li>
-  <li>Use the <b>identifiers given in the question</b>, for example <code>Fact</code> or <code>LastName</code>.</li>
-  <li>The result of <code>UCASE</code> or <code>SUBSTRING</code> only gains marks when it is <b>assigned</b> to a variable or <b>output</b>.</li>
-  <li>Write pseudocode, not real program code such as Python.</li>
+  <li>DIV and MOD are <b>arithmetic</b> operators, just like + and *. Relational operators (such as <code>&gt;</code> and <code>&lt;=</code>) compare values, and logical operators (AND, OR, NOT) combine conditions.</li>
+  <li>A code with leading zeros, a + sign or a space, such as a membership code <code>0072</code>, is stored as a <b>string</b>, not an integer.</li>
+  <li>Use the <b>identifiers given in the question</b> exactly as they are written.</li>
+  <li>The result of a string function such as <code>LCASE</code> or <code>SUBSTRING</code> only counts when it is <b>assigned</b> to a variable or <b>output</b>.</li>
+  <li>Write pseudocode, not program code such as Python: LENGTH not LEN, LCASE not LOWER.</li>
   </ul>
   <h3>Command words</h3>
   <p><b>Identify</b>: name or select. <b>State</b>: give a short answer. <b>Explain</b>: set out purposes or reasons. <b>Write</b>: give the pseudocode statements.</p>`,
   qs:[
-  { id:'B1', title:'Selection statement', type:'mcq', marks:1, src:'Nov 2024 Paper 22, Q2',
-    prompt:'Tick one box to complete this sentence.<br>A pseudocode example of a selection statement is',
-    options:['CALL Sorting(Value1, Value2)','DECLARE Count : INTEGER','IF X = 7 THEN Y ← 21 ENDIF','WHILE X <> -1 DO'], ans:2, codeOpts:true,
-    hint:'Selection chooses which statements run, depending on a condition. One of the others is iteration.',
-    explain:`<p><b>C</b>. An IF statement is selection. CALL runs a procedure, DECLARE declares a variable, and WHILE … DO is iteration (a pre-condition loop).</p>`
+  { id:'B1', title:'Spot the selection', type:'mcq', marks:1, src:'exam-style',
+    prompt:'Tick one box to complete this sentence.<br>The pseudocode statement that is an example of selection is',
+    options:['FOR Lap ← 1 TO 3','IF Lives = 0 THEN OUTPUT "Game over" ENDIF','Score ← Score + 10','REPEAT … UNTIL Lives = 0'], ans:1, codeOpts:true,
+    hint:'Selection decides which statements run, using a condition. Two of the other options repeat statements.',
+    explain:`<p><b>B</b>. An IF statement is selection: the output only happens when the condition is TRUE. FOR and REPEAT … UNTIL are iteration, and <code>Score ← Score + 10</code> is an assignment.</p>`,
+    checks:[{name:'iteration chosen',a:0,expect:0}]
   },
-  { id:'B2', title:'Single character data type', type:'mcq', marks:1, src:'June 2026 Paper 22, Q2',
-    prompt:'Tick one box to identify a programming data type used to store a single letter, symbol or number input from the keyboard.',
-    options:['Boolean','char','integer','real'], ans:1,
-    hint:'The key word is "single". Which data type holds exactly one character?',
-    explain:`<p><b>B – char</b>. A char stores one character, which can be a letter, a symbol or a digit, for example <code>'7'</code>.</p>`
+  { id:'B2', title:'One letter grade', type:'mcq', marks:1, src:'exam-style',
+    prompt:'A game stores the difficulty grade a player picks. The grade is always one of the letters A, B or C.<br>Tick one box to identify the most appropriate data type for the grade.',
+    options:['string','integer','char','Boolean'], ans:2,
+    hint:'How many characters does the grade ever hold?',
+    explain:`<p><b>C – char</b>. A char stores exactly one character, such as <code>'B'</code>. A string would work, but char is the most appropriate for a single character.</p>`,
+    checks:[{name:'string chosen',a:0,expect:0}]
   },
-  { id:'B3', title:'Not arithmetic operators', type:'multi', marks:4, pick:4, src:'June 2026 Paper 21, Q2',
-    prompt:'Identify <b>four</b> operators that are <b>not</b> arithmetic operators from the list.',
-    options:['/','>','<=','+','*','^','AND','DIV','MOD','NOT'], ans:[1,2,6,9], codeOpts:true,
-    hint:'Arithmetic operators work out a number, and that includes DIV and MOD. Look for operators that compare two values or combine conditions.',
-    explain:`<p><b>&gt;</b> and <b>&lt;=</b> are relational operators; <b>AND</b> and <b>NOT</b> are logical operators. One mark for each. The examiners noted that some candidates chose DIV and MOD, but these are arithmetic operators.</p>`
+  { id:'B3', title:'Arithmetic operators', type:'multi', marks:4, pick:4, src:'exam-style',
+    prompt:'Identify <b>four</b> arithmetic operators from the list.',
+    options:['=','-','OR','MOD','<>','^','>=','DIV','AND','<'], ans:[1,3,5,7], codeOpts:true,
+    hint:'Arithmetic operators work out a number from two numbers. DIV and MOD count. Operators that compare values or combine conditions do not.',
+    explain:`<p><b>-</b> (subtract), <b>^</b> (raise to the power), <b>DIV</b> and <b>MOD</b> are arithmetic operators: one mark each. <code>=</code>, <code>&lt;&gt;</code>, <code>&gt;=</code> and <code>&lt;</code> are relational operators; OR and AND are logical operators.</p>`,
+    checks:[{name:'two right, two relational',a:[1,3,0,4],expect:2}]
   },
-  { id:'B4', title:'Data types for student details', type:'fields', marks:3, src:'June 2026 Paper 21, Q3',
+  { id:'B4', title:'Data types for a player record', type:'fields', marks:3, src:'exam-style',
     prompt:'Complete the table by writing the most appropriate data type for each variable described.',
-    table:{ head:['Variable','Description','Example data','Data type'], rows:[['Age','the age of the student','16','[[a]]'],['TelephoneNumber','the telephone number of the student','+44 7846398573','[[b]]'],['Teenager','whether the student is a teenager or not','TRUE','[[c]]']], codeCol:0 },
-    fields:(()=>{const o=['Boolean','char','integer','real','string'];return {a:{kind:'select',options:o,ans:'integer'},b:{kind:'select',options:o,ans:'string'},c:{kind:'select',options:o,ans:'Boolean'}};})(),
-    hint:'Look closely at the example telephone number. Could you store a + sign and a space in a number data type? Would you ever do arithmetic with it?',
-    explain:`<p>Age: <b>integer</b>. TelephoneNumber: <b>string</b>. Teenager: <b>Boolean</b>. The examiners noted that some candidates chose integer for the telephone number, but it starts with a + and contains a space, so it must be a string. Database data types such as "text" were not accepted here, because the question is about programming variables.</p>`
+    table:{ head:['Variable','Description','Example data','Data type'], rows:[['Lives','the number of lives the player has left','3','[[a]]'],['BestTime','the player’s fastest lap time in seconds','38.75','[[b]]'],['MemberCode','the player’s arcade membership code','0072','[[c]]']], codeCol:0 },
+    fields:(()=>{const o=['Boolean','char','integer','real','string'];return {a:{kind:'select',options:o,ans:'integer'},b:{kind:'select',options:o,ans:'real'},c:{kind:'select',options:o,ans:'string'}};})(),
+    hint:'Look at the example data. Which one has a decimal point? Which one would lose its leading zeros if it were stored as a number?',
+    explain:`<p>Lives: <b>integer</b> (a whole number). BestTime: <b>real</b> (it has a fractional part). MemberCode: <b>string</b>. A common mistake is to choose integer for a code made of digits, but 0072 stored as a number would become 72, and no arithmetic is ever done with it.</p>`,
+    checks:[{name:'code as integer',a:{a:'integer',b:'real',c:'integer'},expect:2}]
   },
-  { id:'B5', title:'Using variables and constants', type:'builder', marks:3, pick:3, src:'Nov 2023 Paper 22, Q5',
-    prompt:'Explain how variables and constants should be used when creating and running a program. <span class="dim">Choose the three statements that would earn the most marks.</span>',
+  { id:'B5', title:'Variables and constants', type:'builder', marks:3, pick:3, src:'exam-style',
+    prompt:'Explain the difference between a variable and a constant in a game program. Use an example of each. <span class="dim">Choose the three statements that would earn the most marks.</span>',
+    model:[0,1,2],
     statements:[
-      {t:'Variables and constants should have meaningful identifiers…', mp:'MP1'},
-      {t:'…so that programmers are able to understand their purpose.', mp:'MP2', needs:'MP1'},
-      {t:'They are both used for data storage.', mp:'MP3'},
-      {t:'Constants store values that never change during the execution of a program.', mp:'MP4'},
-      {t:'Variables store values that can change during the execution of a program.', mp:'MP5'},
-      {t:'A constant can be changed by the user with an INPUT statement.', why:'Wrong: a constant never changes while the program runs.'},
-      {t:'Variables can only be used to store numbers.', why:'Wrong: a variable can store any data type, such as a string or a Boolean.'},
-      {t:'Constants are declared with the keyword DECLARE.', why:'Wrong: constants are set with CONSTANT, for example CONSTANT Pi ← 3.142.'}
+      {t:'A variable is a named storage location whose value can change while the program runs…', mp:'V1'},
+      {t:'…for example Score, which increases each time the player collects a coin.', mp:'V2', needs:'V1'},
+      {t:'A constant is a named value that cannot change while the program runs…', mp:'C1'},
+      {t:'…for example MaxLives, which is always 3.', mp:'C2', needs:'C1'},
+      {t:'Both should be given meaningful identifiers so that their purpose is clear.', mp:'G1'},
+      {t:'A constant can be changed by the player with an INPUT statement.', why:'Wrong: a constant keeps the same value for the whole run.'},
+      {t:'Variables can only store whole numbers.', why:'Wrong: a variable can be any data type, such as a string or a Boolean.'},
+      {t:'A constant is set up with the keyword DECLARE.', why:'Wrong: a constant is set up with CONSTANT, for example CONSTANT MaxLives ← 3.'}
     ],
-    hint:'The mark scheme has a pair of linked points about naming, plus points about what each one stores and whether the value can change.',
-    explain:`<p>Mark-scheme points (max three): meaningful identifiers (MP1) … so programmers can understand their purpose (MP2); both are used for data storage (MP3); constants store values that never change during execution (MP4); variables store values that can change during execution (MP5). MP2 is an expansion, so it only scores alongside MP1. Any three valid points earn full marks.</p>`
+    hint:'Say what each one is and whether its value can change. An example only scores alongside the point it illustrates.',
+    explain:`<p>Mark points (max three): a variable's value can change while the program runs; … with a suitable example such as Score; a constant's value cannot change while the program runs; … with a suitable example such as MaxLives; both should have meaningful identifiers. An example beginning “…” only scores with the point it expands.</p>`,
+    checks:[{name:'variable + example only',a:[0,1,5],expect:2},{name:'example without its point',a:[3,1,6],expect:0},{name:'alternative full answer',a:[2,3,4],expect:3}]
   },
-  { id:'B6', title:'Phrase length and upper case', type:'tiles', marks:3, src:'June 2023 Paper 21, Q8(a)',
-    prompt:'The function <code>LENGTH(Phrase)</code> calculates the length of a string <code>Phrase</code>.<br>Write the pseudocode statements to:<ul><li>store the string "The beginning is the most important part" in Phrase</li><li>calculate and output the length of the string</li><li>output the string in upper case.</li></ul>',
-    tiles:[{id:'T1',t:'Phrase ← "The beginning is the most important part"'},{id:'T2',t:'OUTPUT LENGTH(Phrase)'},{id:'T3',t:'OUTPUT UCASE(Phrase)'},{id:'D1',t:'Phrase ← The beginning is the most important part'},{id:'D2',t:'OUTPUT LEN(Phrase)'},{id:'D3',t:'OUTPUT UPPER(Phrase)'},{id:'D4',t:'UCASE(Phrase)'}],
+  { id:'B6', title:'Coin message', type:'tiles', marks:3, src:'exam-style',
+    prompt:'The function <code>LENGTH(Message)</code> returns the number of characters in the string <code>Message</code>.<br>Write the pseudocode statements to:<ul><li>store the string "Insert Two Coins To Play On" in Message</li><li>output the length of the string</li><li>output the string in lower case.</li></ul>',
+    tiles:[{id:'T1',t:'Message ← "Insert Two Coins To Play On"'},{id:'T2',t:'OUTPUT LENGTH(Message)'},{id:'T3',t:'OUTPUT LCASE(Message)'},{id:'D1',t:'Message ← Insert Two Coins To Play On'},{id:'D2',t:'OUTPUT LEN(Message)'},{id:'D3',t:'OUTPUT LOWER(Message)'},{id:'D4',t:'LCASE(Message)'}],
     model:['T1','T2','T3'], max:3,
     mps:[
-      {t:'Storing the string in Phrase', f:s=>has(s,'T1') && !has(s,'D1')},
-      {t:'Correct use of the LENGTH function', f:s=>has(s,'T2') && !has(s,'D2')},
-      {t:'Correct use of the UCASE function', f:s=>has(s,'T3') && !anyOf(s,['D3','D4'])},
-      {t:'Correct outputs of LENGTH and UCASE (after the string is stored)', f:s=>has(s,'T1')&&has(s,'T2')&&has(s,'T3')&&pos(s,'T1')<pos(s,'T2')&&pos(s,'T1')<pos(s,'T3')&&!anyOf(s,['D1','D2','D3','D4'])}
+      {t:'The string is stored in Message, inside double quotes', f:s=>has(s,'T1') && !has(s,'D1')},
+      {t:'LENGTH is used on Message', f:s=>has(s,'T2') && !has(s,'D2')},
+      {t:'LCASE is used on Message', f:s=>has(s,'T3') && !anyOf(s,['D3','D4'])},
+      {t:'Both results are output, after the string has been stored', f:s=>has(s,'T1')&&has(s,'T2')&&has(s,'T3')&&pos(s,'T1')<pos(s,'T2')&&pos(s,'T1')<pos(s,'T3')&&!anyOf(s,['D1','D2','D3','D4'])}
     ],
-    hint:'A string being stored needs double quotes. The Cambridge function names are LENGTH and UCASE. A result must be output to score.',
-    explain:`<pre class="code">${'Phrase ← "The beginning is the most important part"\nOUTPUT LENGTH(Phrase)\nOUTPUT UCASE(Phrase)'}</pre><p>One mark per point, max three: storing the string in Phrase; correct use of LENGTH; correct use of UCASE; correct outputs of LENGTH and UCASE. LEN and UPPER are program code, not pseudocode, and <code>UCASE(Phrase)</code> on its own line does nothing with the result.</p>`
+    hint:'A string needs double quotes when it is stored. Use the pseudocode function names, and make sure each result is output.',
+    explain:`<pre class="code">${'Message ← "Insert Two Coins To Play On"\nOUTPUT LENGTH(Message)\nOUTPUT LCASE(Message)'}</pre><p>Mark points (max three): storing the string in Message; using LENGTH; using LCASE; outputting both results after the string is stored. LEN and LOWER are program code, not pseudocode, and <code>LCASE(Message)</code> on its own line does nothing with the result.</p>`,
+    checks:[{name:'no quotes',a:['D1','T2','T3'],expect:2},{name:'LEN used',a:['T1','D2','T3'],expect:2}]
   },
-  { id:'B7', title:'Write the output', type:'fields', marks:2, src:'June 2023 Paper 21, Q8(b)',
+  { id:'B7', title:'Write the output', type:'fields', marks:2, src:'exam-style',
     prompt:'Write the output your pseudocode from the last question should produce.',
-    code:'Phrase ← "The beginning is the most important part"\nOUTPUT LENGTH(Phrase)\nOUTPUT UCASE(Phrase)',
+    code:'Message ← "Insert Two Coins To Play On"\nOUTPUT LENGTH(Message)\nOUTPUT LCASE(Message)',
     table:{ head:['Line','Output'], rows:[['1','[[a]]'],['2','[[b]]']] },
-    fields:{ a:{kind:'text',norm:'out',ans:['40'],w:6}, b:{kind:'text',norm:'out',ans:['THE BEGINNING IS THE MOST IMPORTANT PART'],w:30} },
-    hint:'Count every character in the phrase, including the spaces between the words. For line 2, every letter becomes a capital.',
-    explain:`<p>One mark for each correct line: <b>40</b> and <b>THE BEGINNING IS THE MOST IMPORTANT PART</b>. The phrase has 34 letters and 6 spaces, which makes 40 characters.</p>`
+    fields:{ a:{kind:'text',norm:'out',ans:['27'],w:6}, b:{kind:'text',norm:'out',ans:['insert two coins to play on'],w:30} },
+    hint:'Count every character, including the spaces between the words. In line 2 every capital letter becomes lower case.',
+    explain:`<p>One mark for each correct line: <b>27</b> and <b>insert two coins to play on</b>. The message has 22 letters and 5 spaces, which makes 27 characters.</p>`,
+    checks:[{name:'letters only counted',a:{a:'22',b:'insert two coins to play on'},expect:1}]
   },
-  { id:'B8', title:'The Mind', type:'fields', marks:5, src:'Nov 2023 Paper 22, Q7',
-    prompt:'The string operation <code>SUBSTRING(Quote, Start, Number)</code> returns a string from <code>Quote</code> beginning at position <code>Start</code> that is <code>Number</code> characters long. The first character in <code>Quote</code> is in position 1.<br>Write pseudocode statements to:<ul><li>store the string "Learning Never Exhausts The Mind" in Quote</li><li>extract and display the words "The Mind" from the string</li><li>output the original string in lower case.</li></ul>',
-    code:'Quote ← [[q]]\nStart ← [[s]]\nNumber ← [[n]]\nOUTPUT SUBSTRING([[p]], Start, Number)\nOUTPUT [[f]](Quote)',
-    fields:{ q:{kind:'select',shuffle:1,options:['"Learning Never Exhausts The Mind"','Learning Never Exhausts The Mind','"The Mind"'],ans:'"Learning Never Exhausts The Mind"'}, s:{kind:'text',norm:'num',ans:['25'],w:3}, n:{kind:'text',norm:'num',ans:['8'],w:3}, p:{kind:'select',shuffle:1,options:['Quote','"Quote"','Start'],ans:'Quote'}, f:{kind:'select',shuffle:1,options:['LCASE','UCASE','LOWER'],ans:'LCASE'} },
+  { id:'B8', title:'Pixel Perfect', type:'fields', marks:5, src:'exam-style',
+    prompt:'The string operation <code>SUBSTRING(Motto, Start, Number)</code> returns the string from <code>Motto</code> that begins at position <code>Start</code> and is <code>Number</code> characters long. The first character in <code>Motto</code> is in position 1.<br>Write pseudocode statements to:<ul><li>store the string "Practice Makes Pixel Perfect" in Motto</li><li>extract and output the words "Pixel Perfect" from the string</li><li>output the original string in upper case.</li></ul>',
+    code:'Motto ← [[q]]\nStart ← [[s]]\nNumber ← [[n]]\nOUTPUT SUBSTRING([[p]], Start, Number)\nOUTPUT [[f]](Motto)',
+    fields:{ q:{kind:'select',shuffle:1,options:['"Practice Makes Pixel Perfect"','Practice Makes Pixel Perfect','"Pixel Perfect"'],ans:'"Practice Makes Pixel Perfect"'}, s:{kind:'text',norm:'num',ans:['16'],w:3}, n:{kind:'text',norm:'num',ans:['13'],w:3}, p:{kind:'select',shuffle:1,options:['Motto','"Motto"','Start'],ans:'Motto'}, f:{kind:'select',shuffle:1,options:['UCASE','LCASE','UPPER'],ans:'UCASE'} },
     max:5,
     mps:[
-      {t:'MP1 storing the string in Quote', f:v=>v.q==='"Learning Never Exhausts The Mind"'},
-      {t:'MP2 correct assignment for Start (25)', f:v=>norm('num',v.s)==='25'},
-      {t:'MP3 correct assignment for Number (8)', f:v=>norm('num',v.n)==='8'},
-      {t:'MP4 SUBSTRING with Quote as the first parameter', f:v=>v.p==='Quote'},
-      {t:'MP5 correct use of LCASE', f:v=>v.f==='LCASE'},
-      {t:'MP6 two correct outputs', f:v=>v.q==='"Learning Never Exhausts The Mind"'&&norm('num',v.s)==='25'&&norm('num',v.n)==='8'&&v.p==='Quote'&&v.f==='LCASE'}
+      {t:'The whole string is stored in Motto, in quotes', f:v=>v.q==='"Practice Makes Pixel Perfect"'},
+      {t:'Start is set to 16', f:v=>norm('num',v.s)==='16'},
+      {t:'Number is set to 13', f:v=>norm('num',v.n)==='13'},
+      {t:'SUBSTRING is given the identifier Motto as its first parameter', f:v=>v.p==='Motto'},
+      {t:'UCASE is used for the upper-case output', f:v=>v.f==='UCASE'},
+      {t:'Both outputs are correct', f:v=>v.q==='"Practice Makes Pixel Perfect"'&&norm('num',v.s)==='16'&&norm('num',v.n)==='13'&&v.p==='Motto'&&v.f==='UCASE'}
     ],
-    hint:'Count the positions carefully, spaces included: "Learning " uses positions 1 to 9. "The Mind" is two words and a space. LOWER is program code.',
-    explain:`<pre class="code">${'Quote ← "Learning Never Exhausts The Mind"\nStart ← 25\nNumber ← 8\nOUTPUT SUBSTRING(Quote, Start, Number)\nOUTPUT LCASE(Quote)'}</pre><p>"Learning " (9) + "Never " (6) + "Exhausts " (9) = 24 characters, so "The Mind" starts at position <b>25</b> and is <b>8</b> characters long. Six mark points, max five.</p>`
+    hint:'Count the positions, spaces included: "Practice " uses positions 1 to 9. "Pixel Perfect" is two words and a space. UPPER is program code.',
+    explain:`<pre class="code">${'Motto ← "Practice Makes Pixel Perfect"\nStart ← 16\nNumber ← 13\nOUTPUT SUBSTRING(Motto, Start, Number)\nOUTPUT UCASE(Motto)'}</pre><p>"Practice " (9) + "Makes " (6) = 15 characters, so "Pixel Perfect" starts at position <b>16</b> and is <b>13</b> characters long (5 + 1 + 7). The second output is PRACTICE MAKES PIXEL PERFECT. Six mark points, max five.</p>`,
+    checks:[{name:'start counted from 0',a:{q:'"Practice Makes Pixel Perfect"',s:'15',n:'13',p:'Motto',f:'UCASE'},expect:4},{name:'no quotes, wrong function',a:{q:'Practice Makes Pixel Perfect',s:'16',n:'13',p:'Motto',f:'UPPER'},expect:3}]
   },
-  { id:'B9', title:'CASE for 1 to 4', type:'tiles', marks:5, src:'June 2024 Paper 21, Q5',
-    prompt:'Write the pseudocode statements to perform this task:<ul><li>accept the input of a whole number from 1 to 4 inclusive</li><li>use a CASE statement to output the number (1 to 4 inclusive) that was entered, or output the word "ERROR" if a 1 to 4 inclusive number was not entered.</li></ul>',
-    tiles:[{id:'T1',t:'INPUT Number'},{id:'T2',t:'CASE OF Number'},{id:'T3',t:'1 : OUTPUT Number'},{id:'T4',t:'2 : OUTPUT Number'},{id:'T5',t:'3 : OUTPUT Number'},{id:'T6',t:'4 : OUTPUT Number'},{id:'T7',t:'OTHERWISE OUTPUT "ERROR"'},{id:'T8',t:'ENDCASE'},{id:'D1',t:'ENDIF'},{id:'D2',t:'IF Number >= 1 AND Number <= 4'},{id:'D3',t:'5 : OUTPUT Number'},{id:'D4',t:'OUTPUT "ERROR"'}],
-    model:['T1','T2','T3','T4','T5','T6','T7','T8'],
-    mps:(()=>{const inCase=(s,x)=>has(s,x)&&has(s,'T2')&&has(s,'T8')&&pos(s,'T2')<pos(s,x)&&pos(s,x)<pos(s,'T8');
+  { id:'B9', title:'CASE for difficulty', type:'tiles', marks:5, src:'exam-style',
+    prompt:'Write the pseudocode statements to perform this task:<ul><li>accept the input of a difficulty level, which should be 1, 2 or 3</li><li>use a CASE statement to output "Easy" for 1, "Medium" for 2 or "Hard" for 3, or output "Invalid" if any other value was entered.</li></ul>',
+    tiles:[{id:'T1',t:'INPUT Level'},{id:'T2',t:'CASE OF Level'},{id:'T3',t:'1 : OUTPUT "Easy"'},{id:'T4',t:'2 : OUTPUT "Medium"'},{id:'T5',t:'3 : OUTPUT "Hard"'},{id:'T6',t:'OTHERWISE OUTPUT "Invalid"'},{id:'T7',t:'ENDCASE'},{id:'D1',t:'ENDIF'},{id:'D2',t:'IF Level >= 1 AND Level <= 3'},{id:'D3',t:'4 : OUTPUT "Hard"'},{id:'D4',t:'OUTPUT "Invalid"'}],
+    model:['T1','T2','T3','T4','T5','T6','T7'],
+    mps:(()=>{const inCase=(s,x)=>has(s,x)&&has(s,'T2')&&has(s,'T7')&&pos(s,'T2')<pos(s,x)&&pos(s,x)<pos(s,'T7');
       return [
-      {t:'MP1 correct input statement with an appropriate variable', f:s=>has(s,'T1') && (!has(s,'T2') || pos(s,'T1')<pos(s,'T2'))},
-      {t:'MP2 elements of the selection statement present: CASE OF … ENDCASE', f:s=>has(s,'T2')&&has(s,'T8')&&pos(s,'T2')<pos(s,'T8')&&!anyOf(s,['D1','D2'])},
-      {t:'MP3 at least one correct branch in the CASE statement', f:s=>['T3','T4','T5','T6'].some(x=>inCase(s,x))},
-      {t:'MP4 all branches from 1 to 4 correct', f:s=>['T3','T4','T5','T6'].every(x=>inCase(s,x))&&!has(s,'D3')},
-      {t:'MP5 correct use of OTHERWISE with the correct output', f:s=>inCase(s,'T7')&&['T3','T4','T5','T6'].every(x=>!has(s,x)||pos(s,x)<pos(s,'T7'))&&!has(s,'D4')}
+      {t:'The level is input into a variable before the CASE statement', f:s=>has(s,'T1') && (!has(s,'T2') || pos(s,'T1')<pos(s,'T2'))},
+      {t:'The structure CASE OF Level … ENDCASE is used, with no IF', f:s=>has(s,'T2')&&has(s,'T7')&&pos(s,'T2')<pos(s,'T7')&&!anyOf(s,['D1','D2'])},
+      {t:'At least one value has the correct output inside the CASE', f:s=>['T3','T4','T5'].some(x=>inCase(s,x))},
+      {t:'All three values 1, 2 and 3 have the correct outputs', f:s=>['T3','T4','T5'].every(x=>inCase(s,x))&&!has(s,'D3')},
+      {t:'OTHERWISE outputs "Invalid", after the other values', f:s=>inCase(s,'T6')&&['T3','T4','T5'].every(x=>!has(s,x)||pos(s,x)<pos(s,'T6'))&&!has(s,'D4')}
     ];})(),
-    hint:'Input first, then CASE OF Number. List the four values, then the OTHERWISE line, and close with ENDCASE. A CASE statement does not need an IF.',
-    explain:`<pre class="code">${'INPUT Number\nCASE OF Number\n  1 : OUTPUT Number\n  2 : OUTPUT Number\n  3 : OUTPUT Number\n  4 : OUTPUT Number\n  OTHERWISE OUTPUT "ERROR"\nENDCASE'}</pre><p>One mark per point: the input; CASE OF … ENDCASE; at least one correct branch; all branches 1 to 4 correct; OTHERWISE with the correct output. The mark scheme also accepts <code>1 : OUTPUT 1</code> and so on.</p>`
+    hint:'Input first, then CASE OF Level. Give the three values, then the OTHERWISE line, and close with ENDCASE. A CASE statement does not need an IF.',
+    explain:`<pre class="code">${'INPUT Level\nCASE OF Level\n  1 : OUTPUT "Easy"\n  2 : OUTPUT "Medium"\n  3 : OUTPUT "Hard"\n  OTHERWISE OUTPUT "Invalid"\nENDCASE'}</pre><p>Mark points: the input; CASE OF … ENDCASE; at least one correct value; all three values correct; OTHERWISE with "Invalid". An input message such as <code>OUTPUT "Choose a level"</code> before the INPUT is good practice too.</p>`,
+    checks:[{name:'no OTHERWISE',a:['T1','T2','T3','T4','T5','T7'],expect:4},{name:'IF wrapper and ENDIF',a:['T1','D2','T2','T3','T4','T5','T6','T7','D1'],expect:4}]
   },
-  { id:'B10', title:'Username letters', type:'fields', marks:3, src:'June 2026 Paper 21, Q5(b)',
-    prompt:'A computer system creates usernames. For the first name Muhammed and last name Hann the username is MHA492.<br>The last name is input into the variable <code>LastName</code>. Write the pseudocode to:<ul><li>take the first two letters from LastName</li><li>convert the letters to upper case</li><li>store the result in the variable Temp</li></ul>',
+  { id:'B10', title:'Surname code', type:'fields', marks:3, src:'exam-style',
+    prompt:'A team game makes a short code from a player’s surname. For the surname Okafor the code is kaf.<br>The surname is input into the variable <code>Surname</code>. Write the pseudocode to:<ul><li>take the second, third and fourth letters from Surname</li><li>convert the letters to lower case</li><li>store the result in the variable Code</li></ul>',
     code:'[[a]] [[f]](SUBSTRING([[g]]))',
-    fields:{ a:{kind:'select',shuffle:1,options:['Temp ←','OUTPUT','INPUT'],ans:'Temp ←'}, f:{kind:'select',shuffle:1,options:['UCASE','LCASE','LENGTH'],ans:'UCASE'}, g:{kind:'select',shuffle:1,options:['LastName, 1, 2','LastName, 2, 1','1, 2, LastName','LastName, 1, 1'],ans:'LastName, 1, 2'} },
+    fields:{ a:{kind:'select',shuffle:1,options:['Code ←','OUTPUT','INPUT'],ans:'Code ←'}, f:{kind:'select',shuffle:1,options:['LCASE','UCASE','LENGTH'],ans:'LCASE'}, g:{kind:'select',shuffle:1,options:['Surname, 2, 3','Surname, 3, 2','2, 3, Surname','Surname, 2, 4'],ans:'Surname, 2, 3'} },
     mps:[
-      {t:'Correct use of UCASE', f:v=>v.f==='UCASE'},
-      {t:'Correct use of SUBSTRING', f:v=>v.g==='LastName, 1, 2'},
-      {t:'Assignment to Temp of an attempt to extract from LastName and/or convert to upper case', f:v=>v.a==='Temp ←'&&(v.f==='UCASE'||v.g==='LastName, 1, 2')}
+      {t:'LCASE is used to convert to lower case', f:v=>v.f==='LCASE'},
+      {t:'SUBSTRING extracts 3 characters from position 2 of Surname', f:v=>v.g==='Surname, 2, 3'},
+      {t:'The result is assigned to Code', f:v=>v.a==='Code ←'&&(v.f==='LCASE'||v.g==='Surname, 2, 3')}
     ],
-    hint:'The examiners noted that some candidates did not assign the result to a variable. The string comes first in SUBSTRING.',
-    explain:`<pre class="code">${'Temp ← UCASE(SUBSTRING(LastName, 1, 2))'}</pre><p>For "Hann" this gives <b>"HA"</b>, as in MHA492. The mark scheme also accepts two lines: <code>Temp ← SUBSTRING(LastName, 1, 2)</code> then <code>Temp ← UCASE(Temp)</code>.</p>`
+    hint:'A common mistake is to work out the letters but never store them. In SUBSTRING the string comes first, then the start position, then how many characters.',
+    explain:`<pre class="code">${'Code ← LCASE(SUBSTRING(Surname, 2, 3))'}</pre><p>For "Okafor" this gives <b>"kaf"</b>. Two lines also earn full marks: <code>Code ← SUBSTRING(Surname, 2, 3)</code> then <code>Code ← LCASE(Code)</code>.</p>`,
+    checks:[{name:'output not stored',a:{a:'OUTPUT',f:'LCASE',g:'Surname, 2, 3'},expect:2},{name:'wrong length',a:{a:'Code ←',f:'LCASE',g:'Surname, 2, 4'},expect:2}]
   },
-  { id:'B11', title:'Find the word program', type:'fields', marks:2, src:'June 2026 Paper 23, Q6(b)',
-    prompt:'The string "I learnt to program in computer science" is stored in the variable <code>Fact</code>.<br>Write the pseudocode statements to use a string function to output the word <b>program</b> taken from the string stored in the variable Fact.',
-    code:'Fact ← "I learnt to program in computer science"\nOUTPUT SUBSTRING([[i]], [[s]], [[n]])',
-    fields:{ i:{kind:'select',shuffle:1,options:['Fact','"Fact"','program'],ans:'Fact'}, s:{kind:'text',norm:'num',ans:['13','12'],w:3,label:'start'}, n:{kind:'text',norm:'num',ans:['7'],w:3,label:'length'} },
+  { id:'B11', title:'Find the word popular', type:'fields', marks:2, src:'exam-style',
+    prompt:'The string "Arcade machines were popular in the eighties" is stored in the variable <code>History</code>.<br>Write the pseudocode statement to use a string function to output the word <b>popular</b> taken from the string stored in History.',
+    code:'History ← "Arcade machines were popular in the eighties"\nOUTPUT SUBSTRING([[i]], [[s]], [[n]])',
+    fields:{ i:{kind:'select',shuffle:1,options:['History','"History"','popular'],ans:'History'}, s:{kind:'text',norm:'num',ans:['22','21'],w:3,label:'start'}, n:{kind:'text',norm:'num',ans:['7'],w:3,label:'length'} },
     mps:[
-      {t:'Correct use of SUBSTRING with Fact', f:v=>v.i==='Fact'},
-      {t:'…and two other parameters (13 and 7)', f:v=>['13','12'].includes(norm('num',v.s))&&norm('num',v.n)==='7'}
+      {t:'SUBSTRING is used with the identifier History', f:v=>v.i==='History'},
+      {t:'…and the start position 22 and length 7', f:v=>['22','21'].includes(norm('num',v.s))&&norm('num',v.n)==='7'}
     ],
-    hint:'Use the identifier Fact exactly as given. Count the positions: "I learnt to " has 12 characters.',
-    explain:`<pre class="code">${'OUTPUT SUBSTRING(Fact, 13, 7)'}</pre><p>"I learnt to " uses positions 1 to 12, so "program" starts at position <b>13</b> and is <b>7</b> characters long. The mark scheme also accepts 12 and 7 for strings that start at position 0. The examiners noted that some candidates did not use the identifier Fact.</p>`
+    hint:'Use the identifier History exactly as given. Count the positions: "Arcade machines were " has 21 characters.',
+    explain:`<pre class="code">${'OUTPUT SUBSTRING(History, 22, 7)'}</pre><p>"Arcade machines were " uses positions 1 to 21, so "popular" starts at position <b>22</b> and is <b>7</b> characters long. A start of 21 is also accepted for a language whose strings start at position 0.</p>`,
+    checks:[{name:'0-based start accepted',a:{i:'History',s:'21',n:'7'},expect:2},{name:'quoted identifier',a:{i:'"History"',s:'22',n:'7'},expect:1}]
   }
   ]
 }
@@ -764,6 +779,26 @@ function R(q){ return S.res[q.id] || (S.res[q.id]={tries:0,best:0,first:null,don
 function initAns(q){ return ({mcq:null,multi:[],sort:{},fields:{},tiles:[],bughunt:{},chars:q.rows?q.rows.map(()=>[]):[],builder:[]})[q.type]; }
 function levelScore(L){ return L.qs.reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
 function levelMax(L){ return L.qs.reduce((a,q)=>a+q.marks,0); }
+/* ---------- saved progress (Revision Hub standard shape) ---------- */
+const LEVEL_IDS = {L1:1, L2:2, L3:3, F:99};
+window.W = {
+  key: 'byte-arcade-ch8-v1',
+  legacyKeys: [],
+  levels: LEVELS.map(L=>({ id: LEVEL_IDS[L.id], max: levelMax(L) }))
+};
+const SAVE = { best:{} };
+function loadProgress(){ try{ const v=JSON.parse(localStorage.getItem(window.W.key)||'null'); if(v&&v.best&&typeof v.best==='object') SAVE.best=v.best; }catch(e){} }
+function levelKey(L){ return String(LEVEL_IDS[L.id]); }
+function hasSaved(L){ return Object.prototype.hasOwnProperty.call(SAVE.best, levelKey(L)); }
+function savedBest(L){ return +SAVE.best[levelKey(L)]||0; }
+function savedTotal(){ return LEVELS.reduce((a,L)=>a+savedBest(L),0); }
+function saveProgress(){
+  let changed=false;
+  LEVELS.forEach(L=>{ const k=levelKey(L), sc=levelScore(L), tried=L.qs.some(q=>S.res[q.id]&&S.res[q.id].tries>0);
+    if(sc>(+SAVE.best[k]||0) || (!hasSaved(L)&&tried)){ SAVE.best[k]=Math.max(+SAVE.best[k]||0, sc); changed=true; } });
+  if(changed){ try{ localStorage.setItem(window.W.key, JSON.stringify({best:SAVE.best})); }catch(e){} }
+}
+loadProgress();
 function levelDone(L){ return L.qs.every(q=>S.res[q.id]&&S.res[q.id].done); }
 function totalScore(){ return allQs().reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
 
@@ -894,7 +929,7 @@ const app = () => $('#app');
 function header(){
   const L=S.L;
   $('#hdr').innerHTML = `<button class="logo" data-go="map" aria-label="Byte Arcade – back to the stage map">BYTE<br>ARCADE</button>
-  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}`:'Chapter 8 · Part 1'}</div>
+  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}`:'Chapter 8 · Part 1 · Foundations'}</div>
   <div class="hright">${L?`<button class="ghost small" id="btnRecap">Recap</button>`:''}<div class="score" aria-label="Marks ${totalScore()} out of ${TOTAL}"><span>MARKS</span><b>${String(totalScore()).padStart(2,'0')}/${TOTAL}</b></div></div>`;
   $$('[data-go="map"]').forEach(b=>b.onclick=()=>showMap());
   const r=$('#btnRecap'); if(r) r.onclick=()=>openRecap(S.L);
@@ -909,7 +944,9 @@ function showWelcome(){
         <div class="mem"><div class="memh">Memory</div><div class="box"><span>Score</span><b id="acVal">?</b></div><div class="lvl" id="acLvl">LEVEL UP!</div></div>
       </div></div>
       <div class="panel">
-        <p class="lead">Chapter 8, Part 1: variables, data types, operators, strings and selection. Clear three practice stages, then take on the Exam Boss: real Paper 2 questions marked like the mark scheme.</p>
+        <p class="cbadge">IGCSE Computer Science 0478 · Chapter 8 · Part 1</p>
+        <p class="lead">Chapter 8, Part 1: variables, data types, operators, strings and selection. Clear three practice stages, then take on the Exam Boss: exam-style questions with full mark points.</p>
+        <p class="saved">${Object.keys(SAVE.best).length?`Your saved best: <b>${savedTotal()}/${TOTAL}</b> marks. `:''}Your progress is saved in this browser.</p>
         <ul class="rules">
           <li>${sprite('heart',3)}${sprite('heart',3)} Two lives per question. Miss on your first go and you get a tip and one more try.</li>
           <li><span class="coin gold"></span> Gold coin for full marks first time, silver on the retry, bronze for part marks.</li>
@@ -941,7 +978,7 @@ function showMap(){
   const anyDone = LEVELS.some(levelDone);
   app().innerHTML = `<section class="map"><h2>Choose a machine</h2><p class="dim">Play the stages in order for the best warm-up, or pick any machine.</p>
   <div class="machines">${LEVELS.map((L,i)=>{ const done=levelDone(L), sc=levelScore(L), mx=levelMax(L), started=L.qs.some(q=>S.res[q.id]);
-    return `<article class="machine" style="--lc:${L.color}"><div class="mscreen">${sprite(L.sprite,7)}</div><div class="mbody"><div class="mnum">${L.final?'Final stage':'Stage '+(i+1)}</div><h3>${esc(L.name)}</h3><p>${esc(L.sub)}</p><p class="mstat">${L.qs.length} questions · ${mx} marks${started?` · <b>${sc}/${mx}</b>`:''}</p>
+    return `<article class="machine" style="--lc:${L.color}"><div class="mscreen">${sprite(L.sprite,7)}</div><div class="mbody"><div class="mnum">${L.final?'Final stage':'Stage '+(i+1)}</div><h3>${esc(L.name)}</h3><p>${esc(L.sub)}</p>${hasSaved(L)?`<p class="mbest">Best saved: <b>${savedBest(L)}/${mx}</b>${savedBest(L)===mx?' ✓':''}</p>`:''}<p class="mstat">${L.qs.length} questions · ${mx} marks${started?` · <b>${sc}/${mx}</b>`:''}</p>
     <button class="big small" data-l="${i}">${done?'Play again':started?'Continue':'Play'}</button></div></article>`; }).join('')}</div>
   ${anyDone?`<div class="mapfoot"><button class="ghost" id="btnHS">High score table</button></div>`:''}</section>`;
   $$('[data-l]').forEach(b=>b.onclick=()=>{ const L=LEVELS[+b.dataset.l]; if(levelDone(L)) resetLevel(L); startLevel(L); });
@@ -971,7 +1008,7 @@ function showQ(){
     <div class="sbar">${sprite(L.sprite,4)}<div class="stitle"><div class="mnum">${L.final?'Final stage':'Stage '+(LEVELS.indexOf(L)+1)} · Question ${S.qi+1} of ${L.qs.length}</div><h2>${esc(L.name)}</h2></div>${coinRow(L,S.qi)}</div>
     <div class="screen">
       <div class="qhead"><span class="qno">Q${S.qi+1}</span><h3>${esc(q.title)}</h3><span class="mk">[${q.marks}]</span>${lives}</div>
-      ${q.src?`<div class="src">${sprite('boss',2)} Real exam question: ${esc(q.src)}</div>`:''}
+      ${q.src?`<div class="src">${sprite('boss',2)} Exam-style question</div>`:''}
       <div class="prompt">${arrows(q.prompt)}</div>
       <div id="ia" class="ia"></div>
       <div id="fb" aria-live="polite"></div>
@@ -987,7 +1024,7 @@ function setActs(q, st){
 }
 function check(q, st){
   if(!answered(q, st.ans)){ $('#msg').textContent=missingMsg(q); flash($('#msg')); return; }
-  const res=mark(q, st.ans); st.tries++; st.best=Math.max(st.best,res.score); st.last=res;
+  const res=mark(q, st.ans); st.tries++; st.best=Math.max(st.best,res.score); st.last=res; saveProgress();
   if(st.tries===1) st.first = res.score===q.marks;
   if(res.score===q.marks || st.tries>=2){ st.done=true; if(st.tries===1&&res.score===q.marks) S.combo++; else S.combo=0; renderInteraction(q,$('#ia'),st,'review'); showFeedback(q, st, res, false); }
   else { // first miss
@@ -1043,7 +1080,7 @@ function showResults(){
     <div class="rank"><div class="mnum">Your rank</div><div class="rname">${rankOf(pct)}</div><div class="dim">${tot} marks from the stages you have finished (${pct}%)</div></div>
     <div class="tw"><table class="hs"><thead><tr><th>Stage</th><th>Marks</th><th></th><th>Perfects</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p>${perf} of ${allQs().length} questions right first time. Ranks: Rookie, Challenger 30%, Pro 50%, Champion 70%, Arcade Legend 85%.</p>
-    <p class="dim">Your progress is saved in this browser. Take a screenshot if your teacher wants to see it.</p>
+    <p class="dim">Your progress is saved in this browser. Best saved across all levels: ${savedTotal()}/${TOTAL} marks.</p>
     <div class="actions c"><button class="big" data-go="map">Stage map</button><button class="ghost" id="btnReset">Start a new game</button></div>
   </div></section>`;
   $$('.results [data-go="map"]').forEach(b=>b.onclick=showMap);
@@ -1062,19 +1099,16 @@ var C=window.CSHUB, P='cshub-progress';
 function report(sum){ try{ var all=JSON.parse(localStorage.getItem(P)||'{}')||{}, id=C.course+'/'+C.folder;
   if(sum&&(sum.a>0||sum.s>0)){ sum.t=Date.now(); all[id]=sum; } else delete all[id];
   localStorage.setItem(P,JSON.stringify(all)); }catch(e){} }
-function get(){return {res:S.res};}
-function restore(d){Object.assign(S.res,d.res||{});}
-function after(){}
-function summary(){var v=Object.values(S.res),a=0,s=0;v.forEach(function(r){if(r&&r.done){a++;s+=+(r.best)||0;}});return {s:s,m:TOTAL,a:a,q:allQs().length,u:'questions'};}
+function LEVELS(){ return W.levels; }
 
-try{ var raw=localStorage.getItem(C.key); if(raw) restore(JSON.parse(raw)); }catch(e){}
+function store(){ try{ return (JSON.parse(localStorage.getItem(C.key))||{}).best||{}; }catch(e){ return {}; } }
+function summary(){ var b=store(), s=0, a=0, m=0, n=0;
+  LEVELS().forEach(function(L){ n++; m+=L.max; var v=b[L.id]; if(typeof v==='number'&&v>0){ a++; s+=Math.min(v,L.max); } });
+  return {s:s,m:m,a:a,q:n,u:'levels'}; }
 var last=null;
-function tick(){ if(window.__cshubReset) return; try{ var d=get(), s=d?JSON.stringify(d):null;
-  if(s!==last){ last=s; if(s) localStorage.setItem(C.key,s); report(summary()); } }catch(e){} }
-C.clear=function(){ try{ localStorage.removeItem(C.key); }catch(e){} };
-try{ after(); }catch(e){}
-tick(); setInterval(tick,1500); addEventListener('pagehide',tick);
-document.addEventListener('visibilitychange',function(){ if(document.hidden) tick(); });
+function tick(){ if(window.__cshubReset) return; try{ var s=localStorage.getItem(C.key); if(s!==last){ last=s; report(summary()); } }catch(e){} }
+C.clear=function(){ try{ localStorage.removeItem(C.key); (C.legacy||[]).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} };
+tick(); setInterval(tick,2000); addEventListener('pagehide',tick);
 
 })();
 
