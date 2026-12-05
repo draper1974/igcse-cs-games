@@ -274,8 +274,42 @@ button.tnode.right{background:#D7F0E1;border-color:var(--ok)}button.tnode.wrong{
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sign svg path{stroke-dashoffset:0}.sign b{opacity:1}}
 </style>
+
+<meta name="description" content="Chapter 7 · Part 1: The Drawing Office. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Computer Science Revision Hub">
+<meta property="og:title" content="The Drawing Office – Design Studio">
+<meta property="og:description" content="Chapter 7 · Part 1: The Drawing Office. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:url" content="https://draper1974.github.io/igcse-cs-games/ch7-drawing-office/">
+<meta property="og:image" content="https://draper1974.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
+<style id="cshub-style">
+#cshub-bar,#cshub-bar *{all:revert;box-sizing:border-box}
+#cshub-bar{display:flex!important;align-items:center;gap:10px;position:relative;z-index:2147483000;margin:0;padding:0 14px;min-height:42px;
+  background:#16213a;color:#fff;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
+#cshub-bar .cshub-a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
+#cshub-bar .cshub-a:hover,#cshub-bar .cshub-a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+#cshub-bar .cshub-a:focus-visible{box-shadow:0 0 0 2px #FFD27A}
+#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#AEB8CC;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#AEB8CC;font:500 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:7px 8px;border-radius:8px;white-space:nowrap}
+#cshub-bar .cshub-reset:hover,#cshub-bar .cshub-reset:focus-visible{color:#fff;background:rgba(255,255,255,.14);outline:none}
+#cshub-bar .cshub-next{background:#2B4C8C}
+#cshub-bar .cshub-short{display:none}
+#cshub-bar .cshub-next>span{max-width:260px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
+@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 8px;gap:4px}
+  #cshub-bar .cshub-next>span{max-width:120px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
+@media print{#cshub-bar{display:none!important}}
+</style>
 </head>
 <body>
+<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 7 · Part 1 · The Drawing Office</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch7-signal-box/" title="Next: Chapter 7 · Part 2 – The Signal Box"><span><span class="cshub-long">Next: </span>The Signal Box</span> →</a></nav>
+<script>window.CSHUB={"course": "igcse", "folder": "ch7-drawing-office", "key": "cshub-igcse-ch7-drawing-office-v1"};</script>
+
 <header class="hdr"><div class="wrap">
   <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 26 L15 4 L26 26 Z" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M9 18 H21" stroke="#E07A1F" stroke-width="2.5"/><circle cx="15" cy="4" r="2.4" fill="#E07A1F"/></svg>The Drawing Office <small>Chapter 7 · Design Studio</small></div>
   <span class="sp"></span>
@@ -767,7 +801,7 @@ function drawPlots() {
     const qs = qsOf(s.id), mk = qs.reduce((a, j) => a + QUESTIONS[j].marks, 0);
     return `<div class="plot" style="--c:${s.colour}"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="${ic[i]}" fill="none" stroke="${s.colour}" stroke-width="2.4"/></svg><div class="no">${s.id === "fin" ? "Final" : "Level " + s.n}</div><h3>${s.name}</h3><p>${s.topic}</p><div class="meta">${qs.length} sheets · ${mk} marks</div></div>`;
   }).join("");
-  $("wfoot").textContent = `${QUESTIONS.length} questions · ${TOTAL} marks · about 35–45 minutes. Scores are not saved.`;
+  $("wfoot").textContent = `${QUESTIONS.length} questions · ${TOTAL} marks · about 35–45 minutes. Your progress is saved in this browser.`;
 }
 
 // ---------- flow ----------
@@ -1052,6 +1086,54 @@ const TYPES = {
 drawPlots(); drawHero();
 if (!RM) setInterval(() => { if ($("scr-welcome").classList.contains("on")) drawHero(); }, 12000);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeBrief(); });
+</script>
+
+<script id="cshub-progress">
+(function(){
+
+var C=window.CSHUB, P='cshub-progress';
+function report(sum){ try{ var all=JSON.parse(localStorage.getItem(P)||'{}')||{}, id=C.course+'/'+C.folder;
+  if(sum&&(sum.a>0||sum.s>0)){ sum.t=Date.now(); all[id]=sum; } else delete all[id];
+  localStorage.setItem(P,JSON.stringify(all)); }catch(e){} }
+
+var SAVED=null;
+function get(){ if(G) return {score:G.score.slice(),first:G.first.slice()}; return SAVED; }
+function summary(){ var d=get(); if(!d) return null; var a=0,s=0; d.score.forEach(function(v){ if(v!==null){a++;s+=v;} });
+  return {s:s,m:TOTAL,a:a,q:QUESTIONS.length,u:'questions'}; }
+function restore(d){ if(d&&d.score&&d.score.length===QUESTIONS.length) SAVED=d; }
+function after(){
+  if(!SAVED) return; var a=SAVED.score.filter(function(v){return v!==null}).length; if(!a) return;
+  var done=a===QUESTIONS.length;
+  document.querySelectorAll('button[onclick="startGame()"]').forEach(function(b,i){
+    if(i>0) return; // only the first (welcome) button
+    var c=document.createElement('button'); c.className=b.className; c.type='button';
+    c.textContent=done?'See your certificate ▸':'Continue: question '+(a+1)+' of '+QUESTIONS.length+' ▸';
+    c.style.marginRight='10px'; c.onclick=resume; b.parentNode.insertBefore(c,b);
+    b.textContent='Start again ▸';
+  });
+}
+function resume(){
+  var d=SAVED; startGame(); G.score=d.score.slice(); G.first=d.first.slice();
+  var qi=G.score.indexOf(null);
+  if(qi<0){ G.qi=QUESTIONS.length-1; updScore(); results(); return; }
+  G.qi=qi; updScore(); openStation(QUESTIONS[qi].st);
+}
+
+try{ var raw=localStorage.getItem(C.key); if(raw) restore(JSON.parse(raw)); }catch(e){}
+var last=null;
+function tick(){ if(window.__cshubReset) return; try{ var d=get(), s=d?JSON.stringify(d):null;
+  if(s!==last){ last=s; if(s) localStorage.setItem(C.key,s); report(summary()); } }catch(e){} }
+C.clear=function(){ try{ localStorage.removeItem(C.key); }catch(e){} };
+try{ after(); }catch(e){}
+tick(); setInterval(tick,1500); addEventListener('pagehide',tick);
+document.addEventListener('visibilitychange',function(){ if(document.hidden) tick(); });
+
+})();
+
+(function(){var b=document.querySelector('#cshub-bar .cshub-reset');if(!b)return;b.addEventListener('click',function(){
+ if(!confirm('Reset your progress in this resource? Your saved answers and scores here will be cleared.'))return;
+ window.__cshubReset=true; var C=window.CSHUB; try{ if(C.clear) C.clear(); var all=JSON.parse(localStorage.getItem('cshub-progress')||'{}'); delete all[C.course+'/'+C.folder]; localStorage.setItem('cshub-progress',JSON.stringify(all)); }catch(e){}
+ location.reload(); });})();
 </script>
 </body>
 </html>
