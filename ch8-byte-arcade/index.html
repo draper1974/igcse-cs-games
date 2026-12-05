@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Byte Arcade</title>
-<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Game 1: variables, data types, operators, strings and selection, with real Paper 2 questions.">
+<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Part 1: variables, data types, operators, strings and selection, with real Paper 2 questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Red+Hat+Mono:wght@400;600&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -321,7 +321,7 @@ table.rt.pos tr.n td{font-size:.8rem;color:var(--muted)}
 <main id="app"></main>
 <dialog id="recap" aria-labelledby="recapTitle"><div id="recapBody"></div><div class="dfoot"><button class="big" id="recapGo">Start stage</button></div></dialog>
 <script>
-/* Byte Arcade – Chapter 8 Game 1 question data.
+/* Byte Arcade – Chapter 8 Part 1 question data.
    Every computed value was produced by verify.py first. */
 const TYPES5 = ['INTEGER','REAL','CHAR','STRING','BOOLEAN'];
 const has = (seq, id) => seq.indexOf(id) !== -1;
@@ -894,7 +894,7 @@ const app = () => $('#app');
 function header(){
   const L=S.L;
   $('#hdr').innerHTML = `<button class="logo" data-go="map" aria-label="Byte Arcade – back to the stage map">BYTE<br>ARCADE</button>
-  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}`:'Chapter 8 · Game 1'}</div>
+  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}`:'Chapter 8 · Part 1'}</div>
   <div class="hright">${L?`<button class="ghost small" id="btnRecap">Recap</button>`:''}<div class="score" aria-label="Marks ${totalScore()} out of ${TOTAL}"><span>MARKS</span><b>${String(totalScore()).padStart(2,'0')}/${TOTAL}</b></div></div>`;
   $$('[data-go="map"]').forEach(b=>b.onclick=()=>showMap());
   const r=$('#btnRecap'); if(r) r.onclick=()=>openRecap(S.L);
@@ -909,7 +909,7 @@ function showWelcome(){
         <div class="mem"><div class="memh">Memory</div><div class="box"><span>Score</span><b id="acVal">?</b></div><div class="lvl" id="acLvl">LEVEL UP!</div></div>
       </div></div>
       <div class="panel">
-        <p class="lead">Chapter 8, Game 1: variables, data types, operators, strings and selection. Clear three practice stages, then take on the Exam Boss: real Paper 2 questions marked like the mark scheme.</p>
+        <p class="lead">Chapter 8, Part 1: variables, data types, operators, strings and selection. Clear three practice stages, then take on the Exam Boss: real Paper 2 questions marked like the mark scheme.</p>
         <ul class="rules">
           <li>${sprite('heart',3)}${sprite('heart',3)} Two lives per question. Miss on your first go and you get a tip and one more try.</li>
           <li><span class="coin gold"></span> Gold coin for full marks first time, silver on the retry, bronze for part marks.</li>
