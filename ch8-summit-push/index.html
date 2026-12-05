@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Summit Push</title>
-<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Part 5: file handling, maintainable programs and the 15-mark programming question, with real Paper 2 questions.">
+<title>Summit Push – Chapter 8 · Part 5 · Files and the 15-mark Question</title>
+<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 · Part 5: file handling, maintainable programs and the 15-mark programming question, with exam-style Paper 2 questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700;800&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -288,13 +288,16 @@ table.rt th{background:#E9EFEE}
   #recapBody{padding:16px} .dfoot{padding:12px 16px}
 }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+.cbadge{margin:14px 0 0;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.saved{margin:0 0 14px;font-weight:700}
+.mbest{margin:0;font-weight:700}
 </style>
 
-<meta name="description" content="Chapter 8 · Part 5: Summit Push. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta name="description" content="Chapter 8 · Part 5: Summit Push. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Computer Science Revision Hub">
-<meta property="og:title" content="Summit Push">
-<meta property="og:description" content="Chapter 8 · Part 5: Summit Push. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:title" content="Summit Push – Chapter 8 · Part 5 · Files and the 15-mark Question">
+<meta property="og:description" content="Chapter 8 · Part 5: Summit Push. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
 <meta property="og:url" content="https://draper1974.github.io/igcse-cs-games/ch8-summit-push/">
 <meta property="og:image" content="https://draper1974.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -323,13 +326,13 @@ table.rt th{background:#E9EFEE}
 </head>
 <body>
 <nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 8 · Part 5 · Summit Push</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch9-data-detective/" title="Next: Chapter 9 – Data Detective"><span><span class="cshub-long">Next: </span>Data Detective</span> →</a></nav>
-<script>window.CSHUB={"course": "igcse", "folder": "ch8-summit-push", "key": "cshub-igcse-ch8-summit-push-v1"};</script>
+<script>window.CSHUB={"course": "igcse", "folder": "ch8-summit-push", "key": "summit-push-ch8-v1", "legacy": ["cshub-igcse-ch8-summit-push-v1"]};</script>
 
 <header id="hdr"></header>
 <main id="app"></main>
 <dialog id="recap" aria-labelledby="recapTitle"><div id="recapBody"></div><div class="dfoot"><button class="big" id="recapGo">Start climbing</button></div></dialog>
 <script>
-/* Summit Push – Chapter 8 Part 5 question data. Every value and output was computed in verify.py first. */
+/* Summit Push – Chapter 8 · Part 5 question data. Every value and output was computed in verify.py first. */
 const has = (seq, id) => seq.indexOf(id) !== -1;
 const pos = (seq, id) => seq.indexOf(id);
 const anyOf = (seq, ids) => ids.some(i => has(seq, i));
@@ -376,7 +379,7 @@ const LEVELS = [
     code:'DECLARE Score : INTEGER\nOPENFILE "Scores.txt" FOR [[a]]\nINPUT Score\n[[b]] "Scores.txt", Score\n[[c]] "Scores.txt"\nOPENFILE "Scores.txt" FOR [[d]]\nREADFILE "Scores.txt", Score\nCLOSEFILE "Scores.txt"\nOUTPUT Score',
     fields:{ a:{kind:'select',options:['READ','WRITE'],ans:'WRITE',label:'first mode'}, b:{kind:'select',options:['WRITEFILE','READFILE','OUTPUT','INPUT'],ans:'WRITEFILE',label:'save command'}, c:{kind:'select',options:['CLOSEFILE','CLOSE','ENDFILE','STOP'],ans:'CLOSEFILE',label:'close command'}, d:{kind:'select',options:['READ','WRITE'],ans:'READ',label:'second mode'} },
     hint:'To save, the file must be open for writing. It has to be closed before it can be opened again in the other mode.',
-    explain:`<pre class="code">${'DECLARE Score : INTEGER\nOPENFILE "Scores.txt" FOR WRITE\nINPUT Score\nWRITEFILE "Scores.txt", Score\nCLOSEFILE "Scores.txt"\nOPENFILE "Scores.txt" FOR READ\nREADFILE "Scores.txt", Score\nCLOSEFILE "Scores.txt"\nOUTPUT Score'}</pre><p>If 73 is input, 73 is saved and then read back, so 73 is output. The file is closed after writing and opened again FOR READ, because a file is open in one mode at a time. The examiners noted candidates writing CLOSE instead of CLOSEFILE.</p>`
+    explain:`<pre class="code">${'DECLARE Score : INTEGER\nOPENFILE "Scores.txt" FOR WRITE\nINPUT Score\nWRITEFILE "Scores.txt", Score\nCLOSEFILE "Scores.txt"\nOPENFILE "Scores.txt" FOR READ\nREADFILE "Scores.txt", Score\nCLOSEFILE "Scores.txt"\nOUTPUT Score'}</pre><p>If 73 is input, 73 is saved and then read back, so 73 is output. The file is closed after writing and opened again FOR READ, because a file is open in one mode at a time. A common mistake is writing CLOSE instead of CLOSEFILE.</p>`
   },
   { id:'1.3', title:'What is in the log?', type:'fields', marks:4,
     prompt:'Trace this program and answer the questions about the file <code>Log.txt</code>.',
@@ -435,7 +438,7 @@ const LEVELS = [
     prompt:'Which <b>four</b> techniques help to make a program maintainable?',
     options:['Use meaningful identifiers for variables, constants, arrays and subroutines','Use comments to explain what each section of code does','Split the program into procedures and functions','Use indentation and white space to lay the code out clearly','Remove blank lines to make the program shorter','Use single-letter variable names so the code is quicker to type','Add validation checks to every input','Write the whole program as one long block of code'], ans:[0,1,2,3],
     hint:'Think about what makes code easy for someone else to read and change. Validation stops bad data getting in; that is a different job.',
-    explain:`<p>The four techniques are <b>meaningful identifiers</b>, <b>comments</b>, <b>procedures and functions</b>, and <b>white space and indentation</b>. Removing blank lines and single-letter names make code harder to read. Validation checks data; the examiners noted candidates wrongly giving validation and verification as maintainability features.</p>`
+    explain:`<p>The four techniques are <b>meaningful identifiers</b>, <b>comments</b>, <b>procedures and functions</b>, and <b>white space and indentation</b>. Removing blank lines and single-letter names make code harder to read. Validation checks data; a common mistake is to give validation or verification as a maintainability technique.</p>`
   },
   { id:'2.2', title:'Name the gear', type:'fields', marks:4,
     prompt:'This algorithm finds the mean of 30 daily temperatures, but its identifiers are not meaningful. Choose a meaningful identifier for each one.',
@@ -459,7 +462,7 @@ const LEVELS = [
       {t:'Comments are translated into machine code with the rest of the program.', why:'Wrong: comments are ignored by the translator.'}
     ],
     hint:'There are two marks for each technique: one for naming it, one for saying why it helps. An expansion beginning “…” only scores with the point it expands.',
-    explain:`<p>Up to two marks for identifiers (meaningful names… so the purpose is clear, or so a variable can be tracked) and up to two for comments (describe each section… so other programmers can understand the code and find parts). Naming a technique and then expanding it is how the examiners award marks.</p>`
+    explain:`<p>Up to two marks for identifiers (meaningful names… so the purpose is clear, or so a variable can be tracked) and up to two for comments (describe each section… so other programmers can understand the code and find parts). Naming a technique and then expanding it is how marks are earned.</p>`
   },
   { id:'2.4', title:'Spot the technique', type:'fields', marks:4,
     prompt:'Each row shows a change made to a program. Choose the maintainability technique it shows.',
@@ -472,221 +475,235 @@ const LEVELS = [
 },
 /* ====================================================== CAMP 3 */
 {
-  id:'L3', name:'The Headwall', sub:'The 15-mark question: practice on a real scenario',
+  id:'L3', name:'The Headwall', sub:'The 15-mark question: practice on an exam-style scenario',
   color:'#7A4A22', icon:'axe', alt:'6 400 m',
   recap:`
-  <p>The last question on Paper 2 is worth <b>15 marks</b>. You write a whole program for a scenario. It is marked in <b>bands</b>, so this camp is practice: you build and check the parts of a real question from June 2026, Paper 21, Q12.</p>
+  <p>The last question on Paper 2 is worth <b>15 marks</b>. You write a whole program for a scenario. It is marked in <b>levels</b>, so this camp is practice: you plan, build and check the parts of an exam-style scenario.</p>
   <h3>The scenario</h3>
-  <div class="scen"><p>A weather monitoring station records the number of minutes of sunshine for each day of a month. The 1D array <code>Sunshine[]</code> stores the minutes of sunshine for each day; the index is the day. The 1D array <code>MonthDays[]</code> holds the number of days in each month; the index is the month. 28 is stored in index 2 for February, but February has 29 days in a leap year: a year that divides by 4 with no remainder.</p>
-  <p>Write a program that:</p><ul><li>allows the user to input a year, calculates whether it is a leap year and updates the number of days in February</li><li>allows the user to input the name of one of the first three months: January, February or March</li><li>allows the user to input the minutes of sunshine for each day of the month and validates the input</li><li>calculates the total sunshine for the month in hours and minutes</li><li>finds the highest daily sunshine for the month</li><li>outputs the year, the month, the total sunshine in hours and minutes, and the highest daily sunshine.</li></ul>
-  <p>You must use pseudocode or program code and add comments to explain how your code works. Do not declare any arrays or variables. All inputs and outputs must contain suitable messages.</p></div>
+  <div class="scen"><p>A climbing centre runs a Vertical Challenge session on its training wall. A session has between 2 and 30 climbers. The 1D array <code>Names[]</code> stores each climber's name and the 1D array <code>Metres[]</code> stores the number of metres each climber climbed; the index is the climber's number in the session. A climber can climb from 0 to 500 metres. Climbers belay each other in pairs, so the instructor partners one climber when the number of climbers is odd.</p>
+  <p>Write a program that:</p><ul><li>allows the instructor to input the number of climbers in the session and validates it</li><li>decides whether the number of climbers is odd or even and outputs a suitable message about pairs</li><li>for each climber, allows their name and the metres they climbed to be input, and validates the metres</li><li>calculates the total metres climbed by the session and converts it to kilometres and metres</li><li>finds the greatest number of metres climbed by one climber</li><li>outputs the total in kilometres and metres, and the greatest number of metres.</li></ul>
+  <p>Use pseudocode or program code, and add comments to explain how your code works. Assume the arrays have been declared. All inputs and outputs must have suitable messages.</p></div>
   <h3>How it is marked</h3>
   <table class="rt"><tr><th></th><th>AO2: up to 9 marks</th><th>AO3: up to 6 marks</th></tr>
-  <tr><td>What it rewards</td><td>using appropriate programming techniques (input, output, selection, iteration, totalling, validation) and data structures that store all the data required</td><td>a program that is fully commented, uses meaningful identifiers, is in a logical order, is accurate and meets all the requirements</td></tr>
-  <tr><td>Bands</td><td>0 · 1–3 · 4–6 · 7–9</td><td>0 · 1–2 · 3–4 · 5–6</td></tr></table>
-  <h3>What the examiners said</h3>
+  <tr><td>What it rewards</td><td>applying programming: choosing the right techniques for each task (input, output, selection, iteration, totalling, validation) and using arrays to keep the data the program needs</td><td>the quality of the finished program: clear comments, meaningful identifiers, a sensible order, code that works correctly and does everything the question asks</td></tr>
+  <tr><td>How to score well</td><td>cover every bullet point with code</td><td>make it readable and accurate</td></tr></table>
+  <h3>Common mistakes</h3>
   <ul>
-  <li>Use <b>MOD</b> to test for a leap year; DIV gives the wrong result.</li>
-  <li>Loop for the number of days stored in the array for the month, not a fixed number such as 31.</li>
-  <li>Validate with a <b>loop</b>. An IF statement gives only one chance to enter the data correctly.</li>
-  <li>Use DIV and MOD to turn the total minutes into hours and minutes.</li>
-  <li>Comment your code, and put a message before every input and with every output.</li>
+  <li>Using DIV to test for odd or even. MOD gives the remainder; DIV gives the whole-number answer.</li>
+  <li>Looping a fixed number of times, such as 30, instead of the number of climbers that was input.</li>
+  <li>Validating with an IF statement. An IF gives only one more chance; a loop keeps asking until the data is valid.</li>
+  <li>Dividing by 1000 to get kilometres. Use DIV for the whole kilometres and MOD for the metres left over.</li>
+  <li>Leaving out comments, or inputs and outputs without messages.</li>
   </ul>`,
   qs:[
   { id:'3.1', prose:1, title:'Plan the route', type:'sort', marks:4,
-    prompt:'Before writing, match each task in the sunshine program to the programming technique it needs.',
+    prompt:'Before writing, match each task in the climbing program to the programming technique it needs.',
     note:'Tap a task, then tap a technique.',
     bins:['Input or output','Selection','Iteration','Totalling'],
-    items:[{t:'Ask for, and read in, the year',b:0},{t:'Decide whether the year is a leap year',b:1},{t:'Choose the number of days from the month name',b:1},{t:'Repeat once for every day of the month',b:2},{t:'Keep asking for the minutes until they are between 0 and 1440',b:2},{t:'Add each day’s minutes to the running total',b:3},{t:'Keep the largest number of minutes seen so far',b:1},{t:'Display the total in hours and minutes',b:0}],
+    items:[{t:'Ask for, and read in, the number of climbers',b:0},{t:'Decide whether the number of climbers is odd',b:1},{t:'Repeat once for every climber in the session',b:2},{t:'Keep asking for the metres until they are between 0 and 500',b:2},{t:'Add each climber’s metres to the running total',b:3},{t:'Keep the greatest number of metres seen so far',b:1},{t:'Display the total in kilometres and metres',b:0},{t:'Choose the pairs message for an odd or even session',b:1}],
     perMark:2,
     hint:'A decision is selection. Anything that repeats, including asking again until the data is valid, is iteration.',
-    explain:`<p><b>Input or output:</b> read the year; display the total. <b>Selection:</b> the leap year test; choosing the days from the month (CASE or IF); keeping the highest (IF Sun &gt; Max). <b>Iteration:</b> the loop for each day; the validation loop (REPEAT … UNTIL). <b>Totalling:</b> Total ← Total + Sun. The examiners noted candidates using an IF for validation, which only gives one chance to enter the data correctly.</p>`
+    explain:`<p><b>Input or output:</b> read the number of climbers; display the total. <b>Selection:</b> the odd or even test and the message it chooses; keeping the greatest (IF Climbed &gt; Greatest). <b>Iteration:</b> the loop for each climber; the validation loop (REPEAT … UNTIL). <b>Totalling:</b> Total ← Total + Climbed. A common mistake is to validate with an IF, which only gives one more chance to enter the data.</p>`,
+    checks:[{name:'six right',a:{0:0,1:1,2:2,3:1,4:3,5:1,6:0,7:0},expect:3},{name:'four right',a:{0:0,1:1,2:2,3:3,4:0,5:2,6:1,7:1},expect:2}]
   },
-  { id:'3.2', title:'Is it a leap year?', type:'fields', marks:3,
-    prompt:'Complete this part of requirement 1 so that February is given 29 days in a leap year.',
-    code:'OUTPUT "Please enter a year"\nINPUT Year\n// a leap year divides by 4 with no remainder\nIF [[a]](Year, 4) = [[b]]\n  THEN\n    MonthDays[[[c]]] ← 29\n  ELSE\n    MonthDays[2] ← 28\nENDIF',
-    fields:{ a:{kind:'select',options:['MOD','DIV','ROUND','LENGTH'],ans:'MOD',label:'library routine'}, b:{kind:'select',options:['0','1','4'],ans:'0',label:'value compared with'}, c:{kind:'select',options:['2','29','Year','1'],ans:'2',label:'array index'} },
-    hint:'Which library routine gives the remainder? February is month 2.',
-    explain:`<p><code>MOD(Year, 4) = 0</code> is TRUE when there is no remainder: MOD(2028, 4) is 0, so 2028 is a leap year, and MOD(2026, 4) is 2. <code>MonthDays[2]</code> is February. DIV would give 507 for 2028, so the test would never be TRUE; the examiners noted a few candidates using DIV.</p>`
+  { id:'3.2', title:'Odd or even?', type:'fields', marks:3,
+    prompt:'Complete this part of the program so that it outputs a message about pairs.',
+    code:'OUTPUT "How many climbers are in the session?"\nINPUT Size\n// an even number divides by 2 with no remainder\nIF [[a]](Size, 2) = [[b]]\n  THEN\n    OUTPUT "Every climber has a partner"\n  ELSE\n    OUTPUT "The instructor will partner climber ", [[c]]\nENDIF',
+    fields:{ a:{kind:'select',options:['MOD','DIV','ROUND','LENGTH'],ans:'MOD',label:'library routine'}, b:{kind:'select',options:['0','1','2'],ans:'0',label:'value compared with'}, c:{kind:'select',options:['Size','2','1','Size - 2'],ans:'Size',label:'climber without a partner'} },
+    hint:'Which library routine gives the remainder? If the number is odd, the climber left without a partner is the last one.',
+    explain:`<p><code>MOD(Size, 2) = 0</code> is TRUE when there is no remainder: MOD(8, 2) is 0, so 8 climbers make 4 pairs, and MOD(7, 2) is 1. With 7 climbers, climbers 1 to 6 pair up and climber <b>Size</b>, number 7, is partnered by the instructor. DIV(7, 2) is 3, so a DIV test would never be TRUE for a real session.</p>`,
+    checks:[{name:'DIV but right value and climber',a:{a:'DIV',b:'0',c:'Size'},expect:2},{name:'MOD only',a:{a:'MOD',b:'2',c:'1'},expect:1}]
   },
-  { id:'3.3', title:'The daily loop', type:'tiles', marks:6,
-    prompt:'Build requirement 2. <code>Days</code> already holds the number of days in the chosen month, and <code>Total</code> and <code>Max</code> start at 0. For each day, input and validate the minutes of sunshine (0 to 1440), store them in <code>Sunshine[]</code>, add them to the total and update the highest.',
-    tiles:[{id:'T1',t:'FOR Count ← 1 TO Days'},{id:'T2',t:'REPEAT'},{id:'T3',t:'OUTPUT "Please enter minutes of sunshine for day ", Count'},{id:'T4',t:'INPUT Sun'},{id:'T5',t:'UNTIL Sun >= 0 AND Sun <= 1440'},{id:'T6',t:'Sunshine[Count] ← Sun'},{id:'T7',t:'Total ← Total + Sun'},{id:'T8',t:'IF Sun > Max'},{id:'T9',t:'THEN'},{id:'T10',t:'Max ← Sun'},{id:'T11',t:'ENDIF'},{id:'T12',t:'NEXT Count'},
-           {id:'D1',t:'FOR Count ← 1 TO 31'},{id:'D2',t:'IF Sun >= 0 AND Sun <= 1440'},{id:'D3',t:'UNTIL Sun >= 0 OR Sun <= 1440'},{id:'D4',t:'Total ← Sun'},{id:'D5',t:'UNTIL Sun <> ""'}],
+  { id:'3.3', title:'The climber loop', type:'tiles', marks:6,
+    prompt:'Build the loop that handles each climber. <code>Size</code> already holds the number of climbers, and <code>Total</code> and <code>Greatest</code> start at 0. For each climber, input and validate the metres climbed (0 to 500), store them in <code>Metres[]</code>, add them to the total and update the greatest.',
+    tiles:[{id:'T1',t:'FOR Count ← 1 TO Size'},{id:'T2',t:'REPEAT'},{id:'T3',t:'OUTPUT "Enter the metres climbed by climber ", Count'},{id:'T4',t:'INPUT Climbed'},{id:'T5',t:'UNTIL Climbed >= 0 AND Climbed <= 500'},{id:'T6',t:'Metres[Count] ← Climbed'},{id:'T7',t:'Total ← Total + Climbed'},{id:'T8',t:'IF Climbed > Greatest'},{id:'T9',t:'THEN'},{id:'T10',t:'Greatest ← Climbed'},{id:'T11',t:'ENDIF'},{id:'T12',t:'NEXT Count'},
+           {id:'D1',t:'FOR Count ← 1 TO 30'},{id:'D2',t:'IF Climbed >= 0 AND Climbed <= 500'},{id:'D3',t:'UNTIL Climbed >= 0 OR Climbed <= 500'},{id:'D4',t:'Total ← Climbed'},{id:'D5',t:'UNTIL Climbed <> ""'}],
     model:['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'],
     mps:[
-      {t:'Loop for every day of the chosen month: FOR Count ← 1 TO Days … NEXT Count', f:s=>has(s,'T1')&&has(s,'T12')&&pos(s,'T1')<pos(s,'T12')&&!has(s,'D1')},
-      {t:'Validation uses a loop: REPEAT … UNTIL around the input', f:s=>{ const u=firstOf(s,['T5','D3','D5']); return has(s,'T2')&&u&&has(s,'T4')&&pos(s,'T2')<pos(s,'T4')&&pos(s,'T4')<pos(s,u)&&!has(s,'D2'); }},
-      {t:'A message is output before each input, inside the validation loop', f:s=>has(s,'T2')&&inOrder(s,['T2','T3','T4'])},
-      {t:'Correct range check: UNTIL Sun >= 0 AND Sun <= 1440', f:s=>has(s,'T5')&&!anyOf(s,['D2','D3','D5'])},
-      {t:'Each valid input is stored in Sunshine[Count] and added to Total', f:s=>{ const u=firstOf(s,['T5','D3','D5'])||'T4'; const end=has(s,'T12')?pos(s,'T12'):1e9; return has(s,'T6')&&has(s,'T7')&&has(s,u)&&!has(s,'D4')&&pos(s,'T6')>pos(s,u)&&pos(s,'T7')>pos(s,u)&&pos(s,'T6')<end&&pos(s,'T7')<end; }},
-      {t:'Highest updated inside the loop: IF Sun > Max THEN Max ← Sun ENDIF', f:s=>{ const end=has(s,'T12')?pos(s,'T12'):1e9; return inOrder(s,['T4','T8','T9','T10','T11'])&&pos(s,'T11')<end; }}
+      {t:'A loop runs once for every climber: FOR Count ← 1 TO Size … NEXT Count', f:s=>has(s,'T1')&&has(s,'T12')&&pos(s,'T1')<pos(s,'T12')&&!has(s,'D1')},
+      {t:'The metres are validated with a loop (REPEAT … UNTIL) around the input', f:s=>{ const u=firstOf(s,['T5','D3','D5']); return has(s,'T2')&&u&&has(s,'T4')&&pos(s,'T2')<pos(s,'T4')&&pos(s,'T4')<pos(s,u)&&!has(s,'D2'); }},
+      {t:'A message comes before each input, inside the validation loop', f:s=>has(s,'T2')&&inOrder(s,['T2','T3','T4'])},
+      {t:'The range check is right: UNTIL Climbed >= 0 AND Climbed <= 500', f:s=>has(s,'T5')&&!anyOf(s,['D2','D3','D5'])},
+      {t:'Each valid value is stored in Metres[Count] and added to Total', f:s=>{ const u=firstOf(s,['T5','D3','D5'])||'T4'; const end=has(s,'T12')?pos(s,'T12'):1e9; return has(s,'T6')&&has(s,'T7')&&has(s,u)&&!has(s,'D4')&&pos(s,'T6')>pos(s,u)&&pos(s,'T7')>pos(s,u)&&pos(s,'T6')<end&&pos(s,'T7')<end; }},
+      {t:'The greatest is updated inside the loop: IF Climbed > Greatest THEN Greatest ← Climbed ENDIF', f:s=>{ const end=has(s,'T12')?pos(s,'T12'):1e9; return inOrder(s,['T4','T8','T9','T10','T11'])&&pos(s,'T11')<end; }}
     ],
-    hint:'The loop must run for Days, not a fixed number. Validation needs a loop that keeps asking until the value is in range, so both conditions must be true: AND. Store, total and compare only after the value is valid.',
-    explain:`<pre class="code">${'// one pass for each day of the chosen month\nFOR Count ← 1 TO Days\n    // validation loop: keep asking until the value is in range\n    REPEAT\n        OUTPUT "Please enter minutes of sunshine for day ", Count\n        INPUT Sun\n    UNTIL Sun >= 0 AND Sun <= 1440\n    Sunshine[Count] ← Sun     // store in the array\n    Total ← Total + Sun       // totalling\n    IF Sun > Max\n      THEN\n        Max ← Sun             // new highest\n    ENDIF\nNEXT Count'}</pre><p>With OR, every number passes the check, so nothing is validated. The examiners noted candidates looping a fixed number of times instead of using the days stored for the month, and using IF for validation.</p>`
+    hint:'The loop must run for Size climbers, not a fixed number. Validation needs a loop that keeps asking until the value is in range, so both conditions must be true: AND. Store, total and compare only after the value is valid.',
+    explain:`<pre class="code">${'// one pass for each climber in the session\nFOR Count ← 1 TO Size\n    // validation loop: keep asking until the value is in range\n    REPEAT\n        OUTPUT "Enter the metres climbed by climber ", Count\n        INPUT Climbed\n    UNTIL Climbed >= 0 AND Climbed <= 500\n    Metres[Count] ← Climbed   // store in the array\n    Total ← Total + Climbed   // totalling\n    IF Climbed > Greatest\n      THEN\n        Greatest ← Climbed    // new greatest\n    ENDIF\nNEXT Count'}</pre><p>With 7 climbers entering −20, 640, 310, 250, 480, 95, 505, 402, 0 and 333, the first two and 505 are rejected, so 10 inputs are needed, Total is 1870 and Greatest is 480. With OR, every number passes the check, so nothing is validated.</p>`,
+    checks:[{name:'IF validation',a:['T1','D2','T3','T4','T6','T7','T8','T9','T10','T11','T12'],expect:3},{name:'fixed 30 and OR',a:['D1','T2','T3','T4','D3','T6','T7','T8','T9','T10','T11','T12'],expect:4}]
   },
-  { id:'3.4', title:'Hours and minutes', type:'fields', marks:4,
-    prompt:'Requirement 3 needs the total sunshine in hours and minutes. Complete the code, then work out the values stored when <code>Total</code> is 8735.',
-    code:'Hours ← [[a]](Total, 60)\nMinutes ← [[b]](Total, 60)\nOUTPUT "Total sunshine was ", Hours, " hours and ", Minutes, " minutes"',
-    table:{ head:['When Total is 8735','Value'], rows:[['Hours stores','[[c]]'],['Minutes stores','[[d]]']] },
-    fields:{ a:{kind:'select',options:['DIV','MOD','ROUND','RANDOM'],ans:'DIV',label:'Hours routine'}, b:{kind:'select',options:['DIV','MOD','ROUND','RANDOM'],ans:'MOD',label:'Minutes routine'}, c:{kind:'text',norm:'num',ans:['145'],w:5}, d:{kind:'text',norm:'num',ans:['35'],w:5} },
-    hint:'Whole hours: how many times does 60 go into the total? Minutes: what is left over? 145 × 60 = 8700.',
-    explain:`<p><code>DIV(8735, 60)</code> = <b>145</b> whole hours and <code>MOD(8735, 60)</code> = <b>35</b> minutes left over, because 145 × 60 + 35 = 8735. Total / 60 would give a decimal, 145.58…, not hours and minutes.</p>`
+  { id:'3.4', title:'Kilometres and metres', type:'fields', marks:4,
+    prompt:'The total must be output in kilometres and metres. Complete the code, then work out the values stored when <code>Total</code> is 3275.',
+    code:'Kilometres ← [[a]](Total, 1000)\nLeftOver ← [[b]](Total, 1000)\nOUTPUT "The session climbed ", Kilometres, " km and ", LeftOver, " m"',
+    table:{ head:['When Total is 3275','Value'], rows:[['Kilometres stores','[[c]]'],['LeftOver stores','[[d]]']] },
+    fields:{ a:{kind:'select',options:['DIV','MOD','ROUND','RANDOM'],ans:'DIV',label:'Kilometres routine'}, b:{kind:'select',options:['DIV','MOD','ROUND','RANDOM'],ans:'MOD',label:'LeftOver routine'}, c:{kind:'text',norm:'num',ans:['3'],w:5}, d:{kind:'text',norm:'num',ans:['275'],w:5} },
+    hint:'Whole kilometres: how many times does 1000 go into the total? Metres: what is left over? 3 × 1000 = 3000.',
+    explain:`<p><code>DIV(3275, 1000)</code> = <b>3</b> whole kilometres and <code>MOD(3275, 1000)</code> = <b>275</b> metres left over, because 3 × 1000 + 275 = 3275. Total / 1000 would give 3.275, a decimal, not kilometres and metres.</p>`,
+    checks:[{name:'routines swapped, values right',a:{a:'MOD',b:'DIV',c:'3',d:'275'},expect:2},{name:'routines right, decimal value',a:{a:'DIV',b:'MOD',c:'3.275',d:'275'},expect:3}]
   },
-  { id:'3.5', title:'Check the candidate’s answer', type:'bughunt', marks:4,
-    prompt:'This part of an answer to the sunshine question has <b>four</b> errors of the kind the examiners saw. Tap each line with an error, then choose its correction.',
-    lines:['IF DIV(Year, 4) = 0','  THEN','    MonthDays[2] ← 29','ENDIF','FOR Count ← 1 TO 31','    REPEAT','        OUTPUT "Please enter minutes of sunshine for day ", Count','        INPUT Sun','    UNTIL Sun >= 0 OR Sun <= 1440','    Sunshine[Count] ← Sun','    Total ← Total + Sun','    IF Sun > Max','      THEN','        Max ← Sun','    ENDIF','NEXT Count','Hours ← MOD(Total, 60)','Minutes ← MOD(Total, 60)'],
-    fixes:['IF MOD(Year, 4) = 0','IF Year / 4 = 0','FOR Count ← 1 TO Days','FOR Count ← 1 TO MonthDays','UNTIL Sun >= 0 AND Sun <= 1440','UNTIL Sun > 0 OR Sun < 1440','Hours ← DIV(Total, 60)','Hours ← Total / 60'],
+  { id:'3.5', title:'Check the answer', type:'bughunt', marks:4,
+    prompt:'This part of an answer to the climbing question has <b>four</b> common errors. Tap each line with an error, then choose its correction.',
+    lines:['IF DIV(Size, 2) = 0','  THEN','    OUTPUT "Every climber has a partner"','ENDIF','FOR Count ← 1 TO 30','    REPEAT','        OUTPUT "Enter the metres climbed by climber ", Count','        INPUT Climbed','    UNTIL Climbed >= 0 OR Climbed <= 500','    Metres[Count] ← Climbed','    Total ← Total + Climbed','    IF Climbed > Greatest','      THEN','        Greatest ← Climbed','    ENDIF','NEXT Count','Kilometres ← MOD(Total, 1000)','LeftOver ← MOD(Total, 1000)'],
+    fixes:['IF MOD(Size, 2) = 0','IF Size / 2 = 0','FOR Count ← 1 TO Size','FOR Count ← 1 TO Metres','UNTIL Climbed >= 0 AND Climbed <= 500','UNTIL Climbed > 0 OR Climbed < 500','Kilometres ← DIV(Total, 1000)','Kilometres ← Total / 1000'],
     errors:{1:0,5:2,9:4,17:6},
-    hint:'Check the leap year routine, the number of times the loop runs, whether the validation could ever reject a value, and how hours are worked out.',
-    explain:`<p><b>Line 01:</b> <code>IF MOD(Year, 4) = 0</code>; DIV(Year, 4) is never 0 for a real year.<br><b>Line 05:</b> <code>FOR Count ← 1 TO Days</code>, using the days stored for the month, not 31.<br><b>Line 09:</b> <code>UNTIL Sun >= 0 AND Sun <= 1440</code>; with OR every value is accepted.<br><b>Line 17:</b> <code>Hours ← DIV(Total, 60)</code>; MOD gives the minutes left over, not the hours.</p>`
+    hint:'Check the odd or even routine, the number of times the loop runs, whether the validation could ever reject a value, and how kilometres are worked out.',
+    explain:`<p><b>Line 01:</b> <code>IF MOD(Size, 2) = 0</code>; DIV(Size, 2) is never 0 for a session of 2 or more climbers.<br><b>Line 05:</b> <code>FOR Count ← 1 TO Size</code>, using the number of climbers that was input, not 30.<br><b>Line 09:</b> <code>UNTIL Climbed >= 0 AND Climbed <= 500</code>; with OR every value is accepted.<br><b>Line 17:</b> <code>Kilometres ← DIV(Total, 1000)</code>; MOD gives the metres left over, not the kilometres.</p>`,
+    checks:[{name:'two found',a:{1:0,5:2},expect:2},{name:'right lines, wrong fixes',a:{1:1,5:3,9:5,17:7},expect:0}]
   },
   { id:'3.6', prose:1, title:'How is it marked?', type:'sort', marks:4,
-    prompt:'The 15-mark question is marked for AO2 (up to 9 marks) and AO3 (up to 6 marks). Sort each descriptor from the top bands of the mark scheme.',
-    note:'Tap a descriptor, then tap AO2 or AO3.',
+    prompt:'The 15-mark question is marked for AO2 (up to 9 marks) and AO3 (up to 6 marks). Sort each description of a strong answer by the assessment objective it belongs to.',
+    note:'Tap a description, then tap AO2 or AO3.',
     bins:['AO2: techniques and data structures','AO3: quality of the solution'],
-    items:[{t:'The range of programming techniques used is appropriate to the problem',b:0},{t:'All the criteria in the scenario are covered by appropriate programming techniques',b:0},{t:'The data structures chosen are appropriate and store all the data required',b:0},{t:'The program has been fully commented',b:1},{t:'Suitable identifiers with names meaningful to their purpose are used throughout',b:1},{t:'The program is in a logical order',b:1},{t:'The solution is accurate and logically performs all the tasks in the scenario',b:1},{t:'The solution meets all the requirements given in the question',b:1}],
+    items:[{t:'A suitable technique is chosen for each task, such as a loop for every climber and an IF for the greatest',b:0},{t:'Every bullet point in the question is handled by some code',b:0},{t:'Arrays are used to keep each climber’s name and metres',b:0},{t:'Comments explain what each section of the code does',b:1},{t:'Identifiers such as Total and Greatest show what they store',b:1},{t:'Sections come in a sensible order: input, then processing, then output',b:1},{t:'The program would run and give the right results for any valid input',b:1},{t:'Indentation makes the start and end of each loop and IF clear',b:1}],
     perMark:2,
-    hint:'AO2 is about applying the right techniques and data structures. AO3 is about how good the finished program is: comments, names, order, accuracy and requirements.',
-    explain:`<p><b>AO2</b> rewards appropriate programming techniques that cover all the criteria, and data structures that store all the data. <b>AO3</b> rewards full comments, meaningful identifiers, a logical order, accuracy and meeting every requirement. Comments and identifiers alone can earn AO3 marks, so never leave them out.</p>`
+    hint:'AO2 is about applying the right techniques and data structures to the task. AO3 is about how good the finished program is: comments, names, order, layout and accuracy.',
+    explain:`<p><b>AO2</b> rewards applying programming: a suitable technique for each task, every requirement covered, and arrays that keep the data. <b>AO3</b> rewards the quality of the solution: comments, meaningful identifiers, a sensible order, clear layout and correct results. Comments and identifiers can earn AO3 marks on their own, so never leave them out.</p>`,
+    checks:[{name:'six right',a:{0:0,1:0,2:1,3:1,4:1,5:1,6:1,7:0},expect:3},{name:'all in AO3',a:{0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1},expect:2}]
   }
   ]
 },
 /* ====================================================== SUMMIT */
 {
-  id:'F', name:'The Summit', sub:'Real Paper 2 questions, marked like the mark scheme',
+  id:'F', name:'The Summit', sub:'Exam-style Paper 2 questions, with full mark points',
   color:'#B23A23', icon:'flag', alt:'7 400 m', final:true,
   recap:`
-  <p>The last push: <b>real Cambridge Paper 2 questions</b>, each marked against its mark-scheme points. The rope still holds once: you get one more go and a guide's tip.</p>
-  <h3>What the examiners said</h3>
+  <p>The last push: <b>exam-style Paper 2 questions</b>, each with full mark points. The rope still holds once: you get one more go and a guide's tip.</p>
+  <h3>Tips for the summit</h3>
   <ul>
-  <li>Put quotation marks around file names: <code>OPENFILE "Username.txt" FOR WRITE</code>. The 2026 mark schemes penalise missing quotes once.</li>
-  <li>Write the full command words: <b>CLOSEFILE</b>, not CLOSE. Include the variable in WRITEFILE.</li>
-  <li>Use the pseudocode file commands from the syllabus, not real program code.</li>
-  <li>Give a sensible reason for using a file: a permanent copy that can be used again. “So it can be compressed” earns nothing.</li>
-  <li>For maintainability, name a technique and then expand it. Do not write about validation, verification or the development life cycle.</li>
+  <li>Put quotation marks around file names: <code>OPENFILE "Logbook.txt" FOR WRITE</code>. Leaving them out can cost a mark.</li>
+  <li>Write the full command words: <b>CLOSEFILE</b>, not CLOSE. Always put the variable in WRITEFILE and READFILE, after the file name.</li>
+  <li>Use the pseudocode file commands from the syllabus, not commands from a programming language.</li>
+  <li>Give a sensible reason for using a file: the data is kept permanently and can be used again. A reason such as "so the data takes up less space" earns nothing.</li>
+  <li>For maintainability, name a technique and then expand it. Validation, verification and testing are not maintainability techniques.</li>
   </ul>`,
   qs:[
-  { id:'R1', title:'Store the hotel name', type:'mcq', marks:1, src:'March 2025 Paper 22, Q2', codeOpts:true,
-    prompt:'Tick one box to complete this sentence.<br>The pseudocode to store a hotel name held in the variable <code>Name</code> to a text file is',
-    options:['READFILE Hotels.txt, Name','WRITEFILE Hotels.txt, Name','WRITEFILE Name, Hotels.txt','STOREFILE Hotels.txt, Name'], ans:1,
-    hint:'Storing means writing. Which comes first, the file or the variable?',
-    explain:`<p><b>B</b>: <code>WRITEFILE Hotels.txt, Name</code>. READFILE reads, the file name must come before the variable, and STOREFILE is not a pseudocode command. (Mark schemes before 2026 often left out the quotes around file names.)</p>`
+  { id:'R1', title:'Save the peak', type:'mcq', marks:1, src:'exam-style', codeOpts:true,
+    prompt:'Tick one box to complete this sentence.<br>The pseudocode to save the value held in the variable <code>Peak</code> in the text file Summits.txt is',
+    options:['READFILE "Summits.txt", Peak','OUTPUT "Summits.txt", Peak','WRITEFILE "Summits.txt", Peak','WRITEFILE Peak, "Summits.txt"'], ans:2,
+    hint:'Saving means writing. Which comes first, the file name or the variable?',
+    explain:`<p><b>C</b>: <code>WRITEFILE "Summits.txt", Peak</code>. READFILE reads from a file, OUTPUT sends data to the screen, and in WRITEFILE the file name comes before the variable.</p>`,
+    checks:[{name:'D (order wrong)',a:3,expect:0}]
   },
-  { id:'R2', title:'Why use a file?', type:'builder', marks:2, pick:2, src:'June 2024 Paper 21, Q7(a)',
-    prompt:'Outline why it is useful to store data in a file. <span class="dim">Choose the two statements that would earn the most marks.</span>',
+  { id:'R2', title:'Why use a file?', type:'builder', marks:2, pick:2, src:'exam-style',
+    prompt:'A climbing club’s program records each member’s best time.<br>Outline why the program stores the best times in a text file. <span class="dim">Choose the two statements that would earn the most marks.</span>',
     model:[0,1],
     statements:[
-      {t:'Data stored in a file gives a permanent copy, so it is not lost when the program closes…', mp:'MP1'},
-      {t:'…so it can be used again later in the program, or in another program.', mp:'MP2', needs:'MP1'},
-      {t:'The file can be stored elsewhere or transferred to another computer.', mp:'MP3'},
-      {t:'So the data can be compressed.', why:'Wrong: the examiners said this is not an appropriate reason.'},
-      {t:'Data in a file is held in RAM, so it is faster to access.', why:'Wrong: files are kept in secondary storage.'},
-      {t:'A file stops the user from typing in invalid data.', why:'Wrong: that describes validation.'}
+      {t:'Values in variables are lost when the program stops, but data in a file is kept permanently…', mp:'K1'},
+      {t:'…so the times can be loaded again the next time the program runs, or by another program.', mp:'K2', needs:'K1'},
+      {t:'The file can be copied to another computer, for example as a backup.', mp:'K3'},
+      {t:'Storing the times in a file makes the program run more quickly.', why:'Wrong: a file does not make the program faster.'},
+      {t:'A file checks that each time entered is sensible.', why:'Wrong: that describes validation.'},
+      {t:'Data in a file takes up less space than data in variables.', why:'Wrong: this is not a reason for using a file.'}
     ],
     hint:'Think about what happens to variables when a program ends, and what the saved data can then be used for.',
-    explain:`<p>Mark-scheme points (max two): a file gives a permanent copy, preventing the data being lost; … so it can be recalled or used again in a program or another program; it can be stored elsewhere or transferred to another computer.</p>`
+    explain:`<p>Mark points (max two): data in a file is kept permanently, so it is not lost when the program stops; … so it can be used again later by this program or another one; the file can be moved or copied to another computer.</p>`,
+    checks:[{name:'expansion without its point',a:[1,2],expect:1},{name:'K1 and K3',a:[0,2],expect:2},{name:'one right, one wrong',a:[0,3],expect:1}]
   },
-  { id:'R3', title:'Save the username', type:'tiles', marks:3, src:'June 2026 Paper 21, Q5(c)',
-    prompt:'The new username is stored in the variable <code>NewUsername</code>.<br>Write the pseudocode to store NewUsername to the file Username.txt',
-    tiles:[{id:'T1',t:'OPENFILE "Username.txt" FOR WRITE'},{id:'T2',t:'WRITEFILE "Username.txt", NewUsername'},{id:'T3',t:'CLOSEFILE "Username.txt"'},
-           {id:'D1',t:'OPENFILE Username.txt FOR WRITE'},{id:'D2',t:'CLOSE "Username.txt"'},{id:'D3',t:'WRITEFILE "Username.txt"'},{id:'D4',t:'OPENFILE "Username.txt" FOR READ'},{id:'D5',t:'WRITEFILE NewUsername, "Username.txt"'},{id:'D6',t:'CLOSEFILE Username.txt'}],
+  { id:'R3', title:'Keep the logbook', type:'tiles', marks:3, src:'exam-style',
+    prompt:'At the end of a session the program must keep the height a climber has gained, held in the variable <code>TotalHeight</code>, so that it is still there next time.<br>Write the pseudocode statements to save TotalHeight in the text file Logbook.txt',
+    tiles:[{id:'T1',t:'OPENFILE "Logbook.txt" FOR WRITE'},{id:'T2',t:'WRITEFILE "Logbook.txt", TotalHeight'},{id:'T3',t:'CLOSEFILE "Logbook.txt"'},
+           {id:'D1',t:'OPENFILE Logbook.txt FOR WRITE'},{id:'D2',t:'CLOSE "Logbook.txt"'},{id:'D3',t:'WRITEFILE "Logbook.txt"'},{id:'D4',t:'OPENFILE "Logbook.txt" FOR READ'},{id:'D5',t:'WRITEFILE TotalHeight, "Logbook.txt"'},{id:'D6',t:'CLOSEFILE Logbook.txt'}],
     model:['T1','T2','T3'],
     mps:[
-      {t:'Correct opening of file', f:s=>{ const o=firstOf(s,['T1','D1']); return o&&!has(s,'D4')&&(!has(s,'T2')||pos(s,o)<pos(s,'T2')); }},
-      {t:'Correct writing to file', f:s=>{ const o=firstOf(s,['T1','D1']); const c=firstOf(s,['T3','D6']); return has(s,'T2')&&!anyOf(s,['D3','D5','D4'])&&o&&pos(s,o)<pos(s,'T2')&&(!c||pos(s,'T2')<pos(s,c)); }},
-      {t:'Correct closing of file', f:s=>{ const c=firstOf(s,['T3','D6']); return c&&!has(s,'D2')&&(!has(s,'T2')||pos(s,c)>pos(s,'T2')); }}
+      {t:'Logbook.txt is opened FOR WRITE before anything is written', f:s=>{ const o=firstOf(s,['T1','D1']); return o&&!has(s,'D4')&&(!has(s,'T2')||pos(s,o)<pos(s,'T2')); }},
+      {t:'TotalHeight is written to the file while it is open: file name first, then the variable', f:s=>{ const o=firstOf(s,['T1','D1']); const c=firstOf(s,['T3','D6']); return has(s,'T2')&&!anyOf(s,['D3','D5','D4'])&&o&&pos(s,o)<pos(s,'T2')&&(!c||pos(s,'T2')<pos(s,c)); }},
+      {t:'The file is closed with CLOSEFILE after writing', f:s=>{ const c=firstOf(s,['T3','D6']); return c&&!has(s,'D2')&&(!has(s,'T2')||pos(s,c)>pos(s,'T2')); }}
     ],
-    penalty:s=>anyOf(s,['D1','D6'])?'Quotation marks missing around the file name: penalised once':null,
-    hint:'Storing means the file must be open FOR WRITE. WRITEFILE needs the file name and then the variable. Put quotes around the file name and use the full closing keyword.',
-    explain:`<pre class="code">${'OPENFILE "Username.txt" FOR WRITE\nWRITEFILE "Username.txt", NewUsername\nCLOSEFILE "Username.txt"'}</pre><p>One mark each for opening, writing and closing. Missing quotation marks are penalised once. The examiners noted most candidates left out the quotes, wrote CLOSE instead of CLOSEFILE, or left the variable out of WRITEFILE.</p>`
+    penalty:s=>anyOf(s,['D1','D6'])?'File name not in quotation marks: one mark lost, once only':null,
+    hint:'To save, the file must be open FOR WRITE. WRITEFILE needs the file name and then the variable. Put quotes around the file name and use the full closing keyword.',
+    explain:`<pre class="code">${'OPENFILE "Logbook.txt" FOR WRITE\nWRITEFILE "Logbook.txt", TotalHeight\nCLOSEFILE "Logbook.txt"'}</pre><p>One mark each for opening, writing and closing. Leaving the quotation marks off the file name loses one mark, however many times it happens. Common mistakes are writing CLOSE instead of CLOSEFILE and leaving the variable out of WRITEFILE.</p>`,
+    checks:[{name:'no quotes twice (penalised once)',a:['D1','T2','D6'],expect:2},{name:'CLOSE',a:['T1','T2','D2'],expect:2},{name:'no variable',a:['T1','D3','T3'],expect:2},{name:'variable first',a:['T1','D5','T3'],expect:2}]
   },
-  { id:'R4', title:'Read the quotation', type:'tiles', marks:4, src:'June 2024 Paper 21, Q7(b)',
-    prompt:'The function <code>LENGTH(X)</code> calculates the length of a string X<br>Write the pseudocode statements to:<ul><li>read the contents of the text file Quotation.txt into an appropriate string variable that has been declared</li><li>output the string in upper case and the length of the string.</li></ul>',
-    tiles:[{id:'T1',t:'DECLARE Words : STRING'},{id:'T2',t:'OPENFILE "Quotation.txt" FOR READ'},{id:'T3',t:'READFILE "Quotation.txt", Words'},{id:'T4',t:'OUTPUT UCASE(Words), LENGTH(Words)'},{id:'T5',t:'CLOSEFILE "Quotation.txt"'},
-           {id:'D1',t:'DECLARE Words : INTEGER'},{id:'D2',t:'OPENFILE "Quotation.txt" FOR WRITE'},{id:'D3',t:'WRITEFILE "Quotation.txt", Words'},{id:'D4',t:'OUTPUT UPPER(Words), LEN(Words)'},{id:'D5',t:'INPUT Words'}],
+  { id:'R4', title:'Read the motto', type:'tiles', marks:4, src:'exam-style',
+    prompt:'The text file Motto.txt holds the climbing club’s motto on one line.<br>Write the pseudocode statements to:<ul><li>declare a suitable variable and read the motto from the file into it</li><li>output the motto in lower case and the number of characters in the motto.</li></ul>',
+    tiles:[{id:'T1',t:'DECLARE Motto : STRING'},{id:'T2',t:'OPENFILE "Motto.txt" FOR READ'},{id:'T3',t:'READFILE "Motto.txt", Motto'},{id:'T4',t:'OUTPUT LCASE(Motto), LENGTH(Motto)'},{id:'T5',t:'CLOSEFILE "Motto.txt"'},
+           {id:'D1',t:'DECLARE Motto : CHAR'},{id:'D2',t:'OPENFILE "Motto.txt" FOR WRITE'},{id:'D3',t:'WRITEFILE "Motto.txt", Motto'},{id:'D4',t:'OUTPUT LOWER(Motto), LEN(Motto)'},{id:'D5',t:'INPUT Motto'}],
     model:['T1','T2','T3','T4','T5'],
     mps:[
-      {t:'MP1 Declaration of a string variable', f:s=>has(s,'T1')&&!has(s,'D1')},
-      {t:'MP2 Correct use of OPENFILE keywords for reading', f:s=>has(s,'T2')&&!has(s,'D2')&&(!has(s,'T3')||pos(s,'T2')<pos(s,'T3'))},
-      {t:'MP3 Correct use of READFILE with string variable', f:s=>has(s,'T3')&&!anyOf(s,['D3','D5'])&&has(s,'T2')&&pos(s,'T2')<pos(s,'T3')},
-      {t:'MP4 Correct use of UCASE and LENGTH functions and output of each', f:s=>has(s,'T4')&&!has(s,'D4')&&has(s,'T3')&&pos(s,'T4')>pos(s,'T3')},
-      {t:'MP5 Correct use of CLOSEFILE', f:s=>has(s,'T5')&&has(s,'T2')&&pos(s,'T5')>pos(s,'T2')&&(!has(s,'T3')||pos(s,'T5')>pos(s,'T3'))}
+      {t:'The variable is declared as a STRING', f:s=>has(s,'T1')&&!has(s,'D1')},
+      {t:'Motto.txt is opened FOR READ before reading', f:s=>has(s,'T2')&&!has(s,'D2')&&(!has(s,'T3')||pos(s,'T2')<pos(s,'T3'))},
+      {t:'READFILE reads the line into the string variable', f:s=>has(s,'T3')&&!anyOf(s,['D3','D5'])&&has(s,'T2')&&pos(s,'T2')<pos(s,'T3')},
+      {t:'LCASE and LENGTH are used on the motto and both results are output, after it is read', f:s=>has(s,'T4')&&!has(s,'D4')&&has(s,'T3')&&pos(s,'T4')>pos(s,'T3')},
+      {t:'The file is closed with CLOSEFILE', f:s=>has(s,'T5')&&has(s,'T2')&&pos(s,'T5')>pos(s,'T2')&&(!has(s,'T3')||pos(s,'T5')>pos(s,'T3'))}
     ],
-    hint:'A quotation is text. Open the file FOR READ, read it into the variable, then use the pseudocode functions UCASE and LENGTH.',
-    explain:`<pre class="code">${'DECLARE Words : STRING\nOPENFILE "Quotation.txt" FOR READ\nREADFILE "Quotation.txt", Words\nOUTPUT UCASE(Words), LENGTH(Words)\nCLOSEFILE "Quotation.txt"'}</pre><p>Five mark points, maximum four. If the file holds <b>Be the change</b>, the output is BE THE CHANGE and 13. UPPER and LEN are program code, not pseudocode.</p>`
+    hint:'A motto is text, longer than one character. Open the file FOR READ, read it into the variable, then use the pseudocode functions LCASE and LENGTH.',
+    explain:`<pre class="code">${'DECLARE Motto : STRING\nOPENFILE "Motto.txt" FOR READ\nREADFILE "Motto.txt", Motto\nOUTPUT LCASE(Motto), LENGTH(Motto)\nCLOSEFILE "Motto.txt"'}</pre><p>Five mark points, maximum four. If the file holds <b>Climb High, Climb Safe</b>, the output is climb high, climb safe and 22 (spaces and the comma count as characters). CHAR holds only one character. LOWER and LEN are not pseudocode functions.</p>`,
+    checks:[{name:'no declaration',a:['T2','T3','T4','T5'],expect:4},{name:'CHAR and LOWER',a:['D1','T2','T3','D4','T5'],expect:3},{name:'FOR WRITE',a:['T1','D2','T3','T4','T5'],expect:2}]
   },
-  { id:'R5', title:'Two files', type:'tiles', marks:6, src:'November 2024 Paper 22, Q10',
-    prompt:'The function <code>LENGTH(X)</code> calculates the length of a string X<br>Write the pseudocode statements to:<ul><li>allow a line of text to be input to an appropriate variable</li><li>store this line of text in a text file called Main.txt</li><li>calculate the length of the line of text and output the text in lower case along with its length</li><li>store the lower-case line of text in a text file called Lowercase.txt</li></ul>Make sure that any variables used are declared and that both text files are closed after they have been used.',
-    tiles:[{id:'T1',t:'DECLARE LineOfText : STRING'},{id:'T2',t:'DECLARE LowercaseText : STRING'},{id:'T3',t:'INPUT LineOfText'},{id:'T4',t:'OPENFILE "Main.txt" FOR WRITE'},{id:'T5',t:'WRITEFILE "Main.txt", LineOfText'},{id:'T6',t:'CLOSEFILE "Main.txt"'},{id:'T7',t:'LowercaseText ← LCASE(LineOfText)'},{id:'T8',t:'OUTPUT LowercaseText, LENGTH(LineOfText)'},{id:'T9',t:'OPENFILE "Lowercase.txt" FOR WRITE'},{id:'T10',t:'WRITEFILE "Lowercase.txt", LowercaseText'},{id:'T11',t:'CLOSEFILE "Lowercase.txt"'},
-           {id:'D1',t:'OPENFILE "Main.txt" FOR READ'},{id:'D2',t:'WRITEFILE "Lowercase.txt", LineOfText'},{id:'D3',t:'LowercaseText ← LOWER(LineOfText)'},{id:'D4',t:'CLOSE "Main.txt"'},{id:'D5',t:'LCASE(LineOfText)'}],
+  { id:'R5', title:'Two files', type:'tiles', marks:6, src:'exam-style',
+    prompt:'Write the pseudocode statements to:<ul><li>input the name of a mountain to a suitable variable</li><li>make a code from the first three letters of the name, in upper case</li><li>output the code and the number of characters in the name</li><li>store the name in a text file called Peaks.txt</li><li>store the code in a text file called Codes.txt</li></ul>Declare any variables you use, and close both files after they have been used.',
+    tiles:[{id:'T1',t:'DECLARE PeakName : STRING'},{id:'T2',t:'DECLARE PeakCode : STRING'},{id:'T3',t:'INPUT PeakName'},{id:'T4',t:'PeakCode ← UCASE(SUBSTRING(PeakName, 1, 3))'},{id:'T5',t:'OUTPUT PeakCode, LENGTH(PeakName)'},{id:'T6',t:'OPENFILE "Peaks.txt" FOR WRITE'},{id:'T7',t:'WRITEFILE "Peaks.txt", PeakName'},{id:'T8',t:'CLOSEFILE "Peaks.txt"'},{id:'T9',t:'OPENFILE "Codes.txt" FOR WRITE'},{id:'T10',t:'WRITEFILE "Codes.txt", PeakCode'},{id:'T11',t:'CLOSEFILE "Codes.txt"'},
+           {id:'D1',t:'OPENFILE "Peaks.txt" FOR READ'},{id:'D2',t:'WRITEFILE "Codes.txt", PeakName'},{id:'D3',t:'PeakCode ← UCASE(SUBSTRING(PeakName, 3, 1))'},{id:'D4',t:'CLOSE "Codes.txt"'},{id:'D5',t:'PeakCode ← LEFT(PeakName, 3)'}],
     model:['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11'],
     mps:[
-      {t:'Declaration of appropriate string variable(s)', f:s=>has(s,'T1')&&(!has(s,'T3')||pos(s,'T1')<pos(s,'T3'))},
-      {t:'Input of a line of text', f:s=>has(s,'T3')},
-      {t:'Correct use of LCASE', f:s=>has(s,'T7')&&!anyOf(s,['D3','D5'])&&has(s,'T3')&&pos(s,'T3')<pos(s,'T7')},
-      {t:'Correct use of LENGTH', f:s=>has(s,'T8')&&has(s,'T3')&&pos(s,'T3')<pos(s,'T8')},
-      {t:'Opening of at least one of the required text files using given names (Main.txt, Lowercase.txt)', f:s=>has(s,'T4')||has(s,'T9')},
-      {t:'Storing of correct line of text to Main.txt', f:s=>has(s,'T5')&&!has(s,'D1')&&inOrder(s,['T3','T5'])&&has(s,'T4')&&pos(s,'T4')<pos(s,'T5')&&(!has(s,'T6')||pos(s,'T5')<pos(s,'T6'))},
-      {t:'Storing of correct lines to Lowercase.txt', f:s=>has(s,'T10')&&!has(s,'D2')&&inOrder(s,['T7','T10'])&&has(s,'T9')&&pos(s,'T9')<pos(s,'T10')&&(!has(s,'T11')||pos(s,'T10')<pos(s,'T11'))},
-      {t:'Closing of both text files', f:s=>has(s,'T6')&&has(s,'T11')&&!has(s,'D4')&&has(s,'T4')&&has(s,'T9')&&pos(s,'T6')>pos(s,'T4')&&pos(s,'T11')>pos(s,'T9')},
-      {t:'Correct output', f:s=>has(s,'T8')&&has(s,'T7')&&pos(s,'T8')>pos(s,'T7')&&!has(s,'D5')}
+      {t:'String variable(s) declared before they are used', f:s=>has(s,'T1')&&(!has(s,'T3')||pos(s,'T1')<pos(s,'T3'))},
+      {t:'The mountain name is input', f:s=>has(s,'T3')},
+      {t:'The code is made with SUBSTRING (start 1, length 3) and UCASE, after the input', f:s=>has(s,'T4')&&!anyOf(s,['D3','D5'])&&has(s,'T3')&&pos(s,'T3')<pos(s,'T4')},
+      {t:'LENGTH is used on the name', f:s=>has(s,'T5')&&has(s,'T3')&&pos(s,'T3')<pos(s,'T5')},
+      {t:'At least one of the files is opened FOR WRITE using its given name', f:s=>has(s,'T6')||has(s,'T9')},
+      {t:'The name is written to Peaks.txt while that file is open', f:s=>has(s,'T7')&&!has(s,'D1')&&inOrder(s,['T3','T7'])&&has(s,'T6')&&pos(s,'T6')<pos(s,'T7')&&(!has(s,'T8')||pos(s,'T7')<pos(s,'T8'))},
+      {t:'The code is written to Codes.txt while that file is open', f:s=>has(s,'T10')&&!has(s,'D2')&&inOrder(s,['T4','T10'])&&has(s,'T9')&&pos(s,'T9')<pos(s,'T10')&&(!has(s,'T11')||pos(s,'T10')<pos(s,'T11'))},
+      {t:'Both files are closed with CLOSEFILE', f:s=>has(s,'T8')&&has(s,'T11')&&!has(s,'D4')&&has(s,'T6')&&has(s,'T9')&&pos(s,'T8')>pos(s,'T6')&&pos(s,'T11')>pos(s,'T9')},
+      {t:'The code and the length are output after the code has been made', f:s=>has(s,'T5')&&has(s,'T4')&&pos(s,'T5')>pos(s,'T4')}
     ],
-    hint:'Input first. Each file needs its own OPENFILE … FOR WRITE, WRITEFILE and CLOSEFILE. Work out the lower-case text with LCASE, and store it in a variable before you output it or write it.',
-    explain:`<pre class="code">${'DECLARE LineOfText : STRING\nDECLARE LowercaseText : STRING\nINPUT LineOfText\nOPENFILE "Main.txt" FOR WRITE\nWRITEFILE "Main.txt", LineOfText\nCLOSEFILE "Main.txt"\nLowercaseText ← LCASE(LineOfText)\nOUTPUT LowercaseText, LENGTH(LineOfText)\nOPENFILE "Lowercase.txt" FOR WRITE\nWRITEFILE "Lowercase.txt", LowercaseText\nCLOSEFILE "Lowercase.txt"'}</pre><p>Nine mark points, maximum six. For the input <b>Climb Every Mountain</b>, Main.txt holds the original line, Lowercase.txt holds climb every mountain, and the output is climb every mountain and 20. The examiners said candidates who knew the string handling, file handling and pseudocode in the syllabus did best.</p>`
+    hint:'Input first. Make the code with SUBSTRING and UCASE and keep it in a variable before you output it or write it. Each file needs its own OPENFILE … FOR WRITE, WRITEFILE and CLOSEFILE.',
+    explain:`<pre class="code">${'DECLARE PeakName : STRING\nDECLARE PeakCode : STRING\nINPUT PeakName\nPeakCode ← UCASE(SUBSTRING(PeakName, 1, 3))\nOUTPUT PeakCode, LENGTH(PeakName)\nOPENFILE "Peaks.txt" FOR WRITE\nWRITEFILE "Peaks.txt", PeakName\nCLOSEFILE "Peaks.txt"\nOPENFILE "Codes.txt" FOR WRITE\nWRITEFILE "Codes.txt", PeakCode\nCLOSEFILE "Codes.txt"'}</pre><p>Nine mark points, maximum six. For the input <b>Kilimanjaro</b>, the output is KIL and 11, Peaks.txt holds Kilimanjaro and Codes.txt holds KIL. SUBSTRING(PeakName, 3, 1) would give one letter, the third. LEFT is not a pseudocode function.</p>`,
+    checks:[{name:'no closes',a:['T1','T2','T3','T4','T5','T6','T7','T9','T10'],expect:6},{name:'only Peaks file and input',a:['T1','T3','T6','T7','T8'],expect:4},{name:'name to Codes.txt, CLOSE',a:['T1','T2','T3','D3','T5','T9','D2','D4'],expect:4}]
   },
-  { id:'R6', title:'Meaningful identifiers', type:'fields', marks:3, src:'November 2024 Paper 21, Q6(c)',
-    prompt:'This algorithm counts the number of zeros stored in an array and totals the non-zero values. Meaningful identifiers have not been used in the algorithm.<br>Suggest suitable meaningful identifiers for the array and the variables.',
-    code:'DECLARE A[1:50] : INTEGER\nDECLARE C : INTEGER\nDECLARE I : INTEGER\nDECLARE T : INTEGER\nI ← 0\nT ← 0\nFOR C ← 1 TO 50\n    IF A[C] = 0\n      THEN\n        T ← T + 1\n      ELSE\n        I ← I + A[C]\n    ENDIF\nNEXT C',
-    table:{ head:['Identifier','Meaningful identifier'], rows:[['The array: A','[[a]]'],['C','[[b]]'],['I','[[c]]'],['T','[[d]]']], codeCol:0 },
-    fields:(()=>{const o=['Numbers','Index','Total','ZeroCount','Flag','Value'];return {a:{kind:'select',options:o,ans:'Numbers'},b:{kind:'select',options:o,ans:'Index'},c:{kind:'select',options:o,ans:'Total'},d:{kind:'select',options:o,ans:'ZeroCount'}};})(),
+  { id:'R6', title:'Meaningful identifiers', type:'fields', marks:3, src:'exam-style',
+    prompt:'This algorithm finds the greatest height stored in an array of 20 mountain heights, in metres, and counts how many of the heights are 4000 metres or more. Meaningful identifiers have not been used.<br>Suggest suitable meaningful identifiers for the array and the variables.',
+    code:'DECLARE H[1:20] : INTEGER\nDECLARE K : INTEGER\nDECLARE M : INTEGER\nDECLARE P : INTEGER\nM ← 0\nP ← 0\nFOR K ← 1 TO 20\n    IF H[K] > M\n      THEN\n        M ← H[K]\n    ENDIF\n    IF H[K] >= 4000\n      THEN\n        P ← P + 1\n    ENDIF\nNEXT K',
+    table:{ head:['Identifier','Meaningful identifier'], rows:[['The array: H','[[a]]'],['K','[[b]]'],['M','[[c]]'],['P','[[d]]']], codeCol:0 },
+    fields:(()=>{const o=['Heights','Index','Greatest','HighPeakCount','Flag','Value'];return {a:{kind:'select',options:o,ans:'Heights'},b:{kind:'select',options:o,ans:'Index'},c:{kind:'select',options:o,ans:'Greatest'},d:{kind:'select',options:o,ans:'HighPeakCount'}};})(),
     mps:[
-      {t:'One mark for a meaningful identifier for the array', f:v=>v.a==='Numbers'},
-      {t:'One mark for 2 meaningful identifiers for the variables', f:v=>[v.b==='Index',v.c==='Total',v.d==='ZeroCount'].filter(Boolean).length>=2},
-      {t:'Two marks for 3 meaningful identifiers for the variables', f:v=>v.b==='Index'&&v.c==='Total'&&v.d==='ZeroCount'}
+      {t:'A meaningful identifier for the array (1 mark)', f:v=>v.a==='Heights'},
+      {t:'Meaningful identifiers for two of the three variables (1 mark)', f:v=>[v.b==='Index',v.c==='Greatest',v.d==='HighPeakCount'].filter(Boolean).length>=2},
+      {t:'Meaningful identifiers for all three variables (1 more mark)', f:v=>v.b==='Index'&&v.c==='Greatest'&&v.d==='HighPeakCount'}
     ],
-    hint:'Trace what each variable does. Which one goes up by 1 when a zero is found? Which one adds up the values? Which one picks out each element?',
-    explain:`<p>C picks out each element, so it is an <b>Index</b>. I adds up the non-zero values, so it is a <b>Total</b>. T goes up by 1 for each zero, so it is a count of zeros, such as <b>ZeroCount</b>. A holds the numbers, so <b>Numbers</b>. The mark scheme gives MyArray, Index, Total and Counter as examples; any name that shows the purpose is credited.</p>`
+    hint:'Trace what each variable does. Which one picks out each element? Which one keeps the largest value? Which one goes up by 1?',
+    explain:`<p>K picks out each element, so it is an <b>Index</b>. M keeps the largest height found so far, so <b>Greatest</b>. P goes up by 1 for each height of 4000 m or more, so it is a count, such as <b>HighPeakCount</b>. H holds the heights, so <b>Heights</b>. Any name that shows the purpose would be credited. With the heights 3200, 4810, 2950, 4478, 4061 and 3798 followed by 14 heights of 1000, M ends as 4810 and P as 3.</p>`,
+    checks:[{name:'two variables',a:{a:'Heights',b:'Index',c:'Greatest',d:'Flag'},expect:2},{name:'one variable',a:{a:'Heights',b:'Index',c:'Flag',d:'Flag'},expect:1},{name:'variables only',a:{a:'Value',b:'Index',c:'Greatest',d:'HighPeakCount'},expect:2}]
   },
-  { id:'R7', title:'Procedures and functions', type:'builder', marks:3, pick:3, src:'June 2024 Paper 21, Q2(c)',
-    prompt:'Outline the role of procedures and functions in creating a program that is easier to maintain. <span class="dim">Choose the three statements that would earn the most marks.</span>',
+  { id:'R7', title:'Procedures and functions', type:'builder', marks:3, pick:3, src:'exam-style',
+    prompt:'A programmer rewrites a long program using procedures and functions.<br>Outline how this makes the program easier to maintain. <span class="dim">Choose the three statements that would earn the most marks.</span>',
     model:[0,1,3],
     statements:[
-      {t:'Procedures and functions divide the program into smaller, manageable segments…', mp:'MP1'},
-      {t:'…making it more readable, easier to understand and easier to debug.', mp:'MP2', needs:'MP1'},
-      {t:'Procedures and functions with meaningful names help to provide documentation for the program.', mp:'MP3'},
-      {t:'They can be re-used in the program or in other programs, and run from a single line.', mp:'MP4'},
-      {t:'They can reduce or eliminate repeated code.', mp:'MP5'},
-      {t:'Procedures and functions make the program run faster.', why:'Wrong: this is not about maintenance, and is not true.'},
-      {t:'A function stops a program from having logic errors.', why:'Wrong: subroutines can still contain errors.'},
-      {t:'Procedures must always return a value to the main program.', why:'Wrong: that describes a function.'}
+      {t:'The program is broken into small, separate sections, each with one job…', mp:'S1'},
+      {t:'…so each section can be read, tested and corrected on its own.', mp:'S2', needs:'S1'},
+      {t:'A subroutine with a meaningful name tells the reader what that part of the program does.', mp:'S3'},
+      {t:'A subroutine is written once and can be called from one line whenever it is needed.', mp:'S4'},
+      {t:'Code that would be repeated in several places only has to be changed in one place.', mp:'S5'},
+      {t:'Procedures and functions mean the program cannot contain syntax errors.', why:'Wrong: subroutines can still contain errors.'},
+      {t:'Subroutines make the program run faster.', why:'Wrong: this is not about maintenance, and is not true.'},
+      {t:'Every procedure must return a value to the main program.', why:'Wrong: that describes a function.'}
     ],
     hint:'Think about size, re-use and repetition. An expansion beginning “…” only scores with the point it expands.',
-    explain:`<p>Mark-scheme points (max three): divide the program into smaller manageable segments… making it more readable, easier to understand or debug; meaningful names help to document the program; can be re-used or run from a single line; reduce or eliminate repeated code.</p>`
+    explain:`<p>Mark points (max three): the program is split into smaller, manageable sections… so each one is easier to read, test and debug; meaningful subroutine names help to explain the program; a subroutine can be re-used and called from a single line; repeated code is removed, so a change is made in one place.</p>`,
+    checks:[{name:'expansion alone',a:[1,3,5],expect:1},{name:'three separate points',a:[2,3,4],expect:3},{name:'two right one wrong',a:[0,1,6],expect:2}]
   },
-  { id:'R8', title:'Two techniques', type:'builder', marks:6, pick:6, src:'June 2026 Paper 23, Q9',
-    prompt:'Outline <b>two</b> techniques that can be used to create a maintainable program. <span class="dim">Choose the six statements that would earn the most marks.</span>',
+  { id:'R8', title:'Two techniques', type:'builder', marks:6, pick:6, src:'exam-style',
+    prompt:'A team will keep updating a climbing-centre booking program for several years.<br>Outline <b>two</b> techniques the original programmer can use to make the program easier to maintain. <span class="dim">Choose the six statements that would earn the most marks.</span>',
     groupMax:{C:3,I:3,P:3,W:3}, maxGroups:2, groupName:{C:'C1',I:'I1',P:'P1',W:'W1'}, model:[0,1,2,6,7,8],
     statements:[
-      {t:'Use of commenting…', mp:'C1', group:'C'},
-      {t:'…to describe sections of code and their purpose.', mp:'C2', group:'C'},
-      {t:'…to make the code easier for other programmers to understand, and specific parts easier to find.', mp:'C3', group:'C'},
-      {t:'Use of meaningful identifiers…', mp:'I1', group:'I'},
-      {t:'…so that the purpose of a variable, constant, array or procedure is suggested by its name.', mp:'I3', group:'I'},
-      {t:'…so that specific sections of the program are easier to find and identify.', mp:'I4', group:'I'},
-      {t:'Use of procedures and functions…', mp:'P1', group:'P'},
-      {t:'…so that the overall program is modular.', mp:'P2', group:'P'},
-      {t:'…so that repeated code is avoided.', mp:'P3', group:'P'},
-      {t:'…so that a subroutine can be called anywhere it is needed, with different parameters.', mp:'P6', group:'P'},
-      {t:'Use of white space and indentation…', mp:'W1', group:'W'},
-      {t:'…so that the program is laid out clearly and is more readable.', mp:'W2', group:'W'},
-      {t:'…so that the beginning and end of selection statements and loops are clear.', mp:'W3', group:'W'},
-      {t:'Use validation so that only sensible data can be entered.', why:'Wrong: validation is not a maintainability technique.'},
-      {t:'Follow the stages of the program development life cycle.', why:'Wrong: the examiners said some candidates mistook this for a question about the life cycle.'},
-      {t:'Remove blank lines so that the program is shorter.', why:'Wrong: this makes the program harder to read.'}
+      {t:'Add comments…', mp:'C1', group:'C'},
+      {t:'…that explain what each section of the code is for.', mp:'C2', group:'C'},
+      {t:'…so that someone new to the code can follow it and find the part they need to change.', mp:'C3', group:'C'},
+      {t:'Choose meaningful identifiers…', mp:'I1', group:'I'},
+      {t:'…so that each name shows what the variable, constant, array or subroutine is for.', mp:'I2', group:'I'},
+      {t:'…so that a value can be followed through the program without tracing it.', mp:'I3', group:'I'},
+      {t:'Split the code into procedures and functions…', mp:'P1', group:'P'},
+      {t:'…so that each part of the task is in its own module.', mp:'P2', group:'P'},
+      {t:'…so that the same code is not written out more than once.', mp:'P3', group:'P'},
+      {t:'…so that one subroutine can be called from many places, with different parameters.', mp:'P4', group:'P'},
+      {t:'Use white space and indentation…', mp:'W1', group:'W'},
+      {t:'…so that the layout is clear and easy to read.', mp:'W2', group:'W'},
+      {t:'…so that it is obvious where each IF, CASE and loop starts and ends.', mp:'W3', group:'W'},
+      {t:'Add verification so that data is entered twice.', why:'Wrong: verification checks data entry; it does not make code easier to maintain.'},
+      {t:'Test the program with normal, abnormal and extreme data.', why:'Wrong: testing finds errors; it is not a maintainability technique.'},
+      {t:'Put the whole program on as few lines as possible.', why:'Wrong: this makes the program harder to read.'}
     ],
     hint:'Marks come from only two techniques, up to three for each. Name each technique, then add expansions for the same technique.',
-    explain:`<p>Maximum six marks from any two techniques, up to three per technique, and up to two if the technique is not named. Comments, meaningful identifiers, procedures and functions, and white space and indentation are all accepted. The examiners noted that some candidates named two techniques but did not expand on them.</p>`
+    explain:`<p>Mark points: up to three marks for each of two techniques, so six at most; a technique that is not named scores no more than two. Comments, meaningful identifiers, procedures and functions, and white space and indentation can all be used. A common mistake is to name two techniques without saying how each one helps.</p>`,
+    checks:[{name:'three techniques',a:[0,1,2,3,4,6],expect:5},{name:'unnamed techniques',a:[1,2,4,5,7,8],expect:4},{name:'names only',a:[0,3,6,10,13,14],expect:2}]
   }
   ]
 }
@@ -754,6 +771,26 @@ function R(q){ return S.res[q.id] || (S.res[q.id]={tries:0,best:0,first:null,don
 function initAns(q){ return ({mcq:null,multi:[],sort:{},fields:{},tiles:[],bughunt:{},chars:Array.isArray(q.rows)?q.rows.map(()=>[]):[],builder:[],trace:{},cellpick:{}})[q.type]; }
 function levelScore(L){ return L.qs.reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
 function levelMax(L){ return L.qs.reduce((a,q)=>a+q.marks,0); }
+/* ---------- saved progress (Revision Hub standard shape) ---------- */
+const LEVEL_IDS = {L1:1, L2:2, L3:3, F:99};
+window.W = {
+  key: 'summit-push-ch8-v1',
+  legacyKeys: [],
+  levels: LEVELS.map(L=>({ id: LEVEL_IDS[L.id], max: levelMax(L) }))
+};
+const SAVE = { best:{} };
+function loadProgress(){ try{ const v=JSON.parse(localStorage.getItem(window.W.key)||'null'); if(v&&v.best&&typeof v.best==='object') SAVE.best=v.best; }catch(e){} }
+function levelKey(L){ return String(LEVEL_IDS[L.id]); }
+function hasSaved(L){ return Object.prototype.hasOwnProperty.call(SAVE.best, levelKey(L)); }
+function savedBest(L){ return +SAVE.best[levelKey(L)]||0; }
+function savedTotal(){ return LEVELS.reduce((a,L)=>a+savedBest(L),0); }
+function saveProgress(){
+  let changed=false;
+  LEVELS.forEach(L=>{ const k=levelKey(L), sc=levelScore(L), tried=L.qs.some(q=>S.res[q.id]&&S.res[q.id].tries>0);
+    if(sc>(+SAVE.best[k]||0) || (!hasSaved(L)&&tried)){ SAVE.best[k]=Math.max(+SAVE.best[k]||0, sc); changed=true; } });
+  if(changed){ try{ localStorage.setItem(window.W.key, JSON.stringify({best:SAVE.best})); }catch(e){} }
+}
+loadProgress();
 function levelDone(L){ return L.qs.every(q=>S.res[q.id]&&S.res[q.id].done); }
 function totalScore(){ return allQs().reduce((a,q)=>a+(S.res[q.id]?S.res[q.id].best:0),0); }
 
@@ -812,7 +849,7 @@ function renderInteraction(q, box, st, mode){ // mode: 'edit' | 'review'
   const a = st.ans; const lock = mode==='review';
   const h = [];
   const figs=[];
-  if(q.img) figs.push(`<figure class="flow"><img src="${q.img}" alt="${esc(q.imgAlt||'')}" tabindex="0"><figcaption class="dim">Tap the flowchart to enlarge it.</figcaption></figure>`);
+  if(q.img) figs.push(`<figure class="flow"><img src=${JSON.stringify(String(q.img))} alt="${esc(q.imgAlt||'')}" tabindex="0"><figcaption class="dim">Tap the flowchart to enlarge it.</figcaption></figure>`);
   if(q.arr) figs.push(arrHTML(q.arr));
   if(q.grid && q.type!=='cellpick') figs.push(gridHTML(q.grid));
   if(figs.length) h.push(figs.length>1?`<div class="figrow">${figs.join('')}</div>`:figs[0]);
@@ -942,7 +979,7 @@ function rail(L, cur){
 function header(){
   const L=S.L;
   $('#hdr').innerHTML = `<button class="logo" data-go="map" aria-label="Summit Push – back to the camps"><span>Summit</span><span>Push</span></button>
-  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}<span class="alt">${esc(L.alt)}</span>`:'Chapter 8 · Part 5 · Files and maintainable programs'}</div>
+  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}<span class="alt">${esc(L.alt)}</span>`:'Chapter 8 · Part 5 · Files and the 15-mark Question'}</div>
   <div class="hright">${L?`<button class="ghost small" id="btnRecap">Route card</button>`:''}<div class="timer" aria-label="Marks ${totalScore()} out of ${TOTAL}"><span>MARKS</span><b>${totalScore()}<i>/${TOTAL}</i></b></div></div>`;
   $$('[data-go="map"]').forEach(b=>b.onclick=()=>showMap());
   const r=$('#btnRecap'); if(r) r.onclick=()=>openRecap(S.L);
@@ -954,7 +991,9 @@ function showWelcome(){
   app().innerHTML = `<section class="welcome">
     <div class="hero">
       <h1>Summit <span>Push</span></h1>
-      <p class="lead">Chapter 8, Part 5: file handling, maintainable programs and the 15-mark programming question. Climb through three camps, then make the summit push: real Paper 2 questions, marked like the mark scheme.</p>
+      <p class="cbadge">IGCSE Computer Science 0478 · Chapter 8 · Part 5</p>
+      <p class="lead">Chapter 8, Part 5: file handling, maintainable programs and the 15-mark programming question. Climb through three camps, then make the summit push: exam-style questions with full mark points.</p>
+      <p class="saved">${Object.keys(SAVE.best).length?`Your saved best: <b>${savedTotal()}/${TOTAL}</b> marks. `:''}Your progress is saved in this browser.</p>
       <ul class="rules">
         <li><span class="rk first">✓</span><span>Full marks first time is a <b>clean ascent</b>.</span></li>
         <li><span class="rk back">↩</span><span>Slip on the first go and the rope holds: you get a guide's tip and one more go.</span></li>
@@ -1009,7 +1048,7 @@ function showMap(){
   const anyDone = LEVELS.some(levelDone);
   app().innerHTML = `<section class="map"><div class="maphead"><div><h2>Choose a camp</h2><p class="dim">Climb them in order for the best warm-up, or start at any camp.</p></div>${peak()}</div>
   <div class="menu">${LEVELS.map((L,i)=>{ const done=levelDone(L), sc=levelScore(L), mx=levelMax(L), started=L.qs.some(q=>S.res[q.id]);
-    return `<article class="camp" style="--lc:${L.color}"><div class="dico">${icon(L.icon,44,L.color)}</div><div class="dbody"><div class="enum">${L.final?'The summit':'Camp '+(i+1)} · ${esc(L.alt)}</div><h3>${esc(L.name)}</h3><p>${esc(L.sub)}</p><p class="mstat">${L.qs.length} pitches, ${mx} marks${started?`. <b>Climbed ${sc}/${mx}</b>`:''}</p>
+    return `<article class="camp" style="--lc:${L.color}"><div class="dico">${icon(L.icon,44,L.color)}</div><div class="dbody"><div class="enum">${L.final?'The summit':'Camp '+(i+1)} · ${esc(L.alt)}</div><h3>${esc(L.name)}</h3><p>${esc(L.sub)}</p>${hasSaved(L)?`<p class="mbest">Best saved: <b>${savedBest(L)}/${mx}</b>${savedBest(L)===mx?' ✓':''}</p>`:''}<p class="mstat">${L.qs.length} pitches, ${mx} marks${started?`. <b>Climbed ${sc}/${mx}</b>`:''}</p>
     <button class="big small" data-l="${i}">${done?'Climb it again':started?'Carry on':'Start climbing'}</button></div></article>`; }).join('')}</div>
   ${anyDone?`<div class="mapfoot"><button class="ghost" id="btnHS">Expedition log</button></div>`:''}</section>`;
   $$('[data-l]').forEach(b=>b.onclick=()=>{ const L=LEVELS[+b.dataset.l]; if(levelDone(L)) resetLevel(L); startLevel(L); });
@@ -1037,7 +1076,7 @@ function showQ(){
       <div class="tickethead"><span class="tno">Pitch ${String(S.qi+1).padStart(2,'0')}</span><span class="mk">${q.marks} ${q.marks===1?'mark':'marks'}</span>${st.done?'':`<span class="att" id="att">${st.tries?'Second go':'First go'}</span>`}</div>
       <div class="cbody">
       <h3>${esc(q.title)}</h3>
-      ${q.src?`<div class="src">${icon('flag',18,'#B23A23')} Real exam question: ${esc(q.src)}</div>`:''}
+      ${q.src?`<div class="src">${icon('flag',18,'#B23A23')} Exam-style question</div>`:''}
       <div class="prompt">${arrows(q.prompt)}</div>
       <div id="ia" class="ia"></div>
       <div id="fb" aria-live="polite"></div>
@@ -1055,7 +1094,7 @@ function setActs(q, st){
 }
 function check(q, st){
   if(!answered(q, st.ans)){ $('#msg').textContent=missingMsg(q); flash($('#msg')); return; }
-  const res=mark(q, st.ans); st.tries++; st.best=Math.max(st.best,res.score); st.last=res;
+  const res=mark(q, st.ans); st.tries++; st.best=Math.max(st.best,res.score); st.last=res; saveProgress();
   if(st.tries===1) st.first = res.score===q.marks;
   if(res.score===q.marks || st.tries>=2){ st.done=true; if(st.tries===1&&res.score===q.marks) S.combo++; else S.combo=0; renderInteraction(q,$('#ia'),st,'review'); showFeedback(q, st, res, false); const at=$('#att'); if(at) at.remove(); }
   else {
@@ -1114,7 +1153,7 @@ function showResults(){
     <div class="verdict">${peaks(pct)}<div class="rname">${rankOf(pct)}</div><div class="sub">${tot} marks from the camps you have finished (${pct}%)</div></div>
     <div class="tw"><table class="hs"><thead><tr><th>Camp</th><th>Marks</th><th></th><th>Clean</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p>${firsts} of ${allQs().length} pitches climbed clean, first time. Ranks: Hill Walker, Scrambler 30%, Climber 50%, Mountaineer 70%, Summiteer 85%.</p>
-    <p class="sub">Your progress is saved in this browser. Take a screenshot if your teacher wants to see it.</p>
+    <p class="sub">Your progress is saved in this browser. Best saved across all levels: ${savedTotal()}/${TOTAL} marks.</p>
     <div class="actions c"><button class="big" data-go="map">All camps</button><button class="ghost" id="btnReset">Start a new expedition</button></div>
   </div></section>`;
   $$('.results [data-go="map"]').forEach(b=>b.onclick=showMap);
@@ -1133,19 +1172,16 @@ var C=window.CSHUB, P='cshub-progress';
 function report(sum){ try{ var all=JSON.parse(localStorage.getItem(P)||'{}')||{}, id=C.course+'/'+C.folder;
   if(sum&&(sum.a>0||sum.s>0)){ sum.t=Date.now(); all[id]=sum; } else delete all[id];
   localStorage.setItem(P,JSON.stringify(all)); }catch(e){} }
-function get(){return {res:S.res};}
-function restore(d){Object.assign(S.res,d.res||{});}
-function after(){}
-function summary(){var v=Object.values(S.res),a=0,s=0;v.forEach(function(r){if(r&&r.done){a++;s+=+(r.best)||0;}});return {s:s,m:TOTAL,a:a,q:allQs().length,u:'questions'};}
+function LEVELS(){ return W.levels; }
 
-try{ var raw=localStorage.getItem(C.key); if(raw) restore(JSON.parse(raw)); }catch(e){}
+function store(){ try{ return (JSON.parse(localStorage.getItem(C.key))||{}).best||{}; }catch(e){ return {}; } }
+function summary(){ var b=store(), s=0, a=0, m=0, n=0;
+  LEVELS().forEach(function(L){ n++; m+=L.max; var v=b[L.id]; if(typeof v==='number'&&v>0){ a++; s+=Math.min(v,L.max); } });
+  return {s:s,m:m,a:a,q:n,u:'levels'}; }
 var last=null;
-function tick(){ if(window.__cshubReset) return; try{ var d=get(), s=d?JSON.stringify(d):null;
-  if(s!==last){ last=s; if(s) localStorage.setItem(C.key,s); report(summary()); } }catch(e){} }
-C.clear=function(){ try{ localStorage.removeItem(C.key); }catch(e){} };
-try{ after(); }catch(e){}
-tick(); setInterval(tick,1500); addEventListener('pagehide',tick);
-document.addEventListener('visibilitychange',function(){ if(document.hidden) tick(); });
+function tick(){ if(window.__cshubReset) return; try{ var s=localStorage.getItem(C.key); if(s!==last){ last=s; report(summary()); } }catch(e){} }
+C.clear=function(){ try{ localStorage.removeItem(C.key); (C.legacy||[]).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} };
+tick(); setInterval(tick,2000); addEventListener('pagehide',tick);
 
 })();
 
