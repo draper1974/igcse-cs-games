@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Citadel of the Web – Chapter 5 The Internet and its Uses</title>
+<title>Citadel of the Web – Chapter 5 · The Internet and its Uses</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -72,6 +72,12 @@ h3{font-size:20px}
 .caption{background:var(--stone);color:#fff;padding:10px 14px;font-size:16px;min-height:52px;display:flex;align-items:center;gap:10px}
 .caption .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#3A2E0A;font-weight:800;display:grid;place-items:center;font-family:var(--head)}
 .mover{transition:transform 1.1s cubic-bezier(.45,.05,.4,1)}
+.badge{display:inline-block;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.08em;color:#fff;background:var(--stone);border-radius:4px;padding:4px 10px;margin-bottom:10px}
+.savedline{font-weight:700;color:var(--stone2);margin:0 0 16px}
+.place .bestl{padding-top:2px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 
 /* ---------- map ---------- */
 .maphead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
@@ -257,11 +263,11 @@ table.tq td:first-child{width:38%}
 }
 </style>
 
-<meta name="description" content="Chapter 5: Citadel of the Web. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta name="description" content="Chapter 5: Citadel of the Web. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Computer Science Revision Hub">
-<meta property="og:title" content="Citadel of the Web – Chapter 5 The Internet and its Uses">
-<meta property="og:description" content="Chapter 5: Citadel of the Web. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:title" content="Citadel of the Web – Chapter 5 · The Internet and its Uses">
+<meta property="og:description" content="Chapter 5: Citadel of the Web. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
 <meta property="og:url" content="https://draper1974.github.io/igcse-cs-games/ch5-citadel-of-the-web/">
 <meta property="og:image" content="https://draper1974.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -290,7 +296,7 @@ table.tq td:first-child{width:38%}
 </head>
 <body>
 <nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 5 · Citadel of the Web</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch6-red-planet-outpost/" title="Next: Chapter 6 – Red Planet Outpost"><span><span class="cshub-long">Next: </span>Red Planet Outpost</span> →</a></nav>
-<script>window.CSHUB={"course": "igcse", "folder": "ch5-citadel-of-the-web", "key": "cshub-igcse-ch5-citadel-of-the-web-v1"};</script>
+<script>window.CSHUB={"course": "igcse", "folder": "ch5-citadel-of-the-web", "key": "citadel-of-the-web-ch5-v1", "legacy": ["cshub-igcse-ch5-citadel-of-the-web-v1"]};</script>
 
 <header>
   <div class="hwrap">
@@ -309,13 +315,16 @@ table.tq td:first-child{width:38%}
   <section class="screen on" id="s-welcome">
     <div class="hero">
       <div>
+        <div class="badge">IGCSE COMPUTER SCIENCE 0478 · CHAPTER 5</div>
         <h1>Citadel of the Web<span>Guard the realm · Chapter 5 The Internet and its Uses</span></h1>
         <p class="lead">A message must cross the realm from your browser to a far-off castle and back – safely. Learn the roads, the seals and the defences, then hold the walls in the Great Siege.</p>
         <ul>
-          <li>Five practice levels, each linked to a lesson, then a final siege of <b>real Paper 1 questions</b>.</li>
+          <li>Five practice levels, each linked to a lesson, then a final siege of <b>exam-style questions</b>.</li>
           <li>One retry with the steward's counsel if you don't get full marks.</li>
-          <li>A chronicle after every question shows each mark point. Your progress is saved in this browser.</li>
+          <li>A chronicle after every question shows each mark point.</li>
+          <li>Your progress is saved in this browser.</li>
         </ul>
+        <p class="savedline" id="savedLine"></p>
         <button class="btn gold" onclick="go('map')">Enter the citadel ▸</button>
       </div>
       <div class="scene">
@@ -366,7 +375,7 @@ table.tq td:first-child{width:38%}
   <!-- map -->
   <section class="screen" id="s-map">
     <div class="maphead">
-      <div><h2>Map of the realm</h2><div class="note">Visit the levels in any order. Each level is linked to a lesson; the Great Siege uses real Paper 1 questions.</div></div>
+      <div><h2>Map of the realm</h2><div class="note">Visit the levels in any order. Each level is linked to a lesson; the Great Siege uses exam-style questions.</div></div>
       <button class="btn ghost" onclick="showResults()">Royal charter ▸</button>
     </div>
     <div class="road" id="realm"></div>
@@ -413,12 +422,12 @@ const LEVELS = [
         { t: 'Is accessed using the internet', b: 1 },
       ] }] },
     { id: '1.2', title: 'Read the scroll', hint: 'One part is the set of rules for transmitting the page, one names the website, and one names the page.',
-      explain: 'Mark schemes accept **web page name** or **file name** for the last part. "Host" and "IP address" are not accepted – a URL is a **text-based** address, and the DNS finds the matching IP address for it.',
+      explain: '**Web page name** and **file name** are both accepted for the last part. "Host" and "IP address" are not accepted – a URL is a **text-based** address, and the DNS finds the matching IP address for it.',
       parts: [{ type: 'url', prompt: 'A museum\'s booking page has this URL. **Identify** the part labelled a, b and c.', segs: [
         { t: 'https://', a: 'protocol' }, { t: 'www.harbourmuseum.org', a: 'domain name' }, { t: '/tours.html', a: 'web page name' }],
         options: ['protocol', 'domain name', 'web page name', 'IP address', 'host', 'search engine'] }] },
     { id: '1.3', title: 'The browser\'s job', hint: 'The purpose is the one big job the browser does. Functions are the tools it gives the user.',
-      explain: 'Examiners report that many students list functions when they are asked for the **purpose**. Purpose = render HTML and display web pages. Storing web pages is the **web server**; writing HTML is done by the developer.',
+      explain: 'A common mistake is to list functions when the question asks for the **purpose**. Purpose = render HTML and display web pages. Storing web pages is the **web server**; writing HTML is done by the developer.',
       parts: [
         { type: 'mcq', label: '(a)', prompt: '**State** the purpose of a web browser.', options: [
           { t: 'To render HTML and display web pages', ok: true },
@@ -435,7 +444,7 @@ const LEVELS = [
           { t: 'Connecting the computer to the router with a cable', why: 'That is hardware – part of the internet\'s infrastructure.' }] },
       ] },
     { id: '1.4', title: 'Session or persistent?', hint: 'Two questions decide it: where is the cookie stored, and what happens when the browser closes?',
-      explain: 'Mark schemes reward **memory** vs **secondary storage**, and **lost** when the browser closes vs **not lost until it expires or is deleted**. "Temporary" and "permanent" on their own do not score.',
+      explain: 'The marks are for **memory** vs **secondary storage**, and **lost** when the browser closes vs **not lost until it expires or is deleted**. "Temporary" and "permanent" on their own do not score.',
       parts: [{ type: 'sort', prompt: 'Decide whether each statement is about a **session cookie** or a **persistent cookie**.', bins: ['Session cookie', 'Persistent cookie'], items: [
         { t: 'Stored in memory (RAM)', b: 0 },
         { t: 'Stored in secondary storage', b: 1 },
@@ -465,7 +474,7 @@ const LEVELS = [
   ],
   qs: [
     { id: '2.1', title: 'The messenger\'s route', hint: 'Who needs the IP address before anyone can contact the web server? And which step only happens if the address is not found?',
-      explain: 'Each correct pair of neighbouring steps scores a mark. These are the same mark points as the "draw and annotate" exam question on locating and retrieving a web page.',
+      explain: 'Each correct pair of neighbouring steps scores a mark. The same steps earn the marks in a "draw and annotate" question on locating and retrieving a web page.',
       parts: [{ type: 'order', prompt: 'Put the stages of locating, retrieving and displaying a web page in the **correct order**.', marks: 6, items: [
         'The URL is sent from the web browser to the DNS',
         'The DNS searches for the matching IP address',
@@ -475,7 +484,7 @@ const LEVELS = [
         'The web server sends the web page (HTML) to the web browser',
         'The web browser renders the HTML to display the web page'] }] },
     { id: '2.2', title: 'Who knocks at the gate?', hint: 'The DNS only has one job. Who has the IP address once the DNS has finished?',
-      explain: 'The **web browser** sends the request to the web server, using the IP address the DNS returned. "The DNS requests the web page" is one of the most common errors in examiner reports.',
+      explain: 'The **web browser** sends the request to the web server, using the IP address the DNS returned. "The DNS requests the web page" is one of the most common mistakes.',
       parts: [{ type: 'mcq', prompt: 'The DNS has found the IP address for **www.northfieldschool.com**. Which sends the **request for the web page** to the web server?', options: [
         { t: 'The web browser', ok: true },
         { t: 'The DNS', why: 'The DNS only finds the matching IP address and returns it to the browser.' },
@@ -637,7 +646,7 @@ const LEVELS = [
         { t: 'DDoS attack', why: 'A DDoS attack floods a web server with requests.' },
         { t: 'Data interception', why: 'Data interception copies data while it is being transmitted.' }] }] },
     { id: '5.3', title: 'The suspicious letter', hint: 'Check the sender\'s address, the spelling and tone, and where the link really goes. A real school would never ask for a password.',
-      explain: 'Ways to identify phishing from the mark schemes: check the **email address it was sent from**, check the **spelling and tone**, and check the **URL attached to the link**. Asking for a password or bank details is another warning sign.',
+      explain: 'Ways to identify phishing: check the **email address it was sent from**, check the **spelling and tone**, and check the **URL attached to the link**. Asking for a password or bank details is another warning sign.',
       parts: [{ type: 'spot', prompt: 'Tap **four** warning signs that this email is phishing. A part tapped by mistake loses a mark.', marks: 4, layout: 'email', items: [
         { t: 'IT Support <helpdesk@northfie1d-school.co>', bad: true, why: 'The sender\'s address is fake – "northfie1d" uses a 1 instead of an l.' },
         { t: 'Monday 09:12' },
@@ -679,129 +688,137 @@ const LEVELS = [
   ]
 },
 {
-  id: 'F', name: 'The Great Siege', short: 'Great Siege', lessons: 'Final · real Paper 1 questions', final: true,
+  id: 'F', name: 'The Great Siege', short: 'Great Siege', lessons: 'Final · exam-style questions', final: true,
   syl: 'Chapter 5 – all of 5.1, 5.2 and 5.3', col: '#2B2F36', img: 'fin', emblem: 'swords',
   brief: [
-    'These are **real Paper 1 questions**. Answer options have been added so the game can mark them – in the exam you write the answer yourself.',
-    'Read the question carefully: "give two **other** aims" means not the one already given.',
-    'Examiners report that many students say the **DNS requests the web page** – it does not. The **browser** sends the request.',
-    'For DDoS diagrams, the marks are for the **bots**, the **botnet**, the **third party**, the **requests at the same time**, the **server failing** and **genuine users** being unable to connect.',
+    'These are **exam-style questions** written in the style of Paper 1. Answer options have been added so the game can mark them – in the exam you write the answer yourself.',
+    'Read the question carefully: "give two **other** aims" means not the one already given in the question.',
+    'A very common mistake is to say the **DNS requests the web page**. It does not – the DNS only returns the IP address, and the **browser** sends the request.',
+    'In a DDoS diagram the marks come from the **bots**, the **botnet**, the **third party** who starts the attack, the **requests sent at the same time**, the **server failing** and **genuine users** being unable to connect.',
     'Never use brand names in an answer.',
   ],
   qs: [
-    { id: 'F1', title: 'The clothing company', paper: 'Oct/Nov 2025 Paper 12 Q6(a)', hint: 'Work from left to right: rules for transmitting, the website, the page.',
-      explain: 'Mark scheme: **protocol**, **domain name**, **web page name // file name**.',
-      parts: [{ type: 'url', prompt: 'An online clothing company has a homepage at the URL https://www.cieclothes.com/index.html. **Write down** the three different parts of the URL shown by the labels a, b and c. **[3]**', segs: [
-        { t: 'https://', a: 'protocol' }, { t: 'www.cieclothes.com', a: 'domain name' }, { t: '/index.html', a: 'web page name' }],
-        options: ['protocol', 'domain name', 'web page name', 'IP address', 'host', 'hypertext markup language'] }] },
-    { id: 'F2', title: 'Terms of the realm', paper: 'Oct/Nov 2023 Paper 12 Q9', hint: 'Fill the term rows first – each description names one clear term. Then describe what a URL is and what a web server does.',
-      explain: 'Mark scheme: world wide web · cookie · URL = the text-based address for a website (protocol, domain name and file name) · web server = stores web pages // receives requests and returns the requested web page · HTML · HTTP.',
-      parts: [{ type: 'table', prompt: 'The table contains terms and descriptions about the internet. **Complete the table** with the missing terms and descriptions. **[6]**', head: ['Term', 'Description'],
+    { id: 'F1', title: 'The cycling club', hint: 'Read the URL from left to right: the rules for sending the page, the name of the website, then the name of the page.',
+      explain: 'Mark points: a = **protocol** · b = **domain name** · c = **web page name** (file name is also accepted). A URL is a text-based address, so "IP address" never scores.',
+      parts: [{ type: 'url', prompt: 'A cycling club publishes its route maps at https://www.ashgrovecycling.net/routes.html. **Write down** the name of the part of the URL labelled a, b and c. **[3]**', segs: [
+        { t: 'https://', a: 'protocol' }, { t: 'www.ashgrovecycling.net', a: 'domain name' }, { t: '/routes.html', a: 'web page name' }],
+        options: ['protocol', 'domain name', 'web page name', 'IP address', 'host', 'web server'] }] },
+    { id: 'F2', title: 'The scribe\'s glossary', hint: 'Three rows need a term and three need a description. Look for the key idea in each row: a numerical address, a lookup of names, a secure protocol, rendering, memory, authentication.',
+      explain: 'Mark points: an **IP address** is the numerical address of a device · the **DNS** holds domain names with their IP addresses · **HTTPS** is the secure protocol that uses SSL · a **web browser** renders HTML to display pages · a **session cookie** is held in memory and lost when the browser closes · a **digital certificate** is sent by the web server so the browser can authenticate it.',
+      parts: [{ type: 'table', prompt: 'The table shows terms and descriptions about the internet. **Complete the table** by giving the missing terms and descriptions. **[6]**', head: ['Term', 'Description'],
         lists: {
-          T: ['world wide web', 'cookie', 'hypertext markup language (HTML)', 'hypertext transfer protocol (HTTP)', 'internet', 'domain name server (DNS)', 'IP address'],
-          D: ['the text-based address for a website, made up of the protocol, domain name and web page name', 'stores web pages, and returns the requested web page when it receives a request', 'the numerical address used to locate a device on a network', 'software that renders HTML to display web pages', 'the infrastructure that connects devices around the world'] },
+          T: ['IP address', 'domain name server (DNS)', 'hypertext transfer protocol secure (HTTPS)', 'uniform resource locator (URL)', 'cookie', 'hypertext markup language (HTML)', 'world wide web'],
+          D: ['software that renders HTML so that web pages can be displayed', 'held in memory and deleted when the web browser is closed', 'sent by the web server so that the web browser can authenticate it', 'held in secondary storage until it expires or is deleted', 'the collection of web pages that can be accessed using the internet', 'stores web pages and sends one back when it is requested'] },
         rows: [
-          [{ sel: 'T', a: 'world wide web' }, 'the collective name for all the web pages available'],
-          [{ sel: 'T', a: 'cookie' }, 'a small text file, stored by the web browser, that can store a user\'s personal data'],
-          ['uniform resource locator (URL)', { sel: 'D', a: 'the text-based address for a website, made up of the protocol, domain name and web page name' }],
-          ['web server', { sel: 'D', a: 'stores web pages, and returns the requested web page when it receives a request' }],
-          [{ sel: 'T', a: 'hypertext markup language (HTML)' }, 'the language used to create a website. Example tags are <head> and <body>'],
-          [{ sel: 'T', a: 'hypertext transfer protocol (HTTP)' }, 'a protocol that is used to request and send web pages']] }] },
-    { id: 'F3', title: 'Cookies', paper: 'May/June 2023 Paper 12 Q6(a)', hint: 'Cookies travel between two pieces of software/hardware on either end of the connection. Which type of cookie is kept in memory?',
-      explain: 'Mark scheme: **text** · **web browser // web server** · **web server // web browser** · **session** · **session** · **persistent**.',
-      parts: [{ type: 'cloze', prompt: '**Complete** the statements about cookies. Use the terms from the list. Some terms will not be used. Some terms may be used more than once. **[6]**',
-        options: ['compression', 'executable', 'hypertext markup language (HTML)', 'hypertext transfer protocol (HTTP)', 'image', 'internet protocol (IP) address', 'persistent', 'session', 'sound', 'text', 'uniform resource locator (URL)', 'web browser', 'web server'],
-        text: 'Cookies are small {0} files that are sent between a {1} and a {2}. {3} cookies are stored in memory and not in the user\'s secondary storage. When the web browser is closed a {4} cookie is lost, whereas a {5} cookie is not lost.',
-        gaps: [['text'], ['web browser', 'web server'], ['web browser', 'web server'], ['session'], ['session'], ['persistent']], uniq: [[1, 2]] }] },
-    { id: 'F4', title: 'The messenger\'s map', paper: 'Oct/Nov 2024 Paper 12 Q7(d)', hint: 'Follow the arrows: browser to DNS, the search, the next DNS, back to the browser, then to the web server and back.',
-      explain: 'Mark scheme (any five): URL sent from web browser to the DNS · DNS finding matching IP address · if not found, sent to the next DNS · IP address returned to web browser · request sent from web browser to web server · web page/HTML files sent from web server to web browser · web browser rendering HTML.',
-      parts: [{ type: 'match', visual: 'dns', max: 5, prompt: 'A student enters the URL for a web page into their tablet computer. **Draw and annotate** a diagram to show how the web page is located and retrieved to be displayed. **[5]** Choose the annotation for each numbered part of the diagram.',
-        options: ['URL sent from the web browser to the DNS', 'DNS searches for the matching IP address', 'URL sent to the next DNS if it is not found', 'IP address returned to the web browser', 'request for the web page sent to the web server', 'web page (HTML) sent to the web browser', 'web browser renders the HTML', 'DNS requests the web page from the web server', 'web server sends the IP address to the DNS', 'URL converted into HTML'],
+          [{ sel: 'T', a: 'IP address' }, 'a numerical address that identifies a device so it can be located on a network'],
+          [{ sel: 'T', a: 'domain name server (DNS)' }, 'holds a list of domain names and their matching IP addresses, and searches it when given a URL'],
+          ['web browser', { sel: 'D', a: 'software that renders HTML so that web pages can be displayed' }],
+          ['session cookie', { sel: 'D', a: 'held in memory and deleted when the web browser is closed' }],
+          [{ sel: 'T', a: 'hypertext transfer protocol secure (HTTPS)' }, 'a protocol for requesting and sending web pages that uses SSL so the data is encrypted'],
+          ['digital certificate', { sel: 'D', a: 'sent by the web server so that the web browser can authenticate it' }]] }] },
+    { id: 'F3', title: 'Crumbs on the road', hint: 'Each sentence gives a clue. Which cookie is lost when the browser closes, and where must it have been stored for that to happen?',
+      explain: 'Mark points: **text** · **web browser** · **session** · **memory (RAM)** · **persistent** · **secondary storage**. A session cookie is lost because memory is cleared when the browser closes; a persistent cookie survives because it is saved in secondary storage.',
+      parts: [{ type: 'cloze', prompt: '**Complete** the paragraph about cookies. Use terms from the list. Not every term is needed. **[6]**',
+        options: ['text', 'executable', 'image', 'web browser', 'web server', 'session', 'persistent', 'memory (RAM)', 'secondary storage', 'cache', 'URL', 'HTML'],
+        text: 'A cookie is a small {0} file. When a user visits a website, the cookie is saved on the user\'s device by the {1}. A {2} cookie is held in {3}, so it is deleted as soon as the browser is closed. A {4} cookie is saved in {5}, so it remains until it expires or the user deletes it.',
+        gaps: [['text'], ['web browser'], ['session'], ['memory (RAM)'], ['persistent'], ['secondary storage']] }] },
+    { id: 'F4', title: 'The messenger\'s map', hint: 'Start at the web browser. Who is asked for the IP address first, what happens if they don\'t have it, and only then who is asked for the page?',
+      explain: 'Mark points (any five): the browser sends the URL to the DNS · the DNS looks up the matching IP address · if it is not there, the URL is passed to another DNS · the IP address is sent back to the browser · the browser uses it to request the page from the web server · the web server returns the HTML · the browser renders the HTML.',
+      parts: [{ type: 'match', visual: 'dns', max: 5, prompt: 'A customer types the URL of an online bookshop into the web browser on their laptop. **Draw and annotate** a diagram to show how the web page is located, retrieved and displayed. **[5]** Choose the annotation for each numbered part of the diagram.',
+        options: ['the browser sends the URL to the DNS', 'the DNS looks up the IP address that matches the domain name', 'the URL is passed on to another DNS if it is not found', 'the matching IP address is sent back to the browser', 'the browser uses the IP address to request the page from the web server', 'the web server sends the page\'s HTML to the browser', 'the browser renders the HTML so the page is displayed', 'the DNS fetches the web page and sends it to the browser', 'the web server looks up the IP address for the browser', 'the browser converts the URL into HTML'],
         rows: [
-          { t: '①', a: 'URL sent from the web browser to the DNS' },
-          { t: '②', a: 'DNS searches for the matching IP address' },
-          { t: '③', a: 'URL sent to the next DNS if it is not found' },
-          { t: '④', a: 'IP address returned to the web browser' },
-          { t: '⑤', a: 'request for the web page sent to the web server' },
-          { t: '⑥', a: 'web page (HTML) sent to the web browser' },
-          { t: '⑦', a: 'web browser renders the HTML' }] }] },
-    { id: 'F5', title: 'The treasury', paper: 'Oct/Nov 2023 Paper 12 Q12', hint: 'Digital ledgers are already given – choose two OTHER features. Then name the process that uses the ledger.',
-      explain: 'Mark scheme (a) any two: only exists electronically · can be a decentralised system · can be a centralised system · usually encrypted. (b) **blockchain**.',
+          { t: '①', a: 'the browser sends the URL to the DNS' },
+          { t: '②', a: 'the DNS looks up the IP address that matches the domain name' },
+          { t: '③', a: 'the URL is passed on to another DNS if it is not found' },
+          { t: '④', a: 'the matching IP address is sent back to the browser' },
+          { t: '⑤', a: 'the browser uses the IP address to request the page from the web server' },
+          { t: '⑥', a: 'the web server sends the page\'s HTML to the browser' },
+          { t: '⑦', a: 'the browser renders the HTML so the page is displayed' }] }] },
+    { id: 'F5', title: 'The charity treasury', hint: 'Part (a) asks about the currency itself, not how its payments are recorded. Part (b) is the name of the chain of time-stamped records.',
+      explain: 'Mark points (a) any two: it only exists electronically · it can be decentralised (no central bank in control) · it can be centralised (controlled by a central bank) · its data is usually encrypted. (b) **blockchain**.',
       parts: [
-        { type: 'multi', label: '(a)', prompt: 'Digital currency can be used to pay for products and services. Digital currencies are often tracked using digital ledgers. **Give two other features** of digital currency. **[2]**', pick: 2, options: [
-          { t: 'It only exists electronically', ok: true }, { t: 'It can be a decentralised system', ok: true },
-          { t: 'It can be a centralised system', ok: true }, { t: 'It is usually encrypted', ok: true },
-          { t: 'It has coins and notes', why: 'A digital currency has no physical coins or notes.' },
-          { t: 'It cannot be stolen', why: 'Accounts can still be stolen – blockchain only stops records being altered.' },
-          { t: 'It is tracked using digital ledgers', why: 'The question already gives this feature – it asks for two other features.' }] },
-        { type: 'mcq', label: '(b)', prompt: '**Identify** the process that uses a digital ledger to track the use of digital currency. **[1]**', options: [
-          { t: 'Blockchain', ok: true }, { t: 'Packet switching', why: 'Packet switching is how data is sent across a network (Chapter 2).' },
-          { t: 'Encryption', why: 'Encryption makes data meaningless if intercepted – it does not track transactions.' },
-          { t: 'Pharming', why: 'Pharming is a cyber security threat.' }] },
+        { type: 'multi', label: '(a)', prompt: 'A wildlife charity accepts donations in a digital currency. **Give two features** of a digital currency, apart from the way its payments are recorded. **[2]**', pick: 2, options: [
+          { t: 'It only exists electronically', ok: true },
+          { t: 'It can be decentralised, with no central bank in control', ok: true },
+          { t: 'It can be centralised, with a central bank in control', ok: true },
+          { t: 'Its data is usually encrypted', ok: true },
+          { t: 'It is issued as notes and coins', why: 'A digital currency has no physical notes or coins.' },
+          { t: 'It can never be stolen', why: 'Accounts can still be stolen – the records just cannot be altered.' },
+          { t: 'Each payment is recorded in a time-stamped block', why: 'That is how payments are recorded, which the question rules out.' }] },
+        { type: 'mcq', label: '(b)', prompt: 'Each donation is stored as a transaction in a time-stamped series of records that cannot be altered. **Identify** the name of this process. **[1]**', options: [
+          { t: 'Blockchain', ok: true },
+          { t: 'Packet switching', why: 'Packet switching is how data travels across a network (Chapter 2).' },
+          { t: 'Pharming', why: 'Pharming is a cyber security threat.' },
+          { t: 'Compression', why: 'Compression reduces file size – it does not record transactions.' }] },
       ] },
-    { id: 'F6', title: 'The brute-force raid (1)', paper: 'May/June 2023 Paper 11 Q8(a)(b)(i)', hint: 'Describe the process step by step. For (b), "other" means not installing malware.',
-      explain: 'Mark scheme (a) three from: trial and error to guess a password · combinations are repeatedly entered … until the correct password is found · can be carried out manually or automatically by software. (b)(i) two from: steal/view/access data · delete data · change data · lock account // encrypt data · damage the reputation of a business.',
+    { id: 'F6', title: 'The gamers\' vault (1)', hint: 'Describe what the hacker actually does, step by step. In (b) the question has already used "selling personal details", so choose two different aims.',
+      explain: 'Mark points (a) any three: passwords are guessed by trial and error · different combinations are entered one after another · until the correct password is found · this can be done by hand or automatically by software. (b) any two: delete data · change data · lock the user out of their account · damage the website\'s reputation · install malware.',
       parts: [
-        { type: 'multi', label: '(a)', prompt: 'A manager at a company is concerned about a brute-force attack on its employee user accounts. **Describe** how a brute-force attack can be used to gain access to the employee user accounts. **[3]**', pick: 3, marks: 3, options: [
-          { t: 'Trial and error is used to guess a password', ok: true, mp: 'A' },
-          { t: 'Combinations are repeatedly entered …', ok: true, mp: 'B' },
-          { t: '… until the correct password is found', ok: true, mp: 'C' },
-          { t: 'It can be carried out manually or automatically by software', ok: true, mp: 'D' },
-          { t: 'An email asks the employee to click a link', why: 'That is phishing.' },
-          { t: 'Many bots send requests to the server at the same time', why: 'That is a DDoS attack.' }] },
-        { type: 'multi', label: '(b)(i)', prompt: 'One possible aim for carrying out a brute-force attack is to install malware onto the company network. **State two other aims** for carrying out a brute-force attack to gain access to the employee user accounts. **[2]**', pick: 2, options: [
-          { t: 'To steal data', ok: true }, { t: 'To delete data', ok: true }, { t: 'To change data', ok: true },
-          { t: 'To lock the account', ok: true }, { t: 'To damage the reputation of the business', ok: true },
-          { t: 'To install malware onto the network', why: 'The question already gives this aim – it asks for two other aims.' },
-          { t: 'To speed up the network', why: 'That is not an aim of an attack.' }] },
+        { type: 'multi', label: '(a)', prompt: 'An online gaming website protects each player\'s account with a password. **Describe** how a hacker could use a brute-force attack to get into a player\'s account. **[3]**', pick: 3, marks: 3, options: [
+          { t: 'The hacker uses trial and error to guess the password', ok: true, mp: 'A' },
+          { t: 'Different password combinations are entered one after another …', ok: true, mp: 'B' },
+          { t: '… until the correct password is found and access is gained', ok: true, mp: 'C' },
+          { t: 'Software can be used to try the combinations automatically', ok: true, mp: 'D' },
+          { t: 'The hacker emails a link to a fake login page', why: 'That is phishing.' },
+          { t: 'Malicious code sends the player to a fake website', why: 'That is pharming.' },
+          { t: 'Many bots send requests to the website at the same time', why: 'That is a DDoS attack.' }] },
+        { type: 'multi', label: '(b)', prompt: 'One aim of the attack could be to sell the player\'s personal details. **State two other aims** of the attack. **[2]**', pick: 2, options: [
+          { t: 'To delete the player\'s data', ok: true }, { t: 'To change the player\'s data', ok: true },
+          { t: 'To lock the player out of their account', ok: true }, { t: 'To damage the website\'s reputation', ok: true },
+          { t: 'To install malware', ok: true },
+          { t: 'To sell the player\'s personal details', why: 'The question has already given this aim – it asks for two other aims.' },
+          { t: 'To make the website load faster', why: 'That is not an aim of an attack.' }] },
       ] },
-    { id: 'F7', title: 'The brute-force raid (2)', paper: 'May/June 2023 Paper 11 Q8(b)(ii)(c)', hint: 'For (b)(ii) choose software only. For (c), which solutions stop repeated guessing from working?',
-      explain: 'Mark scheme (b)(ii) any three: virus · worm · Trojan horse · spyware · adware · ransomware. (c) any two: two-step verification · biometrics · firewall // proxy server · strong/complex password · setting a limit for login attempts · drop-down boxes · request for partial entry of the password.',
+    { id: 'F7', title: 'The gamers\' vault (2)', hint: 'For (a) choose malicious software only. For (b) choose solutions that stop repeated password guesses from working.',
+      explain: 'Mark points (a) any three: virus · worm · Trojan horse · spyware · adware · ransomware. (b) any two: two-step verification · biometrics · a limit on login attempts · a strong password using a mix of character types.',
       parts: [
-        { type: 'multi', label: '(b)(ii)', prompt: '**Identify three types of malware** that could be installed. **[3]**', pick: 3, options: [
-          { t: 'Virus', ok: true }, { t: 'Worm', ok: true }, { t: 'Trojan horse', ok: true }, { t: 'Spyware', ok: true }, { t: 'Ransomware', ok: true },
-          { t: 'Phishing', why: 'Phishing is a threat, not software.' }, { t: 'Hacking', why: 'Hacking is not malware.' }, { t: 'Firewall', why: 'A firewall is a security solution.' }] },
-        { type: 'multi', label: '(c)', prompt: '**Give two security solutions** that could be used to help prevent a brute-force attack being successful. **[2]**', pick: 2, options: [
-          { t: 'Two-step verification', ok: true }, { t: 'Biometrics', ok: true },
-          { t: 'Setting a limit for login attempts', ok: true }, { t: 'A strong, complex password', ok: true },
-          { t: 'Anti-malware software', why: 'Anti-malware detects malicious software – it does not stop passwords being guessed.' },
-          { t: 'Privacy settings', why: 'Privacy settings control what other users can see.' },
-          { t: 'Checking the spelling and tone', why: 'That helps to identify phishing.' }] },
+        { type: 'multi', label: '(a)', prompt: 'Once inside the gaming website\'s system, the hacker installs malware. **Identify three** different types of malware. **[3]**', pick: 3, options: [
+          { t: 'Worm', ok: true }, { t: 'Ransomware', ok: true }, { t: 'Spyware', ok: true }, { t: 'Adware', ok: true }, { t: 'Virus', ok: true },
+          { t: 'Pharming', why: 'Pharming is a threat, but it is not a type of malware.' },
+          { t: 'Proxy server', why: 'A proxy server is a security solution.' },
+          { t: 'Brute-force attack', why: 'A brute-force attack is a way to guess passwords, not software.' }] },
+        { type: 'multi', label: '(b)', prompt: '**Give two** security solutions that would stop a brute-force attack on the players\' accounts from succeeding. **[2]**', pick: 2, options: [
+          { t: 'Limit the number of login attempts', ok: true }, { t: 'Two-step verification', ok: true },
+          { t: 'Biometrics, such as a fingerprint', ok: true }, { t: 'A strong password with a mix of letters, numbers and symbols', ok: true },
+          { t: 'Encrypting data while it is transmitted', why: 'Encryption protects intercepted data – it does not stop passwords being guessed.' },
+          { t: 'Anti-malware software', why: 'Anti-malware finds malicious software – it does not stop password guessing.' },
+          { t: 'Privacy settings', why: 'Privacy settings control what other users can see.' }] },
       ] },
-    { id: 'F8', title: 'Spot the fake', paper: 'Oct/Nov 2025 Paper 11 Q4(b)', hint: 'Three checks appear in the mark scheme – the sender, the writing and the link.',
-      explain: 'Mark scheme any two: check the **email address** that the email has been sent from · check the **tone/spelling** of the email · check the **URL that is attached to the link**.',
-      parts: [{ type: 'multi', prompt: 'A computer game development company wants employees to be aware of how they can identify phishing. **Give two ways** an employee could identify phishing. **[2]**', pick: 2, options: [
-        { t: 'Check the email address that the email has been sent from', ok: true },
-        { t: 'Check the tone and spelling of the email', ok: true },
-        { t: 'Check the URL that is attached to the link', ok: true },
-        { t: 'Install a firewall', why: 'That is a solution, not a way for an employee to identify phishing.' },
-        { t: 'Check whether the email has an attachment', why: 'Not a mark-scheme point – many genuine emails have attachments.' },
-        { t: 'Update the anti-malware software', why: 'That does not help an employee identify a phishing email.' }] }] },
-    { id: 'F9', title: 'The siege engines', paper: 'May/June 2023 Paper 12 Q7(a)', hint: 'Start with the computers before they are bots. Who starts the attack, and what happens to the genuine user?',
-      explain: 'Mark scheme (max six): malware downloaded to several computers · … turning them into bots · … creating a network of bots · third party initiating the attack · bots send requests to a web server at the same time · the web server fails due to the requests · legitimate requests cannot reach the web server.',
-      parts: [{ type: 'match', visual: 'ddos', max: 6, prompt: 'A distributed denial of service attack (DDoS) is a cyber security threat. **Draw and annotate** a diagram to represent the process of a DDoS. **[6]** Choose the annotation for each numbered part of the diagram.',
-        options: ['malware downloaded to several computers', '… turning them into bots', '… creating a network of bots (botnet)', 'third party initiates the attack', 'bots send requests to the web server at the same time', 'web server fails due to too many requests', 'genuine requests cannot reach the web server', 'packets are copied by a packet sniffer', 'user is redirected to a fake website', 'web server sends malware to the bots'],
+    { id: 'F8', title: 'The forged letter', hint: 'Think about three parts of an email you can inspect: who sent it, how it is written, and where its links really go.',
+      explain: 'Mark points (any two): check the sender\'s **email address** · check the **spelling, grammar and tone** · check the **URL behind any link** · be wary of any request for a **password or bank details**.',
+      parts: [{ type: 'multi', prompt: 'A school is training its office staff to recognise phishing emails. **Give two** checks a member of staff could make to decide whether an email is phishing. **[2]**', pick: 2, options: [
+        { t: 'Check the email address the message was sent from', ok: true },
+        { t: 'Check the spelling, grammar and tone of the message', ok: true },
+        { t: 'Check the URL that a link actually goes to', ok: true },
+        { t: 'Check whether it asks for a password or bank details', ok: true },
+        { t: 'Check what time of day the email arrived', why: 'The arrival time does not show whether an email is genuine.' },
+        { t: 'Install a firewall on the school network', why: 'That is a solution, not a check a member of staff can make on an email.' },
+        { t: 'Check how long the email is', why: 'Genuine and phishing emails can be any length.' }] }] },
+    { id: 'F9', title: 'The siege engines', hint: 'Begin before the attack: how do ordinary computers become bots? Then who gives the order, what the bots do, and what happens to the server and to real users.',
+      explain: 'Mark points (any six): malware is secretly installed on many computers · the infected computers become bots · the bots form a botnet · a third party starts the attack · the bots all send requests to the web server at the same time · the web server is overloaded and fails · genuine users\' requests cannot get through.',
+      parts: [{ type: 'match', visual: 'ddos', max: 6, prompt: 'A website that sells concert tickets is hit by a distributed denial of service (DDoS) attack on the morning tickets go on sale. **Draw and annotate** a diagram to show how the DDoS attack is carried out. **[6]** Choose the annotation for each numbered part of the diagram.',
+        options: ['malware is secretly installed on many computers', 'the infected computers become bots', 'the bots are linked together as a botnet', 'a third party gives the command to start the attack', 'all the bots send requests to the web server at the same time', 'the web server is overloaded and fails', 'genuine users\' requests cannot reach the web server', 'a packet sniffer copies the data in transit', 'users are sent to a fake website', 'the web server sends malware back to the bots'],
         rows: [
-          { t: '①', a: 'malware downloaded to several computers' },
-          { t: '②', a: '… turning them into bots' },
-          { t: '③', a: '… creating a network of bots (botnet)' },
-          { t: '④', a: 'third party initiates the attack' },
-          { t: '⑤', a: 'bots send requests to the web server at the same time' },
-          { t: '⑥', a: 'web server fails due to too many requests' },
-          { t: '⑦', a: 'genuine requests cannot reach the web server' }] }] },
-    { id: 'F10', title: 'Why lay siege?', paper: 'May/June 2023 Paper 12 Q7(b)(c)', hint: 'Aims are reasons a person would want to do it. Solutions must stop the flood of requests reaching the server or stop computers becoming bots.',
-      explain: 'Mark scheme (b) any two: revenge · to affect a company\'s reputation · entertainment value · to demand a ransom to stop it · to test a system\'s resilience. (c) any two: proxy server · firewall · users scanning their computers with anti-malware.',
+          { t: '①', a: 'malware is secretly installed on many computers' },
+          { t: '②', a: 'the infected computers become bots' },
+          { t: '③', a: 'the bots are linked together as a botnet' },
+          { t: '④', a: 'a third party gives the command to start the attack' },
+          { t: '⑤', a: 'all the bots send requests to the web server at the same time' },
+          { t: '⑥', a: 'the web server is overloaded and fails' },
+          { t: '⑦', a: 'genuine users\' requests cannot reach the web server' }] }] },
+    { id: 'F10', title: 'Why lay siege?', hint: 'An aim is a reason someone would want to attack. A solution must stop the flood of requests reaching the server, or stop computers being turned into bots.',
+      explain: 'Mark points (a) any two: revenge · to harm the company\'s reputation · for entertainment · to demand a ransom to stop the attack · to test how resilient the system is. (b) any two: a proxy server · a firewall · users scanning their own computers with anti-malware.',
       parts: [
-        { type: 'multi', label: '(b)', prompt: '**State two aims** of carrying out a DDoS attack. **[2]**', pick: 2, options: [
-          { t: 'Revenge', ok: true }, { t: 'To affect a company\'s reputation', ok: true }, { t: 'To demand a ransom to stop it', ok: true },
-          { t: 'To test a system\'s resilience', ok: true },
-          { t: 'To make the website more popular', why: 'Not an aim of an attack.' },
-          { t: 'To update the web server\'s software', why: 'Not an aim of an attack.' }] },
-        { type: 'multi', label: '(c)', prompt: '**Give two security solutions** that can be used to help prevent a DDoS attack being successful. **[2]**', pick: 2, options: [
-          { t: 'Proxy server', ok: true }, { t: 'Firewall', ok: true }, { t: 'Users scanning their computers with anti-malware', ok: true },
-          { t: 'Two-step verification', why: 'That protects an account login, not a web server from a flood of requests.' },
-          { t: 'Privacy settings', why: 'Privacy settings control what other users can see.' },
-          { t: 'Checking the spelling and tone', why: 'That helps to identify phishing.' }] },
+        { type: 'multi', label: '(a)', prompt: '**State two** aims a person might have for carrying out the DDoS attack on the ticket website. **[2]**', pick: 2, options: [
+          { t: 'To harm the company\'s reputation', ok: true }, { t: 'To demand a ransom to stop the attack', ok: true },
+          { t: 'Revenge against the company', ok: true }, { t: 'For entertainment', ok: true },
+          { t: 'To speed up ticket sales', why: 'That is not an aim of an attack.' },
+          { t: 'To install software updates on the web server', why: 'That is not an aim of an attack.' }] },
+        { type: 'multi', label: '(b)', prompt: '**Give two** security solutions that would help stop a DDoS attack on the ticket website from succeeding. **[2]**', pick: 2, options: [
+          { t: 'A proxy server', ok: true }, { t: 'A firewall', ok: true }, { t: 'Users scanning their computers with anti-malware', ok: true },
+          { t: 'Two-step verification', why: 'That protects an account login, not a web server flooded with requests.' },
+          { t: 'Checking the URL behind a link', why: 'That helps to spot phishing.' },
+          { t: 'Privacy settings', why: 'Privacy settings control what other users can see.' }] },
       ] },
   ]
 },
@@ -830,14 +847,45 @@ const qMax = q => q.parts.reduce((n,p)=>n+partMax(p),0);
 const LV = {}; LEVELS.forEach(l=>LV[l.id]=l);
 const TOTAL = LEVELS.reduce((n,l)=>n+l.qs.reduce((m,q)=>m+qMax(q),0),0);
 
+// ---------- saved progress (Revision Hub standard shape) ----------
+window.W = {
+  key: 'citadel-of-the-web-ch5-v1',
+  legacyKeys: [],
+  levels: [
+    { id: 1, max: 18 },   // The Messenger Roads
+    { id: 2, max: 16 },   // The Royal Seal
+    { id: 3, max: 11 },   // The Treasury Ledger
+    { id: 4, max: 15 },   // The Wooden Horse
+    { id: 5, max: 23 },   // The Gatehouse
+    { id: 99, max: 45 }   // The Great Siege
+  ]
+};
+const LVID = { L1: 1, L2: 2, L3: 3, L4: 4, L5: 5, F: 99 };
+let SAVE = { best: {} };
+function loadSave(){
+  SAVE = { best: {} };
+  try { const raw = localStorage.getItem(W.key); if (raw) { const o = JSON.parse(raw); if (o && o.best && typeof o.best === 'object') SAVE.best = o.best; } } catch (e) {}
+}
+function writeSave(){ try { localStorage.setItem(W.key, JSON.stringify({ best: SAVE.best })); } catch (e) {} }
+function bestOf(l){ const v = SAVE.best[LVID[l.id]]; return typeof v === 'number' ? v : null; }
+function saveLevel(l){ const id = LVID[l.id], s = lvStats(l).s; SAVE.best[id] = Math.max(SAVE.best[id] || 0, s); writeSave(); }
+function bestTotal(){ return LEVELS.reduce((n,l)=>n+Math.max(bestOf(l)||0, lvStats(l).s),0); }
+const RM = (()=>{ try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+loadSave();
+
 // ---------- state ----------
 const R = {}; // R[qid] = {score,max,state:1..4,first:bool,ans}
 let cur = {lv:null, qi:0, att:1, streak:0, widgets:[], review:false};
 function scoreNow(){return Object.values(R).reduce((n,r)=>n+r.score,0)}
 function updScore(){ $('#score').textContent = scoreNow()+'/'+TOTAL; }
+function renderSaved(){
+  const el=document.getElementById('savedLine'); if(!el) return;
+  const tried=LEVELS.filter(l=>bestOf(l)!==null).length;
+  el.innerHTML = tried ? `Your best so far: <b>${bestTotal()}</b> of ${TOTAL} marks, across ${tried} of ${LEVELS.length} levels.` : `${LEVELS.length} levels · ${TOTAL} marks to win.`;
+}
 
 // ---------- navigation ----------
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#s-'+id).classList.add('on');window.scrollTo(0,0)}
+function show(id){if(id==='welcome')renderSaved();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#s-'+id).classList.add('on');window.scrollTo(0,0)}
 function setLevelColour(l){document.documentElement.style.setProperty('--lv', l?l.col:'#2E6B3F')}
 function go(where){
   if(where==='map'){ cur.lv=null; setLevelColour(null); $('#hlevel').textContent=''; $('#briefBtn').style.display='none'; renderMap(); show('map'); }
@@ -863,7 +911,7 @@ function renderMap(){
     return `<button class="place ${l.final?'final':''} ${fin?'done':''}" style="--c:${l.col}" onclick="openLevel('${l.id}')">
       <div class="banner"></div><div class="top">${emblem(l.emblem,l.col)}<div><div class="note">${l.final?'Final level':'Level '+(i+1)}</div><h3>${esc(l.name)}</h3></div></div>
       <div class="meta">${esc(l.lessons)}</div>
-      <div class="stat">${st.done?(fin?'✓ Secured · ':'In progress · ')+st.s+'/'+st.m+' marks':st.n+' questions · '+st.m+' marks'}</div></button>`}).join('');
+      <div class="stat">${st.done?(fin?'✓ Secured · ':'In progress · ')+st.s+'/'+st.m+' marks':st.n+' questions · '+st.m+' marks'}</div>${bestOf(l)!==null?`<div class="stat bestl">Best so far: ${Math.max(bestOf(l),st.s)}/${st.m}</div>`:''}</button>`}).join('');
   updScore();
 }
 
@@ -910,34 +958,35 @@ function visualSVG(kind){
   const num=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="13" fill="#C9A227" stroke="#3E4048" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Cinzel" font-weight="800" font-size="14" fill="#2A2620">${n}</text>`;
   const ln=(d)=>`<path d="${d}" fill="none" stroke="#3E4048" stroke-width="2.5" marker-end="url(#ar)"/>`;
   if(kind==='dns'){
-    return `<svg viewBox="0 0 640 300" role="img" aria-label="Diagram: web browser, DNS, another DNS and web server, with arrows numbered 1 to 7">${defs}
-      ${node(20,120,150,56,'Web browser')}${node(250,20,130,56,'DNS')}${node(480,20,140,56,'Another DNS')}${node(480,220,140,56,'Web server')}
-      ${ln('M110 120 L250 62')}${num(170,78,1)}
-      <path d="M380 34 q40 -26 0 -2" fill="none" stroke="#3E4048" stroke-width="2.5" marker-end="url(#ar)"/>${num(402,26,2)}
-      ${ln('M380 48 L478 48')}${num(430,66,3)}
-      ${ln('M262 76 L140 120')}${num(198,116,4)}
-      ${ln('M170 158 L478 238')}${num(320,182,5)}
-      ${ln('M480 262 L140 178')}${num(310,236,6)}
-      ${num(95,206,7)}<path d="M95 192 v-14" stroke="#3E4048" stroke-width="2"/></svg>`;
+    return `<svg viewBox="0 0 640 320" role="img" aria-label="Diagram: web browser and web server along the top, DNS and another DNS along the bottom, with arrows numbered 1 to 7">${defs}
+      ${node(60,30,150,56,'Web browser')}${node(450,30,160,56,'Web server')}${node(60,200,150,56,'DNS')}${node(450,200,160,56,'Another DNS')}
+      ${ln('M110 86 L110 197')}${num(88,142,1)}
+      <path d="M118 256 C108 302 172 302 162 260" fill="none" stroke="#3E4048" stroke-width="2.5" marker-end="url(#ar)"/>${num(140,302,2)}
+      ${ln('M210 228 L447 228')}${num(330,210,3)}
+      ${ln('M160 200 L160 89')}${num(184,142,4)}
+      ${ln('M210 48 L447 48')}${num(330,30,5)}
+      ${ln('M450 70 L213 70')}${num(330,90,6)}
+      <path d="M44 58 H60" stroke="#3E4048" stroke-width="2"/>${num(30,58,7)}</svg>`;
   }
   if(kind==='ddos'){
     const comp=(x,y)=>`<rect x="${x}" y="${y}" width="66" height="40" rx="4" fill="#fff" stroke="#3E4048" stroke-width="2"/><rect x="${x+24}" y="${y+40}" width="18" height="6" fill="#3E4048"/><text x="${x+33}" y="${y+25}" text-anchor="middle" font-family="Alegreya Sans" font-weight="800" font-size="14">bot</text>`;
-    return `<svg viewBox="0 0 640 320" role="img" aria-label="Diagram: third party, three computers in a botnet, web server and genuine user, with numbered parts 1 to 7">${defs}
-      ${node(14,128,130,52,'Third party','#F3E3B5')}
-      <ellipse cx="270" cy="154" rx="90" ry="140" fill="#EEF1F3" stroke="#3E4048" stroke-width="2" stroke-dasharray="6 5"/>
-      ${comp(237,30)}${comp(237,132)}${comp(237,234)}
-      ${node(474,118,150,62,'Web server','#FBE9E7')}
-      ${node(474,240,150,50,'Genuine user')}
-      ${ln('M144 148 L235 56')}${ln('M144 154 L235 152')}${ln('M144 160 L235 254')}
-      ${ln('M304 50 L472 132')}${ln('M304 152 L472 150')}${ln('M304 254 L472 168')}
-      <path d="M549 238 V184" stroke="#B3261E" stroke-width="2.5" stroke-dasharray="5 4"/><text x="560" y="214" font-size="20" fill="#B3261E" font-weight="800">✗</text>
-      ${num(204,30,1)}${num(310,118,2)}${num(270,302,3)}${num(80,110,4)}${num(400,108,5)}${num(612,104,6)}${num(470,264,7)}</svg>`;
+    const bx=[70,210,350,490];
+    return `<svg viewBox="0 0 640 340" role="img" aria-label="Diagram: a third party at the top, four bots in a botnet in the middle, a web server at the bottom right and a genuine user at the bottom left, with numbered parts 1 to 7">${defs}
+      ${node(250,10,140,48,'Third party','#F3E3B5')}
+      <rect x="40" y="98" width="560" height="96" rx="18" fill="#EEF1F3" stroke="#3E4048" stroke-width="2" stroke-dasharray="6 5"/>
+      ${bx.map(x=>comp(x,118)).join('')}
+      ${bx.map(x=>ln(`M320 58 L${x+33} 116`)).join('')}
+      ${node(420,264,170,56,'Web server','#FBE9E7')}
+      ${node(40,268,150,48,'Genuine user')}
+      ${bx.map((x,i)=>ln(`M${x+33} 166 L${470+i*22} 262`)).join('')}
+      <path d="M190 292 H416" stroke="#B3261E" stroke-width="2.5" stroke-dasharray="6 5"/><text x="296" y="286" font-size="22" fill="#B3261E" font-weight="800">✗</text>
+      ${num(56,138,1)}${num(290,114,2)}${num(596,104,3)}${num(406,34,4)}${num(448,214,5)}${num(602,262,6)}${num(300,318,7)}</svg>`;
   }
   return '';
 }
 
 // ---------- widgets ----------
-function W(p, el, seed){
+function makeWidget(p, el, seed){
   const w = {p, el, val:null};
   const pk = seed;
   if(p.type==='mcq'){
@@ -1052,10 +1101,10 @@ function renderQ(){
   const l=cur.lv,q=l.qs[cur.qi],max=qMax(q);
   renderRampart();
   $('#qcard').innerHTML=`<div class="qtop"><div class="qtag">${esc(l.name.toUpperCase())} · QUESTION ${cur.qi+1} OF ${l.qs.length}</div><div class="attempt" id="attLbl">${cur.review?'Review':'First charge'} · ${max} mark${max>1?'s':''}</div></div>
-    <h2>${esc(q.id)} ${esc(q.title)}</h2>${q.paper?`<div class="paper">${esc(q.paper)}</div>`:''}
+    <h2>${esc(q.id)} ${esc(q.title)}</h2>${l.final?`<div class="paper">Exam-style question</div>`:''}
     <div id="parts">${q.parts.map((p,i)=>`<div class="part">${p.visual&&p.type!=='match'?`<div class="visual">${visualSVG(p.visual)}</div>`:''}<p class="prompt">${p.label?`<span class="plabel">${esc(p.label)}</span>`:''}${md(p.prompt)}</p><div class="w" id="w${i}"></div></div>`).join('')}</div>
     <div id="fb"></div><div class="actions" id="acts"><button class="btn lv" id="checkBtn" onclick="check()">Check answer</button><span class="msg" id="qmsg"></span></div>`;
-  cur.widgets=q.parts.map((p,i)=>W(p,$('#w'+i),q.id+'-'+i));
+  cur.widgets=q.parts.map((p,i)=>makeWidget(p,$('#w'+i),q.id+'-'+i));
   if(cur.review) reviewQ();
 }
 function check(){
@@ -1068,19 +1117,19 @@ function check(){
     const state = s===max?(cur.att===1?1:2):(s>0?3:4);
     if(state===1)cur.streak++;else cur.streak=0;
     R[q.id]={score:s,max,state,res,first:state===1};
-    updScore(); renderRampart(); cur.widgets.forEach(w=>w.reveal());
+    saveLevel(cur.lv); updScore(); renderRampart(); cur.widgets.forEach(w=>w.reveal());
     const rib = state===1?`<div class="ribbon r1">THE WALL HOLDS! <small>${s}/${max}${cur.streak>1?' · '+cur.streak+' in a row':''}</small></div>`
       : state===2?`<div class="ribbon r2">HELD ON THE SECOND CHARGE <small>${s}/${max}</small></div>`
       : state===3?`<div class="ribbon r3">PARTLY DEFENDED <small>${s}/${max}</small></div>`
       : `<div class="ribbon r4">THE WALL FALLS <small>0/${max}</small></div>`;
-    $('#fb').innerHTML=rib+chronicle(q,res); $('#fb').scrollIntoView({behavior:'smooth',block:'start'});
+    $('#fb').innerHTML=rib+chronicle(q,res); $('#fb').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
     const last=cur.qi===cur.lv.qs.length-1;
     $('#acts').innerHTML=`<button class="btn lv" onclick="${last?'levelEnd()':'nextQ()'}">${last?'Level report ▸':'Next question ▸'}</button>`;
   } else {
     cur.att=2; cur.streak=0;
     $('#fb').innerHTML=`<div class="ribbon r5">BREACH AT THE WALL <small>${s}/${max} – one more charge</small></div>
       <div class="counsel"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#C9A227"/><path d="M17 7v14M17 25v2" stroke="#3A2E0A" stroke-width="3.5" stroke-linecap="round"/></svg><div><b>Steward's counsel:</b> ${md(q.hint)}</div></div>`;
-    $('#fb').scrollIntoView({behavior:'smooth',block:'center'});
+    $('#fb').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
     $('#attLbl').textContent='Second charge · '+max+' mark'+(max>1?'s':'');
     $('#parts').classList.remove('locked');
     $('#checkBtn').textContent='Check again';
@@ -1109,7 +1158,7 @@ function levelEnd(){
   cur.qi=-1; renderRampart();
   $('#endBody').innerHTML=`<div class="pennant">${l.final?'FINAL LEVEL':'LEVEL '+(idx+1)}</div><h2>${esc(l.name)} ${l.final?'– the siege is over':'secured'}</h2>
     <div class="rampart">${$('#rampart').innerHTML}</div>
-    <div class="endgrid"><div><p class="lead"><b>${st.s}</b> of ${st.m} marks · ${first} of ${st.n} held on the first charge.</p>
+    <div class="endgrid"><div><p class="lead"><b>${st.s}</b> of ${st.m} marks · ${first} of ${st.n} held on the first charge.</p><p class="note">Best so far: <b>${Math.max(bestOf(l)||0,st.s)}</b>/${st.m} · Your progress is saved in this browser.</p>
       <div class="actions">${nxt?`<button class="btn lv" onclick="openLevel('${nxt.id}')">Next: ${esc(nxt.name)} ▸</button>`:`<button class="btn gold" onclick="showResults()">See your royal charter ▸</button>`}<button class="btn ghost" onclick="go('map')">Map</button></div></div>
       <div><h3>Breaches to repair</h3>${weak.length?`<ul class="replay">${weak.map(o=>`<li><span><b>${esc(o.q.id)}</b> ${esc(o.q.title)} – ${R[o.q.id].score}/${qMax(o.q)}</span><button class="btn ghost" style="padding:6px 12px;font-size:15px" onclick="openReview(${o.i})">Review</button></li>`).join('')}</ul>`:'<p>None – every wall held. Well defended!</p>'}</div></div>`;
   show('end');
@@ -1119,15 +1168,15 @@ function levelEnd(){
 const RANKS=[[85,'Keeper of the Realm'],[70,'Captain of the Guard'],[50,'Knight'],[30,'Sentry'],[0,'Squire']];
 function showResults(){
   setLevelColour(null); cur.lv=null; $('#hlevel').textContent='Royal charter'; $('#briefBtn').style.display='none';
-  const s=scoreNow(), pct=Math.round(100*s/TOTAL), rank=RANKS.find(r=>pct>=r[0])[1];
+  const s=bestTotal(), pct=Math.round(100*s/TOTAL), rank=RANKS.find(r=>pct>=r[0])[1];
   const answered=Object.keys(R).length, all=LEVELS.reduce((n,l)=>n+l.qs.length,0), first=Object.values(R).filter(r=>r.first).length;
   $('#resBody').innerHTML=`<h2>Royal charter</h2><p class="note">Citadel of the Web · Chapter 5 The Internet and its Uses</p>
     <div class="seal"><div>${pct}%<span>${s}/${TOTAL}</span></div></div>
     <h3>By order of the realm, you are named<br><span style="font-size:30px">${rank}</span></h3>
     <p class="note">Squire · Sentry (30%) · Knight (50%) · Captain of the Guard (70%) · Keeper of the Realm (85%)</p>
-    <div class="bars">${LEVELS.map(l=>{const st=lvStats(l);return `<div class="bar" style="--c:${l.col}"><span>${esc(l.short)}</span><span class="t"><i style="width:${st.m?100*st.s/st.m:0}%"></i></span><span>${st.s}/${st.m}</span></div>`}).join('')}</div>
-    <p>${answered} of ${all} questions answered · <b>${first}</b> held on the first charge.</p>
-    ${answered<all?'<p class="note">Some levels are not finished yet – unanswered questions count as 0.</p>':''}
+    <div class="bars">${LEVELS.map(l=>{const st=lvStats(l),b=Math.max(bestOf(l)||0,st.s);return `<div class="bar" style="--c:${l.col}"><span>${esc(l.short)}</span><span class="t"><i style="width:${st.m?100*b/st.m:0}%"></i></span><span>${b}/${st.m}</span></div>`}).join('')}</div>
+    <p class="note">Best score for each level. Your progress is saved in this browser.</p>
+    <p>This visit: ${answered} of ${all} questions answered · <b>${first}</b> held on the first charge.</p>
     <div class="actions" style="justify-content:center"><button class="btn lv" onclick="go('map')">Back to the map</button></div>`;
   show('res');
 }
@@ -1157,7 +1206,7 @@ function animStep(){
 }
 (function(){const g=$('#msgr');g.removeAttribute('transform');g.style.transform='translate(95px,248px)';animStep();setInterval(()=>{if($('#s-welcome').classList.contains('on'))animStep()},2600)})();
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-updScore();
+renderSaved(); updScore();
 </script>
 
 <script id="cshub-progress">
@@ -1167,19 +1216,16 @@ var C=window.CSHUB, P='cshub-progress';
 function report(sum){ try{ var all=JSON.parse(localStorage.getItem(P)||'{}')||{}, id=C.course+'/'+C.folder;
   if(sum&&(sum.a>0||sum.s>0)){ sum.t=Date.now(); all[id]=sum; } else delete all[id];
   localStorage.setItem(P,JSON.stringify(all)); }catch(e){} }
-function get(){return {R:R};}
-function restore(d){Object.assign(R,d.R||{});}
-function after(){updScore();}
-function summary(){var v=Object.values(R);return {s:scoreNow(),m:TOTAL,a:v.length,q:LEVELS.reduce(function(n,l){return n+l.qs.length},0),u:'questions'};}
+function LEVELS(){ return W.levels; }
 
-try{ var raw=localStorage.getItem(C.key); if(raw) restore(JSON.parse(raw)); }catch(e){}
+function store(){ try{ return (JSON.parse(localStorage.getItem(C.key))||{}).best||{}; }catch(e){ return {}; } }
+function summary(){ var b=store(), s=0, a=0, m=0, n=0;
+  LEVELS().forEach(function(L){ n++; m+=L.max; var v=b[L.id]; if(typeof v==='number'&&v>0){ a++; s+=Math.min(v,L.max); } });
+  return {s:s,m:m,a:a,q:n,u:'levels'}; }
 var last=null;
-function tick(){ if(window.__cshubReset) return; try{ var d=get(), s=d?JSON.stringify(d):null;
-  if(s!==last){ last=s; if(s) localStorage.setItem(C.key,s); report(summary()); } }catch(e){} }
-C.clear=function(){ try{ localStorage.removeItem(C.key); }catch(e){} };
-try{ after(); }catch(e){}
-tick(); setInterval(tick,1500); addEventListener('pagehide',tick);
-document.addEventListener('visibilitychange',function(){ if(document.hidden) tick(); });
+function tick(){ if(window.__cshubReset) return; try{ var s=localStorage.getItem(C.key); if(s!==last){ last=s; report(summary()); } }catch(e){} }
+C.clear=function(){ try{ localStorage.removeItem(C.key); (C.legacy||[]).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} };
+tick(); setInterval(tick,2000); addEventListener('pagehide',tick);
 
 })();
 
