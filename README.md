@@ -1,8 +1,8 @@
 # Computer Science Revision Hub – Cambridge IGCSE (0478)
 
-One self-contained HTML game per chapter (three for Chapter 7, five for Chapter 8). The hub page (`index.html`) links to every game; each game lives in its own folder as `index.html`.
+One self-contained HTML revision resource per chapter (three for Chapter 7, five for Chapter 8). The hub page (`index.html`) links to every resource; each resource lives in its own folder as `index.html`.
 
-| Folder | Game | Chapter |
+| Folder | Resource | Chapter |
 |---|---|---|
 | `ch1-binary-loom/` | The Binary Loom | 1 Data Representation |
 | `ch2-packet-post/` | Packet Post | 2 Data Transmission |
@@ -21,9 +21,9 @@ One self-contained HTML game per chapter (three for Chapter 7, five for Chapter 
 | `ch9-data-detective/` | Data Detective | 9 Databases |
 | `ch10-logic-gate-quest/` | Logic Gate Quest | 10 Boolean Logic |
 
-## Adding a new game
-1. Create a new lowercase folder, e.g. `ch11-new-game/`.
-2. Put the game file in it and rename it to `index.html`.
+## Adding a new resource
+1. Create a new lowercase folder, e.g. `ch11-new-resource/`.
+2. Put the resource file in it and rename it to `index.html`.
 3. Add a card for it in the root `index.html`.
 
 Folder names are case-sensitive on GitHub Pages, so keep them lowercase.
