@@ -246,8 +246,42 @@ header .hbtn{padding:3px 9px;font-size:12.5px}
 .cert h1{font-size:30px}
 }
 </style>
+
+<meta name="description" content="Chapter 1: The Binary Loom. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Computer Science Revision Hub">
+<meta property="og:title" content="The Binary Loom – Chapter 1 Data Representation">
+<meta property="og:description" content="Chapter 1: The Binary Loom. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:url" content="https://draper1974.github.io/igcse-cs-games/ch1-binary-loom/">
+<meta property="og:image" content="https://draper1974.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
+<style id="cshub-style">
+#cshub-bar,#cshub-bar *{all:revert;box-sizing:border-box}
+#cshub-bar{display:flex!important;align-items:center;gap:10px;position:relative;z-index:2147483000;margin:0;padding:0 14px;min-height:42px;
+  background:#16213a;color:#fff;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
+#cshub-bar .cshub-a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
+#cshub-bar .cshub-a:hover,#cshub-bar .cshub-a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+#cshub-bar .cshub-a:focus-visible{box-shadow:0 0 0 2px #FFD27A}
+#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#AEB8CC;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#AEB8CC;font:500 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:7px 8px;border-radius:8px;white-space:nowrap}
+#cshub-bar .cshub-reset:hover,#cshub-bar .cshub-reset:focus-visible{color:#fff;background:rgba(255,255,255,.14);outline:none}
+#cshub-bar .cshub-next{background:#2B4C8C}
+#cshub-bar .cshub-short{display:none}
+#cshub-bar .cshub-next>span{max-width:260px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
+@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 8px;gap:4px}
+  #cshub-bar .cshub-next>span{max-width:120px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
+@media print{#cshub-bar{display:none!important}}
+</style>
 </head>
 <body>
+<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 1 · The Binary Loom</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch2-packet-post/" title="Next: Chapter 2 – Packet Post"><span><span class="cshub-long">Next: </span>Packet Post</span> →</a></nav>
+<script>window.CSHUB={"course": "igcse", "folder": "ch1-binary-loom", "key": "cshub-igcse-ch1-binary-loom-v1"};</script>
+
 <header><div class="bar">
 <div class="logo" id="logo" title="Pattern book"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="2" width="16" height="4" rx="1.5" fill="#C9A27A"/><rect x="5" y="20" width="16" height="4" rx="1.5" fill="#C9A27A"/><rect x="7" y="6" width="12" height="14" fill="#C0392B"/><g stroke="#8E2A20" stroke-width="1"><line x1="7" y1="9" x2="19" y2="10"/><line x1="7" y1="12" x2="19" y2="13"/><line x1="7" y1="15" x2="19" y2="16"/></g><path d="M19 17 C 23 18, 24 22, 22 25" stroke="#C0392B" stroke-width="1.6" fill="none"/></svg>The Binary Loom</div>
 <div class="where" id="where">Chapter 1 · Data Representation</div>
@@ -383,7 +417,7 @@ function home() {
   <div class="howto"><b>How to play</b><ul>
     <li>Choose a pattern below. Each level matches one or two lessons and starts with a <b>pattern card</b> (recap) you can reopen at any time.</li>
     <li>Every question has <b>one retry</b> with a weaver’s tip. A full answer on the second go still earns full stitches.</li>
-    <li>Your scarf grows one woven row per question: <span style="color:var(--ok);font-weight:700">green</span> first time, <span style="color:#5E9E5A;font-weight:700">light green</span> second go, <span style="color:#B07A10;font-weight:700">gold</span> part marks, <span style="color:var(--bad);font-weight:700">red</span> unravelled. Scores are not saved.</li></ul></div>
+    <li>Your scarf grows one woven row per question: <span style="color:var(--ok);font-weight:700">green</span> first time, <span style="color:#5E9E5A;font-weight:700">light green</span> second go, <span style="color:#B07A10;font-weight:700">gold</span> part marks, <span style="color:var(--bad);font-weight:700">red</span> unravelled. Your progress is saved in this browser.</li></ul></div>
   <h2 style="color:var(--ink)">The pattern book</h2>
   <div class="book">${DATA.map((l, i) => `
     <button class="swatch" data-lv="${i}" style="--c:${l.colour}">
@@ -594,7 +628,7 @@ function results() {
     <div class="seal">${rank}<small>${Math.round(pct * 100)}%</small></div>
     <p style="text-align:center;font-size:19px"><b>${sc}/${TOTAL}</b> stitches · ${done} of ${QCOUNT} cards woven · ${firsts} perfect first time</p>
     <div class="bars">${DATA.map(l => { const s = lvScore(l); return `<div class="bar" style="--c:${l.colour}"><span>${esc(l.name)}</span><span class="tr"><i style="width:${(s / l.marks * 100).toFixed(1)}%"></i></span><span class="mono">${s}/${l.marks}</span></div>`; }).join('')}</div>
-    <p class="small" style="margin-top:14px">Ranks: Apprentice · Spinner (30%) · Weaver (50%) · Master Weaver (70%) · Guild Master (85%). Scores are not saved – take a screenshot to keep this certificate.</p>
+    <p class="small" style="margin-top:14px">Ranks: Apprentice · Spinner (30%) · Weaver (50%) · Master Weaver (70%) · Guild Master (85%). Your progress is saved in this browser. Take a screenshot to keep this certificate.</p>
     <div class="actions" style="justify-content:center"><button class="btn" id="homeBtn">Pattern book</button><button class="btn ghost" id="againBtn">Start again</button></div></div>`;
   $('#homeBtn').onclick = () => go('home');
   $('#againBtn').onclick = e => { const bt = e.currentTarget; if (bt.dataset.sure) { S.res = {}; streak = 0; go('home'); } else { bt.dataset.sure = 1; bt.textContent = 'Sure? Tap again to clear all stitches'; } };
@@ -627,6 +661,35 @@ function wrongOf(p) {
   } return null;
 }
 render();
+</script>
+
+<script id="cshub-progress">
+(function(){
+
+var C=window.CSHUB, P='cshub-progress';
+function report(sum){ try{ var all=JSON.parse(localStorage.getItem(P)||'{}')||{}, id=C.course+'/'+C.folder;
+  if(sum&&(sum.a>0||sum.s>0)){ sum.t=Date.now(); all[id]=sum; } else delete all[id];
+  localStorage.setItem(P,JSON.stringify(all)); }catch(e){} }
+function get(){return {res:S.res};}
+function restore(d){Object.assign(S.res,d.res||{});}
+function after(){render();}
+function summary(){var v=Object.values(S.res),a=0,s=0;v.forEach(function(r){if(r&&r.done){a++;s+=+(r.score)||0;}});return {s:s,m:TOTAL,a:a,q:DATA.reduce(function(n,l){return n+l.qs.length},0),u:'questions'};}
+
+try{ var raw=localStorage.getItem(C.key); if(raw) restore(JSON.parse(raw)); }catch(e){}
+var last=null;
+function tick(){ if(window.__cshubReset) return; try{ var d=get(), s=d?JSON.stringify(d):null;
+  if(s!==last){ last=s; if(s) localStorage.setItem(C.key,s); report(summary()); } }catch(e){} }
+C.clear=function(){ try{ localStorage.removeItem(C.key); }catch(e){} };
+try{ after(); }catch(e){}
+tick(); setInterval(tick,1500); addEventListener('pagehide',tick);
+document.addEventListener('visibilitychange',function(){ if(document.hidden) tick(); });
+
+})();
+
+(function(){var b=document.querySelector('#cshub-bar .cshub-reset');if(!b)return;b.addEventListener('click',function(){
+ if(!confirm('Reset your progress in this resource? Your saved answers and scores here will be cleared.'))return;
+ window.__cshubReset=true; var C=window.CSHUB; try{ if(C.clear) C.clear(); var all=JSON.parse(localStorage.getItem('cshub-progress')||'{}'); delete all[C.course+'/'+C.folder]; localStorage.setItem('cshub-progress',JSON.stringify(all)); }catch(e){}
+ location.reload(); });})();
 </script>
 </body>
 </html>
