@@ -266,8 +266,42 @@ b,strong{font-weight:600}
 @media (max-width:420px){.files{grid-template-columns:1fr}.tabs span{width:11px}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
+
+<meta name="description" content="Chapter 9: Data Detective. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Computer Science Revision Hub">
+<meta property="og:title" content="Data Detective">
+<meta property="og:description" content="Chapter 9: Data Detective. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:url" content="https://draper1974.github.io/igcse-cs-games/ch9-data-detective/">
+<meta property="og:image" content="https://draper1974.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
+<style id="cshub-style">
+#cshub-bar,#cshub-bar *{all:revert;box-sizing:border-box}
+#cshub-bar{display:flex!important;align-items:center;gap:10px;position:relative;z-index:2147483000;margin:0;padding:0 14px;min-height:42px;
+  background:#16213a;color:#fff;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
+#cshub-bar .cshub-a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
+#cshub-bar .cshub-a:hover,#cshub-bar .cshub-a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+#cshub-bar .cshub-a:focus-visible{box-shadow:0 0 0 2px #FFD27A}
+#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#AEB8CC;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#AEB8CC;font:500 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:7px 8px;border-radius:8px;white-space:nowrap}
+#cshub-bar .cshub-reset:hover,#cshub-bar .cshub-reset:focus-visible{color:#fff;background:rgba(255,255,255,.14);outline:none}
+#cshub-bar .cshub-next{background:#2B4C8C}
+#cshub-bar .cshub-short{display:none}
+#cshub-bar .cshub-next>span{max-width:260px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
+@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 8px;gap:4px}
+  #cshub-bar .cshub-next>span{max-width:120px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
+@media print{#cshub-bar{display:none!important}}
+</style>
 </head>
 <body>
+<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 9 · Data Detective</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch10-logic-gate-quest/" title="Next: Chapter 10 – Logic Gate Quest"><span><span class="cshub-long">Next: </span>Logic Gate Quest</span> →</a></nav>
+<script>window.CSHUB={"course": "igcse", "folder": "ch9-data-detective", "key": "cshub-igcse-ch9-data-detective-v1"};</script>
+
 
 <!-- WELCOME -->
 <div id="screen-welcome" class="screen active"><div class="wrap">
@@ -907,6 +941,51 @@ window.addEventListener('resize', drawString); window.addEventListener('load', d
     tick(); }
   draw(null); play();
 })();
+</script>
+
+<script id="cshub-progress">
+(function(){
+
+var C=window.CSHUB, P='cshub-progress';
+function report(sum){ try{ var all=JSON.parse(localStorage.getItem(P)||'{}')||{}, id=C.course+'/'+C.folder;
+  if(sum&&(sum.a>0||sum.s>0)){ sum.t=Date.now(); all[id]=sum; } else delete all[id];
+  localStorage.setItem(P,JSON.stringify(all)); }catch(e){} }
+
+var SAVED=null, STARTED=false;
+function get(){ if(STARTED) return {results:results.slice()}; return SAVED; }
+function summary(){ var d=get(); if(!d) return null; var a=0,s=0; d.results.forEach(function(r){ if(r){a++;s+=+r.got||0;} });
+  return {s:s,m:TOTAL,a:a,q:Q.length,u:'questions'}; }
+function restore(d){ if(d&&Array.isArray(d.results)) SAVED=d; }
+var _start=startGame; startGame=function(){ STARTED=true; return _start.apply(this,arguments); };
+function after(){
+  if(!SAVED) return; var a=SAVED.results.filter(Boolean).length; if(!a) return;
+  var done=SAVED.results.length>=Q.length;
+  var b=document.querySelector('button[onclick="startGame()"]'); if(!b) return;
+  var c=document.createElement('button'); c.className=b.className; c.type='button';
+  c.textContent=done?'See your results':'Continue: question '+(SAVED.results.length+1)+' of '+Q.length;
+  c.style.marginRight='10px'; c.onclick=resume; b.parentNode.insertBefore(c,b);
+  var t=b.childElementCount?null:b; if(t) t.textContent='Start again';
+}
+function resume(){
+  var d=SAVED; startGame(); results=d.results.slice(); cur=results.length; lastPhase=-1;
+  if(cur>=Q.length){ cur=Q.length-1; showResults(); } else renderQuestion();
+}
+
+try{ var raw=localStorage.getItem(C.key); if(raw) restore(JSON.parse(raw)); }catch(e){}
+var last=null;
+function tick(){ if(window.__cshubReset) return; try{ var d=get(), s=d?JSON.stringify(d):null;
+  if(s!==last){ last=s; if(s) localStorage.setItem(C.key,s); report(summary()); } }catch(e){} }
+C.clear=function(){ try{ localStorage.removeItem(C.key); }catch(e){} };
+try{ after(); }catch(e){}
+tick(); setInterval(tick,1500); addEventListener('pagehide',tick);
+document.addEventListener('visibilitychange',function(){ if(document.hidden) tick(); });
+
+})();
+
+(function(){var b=document.querySelector('#cshub-bar .cshub-reset');if(!b)return;b.addEventListener('click',function(){
+ if(!confirm('Reset your progress in this resource? Your saved answers and scores here will be cleared.'))return;
+ window.__cshubReset=true; var C=window.CSHUB; try{ if(C.clear) C.clear(); var all=JSON.parse(localStorage.getItem('cshub-progress')||'{}'); delete all[C.course+'/'+C.folder]; localStorage.setItem('cshub-progress',JSON.stringify(all)); }catch(e){}
+ location.reload(); });})();
 </script>
 </body>
 </html>
