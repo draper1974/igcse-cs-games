@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Code Factory – Quality Control</title>
+<title>Code Factory – Chapter 7 · Part 3 · Testing and Fixing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Source+Code+Pro:wght@400;600;700&display=swap" rel="stylesheet">
@@ -42,6 +42,7 @@ button{font-family:inherit}
 
 /* buttons */
 .btn{font-family:var(--h);font-size:19px;letter-spacing:.05em;background:var(--yellow);color:#1d1f21;border:none;border-radius:10px;padding:12px 22px;cursor:pointer;box-shadow:0 4px 0 var(--yellow-d);transition:transform .08s}
+.btn.alt{background:#fff;color:#1d1f21;box-shadow:0 4px 0 #9AA0A6;border:2px solid #9AA0A6}
 .btn:hover{filter:brightness(1.05)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--yellow-d)}
 .btn[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.5)}
 .btn.ghost{background:#fff;box-shadow:0 4px 0 #B8BDB6;border:2px solid #B8BDB6}
@@ -288,13 +289,20 @@ input[type=text]:focus,select:focus{border-color:var(--st);outline:none}
   .rtab td.barcell{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* saved progress */
+#savebox{margin:18px 0 6px}
+.sv-t{margin:0 0 10px;font-weight:700}
+.sv-b{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sv-s{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.sv-mk{margin-top:8px;font-weight:800;font-size:13.5px;color:var(--c,inherit)}
 </style>
 
-<meta name="description" content="Chapter 7 · Part 3: Code Factory. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta name="description" content="Chapter 7 · Part 3: Code Factory. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Computer Science Revision Hub">
-<meta property="og:title" content="Code Factory – Quality Control">
-<meta property="og:description" content="Chapter 7 · Part 3: Code Factory. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:title" content="Code Factory – Chapter 7 · Part 3 · Testing and Fixing">
+<meta property="og:description" content="Chapter 7 · Part 3: Code Factory. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
 <meta property="og:url" content="https://draper1974.github.io/igcse-cs-games/ch7-code-factory/">
 <meta property="og:image" content="https://draper1974.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -323,10 +331,10 @@ input[type=text]:focus,select:focus{border-color:var(--st);outline:none}
 </head>
 <body>
 <nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 7 · Part 3 · Code Factory</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch8-byte-arcade/" title="Next: Chapter 8 · Part 1 – Byte Arcade"><span><span class="cshub-long">Next: </span>Byte Arcade</span> →</a></nav>
-<script>window.CSHUB={"course": "igcse", "folder": "ch7-code-factory", "key": "cshub-igcse-ch7-code-factory-v1"};</script>
+<script>window.CSHUB={"course": "igcse", "folder": "ch7-code-factory", "key": "code-factory-ch7-v1", "legacy": ["cshub-igcse-ch7-code-factory-v1"]};</script>
 
 <header class="hdr"><div class="wrap">
-  <div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V14l7 5v-5l7 5v-5l7 5V6h4v22z" fill="#F4B400"/></svg>CODE FACTORY <small>Quality Control · Chapter 7</small></div>
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V14l7 5v-5l7 5v-5l7 5V6h4v22z" fill="#F4B400"/></svg>CODE FACTORY <small>Quality Control · Chapter 7 · Part 3</small></div>
   <span class="sp"></span>
   <button class="hbtn" id="brief-btn" style="display:none" onclick="openBrief()">Station briefing</button>
   <div class="readout" id="readout" style="display:none"><small>QC score</small><span id="sc">0</span>/<span id="sc-tot">0</span></div>
@@ -339,7 +347,7 @@ input[type=text]:focus,select:focus{border-color:var(--st);outline:none}
     <div>
       <span class="kicker">Chapter 7 · Part 3 · Testing and fixing</span>
       <h1>CODE FACTORY<span>Quality Control</span></h1>
-      <p class="lead">Every algorithm on this line has to pass inspection. Check the inputs, test the units, hunt down the bugs – then take the <b>Final Inspection</b> with real Paper 2 questions.</p>
+      <p class="lead">Every algorithm on this line has to pass inspection. Check the inputs, test the units, hunt down the bugs – then take the <b>Final Inspection</b> with exam-style questions.</p>
       <button class="btn" onclick="startGame()">Start the line ▸</button>
     </div>
     <div class="scene" id="scene" aria-label="Lines of code in crates moving along a conveyor through a quality-control scanner">
@@ -356,8 +364,9 @@ input[type=text]:focus,select:focus{border-color:var(--st);outline:none}
   <div class="notes">
     <div class="note"><b>Two tries</b>A wrong answer gets one rework with a supervisor's tip.</div>
     <div class="note"><b>Station briefings</b>Each station starts with a recap from your lessons. Open it again any time.</div>
-    <div class="note"><b>Marked like the exam</b>Errors need the line and the correction. Final Inspection uses real Paper 2 questions.</div>
+    <div class="note"><b>Marked like the exam</b>Errors need the line and the correction. Final Inspection uses exam-style questions.</div>
   </div>
+  <div id="savebox"></div>
   <div class="start-row"><button class="btn" onclick="startGame()">Start the line ▸</button><p id="wfoot"></p></div>
 </div></section>
 
@@ -430,8 +439,8 @@ const STATIONS = [
     ],
   },
   {
-    id: "fin", n: 4, name: "Final Inspection", topic: "Real Paper 2 questions", colour: "#2F3640", img: "IMG_S4", icon: "flag",
-    intro: "Real Paper 2 questions, marked the way the mark scheme marks them. You still get one retry with a tip.",
+    id: "fin", n: 4, name: "Final Inspection", topic: "Exam-style questions", colour: "#2F3640", img: "IMG_S4", icon: "flag",
+    intro: "Exam-style questions with full mark points. You still get one retry with a tip.",
     recap: [
       "Look at the marks: [4] for errors means four lines, each with a full correction.",
       "Test data answers need the value <b>and</b> what it tests (accepted or rejected, and why).",
@@ -444,7 +453,8 @@ const STATIONS = [
 const POS6 = ["Before line 01", "After line 01", "After line 03", "After line 07", "After line 08", "After line 09"];
 const COUNT_FIXED = ["Count ← 0", "FOR Day ← 1 TO 7", "    INPUT Temp", "    IF Temp < 0", "      THEN", "        Count ← Count + 1", "    ENDIF", "NEXT Day", "OUTPUT Count"];
 const AVG_CODE = ["Total ← 0", "Count ← 0", "INPUT Num", "WHILE Num <> 0 DO", "    Count ← Count + 1", "    INPUT Num", "    Total ← Total + Num", "ENDWHILE", "OUTPUT Total / Count"];
-const CD_CODE = ["DECLARE Total : INTEGER", "DECLARE Digit : INTEGER", "DECLARE CheckDigit : CHAR", "Total ← 0", "FOR Count ← 1 TO 10", "    OUTPUT \"Please enter digit \", Count", "    INPUT Digit", "    Total ← Total + (Digit / Count)", "NEXT Count", "CheckDigit ← MOD(Total, 11)", "IF CheckDigit = 10", "  THEN", "    OUTPUT \"The check digit is X\"", "  ELSE", "    OUTPUT \"The check digit is \", Count", "ENDIF"];
+const MARK_CODE = ["DECLARE Mark : INTEGER", "DECLARE Total : INTEGER", "DECLARE Passes : INTEGER", "Total ← 0", "Passes ← 1", "FOR Student ← 1 TO 20", "    REPEAT", "        OUTPUT \"Enter mark \", Student", "        INPUT Mark", "    UNTIL Mark >= 0 OR Mark <= 100", "    Total ← Mark", "    IF Mark > 50", "      THEN", "        Passes ← Passes + 1", "    ENDIF", "NEXT Student", "OUTPUT \"Marks of 50 or more: \", Passes", "OUTPUT \"Average mark: \", Total / 20"];
+const TICKET_CODE = ["Total ← 0", "FOR Show ← 1 TO 5", "    OUTPUT \"Tickets for show \", Show", "    INPUT Tickets", "    Total ← Total + Tickets", "NEXT Show", "OUTPUT \"Total tickets: \", Total"];
 const num = (v) => { const s = String(v).trim().replace(/[−–]/g, "-"); return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : null; };
 const isInt = (v) => { const n = num(v); return n !== null && Number.isInteger(n); };
 
@@ -641,32 +651,32 @@ const QUESTIONS = [
   // ---------------- FINAL ----------------
   {
     st: "fin", type: "mcq", marks: 1, label: "Paper 2", real: true,
-    prompt: "Tick one box to show which check is used for <b>verification</b> when data is input.",
-    choices: ["length check", "range check", "type check", "visual check"],
-    answer: 3,
-    hint: "Three of these are validation checks.",
-    explain: "<b>D – visual check.</b> Length, range and type checks are validation.",
+    prompt: "A website asks a user to type a new password twice. The two entries are compared and the password is only accepted if they are the same.<br>Tick one box to show the name of this check.",
+    choices: ["length check", "range check", "double entry check", "presence check"],
+    answer: 2,
+    hint: "Three of these are validation checks. This one checks the data against a second copy of itself.",
+    explain: "<b>C – double entry check</b>, a verification check: the data is entered twice and only accepted if both entries match.",
   },
   {
     st: "fin", type: "mcq", marks: 1, label: "Paper 2", real: true,
-    prompt: "Tick one box to complete this sentence.<br>A validation check to make sure that an email address contains an ‘@’ sign is a",
-    choices: ["range check.", "visual check.", "presence check.", "format check."],
-    answer: 3,
-    hint: "The @ is part of a pattern the data must follow.",
-    explain: "<b>D – format check</b>: it checks the data follows a set pattern.",
+    prompt: "Tick one box to complete this sentence.<br>A validation check to make sure that the Surname box on a form has not been left empty is a",
+    choices: ["presence check.", "range check.", "check digit.", "format check."],
+    answer: 0,
+    hint: "The check only needs to know whether something has been entered at all.",
+    explain: "<b>A – presence check</b>: it checks that a value has been entered.",
   },
   {
     st: "fin", type: "sort", marks: 4, label: "Paper 2", real: true,
-    prompt: "Four test data types and five descriptions are shown. Link each test data type to its most appropriate description. Tap a type, then tap a description.",
-    items: ["abnormal", "boundary", "extreme", "normal"],
-    bins: ["a value that is accepted", "a value that is the highest or lowest value to be accepted and the corresponding lowest or highest value to be rejected", "a value that is the highest or lowest value to be rejected", "a value that is rejected", "a value that is the highest or lowest value to be accepted"],
-    answer: [3, 1, 4, 0], perItem: true,
-    hint: "One description is not used. Extreme data is always accepted; boundary data is a pair.",
-    explain: "abnormal → <b>a value that is rejected</b> · boundary → <b>the highest or lowest value to be accepted and the corresponding lowest or highest value to be rejected</b> · extreme → <b>the highest or lowest value to be accepted</b> · normal → <b>a value that is accepted</b>. One mark for each correct line.",
+    prompt: "Four types of test data and five descriptions are shown. Link each type of test data to its most appropriate description. Tap a type, then tap a description.",
+    items: ["normal", "extreme", "abnormal", "boundary"],
+    bins: ["data that has been entered twice to check that it matches", "data inside the acceptable range that should be accepted", "two values at a limit: the last value accepted and the first value rejected", "the largest or smallest value that should still be accepted", "data that should be rejected because it is out of range or the wrong type"],
+    answer: [1, 3, 4, 2], perItem: true,
+    hint: "One description is a verification check, not test data. Extreme data is always accepted; boundary data is a pair.",
+    explain: "normal → <b>inside the range, accepted</b> · extreme → <b>the largest or smallest value still accepted</b> · abnormal → <b>rejected: out of range or the wrong type</b> · boundary → <b>a pair at a limit, one accepted and one rejected</b>. One mark for each correct link.",
   },
   {
     st: "fin", type: "fields", marks: 4, label: "Paper 2", real: true,
-    prompt: "An algorithm has been written to test if an integer that is input is in the range <b>5 to 10 inclusive</b>. Identify an example of suitable test data for each test data type.",
+    prompt: "A restaurant booking program accepts the number of guests at a table. It must be a whole number from <b>2 to 8 inclusive</b>. Identify an example of suitable test data for each type of test data.",
     fields: [
       { id: "ab", label: "Abnormal" },
       { id: "b1", label: "Boundary", half: true, ph: "value 1" },
@@ -676,90 +686,90 @@ const QUESTIONS = [
     ],
     mark: (v) => {
       const ab = v.ab.trim(), n = num(ab);
-      const pAb = ab !== "" && (n === null ? true : (n < 5 || n > 10 || !Number.isInteger(n)));
+      const pAb = ab !== "" && (n === null ? true : (n < 2 || n > 8 || !Number.isInteger(n)));
       const pair = [num(v.b1), num(v.b2)].sort((a, b) => a - b).join(",");
-      const pB = pair === "4,5" || pair === "10,11";
-      const pE = isInt(v.ex) && [5, 10].includes(num(v.ex));
-      const pN = isInt(v.no) && num(v.no) >= 5 && num(v.no) <= 10;
+      const pB = pair === "1,2" || pair === "8,9";
+      const pE = isInt(v.ex) && [2, 8].includes(num(v.ex));
+      const pN = isInt(v.no) && num(v.no) >= 2 && num(v.no) <= 8;
       return [
-        { t: "Abnormal – a value that is rejected, e.g. 31", ok: pAb },
-        { t: "Boundary – 4 and 5, or 10 and 11", ok: pB },
-        { t: "Extreme – 5 or 10", ok: pE },
-        { t: "Normal – an accepted value, e.g. 6", ok: pN },
+        { t: "Abnormal – a value that should be rejected, e.g. 12, 0 or \"six\"", ok: pAb },
+        { t: "Boundary – 1 and 2, or 8 and 9", ok: pB },
+        { t: "Extreme – 2 or 8", ok: pE },
+        { t: "Normal – an accepted value, e.g. 4", ok: pN },
       ];
     },
     hint: "Boundary is a pair at one limit – one value accepted and the next value rejected. Extreme is accepted.",
-    explain: "Mark scheme: <b>Abnormal</b> e.g. 31 · <b>Boundary</b> 4, 5 // 10, 11 · <b>Extreme</b> 5 // 10 · <b>Normal</b> e.g. 6.",
+    explain: "Mark points: <b>Abnormal</b> any value that is rejected, e.g. 12 · <b>Boundary</b> 1 and 2, or 8 and 9 · <b>Extreme</b> 2 or 8 · <b>Normal</b> any accepted value, e.g. 4.",
   },
   {
     st: "fin", type: "fields", marks: 4, label: "Paper 2", real: true,
-    prompt: "A program being developed takes as input whole numbers that are <b>not greater than 80</b>. Identify two items of test data to test the whole number limit of 80. Explain the reason for your choice of the data in each case.",
+    prompt: "A heating program accepts a target temperature, which must be a whole number of <b>at least 15</b>. Identify two items of test data to test this lower limit of 15. Explain the reason for your choice of data in each case.",
     fields: [
       { id: "d1", label: "Test data 1" },
-      { id: "r1", label: "Reason", options: ["Choose a reason…", "It is the largest whole number that should be accepted – at the very limit", "It is the smallest whole number that should be rejected – just over the limit", "It is a normal value well inside the limit", "It is the wrong data type"] },
+      { id: "r1", label: "Reason", options: ["Choose a reason…", "It is the smallest whole number that should be accepted – exactly at the limit", "It is the largest whole number that should be rejected – just below the limit", "It is a normal value well above the limit", "It is the wrong data type"] },
       { id: "d2", label: "Test data 2" },
-      { id: "r2", label: "Reason", options: ["Choose a reason…", "It is the largest whole number that should be accepted – at the very limit", "It is the smallest whole number that should be rejected – just over the limit", "It is a normal value well inside the limit", "It is the wrong data type"] },
+      { id: "r2", label: "Reason", options: ["Choose a reason…", "It is the smallest whole number that should be accepted – exactly at the limit", "It is the largest whole number that should be rejected – just below the limit", "It is a normal value well above the limit", "It is the wrong data type"] },
     ],
     mark: (v) => {
       const pairs = [[num(v.d1), v.r1], [num(v.d2), v.r2]];
-      const a = pairs.find((p) => p[0] === 80), b = pairs.find((p) => p[0] === 81);
+      const a = pairs.find((p) => p[0] === 15), b = pairs.find((p) => p[0] === 14);
       return [
-        { t: "80", ok: !!a },
-        { t: "… the largest whole number that would be accepted / at the very limit", ok: !!a && a[1] === "1" },
-        { t: "81", ok: !!b },
-        { t: "… the smallest whole number that would be rejected / greater than the limit", ok: !!b && b[1] === "2" },
+        { t: "15", ok: !!a },
+        { t: "… the smallest whole number that should be accepted / exactly at the limit", ok: !!a && a[1] === "1" },
+        { t: "14", ok: !!b },
+        { t: "… the largest whole number that should be rejected / just below the limit", ok: !!b && b[1] === "2" },
       ];
     },
-    hint: "Test the limit itself, and the first whole number past it.",
-    explain: "Mark scheme: <b>80</b> – the largest whole number that would be accepted / at the very limit · <b>81</b> – the smallest whole number that would be rejected / greater than the limit.",
+    hint: "Test the limit itself, and the first whole number on the wrong side of it.",
+    explain: "Mark points: <b>15</b> – the smallest whole number that should be accepted, exactly at the limit · <b>14</b> – the largest whole number that should be rejected, just below the limit.",
   },
   {
     st: "fin", type: "bughunt", marks: 4, label: "Paper 2", real: true,
-    prompt: "A check digit for a 5-digit number: each digit is multiplied by its position, the results are totalled, and MOD(Total, 11) gives the check digit; if the result is 10 the check digit is ‘X’. For 30475: (3×1)+(0×2)+(4×3)+(7×4)+(5×5) = 68, MOD(68, 11) = 2.<br>Identify the line numbers of the <b>four</b> errors in the pseudocode and suggest a correction for each error.",
-    code: CD_CODE,
-    pool: ["FOR Count ← 0 TO 5", "DECLARE CheckDigit : INTEGER", "Total ← Total + Digit", "OUTPUT \"The check digit is \", CheckDigit", "FOR Count ← 1 TO 5", "CheckDigit ← MOD(Total, 10)", "Total ← Total + (Digit * Count)", "DECLARE Total : REAL"],
-    errors: [{ line: 3, fix: ["DECLARE CheckDigit : INTEGER"] }, { line: 5, fix: ["FOR Count ← 1 TO 5"] }, { line: 8, fix: ["Total ← Total + (Digit * Count)"] }, { line: 15, fix: ["OUTPUT \"The check digit is \", CheckDigit"] }],
-    hint: "Compare each line with the description: how many digits? multiply or divide? Then check the data type and the variable that is output.",
-    explain: "Mark scheme: <b>Line 03</b> – DECLARE CheckDigit : INTEGER · <b>Line 05</b> – FOR Count ← 1 TO 5 · <b>Line 08</b> – Total ← Total + (Digit * Count) · <b>Line 15</b> – OUTPUT \"The check digit is \", CheckDigit.",
+    prompt: "This algorithm should input 20 test marks. Each mark must be from 0 to 100 inclusive and is input again until it is valid. The algorithm totals the marks, counts how many marks are 50 or more, and outputs the count and the average mark.<br>Identify the line numbers of the <b>four</b> errors in the pseudocode and suggest a correction for each error.",
+    code: MARK_CODE,
+    pool: ["UNTIL Mark > 0 AND Mark < 100", "Passes ← 0", "Total ← Total + Passes", "IF Mark >= 50", "UNTIL Mark >= 0 AND Mark <= 100", "FOR Student ← 0 TO 20", "Total ← Total + Mark", "Passes ← Passes + Mark", "IF Mark >= 49"],
+    errors: [{ line: 5, fix: ["Passes ← 0"] }, { line: 10, fix: ["UNTIL Mark >= 0 AND Mark <= 100"] }, { line: 11, fix: ["Total ← Total + Mark"] }, { line: 12, fix: ["IF Mark >= 50"] }],
+    hint: "Compare each line with the description: what should a counter start at? Should both limits be true? Is the total added to? Does \"50 or more\" include 50?",
+    explain: "Mark points: <b>Line 05</b> – Passes ← 0 · <b>Line 10</b> – UNTIL Mark &gt;= 0 AND Mark &lt;= 100 (with OR every mark is accepted) · <b>Line 11</b> – Total ← Total + Mark · <b>Line 12</b> – IF Mark &gt;= 50.",
   },
   {
     st: "fin", type: "assemble", marks: 3, label: "Paper 2", real: true,
-    prompt: "Modify the check digit pseudocode to validate that each input is a <b>single digit</b>. Build the validation code (tap the lines in order) and choose where it goes.",
-    code: CD_CODE.slice(0, 9).map((l, i) => (i === 4 ? "FOR Count ← 1 TO 5" : i === 7 ? "    Total ← Total + (Digit * Count)" : i === 2 ? "DECLARE CheckDigit : INTEGER" : l)),
-    tiles: ["WHILE Digit < 0 OR Digit > 9 DO", "    OUTPUT \"Digit must be 0 to 9\"", "    INPUT Digit", "ENDWHILE", "WHILE Digit >= 0 AND Digit <= 9 DO", "IF Digit < 0 OR Digit > 9", "ENDIF"],
-    where: ["After line 05", "After line 06", "After line 07", "After line 08", "After line 09"],
+    prompt: "This algorithm totals the tickets sold for 5 shows. Modify it to validate that the number of tickets input for each show is from <b>1 to 6</b> inclusive. Build the validation code (tap the lines in order) and choose where it goes.",
+    code: TICKET_CODE,
+    tiles: ["WHILE Tickets < 1 OR Tickets > 6 DO", "    OUTPUT \"Tickets must be 1 to 6\"", "    INPUT Tickets", "ENDWHILE", "WHILE Tickets >= 1 AND Tickets <= 6 DO", "IF Tickets < 1 OR Tickets > 6", "ENDIF"],
+    where: ["After line 02", "After line 03", "After line 04", "After line 05", "After line 06"],
     points: [
-      { t: "After the input / after line 07, before the total", f: (s, w) => w === 2 },
+      { t: "After the input / after line 04, before the total", f: (s, w) => w === 2 },
       { t: "Use a suitable loop (WHILE … ENDWHILE)", f: (s) => s[0] === 0 || s[0] === 4 ? s[s.length - 1] === 3 && !s.includes(5) && !s.includes(6) : false },
-      { t: "… checking the digit is 0 to 9", f: (s) => s[0] === 0 },
-      { t: "Re-input the digit in the loop", f: (s) => s.includes(2) && s.indexOf(2) > 0 && s.indexOf(2) < s.length - 1 && [0, 4].includes(s[0]) },
+      { t: "… checking the tickets are 1 to 6", f: (s) => s[0] === 0 },
+      { t: "Input the tickets again inside the loop", f: (s) => s.includes(2) && s.indexOf(2) > 0 && s.indexOf(2) < s.length - 1 && [0, 4].includes(s[0]) },
     ],
-    hint: "The check has to happen after the digit is input but before it is added to the total. An IF only checks once – a loop keeps asking.",
-    explain: "<pre class='mini'>07     INPUT Digit\n       WHILE Digit < 0 OR Digit > 9 DO\n           OUTPUT \"Digit must be 0 to 9\"\n           INPUT Digit\n       ENDWHILE\n08     Total ← Total + (Digit * Count)</pre>Mark scheme (max 3): after line 07 / before the total · a suitable loop · checking digit is 0 to 9 · re-input the digit in the loop.",
+    hint: "The check has to happen after the tickets are input but before they are added to the total. An IF only checks once – a loop keeps asking.",
+    explain: "<pre class='mini'>04     INPUT Tickets\n       WHILE Tickets < 1 OR Tickets > 6 DO\n           OUTPUT \"Tickets must be 1 to 6\"\n           INPUT Tickets\n       ENDWHILE\n05     Total ← Total + Tickets</pre>Mark points (max 3): placed after line 04, before the total · a suitable loop · checking 1 to 6 · inputting the tickets again inside the loop.",
   },
   {
     st: "fin", type: "fields", marks: 2, label: "Paper 2", real: true,
-    prompt: "The 5-digit number needs to be entered as a single input. Describe <b>one</b> verification method that could be applied to the input of the 5-digit number.",
+    prompt: "A receptionist types a customer's 8-digit membership number into a gym's system. Describe <b>one</b> verification method that could be used when the membership number is input.",
     fields: [
       { id: "m", label: "Method", options: ["Choose a method…", "range check", "visual check", "length check", "double entry", "check digit"] },
-      { id: "d", label: "Description", options: ["Choose a description…", "Check that the number is between 10000 and 99999", "Look at the data that has been entered and confirm it matches the original", "Check that exactly 5 digits have been entered", "Enter the data twice and only accept it if both entries are identical"] },
+      { id: "d", label: "Description", options: ["Choose a description…", "Check that the number is between 10000000 and 99999999", "Compare the number on the screen with the original and confirm they match", "Check that exactly 8 digits have been entered", "Type the number in twice and only accept it if both entries are the same"] },
     ],
     mark: (v) => {
       const ver = v.m === "2" || v.m === "4";
       const match = (v.m === "2" && v.d === "2") || (v.m === "4" && v.d === "4");
       return [{ t: "A verification method: visual check or double entry", ok: ver }, { t: "… a correct description of that method", ok: match }];
     },
-    hint: "Range, length and check digit are validation.",
-    explain: "Mark scheme: <b>visual check</b> – look at the data that has been entered and confirm it matches // <b>double entry</b> – enter the data twice and only accept identical values.",
+    hint: "Range, length and check digit are validation checks.",
+    explain: "Mark points: <b>visual check</b> – compare the data on the screen with the original and confirm they match // <b>double entry</b> – enter the data twice and only accept it if both entries are the same.",
   },
   {
     st: "fin", type: "bughunt", marks: 5, label: "Paper 2", real: true,
-    prompt: "This algorithm should allow 500 names and heights to be entered and stored in the 1D arrays Names[] and Heights[] (same index for the same person), total the heights, find the shortest person, and output the name and height of the shortest person and the average height.<br>Identify the line numbers of <b>five</b> errors and suggest a correction for each error.",
-    code: ["DECLARE Names : ARRAY[1:500] OF REAL", "DECLARE Heights : ARRAY[1:500] OF REAL", "DECLARE Shortest : REAL", "DECLARE Total : REAL", "DECLARE Counter : INTEGER", "DECLARE Index : INTEGER", "Shortest ← 500", "Index ← 0", "Total ← 100", "FOR Counter ← 1 TO 500", "    INPUT Names[Index]", "    INPUT Heights[Counter]", "    Total ← Counter + Heights[Counter]", "    IF Heights[Counter] < Shortest", "      THEN", "        Shortest ← Heights[Counter]", "        Index ← Counter", "    ENDIF", "NEXT Counter", "OUTPUT \"The shortest height is \", Heights", "OUTPUT \"The shortest person is \", Names[Index]", "OUTPUT \"The average height is \", Total / 500"],
-    pool: ["Total ← 0", "Shortest ← 0", "INPUT Names[Counter]", "DECLARE Heights : ARRAY[1:500] OF STRING", "Total ← Total + Heights[Counter]", "IF Heights[Counter] > Shortest", "DECLARE Names : ARRAY[1:500] OF STRING", "OUTPUT \"The shortest height is \", Shortest", "Index ← 1", "OUTPUT \"The average height is \", Total / Counter"],
-    errors: [{ line: 1, fix: ["DECLARE Names : ARRAY[1:500] OF STRING"] }, { line: 9, fix: ["Total ← 0"] }, { line: 11, fix: ["INPUT Names[Counter]"] }, { line: 13, fix: ["Total ← Total + Heights[Counter]"] }, { line: 20, fix: ["OUTPUT \"The shortest height is \", Shortest"] }],
-    hint: "Check the data type of names, the starting value of a total, the index used for input, how a total is updated, and what is output for the height.",
-    explain: "Mark scheme: <b>Line 01</b> – … OF STRING · <b>Line 09</b> – Total ← 0 · <b>Line 11</b> – INPUT Names[Counter] · <b>Line 13</b> – Total ← Total + Heights[Counter] · <b>Line 20</b> – OUTPUT \"The shortest height is \", Shortest (or Heights[Index]). Shortest ← 500 is fine: every height in cm is less than 500.",
+    prompt: "This algorithm should allow the names and prices of 200 products to be input and stored in the 1D arrays Products[] and Prices[] (the same index for the same product). It totals the prices, finds the most expensive product, and outputs its name, its price and the average price.<br>Identify the line numbers of <b>five</b> errors and suggest a correction for each error.",
+    code: ["DECLARE Products : ARRAY[1:200] OF STRING", "DECLARE Prices : ARRAY[1:200] OF REAL", "DECLARE Highest : REAL", "DECLARE Total : REAL", "DECLARE Item : INTEGER", "DECLARE Top : INTEGER", "Highest ← 0", "Top ← 1", "Total ← 0", "FOR Item ← 1 TO 199", "    INPUT Products[Item]", "    INPUT Prices[Top]", "    Total ← Total + Prices[Item]", "    IF Prices[Item] < Highest", "      THEN", "        Highest ← Prices[Item]", "        Top ← Highest", "    ENDIF", "NEXT Item", "OUTPUT \"Most expensive: \", Products[Top]", "OUTPUT \"Price: \", Highest", "OUTPUT \"Average price: \", Total * 200"],
+    pool: ["FOR Item ← 0 TO 200", "INPUT Prices[Item]", "Top ← Item", "IF Prices[Item] >= Total", "OUTPUT \"Average price: \", Total / 200", "FOR Item ← 1 TO 200", "Highest ← Item", "IF Prices[Item] > Highest", "INPUT Products[Top]", "OUTPUT \"Average price: \", Highest / 200", "Total ← Total + Item"],
+    errors: [{ line: 10, fix: ["FOR Item ← 1 TO 200"] }, { line: 12, fix: ["INPUT Prices[Item]"] }, { line: 14, fix: ["IF Prices[Item] > Highest"] }, { line: 17, fix: ["Top ← Item"] }, { line: 22, fix: ["OUTPUT \"Average price: \", Total / 200"] }],
+    hint: "Check how many products the loop inputs, which index each price is stored at, which way the comparison goes, what Top should store, and how an average is worked out.",
+    explain: "Mark points: <b>Line 10</b> – FOR Item ← 1 TO 200 · <b>Line 12</b> – INPUT Prices[Item] · <b>Line 14</b> – IF Prices[Item] &gt; Highest · <b>Line 17</b> – Top ← Item · <b>Line 22</b> – OUTPUT \"Average price: \", Total / 200. Highest ← 0 is fine because every price is more than 0.",
   },
 ];
 
@@ -857,7 +867,7 @@ function render() {
   $("plate").innerHTML = `${ICONS[s.icon].replace(/width="30" height="30"/, 'width="20" height="20"')}${s.id === "fin" ? "FINAL" : "STATION " + s.n} <small>${s.name}</small>`;
   $("qcount").textContent = `Unit ${pos} of ${qs.length} · Question ${G.qi + 1} of ${QUESTIONS.length}`;
   $("qlabel").textContent = q.label;
-  $("qreal").innerHTML = q.real ? '<span class="real">Real Paper 2 question</span>' : "";
+  $("qreal").innerHTML = q.real ? '<span class="real">Exam-style question</span>' : "";
   $("qmarks").textContent = `[${q.marks} mark${q.marks > 1 ? "s" : ""}]`;
   drawTrack();
   ["tip", "rep"].forEach((p) => $(p).classList.remove("show"));
@@ -868,7 +878,7 @@ function render() {
   refreshCheck();
   show("scr-game");
 }
-function refreshCheck() { $("b-check").disabled = !UI.ready(); }
+function refreshCheck() { if (UI) $("b-check").disabled = !UI.ready(); }
 
 function check() {
   const q = QUESTIONS[G.qi];
@@ -935,7 +945,7 @@ function results() {
   }).join("");
   const rw = QUESTIONS.map((q, i) => [q, i]).filter(([q, i]) => G.score[i] < q.marks);
   const firstFull = QUESTIONS.filter((q, i) => G.first[i] === q.marks).length;
-  $("cert").innerHTML = `<div class="cert-in"><h2>Inspection Certificate</h2><p class="sub">Code Factory · Chapter 7: testing and fixing algorithms</p>
+  $("cert").innerHTML = `<div class="cert-in"><h2>Inspection Certificate</h2><p class="sub">Code Factory · Chapter 7 · Part 3: testing and fixing algorithms</p>
     <div class="cert-top"><div class="seal"><b>${rank}</b><span>${pct}%</span></div>
     <div><table class="rtab">${rows}<tr><td><b>Total</b></td><td></td><td class="m" style="font-size:20px">${got} / ${TOTAL}</td></tr></table>
     <p style="margin:10px 0 0;color:var(--muted)">${firstFull} of ${QUESTIONS.length} units passed QC first time.</p></div></div>
@@ -1144,7 +1154,81 @@ const TYPES = {
   },
 };
 
-drawStations(); startScene();
+
+// ---------- saved progress (Revision Hub standard shape) ----------
+window.W = {
+  key: "code-factory-ch7-v1",
+  legacyKeys: [],
+  levels: STATIONS.map((s) => ({ id: s.id, max: qsOf(s.id).reduce((a, i) => a + QUESTIONS[i].marks, 0) })),
+};
+const SAVE = { best: {}, run: null };
+function loadSave() {
+  try {
+    const raw = localStorage.getItem(W.key);
+    const s = raw ? JSON.parse(raw) : null;
+    if (s && typeof s === "object") {
+      if (s.best && typeof s.best === "object") SAVE.best = s.best;
+      const r = s.run;
+      if (r && Array.isArray(r.score) && r.score.length === QUESTIONS.length && Array.isArray(r.first) && r.first.length === QUESTIONS.length && Number.isInteger(r.qi) && r.qi >= 0 && r.qi < QUESTIONS.length) SAVE.run = r;
+    }
+  } catch (e) { }
+}
+function writeSave() {
+  try { localStorage.setItem(W.key, JSON.stringify(SAVE.run ? { best: SAVE.best, run: SAVE.run } : { best: SAVE.best })); } catch (e) { }
+}
+function recordProgress() {
+  if (!G) return;
+  STATIONS.forEach((s) => {
+    const qs = qsOf(s.id);
+    if (!qs.some((i) => G.score[i] !== null)) return;
+    const sc = qs.reduce((a, i) => a + (G.score[i] || 0), 0);
+    SAVE.best[s.id] = Math.max(SAVE.best[s.id] || 0, sc);
+  });
+  SAVE.run = { qi: G.qi, score: G.score.slice(), first: G.first.slice() };
+  writeSave();
+}
+const bestTotal = () => W.levels.reduce((a, l) => a + Math.min(l.max, SAVE.best[l.id] || 0), 0);
+function drawSave() {
+  const box = $("savebox"); if (!box) return;
+  const run = SAVE.run, any = W.levels.some((l) => SAVE.best[l.id] !== undefined);
+  let h = `<p class="sv-t">${any ? `Your best so far: <b>${bestTotal()} / ${TOTAL}</b> marks. ` : ""}Your progress is saved in this browser.</p>`;
+  if (run) {
+    const done = run.score.filter((v) => v !== null).length;
+    const nq = Math.min(QUESTIONS.length, (run.score[run.qi] !== null ? run.qi + 1 : run.qi) + 1);
+    h += `<div class="sv-b"><button class="btn" onclick="continueGame()">Continue: question ${nq} of ${QUESTIONS.length} ▸</button><button class="btn alt" onclick="startGame()">Start again</button></div><p class="sv-s">${done} of ${QUESTIONS.length} questions answered on this run.</p>`;
+  }
+  box.innerHTML = h;
+  document.querySelectorAll("#stations .mach").forEach((c, i) => {
+    const s = STATIONS[i]; if (!s) return;
+    let m = c.querySelector(".sv-mk"); if (m) m.remove();
+    if (SAVE.best[s.id] !== undefined) { const l = W.levels[i]; c.insertAdjacentHTML("beforeend", `<div class="sv-mk">Best: ${SAVE.best[s.id]} / ${l.max}${SAVE.best[s.id] >= l.max ? " ✓" : ""}</div>`); }
+  });
+}
+function continueGame() {
+  const r = SAVE.run; if (!r) return startGame();
+  startGame();
+  G.qi = r.qi; G.score = r.score.slice(); G.first = r.first.slice(); G.tries = 0;
+  updScore(); recordProgress();
+  const q = QUESTIONS[G.qi], qs = qsOf(q.st);
+  if (G.score[G.qi] !== null) {
+    if (G.qi === QUESTIONS.length - 1) return results();
+    G.qi++; recordProgress();
+    return QUESTIONS[G.qi].st !== q.st ? openStation(QUESTIONS[G.qi].st) : render();
+  }
+  if (qs[0] === G.qi) return openStation(q.st);
+  render();
+}
+(function hookSave() {
+  const _start = startGame, _finish = finish, _render = render, _open = openStation, _results = results;
+  startGame = function () { _start.apply(this, arguments); SAVE.run = { qi: 0, score: G.score.slice(), first: G.first.slice() }; writeSave(); };
+  finish = function () { _finish.apply(this, arguments); recordProgress(); };
+  render = function () { _render.apply(this, arguments); recordProgress(); };
+  openStation = function () { _open.apply(this, arguments); if (G) recordProgress(); };
+  results = function () { _results.apply(this, arguments); recordProgress(); SAVE.run = null; writeSave(); };
+})();
+loadSave();
+
+drawStations(); startScene(); drawSave();
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeBrief(); });
 </script>
 
@@ -1155,38 +1239,16 @@ var C=window.CSHUB, P='cshub-progress';
 function report(sum){ try{ var all=JSON.parse(localStorage.getItem(P)||'{}')||{}, id=C.course+'/'+C.folder;
   if(sum&&(sum.a>0||sum.s>0)){ sum.t=Date.now(); all[id]=sum; } else delete all[id];
   localStorage.setItem(P,JSON.stringify(all)); }catch(e){} }
+function LEVELS(){ return W.levels; }
 
-var SAVED=null;
-function get(){ if(G) return {score:G.score.slice(),first:G.first.slice()}; return SAVED; }
-function summary(){ var d=get(); if(!d) return null; var a=0,s=0; d.score.forEach(function(v){ if(v!==null){a++;s+=v;} });
-  return {s:s,m:TOTAL,a:a,q:QUESTIONS.length,u:'questions'}; }
-function restore(d){ if(d&&d.score&&d.score.length===QUESTIONS.length) SAVED=d; }
-function after(){
-  if(!SAVED) return; var a=SAVED.score.filter(function(v){return v!==null}).length; if(!a) return;
-  var done=a===QUESTIONS.length;
-  document.querySelectorAll('button[onclick="startGame()"]').forEach(function(b,i){
-    if(i>0) return; // only the first (welcome) button
-    var c=document.createElement('button'); c.className=b.className; c.type='button';
-    c.textContent=done?'See your certificate ▸':'Continue: question '+(a+1)+' of '+QUESTIONS.length+' ▸';
-    c.style.marginRight='10px'; c.onclick=resume; b.parentNode.insertBefore(c,b);
-    b.textContent='Start again ▸';
-  });
-}
-function resume(){
-  var d=SAVED; startGame(); G.score=d.score.slice(); G.first=d.first.slice();
-  var qi=G.score.indexOf(null);
-  if(qi<0){ G.qi=QUESTIONS.length-1; updScore(); results(); return; }
-  G.qi=qi; updScore(); openStation(QUESTIONS[qi].st);
-}
-
-try{ var raw=localStorage.getItem(C.key); if(raw) restore(JSON.parse(raw)); }catch(e){}
+function store(){ try{ return (JSON.parse(localStorage.getItem(C.key))||{}).best||{}; }catch(e){ return {}; } }
+function summary(){ var b=store(), s=0, a=0, m=0, n=0;
+  LEVELS().forEach(function(L){ n++; m+=L.max; var v=b[L.id]; if(typeof v==='number'&&v>0){ a++; s+=Math.min(v,L.max); } });
+  return {s:s,m:m,a:a,q:n,u:'levels'}; }
 var last=null;
-function tick(){ if(window.__cshubReset) return; try{ var d=get(), s=d?JSON.stringify(d):null;
-  if(s!==last){ last=s; if(s) localStorage.setItem(C.key,s); report(summary()); } }catch(e){} }
-C.clear=function(){ try{ localStorage.removeItem(C.key); }catch(e){} };
-try{ after(); }catch(e){}
-tick(); setInterval(tick,1500); addEventListener('pagehide',tick);
-document.addEventListener('visibilitychange',function(){ if(document.hidden) tick(); });
+function tick(){ if(window.__cshubReset) return; try{ var s=localStorage.getItem(C.key); if(s!==last){ last=s; report(summary()); } }catch(e){} }
+C.clear=function(){ try{ localStorage.removeItem(C.key); (C.legacy||[]).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} };
+tick(); setInterval(tick,2000); addEventListener('pagehide',tick);
 
 })();
 
