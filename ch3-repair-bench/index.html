@@ -216,8 +216,42 @@ clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);transform:rotate(-
 @media (max-width:420px){.logo small{display:none}.lcd{font-size:12px;padding:3px 7px}.hin{gap:8px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+
+<meta name="description" content="Chapter 3: The Repair Bench. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Computer Science Revision Hub">
+<meta property="og:title" content="The Repair Bench – Chapter 3 Hardware">
+<meta property="og:description" content="Chapter 3: The Repair Bench. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:url" content="https://draper1974.github.io/igcse-cs-games/ch3-repair-bench/">
+<meta property="og:image" content="https://draper1974.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
+<style id="cshub-style">
+#cshub-bar,#cshub-bar *{all:revert;box-sizing:border-box}
+#cshub-bar{display:flex!important;align-items:center;gap:10px;position:relative;z-index:2147483000;margin:0;padding:0 14px;min-height:42px;
+  background:#16213a;color:#fff;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
+#cshub-bar .cshub-a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
+#cshub-bar .cshub-a:hover,#cshub-bar .cshub-a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+#cshub-bar .cshub-a:focus-visible{box-shadow:0 0 0 2px #FFD27A}
+#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#AEB8CC;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#AEB8CC;font:500 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:7px 8px;border-radius:8px;white-space:nowrap}
+#cshub-bar .cshub-reset:hover,#cshub-bar .cshub-reset:focus-visible{color:#fff;background:rgba(255,255,255,.14);outline:none}
+#cshub-bar .cshub-next{background:#2B4C8C}
+#cshub-bar .cshub-short{display:none}
+#cshub-bar .cshub-next>span{max-width:260px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
+@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 8px;gap:4px}
+  #cshub-bar .cshub-next>span{max-width:120px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
+@media print{#cshub-bar{display:none!important}}
+</style>
 </head>
 <body>
+<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 3 · The Repair Bench</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch4-software-symphony/" title="Next: Chapter 4 – Software Symphony"><span><span class="cshub-long">Next: </span>Software Symphony</span> →</a></nav>
+<script>window.CSHUB={"course": "igcse", "folder": "ch3-repair-bench", "key": "cshub-igcse-ch3-repair-bench-v1"};</script>
+
 <header><div class="hin">
  <button class="logo" id="home" aria-label="The Repair Bench – back to the workshop">
   <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" rx="4" fill="#F28C28"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#1E2A33"/>
@@ -368,7 +402,7 @@ function welcome(){S.lv=null;setCol(null);app.dataset.inner='';
  <div><div class="kicker" style="margin-bottom:6px">On the bench: one CPU, two instructions</div>${FDE_SVG}<div class="cap" id="cap"><b>FDE</b><span></span></div></div></div>`;
  show([p]);$('#open').onclick=map;startFde();}
 function map(){S.lv=null;setCol(null);app.dataset.inner='1';
- const top=h('section','panel');top.innerHTML=SCREWS+`<div class="kicker">The workshop</div><h2>Choose a bench</h2><p style="margin:0">Each bench links to one or two lessons. Open its <b>service manual</b> first, then fix every job. You get two tries at each job – the second try comes with a tech's tip. Scores are not saved, so finish a bench before you close the page.</p>`;
+ const top=h('section','panel');top.innerHTML=SCREWS+`<div class="kicker">The workshop</div><h2>Choose a bench</h2><p style="margin:0">Each bench links to one or two lessons. Open its <b>service manual</b> first, then fix every job. You get two tries at each job – the second try comes with a tech's tip. Your progress is saved in this browser, so you can come back to a bench later.</p>`;
  const g=h('div','mapgrid');
  LEVELS.forEach(L=>{const sc=lvScore(L);const b=h('button','bench');b.style.setProperty('--c',L.col);
   b.innerHTML=`<span class="band"><span>${L.final?'FINAL':'BENCH '+L.id}</span><span>${esc(L.lessons)}</span></span><span class="pic"><img alt="" src="${IMG[L.img]}"></span>
@@ -432,7 +466,7 @@ function results(){S.lv=null;setCol(null);app.dataset.inner='r';const s=scored()
  <p>has reached the rank of <b>${RANKS[rk][1]}</b> with <b>${s}/${TOTAL}</b> marks (${pct}%).<br>${ft} of ${done} jobs attempted were fixed first time${done<nq?` · ${nq-done} jobs still to do`:''}.</p>
  <div class="rk">${RANKS.map((r,i)=>`<span class="${i===rk?'on':''}">${r[1]}${r[0]?' '+r[0]+'%':''}</span>`).join('')}</div>
  <div class="bars">${LEVELS.map(L=>{const c=lvScore(L);return`<div class="bar"><span>${L.final?'Certification exam':'Bench '+L.id+' · '+esc(L.lessons.replace('Lessons ','L').replace('Lesson ','L'))}</span><span class="tr"><span class="fill" style="display:block;width:${100*c.s/c.m}%;background:${L.col}"></span></span><span class="v">${c.s}/${c.m}</span></div>`;}).join('')}</div>
- <p style="font-size:14px;color:var(--muted)">Scores are not saved – take a screenshot to keep your certificate.</p>`;
+ <p style="font-size:14px;color:var(--muted)">Your progress is saved in this browser. Take a screenshot to keep your certificate.</p>`;
  const r=h('div','row');r.style.justifyContent='center';const m=h('button','btn','Back to the workshop');m.onclick=map;r.append(m);p.append(r);show([p]);}
 /* ==========================================================  FDE welcome animation */
 const RB=(id,x,y,w,hh,name)=>`<rect class="bx" id="b_${id}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="7"/><text class="nm" x="${x+10}" y="${y+hh/2+6}">${name}</text><text class="vl" id="v_${id}" x="${x+w-10}" y="${y+hh/2+5}" text-anchor="end"></text>`;
@@ -473,6 +507,35 @@ function stopFde(){if(fdeT){clearInterval(fdeT);fdeT=null;}}
 $('#home').onclick=()=>{if(S.lv||app.dataset.inner)map();else welcome();};
 $('#mapBtn').onclick=map;$('#manBtn').onclick=openManual;
 welcome();
+</script>
+
+<script id="cshub-progress">
+(function(){
+
+var C=window.CSHUB, P='cshub-progress';
+function report(sum){ try{ var all=JSON.parse(localStorage.getItem(P)||'{}')||{}, id=C.course+'/'+C.folder;
+  if(sum&&(sum.a>0||sum.s>0)){ sum.t=Date.now(); all[id]=sum; } else delete all[id];
+  localStorage.setItem(P,JSON.stringify(all)); }catch(e){} }
+function get(){return {res:S.res};}
+function restore(d){Object.assign(S.res,d.res||{});}
+function after(){welcome();}
+function summary(){var v=Object.values(S.res),a=0,s=0;v.forEach(function(r){if(r&&r.done){a++;s+=+(r.score)||0;}});return {s:s,m:TOTAL,a:a,q:LEVELS.reduce(function(n,l){return n+l.qs.length},0),u:'questions'};}
+
+try{ var raw=localStorage.getItem(C.key); if(raw) restore(JSON.parse(raw)); }catch(e){}
+var last=null;
+function tick(){ if(window.__cshubReset) return; try{ var d=get(), s=d?JSON.stringify(d):null;
+  if(s!==last){ last=s; if(s) localStorage.setItem(C.key,s); report(summary()); } }catch(e){} }
+C.clear=function(){ try{ localStorage.removeItem(C.key); }catch(e){} };
+try{ after(); }catch(e){}
+tick(); setInterval(tick,1500); addEventListener('pagehide',tick);
+document.addEventListener('visibilitychange',function(){ if(document.hidden) tick(); });
+
+})();
+
+(function(){var b=document.querySelector('#cshub-bar .cshub-reset');if(!b)return;b.addEventListener('click',function(){
+ if(!confirm('Reset your progress in this resource? Your saved answers and scores here will be cleared.'))return;
+ window.__cshubReset=true; var C=window.CSHUB; try{ if(C.clear) C.clear(); var all=JSON.parse(localStorage.getItem('cshub-progress')||'{}'); delete all[C.course+'/'+C.folder]; localStorage.setItem('cshub-progress',JSON.stringify(all)); }catch(e){}
+ location.reload(); });})();
 </script>
 </body>
 </html>
