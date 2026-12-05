@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Software Symphony – Chapter 4 Software</title>
+<title>Software Symphony – Chapter 4 · Software</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Mulish:ital,wght@0,400;0,600;0,800;1,400&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -212,6 +212,9 @@ input.tx{border:2px solid #CDB9C4;border-radius:8px;padding:6px 8px;width:min(32
 .ranks{font-size:13.5px;color:var(--muted);text-align:center}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
 
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 @media (max-width:800px){
   .hero{grid-template-columns:1fr}.hero h1{font-size:36px}
   .map{grid-template-columns:1fr 1fr}
@@ -233,11 +236,11 @@ input.tx{border:2px solid #CDB9C4;border-radius:8px;padding:6px 8px;width:min(32
 }
 </style>
 
-<meta name="description" content="Chapter 4: Software Symphony. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta name="description" content="Chapter 4: Software Symphony. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Computer Science Revision Hub">
-<meta property="og:title" content="Software Symphony – Chapter 4 Software">
-<meta property="og:description" content="Chapter 4: Software Symphony. Free revision and past-paper practice for Cambridge IGCSE Computer Science 0478.">
+<meta property="og:title" content="Software Symphony – Chapter 4 · Software">
+<meta property="og:description" content="Chapter 4: Software Symphony. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
 <meta property="og:url" content="https://draper1974.github.io/igcse-cs-games/ch4-software-symphony/">
 <meta property="og:image" content="https://draper1974.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -266,7 +269,7 @@ input.tx{border:2px solid #CDB9C4;border-radius:8px;padding:6px 8px;width:min(32
 </head>
 <body>
 <nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 4 · Software Symphony</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch5-citadel-of-the-web/" title="Next: Chapter 5 – Citadel of the Web"><span><span class="cshub-long">Next: </span>Citadel of the Web</span> →</a></nav>
-<script>window.CSHUB={"course": "igcse", "folder": "ch4-software-symphony", "key": "cshub-igcse-ch4-software-symphony-v1"};</script>
+<script>window.CSHUB={"course": "igcse", "folder": "ch4-software-symphony", "key": "software-symphony-ch4-v1", "legacy": ["cshub-igcse-ch4-software-symphony-v1"]};</script>
 
 <header>
   <div class="hbar">
@@ -315,15 +318,15 @@ const LEVELS = [
    items:[['Anti-virus software',0],['Word processor',1],['Backup software',0],['Web browser',1],['Operating system',0],['Video editor',1],['Compression software',0],['Spreadsheet',1]],
    hint:'Ask: does it provide a service the <b>computer</b> needs (to manage or maintain it), or does it let the <b>user</b> perform a task?',
    why:'Utility software (anti-virus, backup, compression) maintains the computer, so it is system software, like the operating system. Word processors, web browsers, video editors and spreadsheets let the user perform tasks, so they are application software. 1 mark for every 2 correct.'},
-  {id:'1.2', type:'builder', marks:2, k:2, stem:'Describe the difference between system software and application software.', groups:{s:{max:1},a:{max:1}},
-   bank:[['System software provides the services that the computer requires','s'],['… whereas application software provides the services that the user requires','a'],
-         ['System software is more important than application software',null,'Not a difference the mark scheme credits – both are needed.'],
-         ['Application software is stored in ROM',null,'False – ROM stores firmware. Applications are stored in secondary storage.'],
-         ['System software is software the user never sees',null,'Too vague – the user does see the OS interface. Use “services that the computer requires”.'],
-         ['System software does tasks for the computer',null,'Vague wording from L1 Task 2 – say “provides the services that the computer requires”.']],
+  {id:'1.2', type:'builder', marks:2, k:2, src:'Exam-style question', stem:'Mia’s laptop has an operating system, backup software and a video editor. Describe the difference between system software and application software.', groups:{s:{max:1},a:{max:1}},
+   bank:[['System software, such as the operating system and backup software, provides the services that the computer requires','s'],['… whereas application software, such as the video editor, provides the services that the user requires','a'],
+         ['System software is more important than application software',null,'Not a difference that earns a mark – a computer needs both.'],
+         ['Application software is stored in ROM',null,'False – ROM stores firmware. Applications are kept in secondary storage.'],
+         ['System software is software the user never sees',null,'Too vague – the user does see the OS interface. Say what the software does, and for whom.'],
+         ['A video editor is a bigger program than backup software',null,'Size is not what makes software system or application software.']],
    hint:'One point about each type. Use the word <b>services</b> – who are the services for?',
-   why:'Mark-scheme wording: system software provides the services that the computer requires; application software provides the services that the user requires (or: manages/maintains the hardware/software vs allows the user to perform tasks). Join them with “whereas”.',
-   model:'System software provides the services that the computer requires, whereas application software provides the services that the user requires.'},
+   why:'Mark points: one for saying that system software provides the services the computer needs (it manages and looks after the hardware and software); one for saying that application software provides the services the user needs (it lets the user carry out tasks). Join the two halves with “whereas”.',
+   model:'System software, such as the operating system and backup software, provides the services that the computer requires, whereas application software, such as the video editor, provides the services that the user requires.'},
   {id:'1.3', type:'order', marks:3, stem:'Put the layers of a computer system in order, from the <b>bottom</b> layer to the <b>top</b> layer.',
    items:['Hardware','Firmware','Operating system','Application software'],
    hint:'Start with the physical parts. What runs straight away from ROM? What does the app need to run on?',
@@ -360,15 +363,15 @@ const LEVELS = [
    why:'Printer + software to communicate = drivers; memory locations = managing memory; folders = managing files; switching between programs = multitasking; a signal to the CPU = an interrupt; windows and icons = the interface. 1 mark for every 2 correct.'},
   {id:'2.2', type:'mcq', marks:1, stem:'Which answer <b>describes</b> how the OS manages peripherals, rather than just naming the function?',
    opts:['The operating system installs and uses drivers so that it can communicate with each peripheral.','The operating system manages the peripherals.','The operating system makes the peripherals work faster.','The operating system stores the peripherals in memory.'], ans:0,
-   hint:'An examiner wants to know <b>what the OS does</b>. Which answer uses a key word from the lesson?',
+   hint:'A marker wants to know <b>what the OS does</b>. Which answer uses a key word from the lesson?',
    why:'“Manages the peripherals” just repeats the function name, so it scores nothing. The OS installs and uses <b>drivers</b> so it can communicate with each peripheral.'},
-  {id:'2.3', type:'builder', marks:3, k:3, stem:'Describe how the operating system manages memory.', src:'Cambridge-style question (not a past paper)', groups:{a:{max:1},b:{max:1},c:{max:1},d:{max:1}},
-   bank:[['It allocates memory to each process, and deallocates it when the process ends','a'],['It makes sure two processes do not try to access the same memory location','b'],['It moves pages between RAM and virtual memory when RAM is full','c'],['It checks that each process has enough memory available','d'],
+  {id:'2.3', type:'builder', marks:3, k:3, src:'Exam-style question', stem:'A tablet is running a drawing app, a music app and a web browser at the same time. Describe how the operating system manages the memory on the tablet.', groups:{a:{max:1},b:{max:1},c:{max:1},d:{max:1}},
+   bank:[['It gives each app its own area of memory when it opens, and frees that memory when it closes','a'],['It keeps the apps apart, so two apps cannot use the same memory location','b'],['When RAM is full, it moves pages that are not in use to virtual memory, and back again when they are needed','c'],['It checks there is enough free memory before an app is loaded','d'],
          ['It stores things in memory',null,'Too vague – it does not say what the OS does to manage the memory.'],
-         ['It makes the computer faster',null,'An effect, not how memory is managed.'],
-         ['It deletes files when the memory is full',null,'Wrong – files are not deleted. Pages are moved to virtual memory.']],
-   hint:'Think of the full phone: who gets memory, who is kept apart, and where pages go when RAM is full.',
-   why:'Mark-scheme points (Jun 25 P11): allocates/deallocates memory to processes; checks processes have enough memory; makes sure two processes do not access the same location; moves pages between RAM and virtual memory. Vague answers such as “stores things in memory” score 0.'},
+         ['It makes the tablet faster',null,'An effect, not a description of how memory is managed.'],
+         ['It deletes the user’s files when the memory is full',null,'Wrong – files are not deleted. Pages are moved to virtual memory.']],
+   hint:'Think about which app gets memory, how the apps are kept apart, and where pages go when RAM is full.',
+   why:'Mark points: memory is allocated to each process and deallocated when it ends; the OS checks there is enough memory for a process; it stops two processes using the same memory location; it moves pages between RAM and virtual memory. A vague answer such as “stores things in memory” earns nothing.'},
   {id:'2.4', type:'multi', marks:2, k:2, stem:'A phone has 4 GiB of RAM. The OS uses 1 GiB, a game 2 GiB, a music app 0.5 GiB and a messaging app 0.5 GiB. The user opens the camera, which needs 1 GiB. Which <b>two</b> things could the OS do?',
    opts:['Move pages that are not currently in use to virtual memory','Deallocate the memory used by the messaging app if it is closed','Let the camera use the same memory locations as the game','Store the camera app in ROM','Increase the size of RAM'], correct:[0,1],
    hint:'1 + 2 + 0.5 + 0.5 = 4 GiB, so RAM is full. The OS cannot add hardware, and two processes must never share memory locations.',
@@ -392,7 +395,7 @@ const LEVELS = [
   {id:'3.2', type:'mcq', marks:1, stem:'What is an interrupt?',
    opts:['A signal sent to the CPU to show that its attention is needed','A signal sent to the user to tell them there is a problem','A program that stops the computer when there is an error','A device that sends data to the CPU'], ans:0,
    hint:'Who receives the signal?',
-   why:'An interrupt is a signal sent to the <b>CPU</b> (not the user) to show that its attention is needed. The examiner report notes that “a signal to the user” scores nothing.'},
+   why:'An interrupt is a signal sent to the <b>CPU</b> (not the user) to show that its attention is needed. A common mistake is to say it is a signal to the user – that earns nothing.'},
   {id:'3.3', type:'order', marks:5, stem:'Put the steps for handling an interrupt in the correct order.',
    items:['The interrupt is given a priority and placed in a queue','At the end of the FDE cycle, the CPU checks the queue','The priority is higher, so the current process is paused and stored on the stack','The source of the interrupt is checked and the ISR is called','The ISR runs to service the interrupt','The current process is restored from the stack and resumed'],
    hint:'The CPU only checks for interrupts between instructions. What must be saved before the ISR can run?',
@@ -404,14 +407,14 @@ const LEVELS = [
          {o:['waits, because its priority is lower than the current process','is serviced first, because it arrived first','is deleted from the queue','stops the video straight away'],a:['waits, because its priority is lower than the current process']}],
    hint:'Highest priority first. Key press and mouse click are both 3 – which arrived first? Is 1 higher than the video’s 2?',
    why:'Battery low (5) is highest. Key press and mouse click are both 3, so the key press, which arrived first, goes next. The printer (1) has a lower priority than the video (2), so it waits until the video has finished.'},
-  {id:'3.5', type:'builder', marks:4, k:4, stem:'A robot arm in a factory has an emergency stop button. The button is pressed. Describe how the interrupt is handled.', src:'Cambridge-style question (not a past paper)',
+  {id:'3.5', type:'builder', marks:4, k:4, stem:'A robot arm in a factory has an emergency stop button. The button is pressed. Describe how the interrupt is handled.', src:'Exam-style question',
    groups:{p:{max:1},h:{max:1},s:{max:1},c:{max:1},i:{max:1},r:{max:1}},
-   bank:[['The priority of the interrupt is checked','p'],['If the priority is higher, the current process is halted','h'],['… and the current process is stored on the stack','s'],['The source of the interrupt is checked','c'],['The ISR is called to process the interrupt','i'],['The current process is restored and resumed','r'],
+   bank:[['The interrupt’s priority is compared with the priority of the current process','p'],['If the interrupt’s priority is higher, the current process is paused','h'],['… and the current process’s data is saved on the stack','s'],['The CPU finds out what caused the interrupt (its source)','c'],['The matching interrupt service routine (ISR) is run to deal with it','i'],['When the ISR has finished, the current process is loaded back from the stack and carries on','r'],
          ['The CPU stops immediately, whatever it is doing',null,'The CPU checks between FDE cycles and compares the priority first.'],
          ['The interrupt is sent to the user to deal with',null,'The interrupt is sent to the CPU, not the user.'],
-         ['The current process is deleted',null,'It is stored on the stack so it can be resumed.']],
+         ['The current process is deleted',null,'It is saved on the stack so it can be resumed.']],
    hint:'Use the lesson’s key words: priority, stack, source, ISR.',
-   why:'Any four from: priority checked; if higher, current process halted; stored on the stack; source checked; ISR called; process resumed. The CPU does not stop immediately – it compares the priority first.'}
+   why:'Mark points (any four): compare the priority; if it is higher, pause the current process; save it on the stack; identify the source; run the ISR; restore and resume the process. The CPU does not stop instantly – it checks the priority first.'}
   ]},
 { id:'m4', num:'IV', name:'In Translation', topic:'Languages and translators', lessons:'Lessons 4–5 · 4.2.1–4.2.4', c:'#3F4FA0', imgs:['l4','l5'],
   recap:[
@@ -430,15 +433,15 @@ const LEVELS = [
    choices:['Assembler','Compiler','Interpreter','No translator needed'],
    hint:'Machine code is already the language processed by the computer.',
    why:'Assembly → assembler. High-level → compiler (whole code, executable file) or interpreter (line by line). Machine code can be processed directly, so it needs no translator.'},
-  {id:'4.3', type:'builder', marks:4, k:4, stem:'Explain <b>two</b> differences between a high-level language and a low-level language.', src:'Cambridge-style question (not a past paper)',
+  {id:'4.3', type:'builder', marks:4, k:4, stem:'A company writes the software for a pocket calculator in a low-level language, and its phone app in a high-level language. Explain <b>two</b> differences between a high-level language and a low-level language.', src:'Exam-style question',
    groups:{h:{max:2},l:{max:2}},
-   bank:[['A high-level language is easier for humans to read and write …','h'],['… whereas a low-level language is harder to read and write','l'],['A high-level language program is machine independent (portable) …','h'],['… whereas a low-level language program is not portable','l'],['A high-level language cannot directly manipulate the hardware …','h'],['… whereas a low-level language can directly manipulate the hardware','l'],
-         ['A low-level language is more secure from hackers',null,'Not a credited difference.'],
+   bank:[['A high-level language uses English-like statements, so it is easier for programmers to read and write …','h'],['… whereas a low-level language is harder for programmers to read and write','l'],['A high-level language program can run on different types of computer once it is translated (it is portable) …','h'],['… whereas a low-level language program only works on the type of processor it was written for','l'],['A high-level language cannot control the hardware directly …','h'],['… whereas a low-level language can control the hardware directly, e.g. specific registers','l'],
+         ['A low-level language is more secure from hackers',null,'Not a difference that earns a mark.'],
          ['A high-level language is understood by the computer',null,'“Understood” is not accepted – it must be translated to be executed.'],
          ['A low-level language is written in binary',null,'Only machine code is binary; assembly uses mnemonics.']],
    hint:'Pick two <b>pairs</b>: each high-level point needs its matching low-level point on the same topic.',
-   why:'Mark-scheme style (max 2 per language type): compare both languages on the same point – ease of reading/writing, portability, direct manipulation of hardware. Choosing two high-level points with no low-level side caps you at 2.',
-   model:'A high-level language is easier for humans to read and write, whereas a low-level language is harder. A high-level language is machine independent, whereas a low-level language is not portable.'},
+   why:'Mark points (up to 2 for each language): compare the two languages on the same point – how easy they are to read and write, whether they are portable, and whether they can control the hardware directly. Two high-level points with no low-level side can only score 2.',
+   model:'A high-level language uses English-like statements, so it is easier to read and write, whereas a low-level language is harder to read and write. A high-level language program is portable, whereas a low-level language program only works on the type of processor it was written for.'},
   {id:'4.4', type:'cloze', marks:3, stem:'This program has a syntax error on line 5.',
    scene:code([kw('OUTPUT')+' "Ready"','Points '+A+' 4',kw('OUTPUT')+' Points + 3',kw('OUTPUT')+' "Go"','<span class="er">OUPTUT</span> "Again"',kw('OUTPUT')+' "End"']),
    text:'With an <span class="gl">interpreter</span>, the user sees: {0}<br>With a <span class="gl">compiler</span>: {1}<br>After line 5 is corrected, the interpreter {2}',
@@ -451,14 +454,14 @@ const LEVELS = [
    items:[['Translates the whole code at once before executing it',0],['Translates and executes the code line by line',1],['Produces an executable file',0],['Stops execution when an error is found',1],['Produces an error report that displays all errors',0],['Translates high-level language into machine code',2]],
    hint:'Only one of them produces a file that can be run without the translator.',
    why:'Compiler: whole code, executable file, error report of all errors. Interpreter: line by line, stops at an error. Both translate high-level language into machine code. 1 mark for every 2 correct.'},
-  {id:'4.6', type:'builder', marks:3, k:3, stem:'Explain why an interpreter is more suitable than a compiler while a program is being developed.', src:'Cambridge-style question (not a past paper)',
+  {id:'4.6', type:'builder', marks:3, k:3, stem:'A games studio is still writing and testing a new puzzle game. Explain why the programmers use an interpreter rather than a compiler at this stage.', src:'Exam-style question',
    groups:{a:{max:1},b:{max:1},c:{max:1},d:{max:1},e:{max:1}},
-   bank:[['Each statement is translated and executed before the next','a'],['It stops when an error is found','b'],['… so the error can be corrected and the program continues from where the error was found','c'],['… without needing to retranslate all the code','d'],['Sections of the code can be tested before the whole program is complete','e'],
-         ['It produces an executable file to give to users',null,'That is a compiler, and a reason for the final program.'],
-         ['The finished program will run faster',null,'Compiled programs run faster – not a reason for an interpreter.'],
+   bank:[['The interpreter translates and runs one line at a time','a'],['It stops as soon as it reaches a line with an error','b'],['… so the programmer can see where the error is, fix it and carry on from that point','c'],['… without having to translate the whole program again','d'],['Parts of the game can be tried out before all the code has been written','e'],
+         ['It produces an executable file to give to players',null,'That is a compiler, and a reason for the finished game.'],
+         ['The finished game will run faster',null,'Compiled programs run faster – not a reason for an interpreter.'],
          ['It finds all the errors at once',null,'That is the compiler’s error report.']],
    hint:'Explain <b>why</b> it helps the programmer, not just how it works.',
-   why:'Mark scheme (Mar 25 P12 Q7(b)): line by line; stops at an error; can correct and continue from where it was found; no need to retranslate all the code; sections can be tested before the program is complete.'}
+   why:'Mark points (any three): it translates and executes line by line; it stops at the first error; the error can be fixed and the program continued from that point; there is no need to retranslate all the code; sections can be tested before the program is finished.'}
   ]},
 { id:'m5', num:'V', name:'The Practice Room', topic:'Integrated development environments', lessons:'Lesson 6 · 4.2.5', c:'#2D7D5A', imgs:['l6'],
   recap:[
@@ -476,14 +479,14 @@ const LEVELS = [
    rows:[['Prettyprint','Colour codes the key words so the code is easier to read'],['Auto-completion','Suggests ways to complete a command word as it is typed'],['Auto-correction','Changes a misspelt command word to the correct spelling'],['Error diagnostics','Finds errors and shows where they are in the code']],
    choices:['Colour codes the key words so the code is easier to read','Suggests ways to complete a command word as it is typed','Changes a misspelt command word to the correct spelling','Finds errors and shows where they are in the code','Lets the programmer run the code and see the output'],
    hint:'Prettyprint is about colour, not indentation.',
-   why:'In every mark scheme, prettyprint = colour coding of key words/command words. Auto-completion suggests; auto-correction changes the spelling; error diagnostics find and show errors.'},
+   why:'Prettyprint means colour coding the key words (command words) – not indenting the code. Auto-completion suggests; auto-correction changes the spelling; error diagnostics find and show errors.'},
   {id:'5.3', type:'cloze', marks:4, stem:'This program should output the average of three marks. The student enters 50, 60 and 70, but the output is wrong. She sets a breakpoint and watches the variables.',
    scene:code(['Total '+A+' 0',kw('FOR')+' Count '+A+' 1 '+kw('TO')+' 3','    '+kw('INPUT')+' Mark','    Total '+A+' Total + Mark',kw('NEXT')+' Count','Average '+A+' Total / 2',kw('OUTPUT')+' Average']),
    text:'After line 5, the watch window shows Total = {0}<br>The program outputs {1}<br>The logic error is on line {2}<br>It should be: {3}',
    gaps:[{o:['180','120','60','90'],a:['180']},{o:['90','60','180','45'],a:['90']},{o:['6','4','2','7'],a:['6']},{o:['Average ← Total / 3','Average ← Total / 2 + 1','Total ← Total + Mark / 3','Average ← Total * 3'],a:['Average ← Total / 3']}],
    hint:'Add up 50 + 60 + 70. How many marks are there, and what is the total divided by?',
    why:'Total = 50 + 60 + 70 = 180. Line 6 divides by 2, so the output is 90 instead of 60. The program still runs, so this is a logic error, not a syntax error – the watch window shows the total is right, so the fault is on line 6: Average ← Total / 3.'},
-  {id:'5.4', type:'builder', marks:3, k:3, stem:'Explain how an IDE can help a programmer to find a logic error.', src:'Cambridge-style question (not a past paper)',
+  {id:'5.4', type:'builder', marks:3, k:3, stem:'Explain how an IDE can help a programmer to find a logic error.', src:'Exam-style question',
    groups:{a:{max:1},b:{max:1},c:{max:1},d:{max:1}},
    bank:[['Set a breakpoint to pause the program at a chosen line','a'],['Step through the code one line at a time','b'],['Use a variable watch to see the values of the variables as the code runs','c'],['Compare the values with the expected values to find the line where they go wrong','d'],
          ['Auto-correction fixes the logic error automatically',null,'Auto-correction only fixes misspelt command words, not logic.'],
@@ -492,67 +495,67 @@ const LEVELS = [
    hint:'A logic error does not stop the program. Which tools let you watch it run?',
    why:'Breakpoints, stepping and a variable watch let the programmer see the values change line by line and find where they differ from the expected values. Translators and auto-correction only catch syntax errors.'}
   ]},
-{ id:'fin', num:'Finale', name:'The Grand Finale', topic:'Real Paper 1 questions', lessons:'All of Chapter 4 · Paper 1', c:'#2B1D3A', imgs:['ch4'], final:true,
+{ id:'fin', num:'Finale', name:'The Grand Finale', topic:'Exam-style Paper 1 questions', lessons:'All of Chapter 4 · Paper 1', c:'#2B1D3A', imgs:['ch4'], final:true,
   recap:[
-   'These are real Paper 1 questions. Some have answer options added so they can be marked here – the marks match the mark scheme.',
+   'These are exam-style Paper 1 questions with full mark points. Some have answer options so they can be marked here, but they are worth the same marks as a written answer.',
    'Never use brand names. Describe what software does – don’t just repeat its name.',
    'Interrupt examples are events, not devices. Use priority, queue, stack and ISR.',
    'A high-level language is translated to be <b>executed</b> – “understood” is not accepted.',
-   'If the question says “other”, do not repeat what the question already gave you.'],
+   'If the question says “other” or “other than”, do not repeat what the question already gave you.'],
   qs:[
-  {id:'F1', type:'cloze', marks:3, src:'June 2024 · Paper 12 · Q4(a)(b)', stem:'A student uses both system software and application software on their computer.',
-   text:'(a) Give one example of system software. {0}<br>(b) Give two examples of application software. {1} and {2}',
-   gaps:[{o:['Operating system','Word processor','Web browser','RAM'],a:['Operating system']},
-         {o:['Spreadsheet','Web browser','Operating system','Anti-virus software','Firmware'],a:['Spreadsheet','Web browser']},
-         {o:['Spreadsheet','Web browser','Operating system','Anti-virus software','Firmware'],a:['Spreadsheet','Web browser']}], distinct:[[1,2]],
-   hint:'Anti-virus is utility software, which is system software. Firmware is not application software.',
-   why:'Mark scheme: (a) operating system or utility software. (b) any two different applications, e.g. spreadsheet, web browser, word processor. The two examples must be different.'},
-  {id:'F2', type:'builder', marks:2, k:2, src:'June 2024 · Paper 12 · Q4(c)', stem:'Describe the difference between system software and application software.', groups:{s:{max:1},a:{max:1}},
-   bank:[['System software manages and maintains the hardware and software','s'],['Application software allows the user to perform tasks','a'],
-         ['System software is always free',null,'Not on the mark scheme.'],['Application software controls the hardware',null,'That is the role of the OS and firmware.'],['System software is stored in ROM',null,'Firmware is stored in ROM; the OS is in secondary storage.']],
-   hint:'One point for each type of software.',
-   why:'Mark scheme: system software manages/maintains the hardware/software; application software allows the user to perform tasks.'},
-  {id:'F3', type:'builder', marks:1, k:1, src:'June 2025 · Paper 11 · Q8(b)', stem:'A robot is used to move car parts in a factory. The robot has firmware. State what is meant by firmware.', groups:{a:{max:1}},
-   bank:[['Permanent instructions that are stored in the ROM','a'],['Software stored in RAM while the robot is switched on',null,'RAM is volatile; firmware is stored permanently in ROM.'],['The hardware that moves the robot arm',null,'Firmware is software (instructions), not hardware.'],['Software that provides the services the user requires',null,'That is application software.']],
-   hint:'Where is it stored, and is it hardware or instructions?',
-   why:'Mark scheme (any one): permanent instructions stored in ROM; instructions that allow hardware to be controlled; instructions that provide the OS with a platform to run on.'},
-  {id:'F4', type:'cloze', marks:3, src:'November 2025 · Paper 11 · Q6(b)', stem:'Handling interrupts is one function of an operating system. An interrupt is sent to the CPU every time a key is pressed on the keyboard.',
-   text:'(i) Give the name of this type of interrupt. {0}<br>(ii) Give the name of the program that services the interrupt. {1}<br>(iii) Give one <b>other</b> function of an operating system. {2}',
-   gaps:[{o:['Hardware interrupt','Software interrupt','User interrupt','Keyboard error'],a:['Hardware interrupt']},
+  {id:'F1', type:'cloze', marks:3, src:'Exam-style question', stem:'A café owner uses a laptop to run her business.',
+   text:'(a) Give one example of system software that the laptop needs. {0}<br>(b) Give two examples of application software that the café owner could use to run her business. {1} and {2}',
+   gaps:[{o:['Backup software','Spreadsheet','Web browser','Keyboard'],a:['Backup software']},
+         {o:['Word processor','Spreadsheet','Operating system','Compression software','Bootloader'],a:['Word processor','Spreadsheet']},
+         {o:['Word processor','Spreadsheet','Operating system','Compression software','Bootloader'],a:['Word processor','Spreadsheet']}], distinct:[[1,2]],
+   hint:'Backup and compression software are utility software, so they are system software. A bootloader is firmware, and a keyboard is hardware.',
+   why:'Mark points: (a) the operating system or any utility software, e.g. backup software. (b) any two different application programs, e.g. word processor, spreadsheet, web browser. The two examples must be different.'},
+  {id:'F2', type:'builder', marks:2, k:2, src:'Exam-style question', stem:'Describe how the job of system software is different from the job of application software.', groups:{s:{max:1},a:{max:1}},
+   bank:[['System software runs and looks after the computer, managing its hardware and other software','s'],['Application software lets the user carry out their own tasks, such as writing a letter','a'],
+         ['System software is always free to download',null,'Cost is not a difference that earns a mark.'],['Application software controls the hardware directly',null,'Controlling the hardware is the job of the OS and firmware.'],['System software is always stored in ROM',null,'Only firmware is stored in ROM; the OS is kept in secondary storage.']],
+   hint:'One point for each type of software: who or what does it work for?',
+   why:'Mark points: system software manages and maintains the computer’s hardware and software; application software allows the user to perform tasks.'},
+  {id:'F3', type:'builder', marks:1, k:1, src:'Exam-style question', stem:'A smart thermostat controls the heating in a house. It contains firmware. State what is meant by firmware.', groups:{a:{max:1}},
+   bank:[['Instructions kept permanently in ROM that control the thermostat’s hardware','a'],['Software kept in RAM only while the thermostat is switched on',null,'RAM is volatile; firmware is kept permanently in ROM.'],['The circuit board and sensors inside the thermostat',null,'Firmware is software (instructions), not hardware.'],['An app the user installs to change the temperature',null,'That is application software.']],
+   hint:'Where is it kept, and is it hardware or instructions?',
+   why:'Mark points (any one): instructions stored permanently in ROM; instructions that let the hardware be controlled; instructions that give the operating system a platform to run on.'},
+  {id:'F4', type:'cloze', marks:3, src:'Exam-style question', stem:'A printer runs out of paper in the middle of printing a report. A signal is sent to the CPU, and the operating system handles it.',
+   text:'(i) Give the type of interrupt this is. {0}<br>(ii) Give the name of the program that services the interrupt. {1}<br>(iii) Give one function of an operating system, <b>other than</b> handling interrupts. {2}',
+   gaps:[{o:['Hardware interrupt','Software interrupt','Printer driver','Error report'],a:['Hardware interrupt']},
          {t:true, re:['^(an? |the )?(isr|interr?upt service routine( isr)?|interr?upt handler)( program)?$'], show:'interrupt service routine (ISR) // interrupt handler'},
-         {o:['Managing memory','Handling interrupts','Loading the bootstrap','Defragmenting the disk'],a:['Managing memory']}],
-   hint:'(ii) is a three-word name, often shortened to three letters. (iii) says “other” – and the bootstrap is loaded by firmware.',
-   why:'(i) Hardware interrupt. (ii) Interrupt service routine (ISR) or interrupt handler. (iii) Any other function, e.g. managing memory. “Handling interrupts” was given in the question, and loading the bootstrap is not an OS function.'},
-  {id:'F5', type:'builder', marks:4, k:4, src:'November 2025 · Paper 12 · Q5(b)', stem:'An interrupt is sent to the CPU every time a button on the mouse is clicked. The interrupt is placed in a queue. Explain how the interrupt is serviced after it is placed in the queue.',
-   groups:{p:{max:1},h:{max:1},s:{max:1},f:{max:1},c:{max:1},i:{max:1},n:{max:1}},
-   bank:[['It checks the priority of the interrupt','p'],['If the priority is higher, it halts the current process','h'],['… and stores the current process on a stack','s'],['… and checks the source of the interrupt','c'],['… and calls the interrupt service routine (ISR) to process the interrupt','i'],['If the priority is not higher, it continues with the current process','n'],
-         ['The mouse is restarted',null,'Not part of servicing an interrupt.'],['The interrupt is deleted from the queue and ignored',null,'It waits in the queue until it can be serviced.'],['The current process is sent to the user',null,'It is stored on the stack.']],
-   hint:'Start with the priority. What happens to the current process, and which program deals with the interrupt?',
-   why:'Mark scheme (any four): checks the priority; if higher, halts the current process; stores it on a stack; fetches the interrupt; checks the source; calls the ISR / interrupt handler; if not higher, continues with the current process.'},
-  {id:'F6', type:'mcq', marks:1, src:'June 2023 · Paper 12 · Q5(a)', letters:true, stem:'A programmer writes a computer program using a high-level language. Which statement is correct about writing computer programs in a high-level language?',
-   opts:['Mnemonics are used to create instructions.','The computer program is harder to debug than a low-level language program.','The computer program is machine independent.','The hardware of the computer can be directly manipulated.'], ans:2, fixed:true,
+         {o:['Managing files','Handling interrupts','Loading the bootloader','Compressing files'],a:['Managing files']}],
+   hint:'(i) Which part of the computer sent the signal? (ii) is a three-word name, often shortened to three letters. (iii) says “other than” – and the bootloader is firmware.',
+   why:'(i) A hardware interrupt, because it comes from a device. (ii) The interrupt service routine (ISR), also called the interrupt handler. (iii) Any other OS function, e.g. managing files. Handling interrupts was given in the question, the bootloader is firmware, and compressing files is done by utility software.'},
+  {id:'F5', type:'builder', marks:4, k:4, src:'Exam-style question', stem:'A smartwatch is playing music when its heart-rate sensor sends an interrupt. The interrupt has been placed in the interrupt queue. Explain how the processor services this interrupt.',
+   groups:{p:{max:1},h:{max:1},s:{max:1},c:{max:1},i:{max:1},n:{max:1},r:{max:1}},
+   bank:[['It compares the interrupt’s priority with the priority of the music task','p'],['If the interrupt has the higher priority, the music task is paused','h'],['… and the music task’s data is saved on the stack','s'],['It works out where the interrupt came from','c'],['It runs the matching interrupt service routine (ISR) to deal with the alert','i'],['If the interrupt’s priority is not higher, the music keeps playing and the interrupt waits','n'],['After the ISR has finished, the music task is restored from the stack and carries on','r'],
+         ['The smartwatch is switched off and on again',null,'Not part of servicing an interrupt.'],['The interrupt is removed from the queue and ignored',null,'It waits in the queue until it can be serviced.'],['The music task’s data is sent to the user',null,'It is saved on the stack.']],
+   hint:'Start with the priority. What happens to the music task, and which program deals with the alert?',
+   why:'Mark points (any four): compare the priorities; if the interrupt’s is higher, pause the current task; save the task on the stack; identify the source; run the ISR; if it is not higher, carry on with the current task; restore and resume the task afterwards.'},
+  {id:'F6', type:'mcq', marks:1, src:'Exam-style question', letters:true, stem:'A games company writes all of its programs in a high-level language. Which statement about high-level languages is correct?',
+   opts:['Instructions are written as short mnemonics such as LDA and STO.','Once translated, the same program can run on different types of computer.','The program can directly control specific registers in the processor.','The program needs no translator because it is already in binary.'], ans:1, fixed:true,
    hint:'Three of these describe low-level languages.',
-   why:'C. High-level programs are machine independent. Mnemonics (A) are assembly language; high-level programs are easier to debug (B); direct manipulation of hardware (D) is a low-level feature.'},
-  {id:'F7', type:'builder', marks:2, k:2, src:'June 2025 · Paper 12 · Q3(a)', stem:'A programmer writes a program to store and sort the data for the books in her home library. One reason for using a high-level language is that it is easier to read and write. Give <b>two other</b> reasons why the programmer chose to use a high-level language.',
+   why:'B. High-level programs are machine independent (portable). Mnemonics (A) belong to assembly language; direct control of registers (C) is a low-level feature; and high-level code must be translated (D).'},
+  {id:'F7', type:'builder', marks:2, k:2, src:'Exam-style question', stem:'A student writes an app to plan their revision timetable. One reason for using a high-level language is that the statements are close to English. Give <b>two other</b> reasons why the student chose a high-level language.',
    groups:{a:{max:1},b:{max:1},c:{max:1}},
-   bank:[['It is easier to debug','a'],['She is less likely to make errors','b'],['The program is machine independent (portable)','c'],
-         ['It is easier to read and write',null,'Already given in the question – “other” reasons are needed.'],['It can directly manipulate the hardware',null,'That is a low-level language feature.'],['The program will run faster',null,'Low-level programs usually run faster.']],
+   bank:[['Errors are easier to find and fix','a'],['The student is less likely to make mistakes when writing the code','b'],['The app can run on different types of computer (it is portable)','c'],
+         ['The statements are close to English',null,'Already given in the question – “other” reasons are needed.'],['It can control the hardware directly',null,'That is a low-level language feature.'],['The app will always run faster',null,'Low-level programs usually run faster.']],
    hint:'Do not repeat the reason in the question.',
-   why:'Mark scheme (any two): easier to debug; less likely to make errors; machine independent/portable. “Easier to read and write” was already given.'},
-  {id:'F8', type:'builder', marks:2, k:2, src:'March 2026 · Paper 12 · Q9(b)(i)', stem:'The programmer is using a high-level language to write the program. Describe what is meant by a high-level language.',
+   why:'Mark points (any two): easier to debug; fewer errors are likely; machine independent (portable). “Close to English” was already given.'},
+  {id:'F8', type:'builder', marks:2, k:2, src:'Exam-style question', stem:'A teacher writes a quiz program in a high-level language. Describe what is meant by a high-level language.',
    groups:{a:{max:1},b:{max:1},c:{max:1}},
-   bank:[['It is written in English-like statements','a'],['It needs translating to be run (executed)','b'],['It is portable – it can be used on any computer (machine independent)','c'],
-         ['It is understood by the computer without translation',null,'It must be translated – and “understood” is not accepted.'],['It uses mnemonics such as LDA and ADD',null,'That is assembly language.'],['It is closer to the language processed by the computer',null,'That describes a low-level language.']],
+   bank:[['Its statements are similar to English','a'],['It must be translated into machine code before it can be executed','b'],['The same code can be used on computers with different processors (machine independent)','c'],
+         ['The computer can execute it directly without translating it',null,'It must be translated first.'],['It is written using mnemonics',null,'That is assembly language.'],['It is very close to the binary instructions the processor uses',null,'That describes a low-level language.']],
    hint:'Two of the wrong options describe low-level languages.',
-   why:'Mark scheme (any two): written in English-like statements; needs translating to be run/executed; portable/machine independent.'},
-  {id:'F9', type:'multi', marks:2, k:2, src:'June 2026 · Paper 13 · Q5(a)', stem:'A student develops a program for their computer science project using a high-level language. Identify <b>two</b> translators that the student could use when developing the program.',
-   opts:['Compiler','Interpreter','Assembler','Code editor','Operating system'], correct:[0,1],
-   hint:'The program is in a high-level language. Which translator only works on assembly language?',
-   why:'Mark scheme: compiler and interpreter. An assembler translates assembly language, not a high-level language.'},
-  {id:'F10', type:'multi', marks:3, k:3, src:'March 2025 · Paper 12 · Q7(c)', stem:'Integrated development environments (IDEs) provide translators. Identify <b>three other</b> common functions of an IDE.',
-   opts:['Code editor','Run-time environment','Error diagnostics','Auto-completion','Prettyprint','Interpreter','Anti-virus','Virtual memory'], correct:[0,1,2,3,4],
-   hint:'An interpreter is a translator, which the question has already given.',
-   why:'Mark scheme (any three): code editor, run-time environment, error diagnostics, auto-complete, auto-correct, prettyprint, collapse/expand block, auto-documentation. An interpreter is a translator, so it is not an “other” function.'}
+   why:'Mark points (any two): uses English-like statements; must be translated before it can be executed; portable / machine independent.'},
+  {id:'F9', type:'multi', marks:2, k:2, src:'Exam-style question', stem:'A team is writing an online booking system for a sports centre in a high-level language. Identify <b>two</b> types of translator the team could use.',
+   opts:['Compiler','Interpreter','Assembler','Bootloader','Device driver'], correct:[0,1],
+   hint:'The code is high-level. Which translator only works with assembly language?',
+   why:'Mark points: compiler and interpreter. An assembler only translates assembly language, and a bootloader and a device driver are not translators.'},
+  {id:'F10', type:'multi', marks:3, k:3, src:'Exam-style question', stem:'An IDE has a built-in compiler. Identify <b>three other</b> features that IDEs commonly provide to help programmers.',
+   opts:['Error diagnostics','Auto-correction','Run-time environment','Prettyprint','Code editor','Compiler','Disk defragmenter','Firewall'], correct:[0,1,2,3,4],
+   hint:'The compiler was given in the question.',
+   why:'Mark points (any three): code editor, run-time environment, error diagnostics, auto-completion, auto-correction, prettyprint (also: collapsing and expanding blocks of code). The compiler was already given, and a defragmenter and a firewall are not IDE features.'}
   ]}
 ];
 
@@ -567,6 +570,40 @@ const S = {};   // per question state: {att, s1, final, done, ans}
 let cur = {lv:null, qi:0}, streak = 0;
 LEVELS.forEach(L=>{L.max=L.qs.reduce((a,q)=>a+q.marks,0); L.qs.forEach(q=>{q.lv=L; S[q.id]={att:0,s1:null,final:null,done:false,ans:null};});});
 const TOTAL = LEVELS.reduce((a,L)=>a+L.max,0);
+
+/* ---------- saved progress (Revision Hub standard shape) ---------- */
+LEVELS.forEach((L,i)=>{ L.wid = L.final ? 99 : i+1; });
+window.W = {
+  key: 'software-symphony-ch4-v1',
+  legacyKeys: [],
+  levels: [
+    { id: 1,  max: 16 },   // Movement I – Tuning Up
+    { id: 2,  max: 10 },   // Movement II – The Conductor
+    { id: 3,  max: 18 },   // Movement III – The Interruption
+    { id: 4,  max: 20 },   // Movement IV – In Translation
+    { id: 5,  max: 14 },   // Movement V – The Practice Room
+    { id: 99, max: 23 }    // The Grand Finale
+  ]
+};
+let BEST = {};
+function loadBest(){
+  BEST = {};
+  try {
+    const raw = localStorage.getItem(W.key);
+    if (raw) { const o = JSON.parse(raw);
+      if (o && o.best && typeof o.best === 'object') for (const k in o.best) { const v = Number(o.best[k]); if (isFinite(v)) BEST[k] = v; } }
+  } catch (e) { BEST = {}; }
+}
+function levelScore(L){ return L.qs.reduce((a,q)=>a+(S[q.id].done?S[q.id].final:0),0); }
+function bestOf(L){ return BEST[String(L.wid)]; }
+function bestTotal(){ return LEVELS.reduce((a,L)=>a+(bestOf(L)||0),0); }
+function saveBest(L){
+  const id = String(L.wid);
+  BEST[id] = Math.max(BEST[id] || 0, levelScore(L));
+  try { localStorage.setItem(W.key, JSON.stringify({ best: BEST })); } catch (e) { }
+}
+loadBest();
+const REDUCED = (()=>{ try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
 
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
 function shuffle(arr,seed){const a=arr.slice();let x=hash(seed)||1;for(let i=a.length-1;i>0;i--){x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -592,7 +629,7 @@ function staveSVG(L, curIdx){
     let fill='#fff', stroke='#BFA9B4', mark='';
     if(st.done){ if(st.final===q.marks){fill=st.att===1?'#1F7A3D':'#7BC48F'; stroke=fill; mark='✓';} else if(st.final>0){fill='#D99A1E';stroke=fill;mark='½';} else {fill='#B3261E';stroke=fill;mark='✗';} }
     const on=i===curIdx;
-    s+='<g>'+(on?'<circle cx="'+x+'" cy="'+y+'" r="13" fill="none" stroke="#C9A227" stroke-width="3"><animate attributeName="r" values="11;14;11" dur="1.6s" repeatCount="indefinite"/></circle>':'')+
+    s+='<g>'+(on?'<circle cx="'+x+'" cy="'+y+'" r="13" fill="none" stroke="#C9A227" stroke-width="3">'+(REDUCED?'':'<animate attributeName="r" values="11;14;11" dur="1.6s" repeatCount="indefinite"/>')+'</circle>':'')+
        '<ellipse cx="'+x+'" cy="'+y+'" rx="8.5" ry="6.5" transform="rotate(-20 '+x+' '+y+')" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>'+
        '<line x1="'+(x+7.5)+'" x2="'+(x+7.5)+'" y1="'+y+'" y2="'+(y-22)+'" stroke="'+stroke+'" stroke-width="2"/>'+
        (mark?'<text x="'+x+'" y="'+(y+4)+'" font-size="9" text-anchor="middle" fill="#fff" font-weight="800">'+mark+'</text>':'')+
@@ -613,8 +650,9 @@ function welcome(){
       <div class="kicker">IGCSE Computer Science 0478 · Chapter 4</div>
       <h1>Software Symphony</h1>
       <p>Every computer is an orchestra. The <b>hardware</b> is the instruments, the <b>firmware</b> tunes up, the <b>operating system</b> conducts, and the <b>application software</b> is the music.</p>
-      <p>Play five movements – one for each lesson – then the <b>Grand Finale</b> of real Paper 1 questions. Each question is a bar of music: get it right first time for a dark green note. If you slip, you get a conductor’s note and one more try.</p>
-      <p class="small">${LEVELS.reduce((a,L)=>a+L.qs.length,0)} questions · ${TOTAL} marks · your progress is saved in this browser.</p>
+      <p>Play five movements – one for each lesson – then the <b>Grand Finale</b> of exam-style Paper 1 questions. Each question is a bar of music: get it right first time for a dark green note. If you slip, you get a conductor’s note and one more try.</p>
+      <p class="small">${LEVELS.reduce((a,L)=>a+L.qs.length,0)} questions · ${TOTAL} marks · Your progress is saved in this browser.</p>
+      ${bestTotal()>0?'<p class="small" id="bestLine"><b>Your best so far: '+bestTotal()+'/'+TOTAL+' marks.</b></p>':''}
       <div class="row" style="margin-top:12px"><button class="btn gold" id="startBtn">${score()?'Continue the concert':'Begin the concert'} ♪</button></div>
     </div>
     <div class="stage" aria-label="Animated overture: the software layers start up and an interrupt arrives">
@@ -632,10 +670,10 @@ function welcome(){
   </section>
   <h2 style="margin-top:26px">Tonight’s programme</h2>
   <div class="map">${LEVELS.map((L,i)=>{const sc=L.qs.reduce((a,q)=>a+(S[q.id].done?S[q.id].final:0),0);return `
-    <button class="mv" data-i="${i}" style="--c:${L.c}"><div class="band"><span class="num">${L.final?'Finale':'Mvt '+L.num}</span>${done(L)?'<span class="tick">✓ '+sc+'/'+L.max+'</span>':''}</div>
+    <button class="mv" data-i="${i}" style="--c:${L.c}"><div class="band"><span class="num">${L.final?'Finale':'Mvt '+L.num}</span>${bestOf(L)!==undefined?'<span class="tick">'+(bestOf(L)===L.max?'★ ':'Best ')+bestOf(L)+'/'+L.max+'</span>':''}</div>
     <div class="body"><b>${L.name}</b><span>${L.topic} · ${L.lessons}<br>${L.qs.length} questions · ${L.max} marks</span></div></button>`;}).join('')}
   </div>
-  <p class="foot">Answers follow the Cambridge 0478 syllabus and mark schemes. Real exam questions are labelled with their paper.</p>`;
+  <p class="foot">Answers follow the Cambridge IGCSE Computer Science 0478 syllabus. Every question is an original exam-style question with full mark points.</p>`;
   $('#startBtn').onclick=()=>{const L=LEVELS.find(L=>!done(L))||LEVELS[LEVELS.length-1]; go(()=>intro(L));};
   app.querySelectorAll('.mv').forEach(b=>b.onclick=()=>go(()=>intro(LEVELS[+b.dataset.i])));
   overture();
@@ -657,6 +695,7 @@ function overture(){
     for(let t=0;t<4;t++){const el=document.getElementById('t'+t);el.classList.toggle('on',on.includes(t));el.classList.toggle('paused',next===-2&&t===3);}
     $('#oq').innerHTML='<i>Queue</i>'+q; $('#os').innerHTML='<i>Stack</i>'+s; $('#oi').innerHTML='<i>ISR</i>'+i; $('#cap').textContent=cap;
     k=(k+1)%steps.length; };
+  if(REDUCED){ k=4; show(); return; }
   show(); ovTimer=setInterval(show,2300);
 }
 
@@ -668,7 +707,7 @@ function intro(L){
   app.innerHTML = `<section class="card intro" style="--c:${L.c}">
     <div class="imgs">${L.imgs.map(k=>'<img src="'+IMG[k]+'" alt="Lesson cartoon">').join('')}</div>
     <div><span class="tag">${L.final?'Grand Finale':'Movement '+L.num}</span> <span class="small">${L.lessons}</span>
-      <h2>${L.name}</h2><p style="margin-top:0"><b>${L.topic}</b> · ${L.qs.length} questions · ${L.max} marks</p>
+      <h2>${L.name}</h2><p style="margin-top:0"><b>${L.topic}</b> · ${L.qs.length} questions · ${L.max} marks${bestOf(L)!==undefined?' · Your best: <b>'+bestOf(L)+'/'+L.max+'</b>':''}</p>
       ${notesHTML(L)}
       <div class="actions"><button class="btn" id="beg">${first<0?'Review answers':first>0?'Carry on':'Begin'} ♪</button><button class="btn ghost" id="back">Back to the programme</button></div>
     </div></section>`;
@@ -721,7 +760,7 @@ function submit(q){
     st.final=Math.max(st.s1, r.score); st.done=true; st.streak=0;
     if(st.s1>r.score) r=st.r1;
   }
-  st.res=r; refresh(q); updHead();
+  st.res=r; if(st.done) saveBest(q.lv); refresh(q); updHead();
   const sv=document.querySelector('.stave'); if(sv) sv.innerHTML='<span class="lbl">'+(q.lv.final?'Finale':'Mvt '+q.lv.num)+' · bar '+(q.lv.qs.indexOf(q)+1)+' of '+q.lv.qs.length+'</span>'+staveSVG(q.lv,q.lv.qs.indexOf(q));
 }
 function feedbackRetry(q, r){
@@ -846,7 +885,7 @@ function levelEnd(L){
   const redo=L.qs.map((q,i)=>[q,i]).filter(([q])=>S[q.id].final<q.marks);
   const idx=LEVELS.indexOf(L), nextL=LEVELS[idx+1];
   app.innerHTML=`<section class="card end" style="--c:${L.c}"><span class="tag">${L.final?'Grand Finale':'Movement '+L.num}</span>
-    <h2>${L.final?'Curtain call!':'Movement complete'}</h2><p style="font-size:20px"><b>${sc}/${L.max}</b> marks · ${first} of ${L.qs.length} right first time</p>
+    <h2>${L.final?'Curtain call!':'Movement complete'}</h2><p style="font-size:20px"><b>${sc}/${L.max}</b> marks · ${first} of ${L.qs.length} right first time</p><p class="small" style="margin:0">Your best for this ${L.final?'level':'movement'}: <b>${bestOf(L)||0}/${L.max}</b> · Your progress is saved in this browser.</p>
     <div class="stave">${staveSVG(L,-1)}</div>
     ${redo.length?'<h3>Bars to rehearse again</h3><ul class="redo">'+redo.map(([q,i])=>'<li><button data-q="'+i+'">Bar '+(i+1)+' · '+strip(q.stem).slice(0,80)+(strip(q.stem).length>80?'…':'')+' <b>('+S[q.id].final+'/'+q.marks+')</b></button></li>').join('')+'</ul><p class="small">Open a bar to read the programme notes again.</p>':'<p>Every bar played perfectly. Bravo!</p>'}
     <div class="actions" style="justify-content:center">${nextL?'<button class="btn gold" id="nx">Next: '+(nextL.final?'The Grand Finale':'Movement '+nextL.num)+' →</button>':''}<button class="btn" id="res">Concert programme (results)</button><button class="btn ghost" id="map">Programme</button></div></section>`;
@@ -864,6 +903,7 @@ function results(){
     <div class="stars">${[1,2,3,4,5].map(i=>i<=stars?'★':'<span class="off">★</span>').join('')}</div>
     <div class="rank">${rank}</div>
     <p style="text-align:center;font-size:20px;margin:4px 0"><b>${sc}/${TOTAL}</b> marks (${pct}%) · ${first} right first time</p>
+    <p style="text-align:center;margin:2px 0" class="small">Best saved scores: <b>${bestTotal()}/${TOTAL}</b> · Your progress is saved in this browser.</p>
     <div class="bars">${LEVELS.map(L=>{const s=L.qs.reduce((a,q)=>a+(S[q.id].final||0),0);return '<div class="brow" style="--c:'+L.c+'"><span><b>'+(L.final?'Finale':'Mvt '+L.num)+'</b> '+L.name+'</span><div class="btrack"><div class="bfill" style="width:'+(100*s/L.max)+'%"></div></div><span style="text-align:right"><b>'+s+'</b>/'+L.max+'</span></div>';}).join('')}</div>
     <p class="ranks">Busker · Section Player (30%) · Principal (50%) · Soloist (70%) · Maestro (85%)</p>
     <div class="actions" style="justify-content:center"><button class="btn" id="map">Programme</button><button class="btn ghost" id="again">Play the whole concert again</button></div></section>`;
@@ -887,19 +927,16 @@ var C=window.CSHUB, P='cshub-progress';
 function report(sum){ try{ var all=JSON.parse(localStorage.getItem(P)||'{}')||{}, id=C.course+'/'+C.folder;
   if(sum&&(sum.a>0||sum.s>0)){ sum.t=Date.now(); all[id]=sum; } else delete all[id];
   localStorage.setItem(P,JSON.stringify(all)); }catch(e){} }
-function get(){return {S:S};}
-function restore(d){var x=d.S||{};Object.keys(x).forEach(function(k){if(S[k])Object.assign(S[k],x[k]);});}
-function after(){go(welcome);}
-function summary(){var v=Object.values(S),a=0,s=0;v.forEach(function(r){if(r&&r.done){a++;s+=+(r.final)||0;}});return {s:s,m:TOTAL,a:a,q:Object.keys(S).length,u:'questions'};}
+function LEVELS(){ return W.levels; }
 
-try{ var raw=localStorage.getItem(C.key); if(raw) restore(JSON.parse(raw)); }catch(e){}
+function store(){ try{ return (JSON.parse(localStorage.getItem(C.key))||{}).best||{}; }catch(e){ return {}; } }
+function summary(){ var b=store(), s=0, a=0, m=0, n=0;
+  LEVELS().forEach(function(L){ n++; m+=L.max; var v=b[L.id]; if(typeof v==='number'&&v>0){ a++; s+=Math.min(v,L.max); } });
+  return {s:s,m:m,a:a,q:n,u:'levels'}; }
 var last=null;
-function tick(){ if(window.__cshubReset) return; try{ var d=get(), s=d?JSON.stringify(d):null;
-  if(s!==last){ last=s; if(s) localStorage.setItem(C.key,s); report(summary()); } }catch(e){} }
-C.clear=function(){ try{ localStorage.removeItem(C.key); }catch(e){} };
-try{ after(); }catch(e){}
-tick(); setInterval(tick,1500); addEventListener('pagehide',tick);
-document.addEventListener('visibilitychange',function(){ if(document.hidden) tick(); });
+function tick(){ if(window.__cshubReset) return; try{ var s=localStorage.getItem(C.key); if(s!==last){ last=s; report(summary()); } }catch(e){} }
+C.clear=function(){ try{ localStorage.removeItem(C.key); (C.legacy||[]).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} };
+tick(); setInterval(tick,2000); addEventListener('pagehide',tick);
 
 })();
 
