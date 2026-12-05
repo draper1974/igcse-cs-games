@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Track Day</title>
-<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Game 2: FOR loops, totalling and counting, WHILE and REPEAT loops, with real Paper 2 questions.">
+<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Part 2: FOR loops, totalling and counting, WHILE and REPEAT loops, with real Paper 2 questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&family=Inconsolata:wght@400;600;700&display=swap" rel="stylesheet">
@@ -316,7 +316,7 @@ table.rt th{background:#EEF3E8;font-family:var(--cond);font-size:17px}
 <main id="app"></main>
 <dialog id="recap" aria-labelledby="recapTitle"><div id="recapBody"></div><div class="dfoot"><button class="big" id="recapGo">Start event</button></div></dialog>
 <script>
-/* Track Day – Chapter 8 Game 2 question data. Every trace and output was computed in verify.py first. */
+/* Track Day – Chapter 8 Part 2 question data. Every trace and output was computed in verify.py first. */
 const has = (seq, id) => seq.indexOf(id) !== -1;
 const pos = (seq, id) => seq.indexOf(id);
 const anyOf = (seq, ids) => ids.some(i => has(seq, i));
@@ -907,7 +907,7 @@ function lapTrack(L, cur, W=240, H=96){
 function header(){
   const L=S.L;
   $('#hdr').innerHTML = `<button class="logo" data-go="map" aria-label="Track Day – back to the events"><span>TRACK</span><span>DAY</span></button>
-  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}`:'Chapter 8 · Game 2 · Loops'}</div>
+  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}`:'Chapter 8 · Part 2 · Loops'}</div>
   <div class="hright">${L?`<button class="ghost small" id="btnRecap">Warm-up</button>`:''}<div class="board" aria-label="Points ${totalScore()} out of ${TOTAL}"><span>POINTS</span><b>${totalScore()}<i>/${TOTAL}</i></b></div></div>`;
   $$('[data-go="map"]').forEach(b=>b.onclick=()=>showMap());
   const r=$('#btnRecap'); if(r) r.onclick=()=>openRecap(S.L);
@@ -919,7 +919,7 @@ function showWelcome(){
   app().innerHTML = `<section class="welcome">
     <div class="hero">
       <h1><span>Track</span> <span>Day</span></h1>
-      <p class="lead">Chapter 8, Game 2: count-controlled loops, totalling and counting, and the pre-condition and post-condition loops. Run three practice events, then the Championship Final: real Paper 2 questions, marked like the mark scheme.</p>
+      <p class="lead">Chapter 8, Part 2: count-controlled loops, totalling and counting, and the pre-condition and post-condition loops. Run three practice events, then the Championship Final: real Paper 2 questions, marked like the mark scheme.</p>
       <ul class="rules">
         <li><span class="rk" style="background:${STATE_COL.pb}"></span>Full marks first time is a personal best (PB).</li>
         <li><span class="rk" style="background:#fff;border-color:#C62828"></span>Get it wrong first time and it is a false start: read the coach's tip and go again.</li>
