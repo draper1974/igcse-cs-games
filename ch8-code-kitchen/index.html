@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Code Kitchen</title>
-<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Game 4: procedures, functions, parameters, local and global variables and library routines, with real Paper 2 questions.">
+<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Part 4: procedures, functions, parameters, local and global variables and library routines, with real Paper 2 questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -327,7 +327,7 @@ table.rt th{background:#EEF0EC}
 <main id="app"></main>
 <dialog id="recap" aria-labelledby="recapTitle"><div id="recapBody"></div><div class="dfoot"><button class="big" id="recapGo">Start cooking</button></div></dialog>
 <script>
-/* The Code Kitchen – Chapter 8 Game 4 question data. Every value and output was computed in verify.py first. */
+/* The Code Kitchen – Chapter 8 Part 4 question data. Every value and output was computed in verify.py first. */
 const has = (seq, id) => seq.indexOf(id) !== -1;
 const pos = (seq, id) => seq.indexOf(id);
 const anyOf = (seq, ids) => ids.some(i => has(seq, i));
@@ -905,7 +905,7 @@ function rail(L, cur){
 function header(){
   const L=S.L;
   $('#hdr').innerHTML = `<button class="logo" data-go="map" aria-label="The Code Kitchen – back to the stations"><span>The Code</span><span>Kitchen</span></button>
-  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}`:'Chapter 8 · Game 4 · Subroutines'}</div>
+  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}`:'Chapter 8 · Part 4 · Subroutines'}</div>
   <div class="hright">${L?`<button class="ghost small" id="btnRecap">Briefing</button>`:''}<div class="timer" aria-label="Marks ${totalScore()} out of ${TOTAL}"><span>MARKS</span><b>${totalScore()}<i>/${TOTAL}</i></b></div></div>`;
   $$('[data-go="map"]').forEach(b=>b.onclick=()=>showMap());
   const r=$('#btnRecap'); if(r) r.onclick=()=>openRecap(S.L);
@@ -917,7 +917,7 @@ function showWelcome(){
   app().innerHTML = `<section class="welcome">
     <div class="hero">
       <h1>The Code <span>Kitchen</span></h1>
-      <p class="lead">Chapter 8, Game 4: procedures, functions, parameters, local and global variables, and the library routines MOD, DIV, ROUND and RANDOM. Work three stations, then serve the critic: real Paper 2 questions, marked like the mark scheme.</p>
+      <p class="lead">Chapter 8, Part 4: procedures, functions, parameters, local and global variables, and the library routines MOD, DIV, ROUND and RANDOM. Work three stations, then serve the critic: real Paper 2 questions, marked like the mark scheme.</p>
       <ul class="rules">
         <li><span class="rk first">✓</span><span>Full marks first time and the dish goes straight out: <b>Service!</b></span></li>
         <li><span class="rk back">↩</span><span>Get it wrong first time and it is sent back, with a chef's tip and one more go.</span></li>
