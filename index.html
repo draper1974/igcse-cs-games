@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computer Science Revision Hub – Cambridge IGCSE 0478</title>
+<meta name="description" content="Chapter-by-chapter revision and real past-paper practice for Cambridge IGCSE Computer Science 0478. Free, and your progress is saved as you go.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Computer Science Revision Hub">
+<meta property="og:title" content="Computer Science Revision Hub – Cambridge IGCSE 0478">
+<meta property="og:description" content="Chapter-by-chapter revision and real past-paper practice for Cambridge IGCSE Computer Science 0478. Free, and your progress is saved as you go.">
+<meta property="og:url" content="https://draper1974.github.io/igcse-cs-games/">
+<meta property="og:image" content="https://draper1974.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,6 +45,21 @@
   .play{font-weight:700;color:var(--c)}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
   @media (max-width:560px){a.back{position:static;display:inline-block;margin-bottom:14px}}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0 0}
+  .filters button{font:600 14px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 16px;cursor:pointer}
+  .filters button:hover{background:rgba(255,255,255,.2)}
+  .filters button[aria-pressed="true"]{background:#fff;color:#1b2a4a;border-color:#fff}
+  .filters button:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+  .mine{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;margin:18px auto 0;font-size:15px;opacity:.95}
+  .mine .track{width:180px;height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+  .mine .fill{height:100%;background:#7FD1AE;border-radius:4px}
+  .prog{margin-top:8px}
+  .prog .track{height:6px;border-radius:3px;background:#eef1f7;overflow:hidden}
+  .prog .fill{height:100%;border-radius:3px;background:var(--c)}
+  .prog .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:5px}
+  .prog .lbl b{color:var(--ink);font-weight:600}
+  a.card[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -124,6 +152,49 @@
       <div class="meta"><span class="paper">Paper 2</span><span class="play">Start →</span></div></div></a>
   </div>
 </main>
-<footer>Scores are not saved – refresh a page to start again.</footer>
+<footer>Your progress is saved in this browser only, so it won't follow you to another device.</footer>
+
+<script>
+(function () {
+  var COURSE = 'igcse';
+  var prog = {}; try { prog = JSON.parse(localStorage.getItem('cshub-progress') || '{}') || {}; } catch (e) {}
+  var cards = [].slice.call(document.querySelectorAll('a.card'));
+  var started = 0, pctSum = 0;
+  cards.forEach(function (a) {
+    var folder = a.getAttribute('href').replace(/\/$/, '');
+    var p = prog[COURSE + '/' + folder];
+    if (!p || !p.m) return;
+    var pct = Math.round(100 * p.s / p.m); started++; pctSum += pct;
+    var d = document.createElement('div'); d.className = 'prog';
+    d.innerHTML = '<div class="track" role="progressbar" aria-label="Your score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><div class="fill" style="width:' + Math.max(pct, 2) + '%"></div></div>' +
+      '<div class="lbl"><span><b>' + pct + '%</b> of marks</span><span>' + p.a + ' of ' + p.q + ' ' + (p.u || 'questions') + '</span></div>';
+    a.querySelector('.meta').before(d);
+    var play = a.querySelector('.play'); if (play && p.a < p.q) play.textContent = 'Continue →'; else if (play) play.textContent = 'Review →';
+  });
+  if (started) {
+    var all = Math.round(pctSum / cards.length);
+    var m = document.createElement('div'); m.className = 'mine';
+    m.innerHTML = '<span>Your progress: <b>' + started + ' of ' + cards.length + '</b> started</span>' +
+      '<span class="track" aria-hidden="true"><span class="fill" style="display:block;width:' + Math.max(all, 2) + '%"></span></span><span><b>' + all + '%</b> of the course</span>';
+    document.querySelector('header').appendChild(m);
+  }
+  // Paper filters (only when the hub has more than one paper)
+  var papers = [];
+  cards.forEach(function (a) { var t = a.querySelector('.paper').textContent.trim(); if (papers.indexOf(t) < 0) papers.push(t); });
+  if (papers.length > 1) {
+    var f = document.createElement('div'); f.className = 'filters'; f.setAttribute('role', 'group'); f.setAttribute('aria-label', 'Show resources for');
+    ['All'].concat(papers).forEach(function (p, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = p === 'All' ? 'All papers' : p;
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.onclick = function () {
+        [].forEach.call(f.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        cards.forEach(function (a) { a.hidden = p !== 'All' && a.querySelector('.paper').textContent.trim() !== p; });
+      };
+      f.appendChild(b);
+    });
+    document.querySelector('header').appendChild(f);
+  }
+})();
+</script>
 </body>
 </html>
