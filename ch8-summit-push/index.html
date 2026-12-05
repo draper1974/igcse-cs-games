@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Summit Push</title>
-<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Game 5: file handling, maintainable programs and the 15-mark programming question, with real Paper 2 questions.">
+<meta name="description" content="IGCSE Computer Science 0478, Chapter 8 Part 5: file handling, maintainable programs and the 15-mark programming question, with real Paper 2 questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700;800&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -329,7 +329,7 @@ table.rt th{background:#E9EFEE}
 <main id="app"></main>
 <dialog id="recap" aria-labelledby="recapTitle"><div id="recapBody"></div><div class="dfoot"><button class="big" id="recapGo">Start climbing</button></div></dialog>
 <script>
-/* Summit Push – Chapter 8 Game 5 question data. Every value and output was computed in verify.py first. */
+/* Summit Push – Chapter 8 Part 5 question data. Every value and output was computed in verify.py first. */
 const has = (seq, id) => seq.indexOf(id) !== -1;
 const pos = (seq, id) => seq.indexOf(id);
 const anyOf = (seq, ids) => ids.some(i => has(seq, i));
@@ -942,7 +942,7 @@ function rail(L, cur){
 function header(){
   const L=S.L;
   $('#hdr').innerHTML = `<button class="logo" data-go="map" aria-label="Summit Push – back to the camps"><span>Summit</span><span>Push</span></button>
-  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}<span class="alt">${esc(L.alt)}</span>`:'Chapter 8 · Game 5 · Files and maintainable programs'}</div>
+  <div class="hstage">${L?`<span class="dot" style="background:${L.color}"></span>${esc(L.name)}<span class="alt">${esc(L.alt)}</span>`:'Chapter 8 · Part 5 · Files and maintainable programs'}</div>
   <div class="hright">${L?`<button class="ghost small" id="btnRecap">Route card</button>`:''}<div class="timer" aria-label="Marks ${totalScore()} out of ${TOTAL}"><span>MARKS</span><b>${totalScore()}<i>/${TOTAL}</i></b></div></div>`;
   $$('[data-go="map"]').forEach(b=>b.onclick=()=>showMap());
   const r=$('#btnRecap'); if(r) r.onclick=()=>openRecap(S.L);
@@ -954,7 +954,7 @@ function showWelcome(){
   app().innerHTML = `<section class="welcome">
     <div class="hero">
       <h1>Summit <span>Push</span></h1>
-      <p class="lead">Chapter 8, Game 5: file handling, maintainable programs and the 15-mark programming question. Climb through three camps, then make the summit push: real Paper 2 questions, marked like the mark scheme.</p>
+      <p class="lead">Chapter 8, Part 5: file handling, maintainable programs and the 15-mark programming question. Climb through three camps, then make the summit push: real Paper 2 questions, marked like the mark scheme.</p>
       <ul class="rules">
         <li><span class="rk first">✓</span><span>Full marks first time is a <b>clean ascent</b>.</span></li>
         <li><span class="rk back">↩</span><span>Slip on the first go and the rope holds: you get a guide's tip and one more go.</span></li>
