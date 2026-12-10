@@ -19,138 +19,184 @@
 <link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#16213a;--muted:#4f5a6c;--bg:#DCE5EC;--blue:#2C6BAA;--gold:#F0B866;--card:#fff;--line:#e2e6ef;}
+  :root{--bg:#080808;--panel:#0E0E0E;--panel-2:#151515;--line:#222;--rule:#1C1C1C;--outline:#2A2A2A;
+    --text:#EDEBE5;--muted:#979D97;--dim:#7E847E;--accent:#FBD509;--accent-hover:#FFE34D;--pink:#FF6B8A;
+    --font:'TASA Orbiter',Arial,sans-serif;--mono:'Geist Mono',ui-monospace,Menlo,monospace;
+    --specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23EDEBE5'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23FBD509'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");}
   *{box-sizing:border-box}
-  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
-  header{position:relative;background:var(--blue);box-shadow:inset 0 -2px 0 #255E98;color:#fff;padding:48px 20px 56px;text-align:center}
-  header h1{font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);margin:0 0 8px;letter-spacing:-.5px}
-  header p{margin:0 auto;max-width:640px;opacity:.95;font-size:17px}
-  .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;letter-spacing:.5px;margin-bottom:16px}
-  a.back{position:absolute;top:16px;left:20px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;opacity:.95;padding:4px 10px;border-radius:8px}
-  a.back:hover,a.back:focus-visible{opacity:1;background:rgba(255,255,255,.14);outline:none}
-  main{max-width:1100px;margin:28px auto 0;padding:0 20px 60px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-  a.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 6px rgba(20,30,60,.06);transition:transform .15s,box-shadow .15s}
-  a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,30,60,.14);outline:none}
-  .band{height:8px;background:var(--c)}
-  .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .ch{font-family:Outfit,sans-serif;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--c)}
-  .card h2{font-family:Outfit,sans-serif;font-size:22px;margin:0;line-height:1.2}
-  .topic{font-weight:600;color:var(--ink);font-size:15px}
-  .desc{color:var(--muted);font-size:14px;margin:0;flex:1}
-  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
-  .paper{background:#eef1f7;border-radius:6px;padding:2px 8px;font-weight:600}
-  .play{font-weight:700;color:var(--c)}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
-  @media (max-width:560px){a.back{position:static;display:inline-block;margin-bottom:14px}}
+  html,body{margin:0;background:var(--bg)}
+  body{font:400 15px/1.6 var(--font);color:var(--text)}
+  a{color:var(--text)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-  .filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0 0}
-  .filters button{font:600 14px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 16px;cursor:pointer}
-  .filters button:hover{background:rgba(255,255,255,.2)}
-  .filters button[aria-pressed="true"]{background:#fff;color:var(--blue);border-color:#fff}
-  .filters button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  .mine{display:grid;justify-content:center;gap:8px;margin:18px auto 0;font-size:15px;opacity:.95}
-  .mine-h{text-align:center}
-  .mine .prow{display:grid;grid-template-columns:auto minmax(90px,180px) 3.2em;gap:12px;align-items:center}
-  .mine .pn{text-align:right}
-  .mine .track{height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
-  .mine .fill{height:100%;background:var(--gold);border-radius:4px}
-  .prog{margin-top:8px}
-  .prog .track{height:6px;border-radius:3px;background:#eef1f7;overflow:hidden}
-  .prog .fill{height:100%;border-radius:3px;background:var(--c)}
-  .prog .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:5px}
-  .prog .lbl b{color:var(--ink);font-weight:600}
+  /* top bar, as on the landing page */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:6px 20px;padding:16px 32px;border-bottom:1px solid var(--rule)}
+  a.back{min-height:44px;display:inline-flex;align-items:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+  a.back:hover{color:var(--accent)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em}
+  .mark{display:inline-flex;gap:3px}
+  .mark i{width:6px;height:16px;background:var(--accent)}
+  .mark i:nth-child(2){background:var(--text)}
+  .mark i:nth-child(3){background:var(--muted)}
+
+  /* intro, with the star specks */
+  header{background-image:var(--specks);border-bottom:1px solid var(--rule)}
+  .intro{max-width:1100px;margin:0 auto;padding:48px 32px 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+  .badge{grid-column:1;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  header h1{grid-column:1;margin:0;font-weight:700;font-size:clamp(32px,5vw,48px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+  header p{grid-column:1;margin:0;max-width:56ch;color:var(--muted)}
+  .side{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;gap:18px;align-self:end}
+
+  /* the student's own progress (added by the script) */
+  .mine{display:grid;gap:8px;border:1px solid var(--line);background:var(--panel);padding:14px 16px;font-size:13px}
+  .mine-h{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .mine-h b{color:var(--text);font-weight:500}
+  .mine .prow{display:grid;grid-template-columns:auto minmax(80px,1fr) 3.2em;gap:12px;align-items:center}
+  .mine .pn{color:var(--muted)}
+  .mine .pp{text-align:right;font-family:var(--mono);font-size:12px}
+  .mine .pp b{font-weight:500;color:var(--accent)}
+  .mine .track{height:4px;background:var(--outline);overflow:hidden}
+  .mine .fill{height:100%;background:var(--accent)}
+
+  /* paper filters, like the landing page's course tabs */
+  .filters{display:flex;gap:4px}
+  .filters button{flex:1;min-height:44px;padding:0 12px;border:1px solid var(--outline);background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .filters button:hover{color:var(--text);border-color:var(--muted)}
+  .filters button[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+
+  /* resource cards */
+  main{max-width:1100px;margin:32px auto 0;padding:0 32px 56px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  a.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);text-decoration:none;color:inherit}
+  a.card:hover{border-color:var(--muted);border-top-color:var(--c)}
+  a.card:hover h2,a.card:focus-visible h2{color:var(--accent)}
+  a.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .band{display:none}
+  .body{padding:18px 20px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .ch{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+  .card h2{margin:2px 0 0;font-size:22px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+  .topic{font-weight:500;font-size:15px}
+  .desc{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.5;flex:1}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .paper{color:var(--muted)}
+  .play{color:var(--text)}
+  a.card:hover .play,a.card:focus-visible .play{color:var(--accent)}
+  .prog{margin-top:10px}
+  .prog .track{height:2px;background:var(--outline);overflow:hidden}
+  .prog .fill{height:100%;background:var(--c)}
+  .prog .lbl{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--muted)}
+  .prog .lbl b{color:var(--text);font-weight:500;font-family:var(--mono)}
   a.card[hidden]{display:none}
-footer .disc{display:block;margin-top:6px;font-size:12px}
+
+  footer{border-top:1px solid var(--rule);padding:14px 32px 28px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+  footer .disc{display:block;margin-top:6px}
+
+  @media (max-width:860px){
+    .intro{grid-template-columns:minmax(0,1fr);padding:36px 20px 28px}
+    .side{grid-column:1;grid-row:auto}
+    .top{padding:12px 20px}
+    main{padding:0 20px 48px;margin-top:24px}
+    footer{padding:14px 20px 28px}
+  }
+  @media (max-width:420px){
+    .brand{font-size:15px}
+    .grid{grid-template-columns:minmax(0,1fr)}
+  }
 </style>
 </head>
 <body>
-<header>
+<div class="top">
   <a class="back" href="https://draper1974.github.io/">← All courses</a>
-  <div class="badge">CAMBRIDGE IGCSE · 0478</div>
+  <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Revision Hub</span>
+</div>
+<header>
+  <div class="intro">
+  <div class="badge">Cambridge IGCSE · 0478</div>
   <h1>Computer Science Revision Hub</h1>
   <p>Revise and practise every chapter of the syllabus. Work through each topic step by step, then test yourself on exam-style questions with full mark points.</p>
+  <div class="side" id="side"></div>
+  </div>
 </header>
 <main>
   <div class="grid">
-    <a class="card" href="ch1-binary-loom/" style="--c:#2E5A87"><div class="band"></div><div class="body">
+    <a class="card" href="ch1-binary-loom/" style="--c:#528AC4"><div class="band"></div><div class="body">
       <div class="ch">Chapter 1</div><h2>The Binary Loom</h2><div class="topic">Data Representation</div>
       <p class="desc">Binary, hexadecimal, shifts, two's complement, text, images, sound and compression.</p>
       <div class="meta"><span class="paper">Paper 1</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch2-packet-post/" style="--c:#1F4E9C"><div class="band"></div><div class="body">
+    <a class="card" href="ch2-packet-post/" style="--c:#5387DD"><div class="band"></div><div class="body">
       <div class="ch">Chapter 2</div><h2>Packet Post</h2><div class="topic">Data Transmission</div>
       <p class="desc">Packets, packet switching, transmission methods, USB, error detection and encryption.</p>
       <div class="meta"><span class="paper">Paper 1</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch3-repair-bench/" style="--c:#B45A16"><div class="band"></div><div class="body">
+    <a class="card" href="ch3-repair-bench/" style="--c:#D46A1A"><div class="band"></div><div class="body">
       <div class="ch">Chapter 3</div><h2>The Repair Bench</h2><div class="topic">Hardware</div>
       <p class="desc">The CPU, performance, embedded systems, input and output devices, storage and networks.</p>
       <div class="meta"><span class="paper">Paper 1</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch4-software-symphony/" style="--c:#8B1E5B"><div class="band"></div><div class="body">
+    <a class="card" href="ch4-software-symphony/" style="--c:#DB58A1"><div class="band"></div><div class="body">
       <div class="ch">Chapter 4</div><h2>Software Symphony</h2><div class="topic">Software</div>
       <p class="desc">System and application software, the operating system, interrupts, languages, translators and IDEs.</p>
       <div class="meta"><span class="paper">Paper 1</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch5-citadel-of-the-web/" style="--c:#24508F"><div class="band"></div><div class="body">
+    <a class="card" href="ch5-citadel-of-the-web/" style="--c:#5489D4"><div class="band"></div><div class="body">
       <div class="ch">Chapter 5</div><h2>Citadel of the Web</h2><div class="topic">The Internet and its Uses</div>
       <p class="desc">The web, URLs, DNS, HTTPS, cookies, digital currency, cyber security threats and solutions.</p>
       <div class="meta"><span class="paper">Paper 1</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch6-red-planet-outpost/" style="--c:#C2502A"><div class="band"></div><div class="body">
+    <a class="card" href="ch6-red-planet-outpost/" style="--c:#D5653F"><div class="band"></div><div class="body">
       <div class="ch">Chapter 6</div><h2>Red Planet Outpost</h2><div class="topic">Automated and Emerging Technologies</div>
       <p class="desc">Automated systems, sensors and control, robotics and artificial intelligence.</p>
       <div class="meta"><span class="paper">Paper 1</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch7-drawing-office/" style="--c:#1D4E89"><div class="band"></div><div class="body">
+    <a class="card" href="ch7-drawing-office/" style="--c:#488AD8"><div class="band"></div><div class="body">
       <div class="ch">Chapter 7 · Part 1</div><h2>The Drawing Office</h2><div class="topic">Algorithm Design – Planning</div>
       <p class="desc">The development life cycle, decomposition, structure diagrams and flowcharts.</p>
       <div class="meta"><span class="paper">Paper 2</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch7-signal-box/" style="--c:#1E6B4F"><div class="band"></div><div class="body">
+    <a class="card" href="ch7-signal-box/" style="--c:#2A976F"><div class="band"></div><div class="body">
       <div class="ch">Chapter 7 · Part 2</div><h2>The Signal Box</h2><div class="topic">Algorithm Design – Algorithms</div>
       <p class="desc">Pseudocode, the purpose of an algorithm, standard methods and trace tables.</p>
       <div class="meta"><span class="paper">Paper 2</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch7-code-factory/" style="--c:#7030A0"><div class="band"></div><div class="body">
+    <a class="card" href="ch7-code-factory/" style="--c:#A76DD3"><div class="band"></div><div class="body">
       <div class="ch">Chapter 7 · Part 3</div><h2>Code Factory</h2><div class="topic">Algorithm Design – Testing</div>
       <p class="desc">Validation, verification, test data, and finding and correcting errors.</p>
       <div class="meta"><span class="paper">Paper 2</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch8-byte-arcade/" style="--c:#6B3FD6"><div class="band"></div><div class="body">
+    <a class="card" href="ch8-byte-arcade/" style="--c:#9576E2"><div class="band"></div><div class="body">
       <div class="ch">Chapter 8 · Part 1</div><h2>Byte Arcade</h2><div class="topic">Programming – Foundations</div>
       <p class="desc">Variables, constants, data types, operators, string handling and selection.</p>
       <div class="meta"><span class="paper">Paper 2</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch8-track-day/" style="--c:#1D5BD8"><div class="band"></div><div class="body">
+    <a class="card" href="ch8-track-day/" style="--c:#5485E8"><div class="band"></div><div class="body">
       <div class="ch">Chapter 8 · Part 2</div><h2>Track Day</h2><div class="topic">Programming – Loops</div>
       <p class="desc">FOR loops, totalling and counting, WHILE and REPEAT…UNTIL loops.</p>
       <div class="meta"><span class="paper">Paper 2</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch8-port-of-arrays/" style="--c:#D35F12"><div class="band"></div><div class="body">
+    <a class="card" href="ch8-port-of-arrays/" style="--c:#DC6313"><div class="band"></div><div class="body">
       <div class="ch">Chapter 8 · Part 3</div><h2>Port of Arrays</h2><div class="topic">Programming – Nesting and Arrays</div>
       <p class="desc">Nested statements, 1D arrays and 2D arrays.</p>
       <div class="meta"><span class="paper">Paper 2</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch8-code-kitchen/" style="--c:#B5652A"><div class="band"></div><div class="body">
+    <a class="card" href="ch8-code-kitchen/" style="--c:#CA712F"><div class="band"></div><div class="body">
       <div class="ch">Chapter 8 · Part 4</div><h2>The Code Kitchen</h2><div class="topic">Programming – Subroutines</div>
       <p class="desc">Procedures, functions, local and global variables, and library routines.</p>
       <div class="meta"><span class="paper">Paper 2</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch8-summit-push/" style="--c:#2E6F57"><div class="band"></div><div class="body">
+    <a class="card" href="ch8-summit-push/" style="--c:#399774"><div class="band"></div><div class="body">
       <div class="ch">Chapter 8 · Part 5</div><h2>Summit Push</h2><div class="topic">Programming – Files and the 15-mark Question</div>
       <p class="desc">File handling, maintainable programs and building a scenario solution.</p>
       <div class="meta"><span class="paper">Paper 2</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch9-data-detective/" style="--c:#C55A11"><div class="band"></div><div class="body">
+    <a class="card" href="ch9-data-detective/" style="--c:#DC6513"><div class="band"></div><div class="body">
       <div class="ch">Chapter 9</div><h2>Data Detective</h2><div class="topic">Databases</div>
       <p class="desc">Fields, records, data types, primary keys and SQL queries.</p>
       <div class="meta"><span class="paper">Paper 2</span><span class="play">Start →</span></div></div></a>
 
-    <a class="card" href="ch10-logic-gate-quest/" style="--c:#0F7C7A"><div class="band"></div><div class="body">
+    <a class="card" href="ch10-logic-gate-quest/" style="--c:#129795"><div class="band"></div><div class="body">
       <div class="ch">Chapter 10</div><h2>Logic Gate Quest</h2><div class="topic">Boolean Logic</div>
       <p class="desc">Logic gates, logic circuits, truth tables and logic expressions.</p>
       <div class="meta"><span class="paper">Paper 2</span><span class="play">Start →</span></div></div></a>
@@ -195,7 +241,7 @@ footer .disc{display:block;margin-top:6px;font-size:12px}
         '<span class="pp"><b>' + pct + '%</b></span></div>';
     });
     m.innerHTML = h;
-    document.querySelector('header').appendChild(m);
+    document.getElementById('side').appendChild(m);
   }
   // Paper filters (only when the hub has more than one paper)
   var papers = [];
@@ -211,7 +257,7 @@ footer .disc{display:block;margin-top:6px;font-size:12px}
       };
       f.appendChild(b);
     });
-    document.querySelector('header').appendChild(f);
+    document.getElementById('side').appendChild(f);
   }
 })();
 </script>
