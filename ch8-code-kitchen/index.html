@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Code Kitchen – Chapter 8 · Part 4 · Subroutines</title>
 <meta name="description" content="IGCSE Computer Science 0478, Chapter 8 · Part 4: procedures, functions, parameters, local and global variables and library routines, with exam-style Paper 2 questions.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --tile:#F7F8F6; --grout:#DADFE2; --ink:#22272B; --muted:#5B6570; --line:#CBD2D7; --card:#FFFFFF; --steel1:#EEF1F3; --steel2:#C5CCD2; --codebg:#F6F7F4;
@@ -289,6 +286,330 @@ table.rt th{background:#EEF0EC}
 .cbadge{margin:14px 0 0;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
 .saved{margin:0 0 14px;font-weight:700}
 .mbest{margin:0;font-weight:700}
+</style><style id="rh-theme">
+/* ==========================================================================
+   Revision Hub theme – shared base (master copy)
+   rh-restyle.py inlines it into every game as one style block with the id
+   rh-theme, straight after the game's own stylesheet. Each game's own mapping (games/<file>.css)
+   is appended after this base in the same block.
+   Look: matches https://draper1974.github.io/ (December 2026 redesign).
+   Rules: square corners, 1 px lines, no shadows, glows, gradients or emoji.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;700&family=Geist+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --rh-bg:#080808;
+  --rh-panel:#0E0E0E;
+  --rh-panel-2:#151515;
+  --rh-line:#222222;
+  --rh-line-strong:#2A2A2A;
+  --rh-text:#EDEBE5;
+  --rh-muted:#979D97;
+  --rh-accent:#FBD509;
+  --rh-accent-hover:#FFE34D;
+  --rh-on-accent:#080808;
+  --rh-code-key:#FF6B8A;
+  --rh-good:#57D38C;
+  --rh-bad:#FF7A6B;
+  --rh-part:#E9B949;          /* part marks: amber, 10:1 on the page */
+  --rh-paper:#EDEBE5;
+  --rh-ink:#111417;
+  --rh-game:#FBD509;          /* set per game: its hub colour, lightened to 4.5:1+ */
+  --rh-font:'TASA Orbiter',Arial,sans-serif;
+  --rh-mono:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+
+/* ---------- page ---------- */
+html,body{background:var(--rh-bg)!important}
+body{background-image:none!important;color:var(--rh-text);font-family:var(--rh-font)}
+h1,h2,h3,h4,h5,h6{font-family:var(--rh-font);letter-spacing:-.02em}
+::selection{background:var(--rh-accent);color:var(--rh-on-accent)}
+
+/* square corners and no text shadows anywhere; a game mapping may give
+   real dots (radio buttons, lamps, punch holes) their round shape back */
+*,*::before,*::after{border-radius:0!important;text-shadow:none!important}
+
+/* every control shows a yellow focus outline */
+:focus-visible{outline:2px solid var(--rh-accent-line)!important;outline-offset:2px!important}
+
+/* code, pseudocode, trace tables, binary/hex and SQL stay monospaced */
+code,pre,kbd,samp,tt{font-family:var(--rh-mono)}
+
+/* figures and text that the scripts draw name each game's old fonts, which
+   no longer load: send them to the theme's two fonts (monospace stays mono) */
+svg [font-family],[style*="font-family"]{font-family:var(--rh-font)!important}
+svg [font-family*="mono" i],svg [font-family*="courier" i],
+[style*="font-family"][style*="mono" i],[style*="font-family"][style*="courier" i]{font-family:var(--rh-mono)!important}
+
+/* form controls: dark fill, light text, visible caret */
+input,select,textarea{background-color:var(--rh-panel-2);color:var(--rh-text);caret-color:var(--rh-accent);border-color:var(--rh-line-strong)}
+input::placeholder,textarea::placeholder{color:var(--rh-muted);opacity:1}
+select option{background:var(--rh-panel-2);color:var(--rh-text)}
+/* a locked answer (disabled after checking) must stay readable */
+input:disabled,select:disabled,textarea:disabled{opacity:1}
+
+/* links */
+a{color:var(--rh-accent-text)}
+a:hover{color:var(--rh-accent-text-hover)}
+
+/* scrollbars */
+*{scrollbar-color:var(--rh-line-strong) transparent}
+
+/* star specks: a mapping uses this on the welcome / title screen only,
+   e.g. body:has(.hero)(background-image:var(--rh-specks)!important) */
+:root{
+  --rh-specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23EDEBE5'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23FBD509'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* motion the theme adds stops for reduced-motion users */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* ========================== end of shared base ========================== */
+
+/* ---------- The Code Kitchen (IGCSE Ch8 Part 4) – mapping ----------
+   IGCSE Ch8 template: the question engine section is the same as in Track Day.
+   Station colours (--lc) come from LEVELS in the script and are lightened there. */
+:root{
+  --rh-game:#CA712F;                       /* hub colour #B5652A, lightened */
+  --tile:var(--rh-bg); --grout:var(--rh-bg); --ink:var(--rh-text); --muted:var(--rh-muted); --line:var(--rh-line-strong);
+  --card:var(--rh-panel); --steel1:var(--rh-panel); --steel2:var(--rh-panel); --codebg:var(--rh-bg);
+  --ok:var(--rh-good); --bad:var(--rh-bad); --part:var(--rh-part); --lc:var(--rh-game);
+  --body:var(--rh-font); --mono:var(--rh-mono);
+}
+body{line-height:1.6}
+h1,h2,h3{font-family:var(--rh-font);font-weight:700;letter-spacing:-.02em}
+.enum,.cbadge{font-family:var(--rh-font);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--rh-muted)}
+.cbadge{opacity:1}
+.dim,.sub{color:var(--rh-muted)}
+.link{color:var(--lc)}
+.dot,.rk,.dico{border-radius:50%!important}
+
+/* header: flat bar with a game-colour line instead of brushed steel */
+#hdr{background:var(--rh-panel);border-bottom:2px solid var(--rh-game);box-shadow:none;color:var(--rh-text)}
+.logo{color:var(--rh-text);font:700 13px/1.05 var(--rh-font);letter-spacing:.12em;text-transform:uppercase}
+.logo span:last-child{color:var(--rh-game);font-size:19px;letter-spacing:-.02em;text-transform:none}
+.hstage{font:500 16px var(--rh-font)}
+.dot{border:1px solid var(--rh-text)}
+.timer{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);box-shadow:none;color:var(--rh-text)}
+.timer span{font:500 10px var(--rh-font);letter-spacing:.12em;color:var(--rh-muted)}
+.timer b{font:500 20px/1 var(--rh-mono);color:var(--rh-accent-text)}
+.timer b i{color:var(--rh-muted);font-size:13px}
+
+/* buttons: yellow = do this next */
+.big{min-height:48px;background:var(--rh-accent);color:var(--rh-on-accent);box-shadow:none;font:500 12px var(--rh-font);letter-spacing:.12em;text-transform:uppercase;padding:0 24px}
+.big:hover{background:var(--rh-accent-hover)}
+.big:active{transform:none;box-shadow:none}
+.big.small{min-height:44px;font-size:12px;padding:0 18px}
+.ghost,#hdr .ghost{min-height:44px;background:transparent;color:var(--rh-text);border:1px solid var(--rh-line-strong);font:500 12px var(--rh-font);letter-spacing:.12em;text-transform:uppercase;padding:0 18px}
+.ghost:hover,#hdr .ghost:hover{border-color:var(--rh-muted);color:var(--rh-accent-text)}
+.ghost.small{padding:0 14px;font-size:11px}
+/* the menu has one start button per station: outlined, so yellow stays for the one main action */
+.dish .dbody .big{background:transparent;color:var(--rh-text);border:1px solid var(--rh-line-strong);min-height:44px}
+.dish .dbody .big:hover{border-color:var(--lc);color:var(--lc)}
+
+/* welcome: the only screen with star specks */
+body:has(.welcome){background-image:var(--rh-specks)!important}
+.hero h1{font:700 clamp(46px,7.5vw,80px)/.95 var(--rh-font);letter-spacing:-.045em;color:var(--rh-text)}
+.hero h1 span{color:var(--rh-game);font-style:normal}
+.lead{max-width:52ch}
+.saved{font-weight:500}
+.rules{color:var(--rh-muted)}
+.rk{color:var(--rh-on-accent)}
+.rk.first{background:var(--rh-good)}.rk.back{background:var(--rh-bad)}.rk.notes{background:var(--rh-text)}
+.pass{background:var(--rh-panel);border:1px solid var(--rh-line)}
+.ticket.main{-webkit-mask:none;mask:none;background:var(--rh-panel-2);box-shadow:none;border:1px solid var(--rh-line-strong)}
+.th,.sh{font:500 11px var(--rh-font);letter-spacing:.12em;text-transform:uppercase;color:var(--rh-muted)}
+.code.ac{font-size:12.5px}
+.code.ac .cur{background:rgba(251,213,9,.2);box-shadow:-4px 0 0 rgba(251,213,9,.2),4px 0 0 rgba(251,213,9,.2)}
+@keyframes fl{0%{background:rgba(251,213,9,.25)}100%{background:transparent}}
+.vars{border:1px dashed var(--rh-line-strong);color:var(--rh-text)}
+.vars b{color:var(--rh-accent-text);font-weight:500}
+.station{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong)}
+.station.on{border-color:var(--rh-game);box-shadow:inset 3px 0 0 var(--rh-game)}
+.badge.in{color:var(--rh-info)}.badge.outv{color:var(--rh-good)}
+.screenout{background:var(--rh-bg);border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+.screenout span{font-family:var(--rh-font);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rh-muted)}
+
+/* map: the menu */
+.map h2{font-size:34px;color:var(--rh-text)}
+.dish{background:var(--rh-panel);border:1px solid var(--rh-line);border-top:3px solid var(--lc);box-shadow:none}
+.dico{background:var(--rh-panel-2);border:1px solid var(--lc)}
+.dbody h3{color:var(--rh-text)}
+.dbody p{color:var(--rh-muted)}
+.dbody .mstat{color:var(--rh-text)}
+
+/* stage: the ticket rail */
+.stitle h2{color:var(--rh-text)}
+.stitle .enum{color:var(--lc)}
+.rail .bar{background:var(--rh-line-strong);border:0;height:3px}
+.tk{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);border-top:3px solid var(--rh-line-strong);color:var(--rh-muted)}
+.tk.first{border-top-color:var(--rh-good)}.tk.first b{color:var(--rh-good)}
+.tk.second{border-top-color:var(--rh-good-2)}.tk.second b{color:var(--rh-good-2-text)}
+.tk.part{border-top-color:var(--rh-part)}.tk.part b{color:var(--rh-part)}
+.tk.none{border-top-color:var(--rh-bad);background:var(--rh-panel-2)}.tk.none b{color:var(--rh-bad)}
+.tk.cur{border-color:var(--rh-accent-line);border-top-color:var(--rh-accent-line);box-shadow:none;color:var(--rh-text)}
+.raillab{font:500 11px var(--rh-font);letter-spacing:.12em;text-transform:uppercase;color:var(--rh-muted)}
+.card{background:var(--rh-panel);border:1px solid var(--rh-line);border-top:3px solid var(--lc);box-shadow:none}
+.card::before,.clip{display:none}
+.tickethead{border-bottom:1px solid var(--rh-line);font-family:var(--rh-font)}
+.tno{font:500 14px var(--rh-mono);color:var(--lc)}
+.tickethead .mk{font-weight:500}
+.tickethead .att{color:var(--rh-muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.src{color:var(--rh-muted);background:transparent;border:1px solid var(--rh-line-strong);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px 4px 6px}
+.prompt{line-height:1.6}
+pre.optcode{background:var(--rh-bg);border:1px solid var(--rh-line-strong);border-left:3px solid var(--lc);color:var(--rh-text)}
+pre.optcode .arr{color:var(--rh-text)}
+.stmt small{color:var(--rh-bad)}
+
+/* ---------- question engine (same in all four Ch8 games) ---------- */
+/* code: monospaced, keywords in the landing page's code pink */
+pre.code,.bug,.build{background:var(--rh-bg);border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+pre.code{border-left:3px solid var(--lc)}
+.k{color:var(--rh-code-key)}.s{color:var(--rh-good-2-text)}.n{color:var(--rh-part)}.c{color:var(--rh-dim)}
+pre.code .arr,code .arr,.arr{color:var(--rh-text)}
+.fw select,.fw input,.tt.trace input,.fixsel select{background:var(--rh-panel-2);border:1px solid var(--lc);color:var(--rh-text);min-height:36px}
+.tt.trace input{border-color:var(--rh-line-strong)}
+.tt.trace input:focus{border-color:var(--rh-accent-line)}
+.fixsel select{border-color:var(--rh-part)}
+.fw.ok select,.fw.ok input{border-color:var(--rh-good);background:var(--rh-panel-2)}
+.fw.bad select,.fw.bad input{border-color:var(--rh-bad);background:var(--rh-panel-2)}
+.corr{color:var(--rh-good);background:var(--rh-panel-2);border:1px solid var(--rh-good)}
+.corr::before{content:"✓ "}
+
+/* tables */
+.tt th,.tt td,table.rt td,table.rt th{border:1px solid var(--rh-line-strong);background:var(--rh-panel)}
+.tt th,table.rt th{background:var(--rh-panel-2);font:500 13px var(--rh-font);letter-spacing:.08em;text-transform:uppercase;color:var(--rh-muted)}
+.tt.trace th,.tt.model th{font-family:var(--rh-mono);letter-spacing:0;text-transform:none;color:var(--rh-text)}
+.tt td.mono{color:var(--rh-text)}
+.cmk.ok{color:var(--rh-good)}.cmk.no{color:var(--rh-bad)}
+
+/* options, chips, sorting */
+.opt,.chip,.tile,.stmt{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+.opt{min-height:48px}
+.opt:hover:not(:disabled),.chip:hover:not(:disabled),.tile:hover,.stmt:hover:not(:disabled){border-color:var(--rh-muted)}
+.opt .let{background:transparent;border:1px solid var(--rh-muted);color:var(--rh-muted);font:500 14px var(--rh-font)}
+.opt.sel,.chip.sel,.stmt.sel{border-color:var(--rh-text);background:var(--rh-sel);box-shadow:inset 3px 0 0 var(--rh-text)}
+.opt.sel .let{background:var(--rh-text);border-color:var(--rh-text);color:var(--rh-bg)}
+.opt.ok,.chip.ok,.stmt.ok,.ch.ok{border-color:var(--rh-good)!important;background:var(--rh-panel-2)!important;box-shadow:none}
+.opt.bad,.chip.bad,.stmt.bad,.ch.bad{border-color:var(--rh-bad)!important;background:var(--rh-panel-2)!important;box-shadow:none}
+.chip.miss,.stmt.miss,.ch.miss{border-color:var(--rh-good)!important;background:var(--rh-panel-2)!important}
+.opt.ok .let{background:var(--rh-good);border-color:var(--rh-good);color:var(--rh-on-fill)}
+.opt.bad .let{background:var(--rh-bad);border-color:var(--rh-bad);color:var(--rh-on-fill)}
+.opt.ok::after,.chip.ok::after,.stmt.ok::after{content:"✓";color:var(--rh-good);font-weight:700;margin-left:8px}
+.opt.bad::after,.chip.bad::after,.stmt.bad::after{content:"✗";color:var(--rh-bad);font-weight:700;margin-left:8px}
+.opt.ok::after,.opt.bad::after{margin-left:auto;padding-left:10px}
+.chip.miss::after,.stmt.miss::after{content:"missed";color:var(--rh-good);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-left:8px}
+.opt:disabled,.chip:disabled,.stmt:disabled{opacity:1;color:var(--rh-text)}
+.chip small{color:var(--rh-good)}
+.cnt{color:var(--lc)}
+.tray{background:var(--rh-panel-2);border:1px dashed var(--rh-line-strong)}
+.bin{background:var(--rh-panel);border:1px solid var(--rh-line-strong)}
+.bin:hover{box-shadow:none;border-color:var(--rh-muted)}
+.bin-h{background:var(--rh-panel-2);color:var(--rh-text);font:500 12px var(--rh-font);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--rh-line-strong);padding:10px 6px}
+
+/* build from tiles */
+.build{border-left:3px solid var(--lc)}
+.build-h{font:500 11px var(--rh-font);letter-spacing:.12em;text-transform:uppercase;color:var(--rh-muted)}
+.bl{color:var(--rh-text)}
+.bl:hover:not(:disabled){background:var(--rh-panel-2)}
+.ln{color:var(--rh-dim)}
+
+/* bug hunt */
+.bugline{color:var(--rh-text);border:1px solid transparent}
+.bugline:hover:not(:disabled){border-color:var(--rh-muted)}
+.bugrow.flag{background:rgba(233,185,73,.1)}
+.bugrow.flag .bugline{border-color:var(--rh-part)}
+.bugrow.ok .bugline{border-color:var(--rh-good)}
+.bugrow.bad .bugline,.bugrow.miss .bugline{border-color:var(--rh-bad)}
+.fixsel span{color:var(--rh-muted)}
+.fixans{color:var(--rh-good)}
+.fixans::before{content:"✓ "}
+/* feedback: flat panels with a coloured left line, not solid colour blocks */
+.msg{color:var(--rh-bad)}
+.banner{background:var(--rh-panel-2);color:var(--rh-text);border:1px solid var(--rh-line-strong);border-left:3px solid var(--rh-line-strong);padding:12px 16px}
+.banner b{font:700 20px/1 var(--rh-font);letter-spacing:-.01em;animation:none}
+.banner.first,.banner.second,.banner.part,.banner.none,.banner.back{background:var(--rh-panel-2)}
+.banner.first b,.banner.second b{color:var(--rh-good)}
+.banner.part b{color:var(--rh-part)}
+.banner.none b,.banner.back b{color:var(--rh-bad)}
+.banner.first,.banner.second{border-left-color:var(--rh-good)}
+.banner.part{border-left-color:var(--rh-part)}
+.banner.none,.banner.back{border-left-color:var(--rh-bad)}
+.banner.first b::before,.banner.second b::before{content:"✓ "}
+.banner.none b::before,.banner.back b::before{content:"✗ "}
+.tip{background:var(--rh-panel-2);border:1px solid var(--rh-line);border-left:3px solid var(--rh-accent-line)}
+.tiph,.rph{font:500 12px var(--rh-font);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--rh-text)}
+.replay{background:var(--rh-panel);background-image:none;border:1px solid var(--rh-line-strong);border-left:3px solid var(--lc)}
+.rph{color:var(--lc)}
+.mps .ok .mi{color:var(--rh-good)}.mps .no .mi{color:var(--rh-bad)}.mps .na{color:var(--rh-muted)}
+
+/* recap dialog (the lesson) */
+dialog{background:var(--rh-panel);color:var(--rh-text);border:1px solid var(--rh-line-strong);line-height:1.6}
+dialog::backdrop{background:var(--rh-veil,rgba(8,8,8,.85))}
+.rh{border-bottom:2px solid var(--lc)}
+.rh h2{color:var(--rh-text)}
+.rh p{color:var(--rh-muted)}
+#recapBody h3{color:var(--rh-text)}
+.dfoot{background:var(--rh-panel);border-top:1px solid var(--rh-line)}
+
+/* service complete + the critic's review */
+.clear h2{color:var(--rh-text)}
+.bigpts{font:500 48px/1 var(--rh-mono);color:var(--rh-accent-text)}
+.bigpts span{color:var(--rh-muted);font-family:var(--rh-font)}
+.review{background:var(--rh-panel);border:1px solid var(--rh-line);border-top:3px solid var(--rh-game);box-shadow:none}
+.verdict{border-top:1px solid var(--rh-line-strong);border-bottom:1px solid var(--rh-line-strong)}
+.stars{color:var(--rh-accent-text)}
+.stars i{color:var(--rh-line-strong)}
+.rname{font:700 30px/1.1 var(--rh-font);font-style:normal;color:var(--rh-text)}
+.hs th,.hs td{border-bottom:1px solid var(--rh-line-strong)}
+.hs th{font:500 11px var(--rh-font);letter-spacing:.12em;color:var(--rh-muted)}
+.hs td.num{font:500 18px var(--rh-mono);color:var(--rh-accent-text)}
+.bar{background:var(--rh-bg);border:1px solid var(--rh-line-strong)}
+
+@media (max-width:560px){
+  .hero h1{font-size:48px}
+  .big{padding:0 18px}
+  #hdr .ghost.small{padding:0 10px;letter-spacing:.06em}
+  .timer{padding:3px 8px}
+}
+
+/* ==========================================================================
+   Colour modes. Everything above is dark. Light and disco only
+   redefine the tokens. The course bar's button sets data-mode on <html>.
+   ========================================================================== */
+:root{
+  --rh-rule:#1C1C1C; --rh-dim:#7E847E; --rh-good-2:#A9E8C2; --rh-good-2-text:#A9E8C2;
+  --rh-soft:#C8C5BC; --rh-soft-2:#DCD9D0; --rh-wire:#5A5F5A; --rh-wire-2:#6A6F6A;
+  --rh-sel:#1F1F1F; --rh-belt:#1A1A1A; --rh-edge:#3A3A3A; --rh-stripe:#0C0C0C; --rh-info:#7FB8E6;
+  --rh-accent-text:#FBD509; --rh-accent-text-hover:#FFE34D; --rh-accent-line:#FBD509; --rh-on-fill:#080808;
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%231B1B1B' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M982.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1042.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1062.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23EDEBE5' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23979D97' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M822.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M882.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M902.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M922.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M942.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E"); --rh-floor-w:1760px;
+}
+:root[data-mode=light]{
+  color-scheme:light;
+  --rh-bg:#F3F5F4; --rh-panel:#FFFFFF; --rh-panel-2:#E9EDEB; --rh-line:#CFD5D2; --rh-line-strong:#8B938F; --rh-rule:#D8DDDA;
+  --rh-text:#111417; --rh-muted:#4E5653; --rh-dim:#59615E; --rh-paper:#FFFFFF;
+  --rh-code-key:#B0123F; --rh-good:#1A6E40; --rh-good-2:#BDE7CD; --rh-good-2-text:#1A6E40; --rh-bad:#B3261E; --rh-part:#7A4F00;
+  --rh-soft:#4E5653; --rh-soft-2:#D8DDDA; --rh-wire:#8B938F; --rh-wire-2:#6B736F;
+  --rh-sel:#DCE3E0; --rh-belt:#D8DDDA; --rh-edge:#A9B1AD; --rh-stripe:#F6F8F7; --rh-info:#1F5F95;
+  --rh-accent-text:#6B5400; --rh-accent-text-hover:#111417; --rh-accent-line:#111417; --rh-on-fill:#FFFFFF;
+  --rh-veil:rgba(17,20,23,.6);
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%23DDE2DF' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' stroke='%23111417' d='M23 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M63 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M503 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M983 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1043 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1063 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1103 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1463 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1563 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%23111417' stroke='%23111417' d='M183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M223 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M263 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M663 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M763 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M783 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1143 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1683 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1743 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%238B938F' stroke='%23111417' d='M343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M383 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M443 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M823 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M883 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M903 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M923 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M943 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1403 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1423 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3C/svg%3E"); --rh-specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23111417'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23111417'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-mode=disco]{
+  --rh-bg:#1C0A24; --rh-panel:#270F31; --rh-panel-2:#34163F; --rh-line:#4C255A; --rh-line-strong:#7A4A8A; --rh-rule:#3B1A47;
+  --rh-text:#FFF4E6; --rh-muted:#CDB4D3; --rh-dim:#B79BBE;
+  --rh-code-key:#FF7DB0; --rh-good:#4FE0A0; --rh-good-2:#BDF2D6; --rh-good-2-text:#BDF2D6; --rh-bad:#FF8A78; --rh-part:#FFB938;
+  --rh-soft:#E3CFE6; --rh-soft-2:#E3CFE6; --rh-wire:#7A4A8A; --rh-wire-2:#9A6BAA;
+  --rh-sel:#4A2358; --rh-belt:#34163F; --rh-edge:#7A4A8A; --rh-stripe:#220D2B; --rh-info:#79B8FF;
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20'%3E%3Cpath fill='%2334163F' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF7DB0' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%233ED9C8' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF9A4D' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%2379B8FF' d='M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23B9E35C' d='M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E"); --rh-floor-w:800px;
+}
+:root{--rh-c1:#CA712F;--rh-c1s:rgba(202,113,47,.14);--rh-c2:#B16BC7;--rh-c2s:rgba(177,107,199,.14);--rh-c3:#398FBA;--rh-c3s:rgba(57,143,186,.14);}
+:root[data-mode=light]{--rh-game:#9C5724;--rh-c1:#9C5724;--rh-c1s:rgba(156,87,36,.14);--rh-c2:#6D3A7D;--rh-c2s:rgba(109,58,125,.14);--rh-c3:#2C6E8F;--rh-c3s:rgba(44,110,143,.14);}
+:root[data-mode=disco]{--rh-game:#3ED9C8;--rh-c1:#3ED9C8;--rh-c1s:rgba(62,217,200,.14);--rh-c2:#FF7DB0;--rh-c2s:rgba(255,125,176,.14);--rh-c3:#FF9A4D;--rh-c3s:rgba(255,154,77,.14);}
+/* light and disco: what the shared tokens cannot reach */
+.rk.first,.rk.back{color:var(--rh-on-fill)}.rk.notes{color:var(--rh-bg)}
 </style>
 
 <meta name="description" content="Chapter 8 · Part 4: The Code Kitchen. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
@@ -304,26 +625,46 @@ table.rt th{background:#EEF0EC}
 <link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
+<script id="cshub-mode-first">(function(){var m=null;try{m=localStorage.getItem('cshub-mode')}catch(e){}document.documentElement.setAttribute('data-mode',/^(light|dark|disco)$/.test(m||'')?m:'disco')})();</script>
 <style id="cshub-style">
 #cshub-bar,#cshub-bar *{all:revert;box-sizing:border-box}
-#cshub-bar{display:flex!important;align-items:center;gap:10px;position:relative;z-index:2147483000;margin:0;padding:0 14px;min-height:42px;
-  background:#16213a;color:#fff;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
-#cshub-bar .cshub-a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
-#cshub-bar .cshub-a:hover,#cshub-bar .cshub-a:focus-visible{background:rgba(255,255,255,.14);outline:none}
-#cshub-bar .cshub-a:focus-visible{box-shadow:0 0 0 2px #FFD27A}
-#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#AEB8CC;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#AEB8CC;font:500 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:7px 8px;border-radius:8px;white-space:nowrap}
-#cshub-bar .cshub-reset:hover,#cshub-bar .cshub-reset:focus-visible{color:#fff;background:rgba(255,255,255,.14);outline:none}
-#cshub-bar .cshub-next{background:#2B4C8C}
+#cshub-bar{display:flex!important;align-items:center;gap:6px;position:relative;z-index:2147483000;margin:0;padding:0 10px;min-height:42px;
+  background:#080808;color:#EDEBE5;font:500 11px/1.2 'TASA Orbiter',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #1C1C1C}
+#cshub-bar .cshub-a{color:#EDEBE5;text-decoration:none;padding:0 10px;min-height:41px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
+#cshub-bar .cshub-a:hover{color:#FBD509}
+#cshub-bar .cshub-a:focus-visible,#cshub-bar .cshub-reset:focus-visible{outline:2px solid #FBD509;outline-offset:-2px;color:#FBD509}
+#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#979D97;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#979D97;font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:0 10px;min-height:41px;white-space:nowrap}
+#cshub-bar .cshub-reset:hover{color:#FBD509}
+#cshub-bar .cshub-next{color:#FBD509}
+#cshub-bar .cshub-next:hover{color:#FFE34D}
 #cshub-bar .cshub-short{display:none}
 #cshub-bar .cshub-next>span{max-width:260px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
-@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 8px;gap:4px}
-  #cshub-bar .cshub-next>span{max-width:120px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
+@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 2px;gap:0;letter-spacing:.08em}
+  #cshub-bar .cshub-a,#cshub-bar .cshub-reset{padding:0 8px}
+  #cshub-bar .cshub-next>span{max-width:130px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
 @media print{#cshub-bar{display:none!important}}
+
+#cshub-bar{background:var(--rh-bg);color:var(--rh-text);border-bottom-color:var(--rh-rule)}
+#cshub-bar .cshub-a{color:var(--rh-text)}
+#cshub-bar .cshub-mid,#cshub-bar .cshub-reset{color:var(--rh-muted)}
+#cshub-bar .cshub-next,#cshub-bar .cshub-a:hover,#cshub-bar .cshub-reset:hover{color:var(--rh-accent-text)}
+#cshub-bar .cshub-next:hover{color:var(--rh-accent-text-hover)}
+#cshub-bar .cshub-mode{background:none;border:1px solid var(--rh-line-strong);cursor:pointer;color:var(--rh-text);font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:0 10px;min-height:32px;min-width:68px;white-space:nowrap}
+#cshub-bar .cshub-mode:hover{color:var(--rh-accent-text);border-color:var(--rh-accent-line)}
+#cshub-bar .cshub-a:focus-visible,#cshub-bar .cshub-reset:focus-visible,#cshub-bar .cshub-mode:focus-visible{outline-color:var(--rh-accent-line);color:var(--rh-accent-text)}
+#cshub-floor{height:20px;margin:0;padding:0;background:var(--rh-bg) var(--rh-floor) 0 0/var(--rh-floor-w) 20px repeat-x;animation:cshub-floor 176s steps(88) infinite}
+:root[data-mode=disco] #cshub-floor{animation:cshub-floor 80s steps(40) infinite}
+@keyframes cshub-floor{to{background-position-x:calc(-1*var(--rh-floor-w))}}
+@media (max-width:640px){#cshub-bar .cshub-mode{padding:0 8px;min-width:60px}}
+@media (max-width:389px){#cshub-bar .cshub-next>span{max-width:100px}}
+@media (prefers-reduced-motion:reduce){#cshub-floor{animation:none!important}}
+@media print{#cshub-floor{display:none!important}}
 </style>
 </head>
 <body>
-<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 8 · Part 4 · The Code Kitchen</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch8-summit-push/" title="Next: Chapter 8 · Part 5 – Summit Push"><span><span class="cshub-long">Next: </span>Summit Push</span> →</a></nav>
+<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 8 · Part 4 · The Code Kitchen</span><button class="cshub-mode" type="button">disco</button><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch8-summit-push/" title="Next: Chapter 8 · Part 5 – Summit Push"><span><span class="cshub-long">Next: </span>Summit Push</span> →</a></nav>
+<div id="cshub-floor" aria-hidden="true"></div>
 <script>window.CSHUB={"course": "igcse", "folder": "ch8-code-kitchen", "key": "code-kitchen-ch8-v1", "legacy": ["cshub-igcse-ch8-code-kitchen-v1"]};</script>
 
 <header id="hdr"></header>
@@ -340,7 +681,7 @@ const LEVELS = [
 /* ====================================================== STATION 1 */
 {
   id:'L1', name:'The Prep Station', sub:'Procedures: PROCEDURE … ENDPROCEDURE, CALL and parameters',
-  color:'#B5652A', icon:'knife',
+  color:'var(--rh-c1)', icon:'knife',
   recap:`
   <h3>Subroutines</h3>
   <p>A <b>subroutine</b> is a named block of code that performs a task. It is written once and can be used again and again. There are two kinds: <b>procedures</b> and <b>functions</b>.</p>
@@ -407,7 +748,7 @@ const LEVELS = [
 /* ====================================================== STATION 2 */
 {
   id:'L2', name:'The Sauce Station', sub:'Functions: RETURNS and RETURN; local and global variables',
-  color:'#6D3A7D', icon:'pan',
+  color:'var(--rh-c2)', icon:'pan',
   recap:`
   <h3>Functions</h3>
   <pre class="code">${'FUNCTION Discount(Price : REAL) RETURNS REAL\n    RETURN Price * 0.9\nENDFUNCTION\n\nNewPrice ← Discount(12.00)'}</pre>
@@ -483,7 +824,7 @@ const LEVELS = [
 /* ====================================================== STATION 3 */
 {
   id:'L3', name:'The Spice Rack', sub:'Library routines: MOD, DIV, ROUND and RANDOM',
-  color:'#2C6E8F', icon:'jar',
+  color:'var(--rh-c3)', icon:'jar',
   recap:`
   <h3>Library routines</h3>
   <p>A <b>library routine</b> is a routine that has already been written and tested, ready to use, like a jar from the spice rack.</p>
@@ -554,7 +895,7 @@ const LEVELS = [
 /* ====================================================== FINAL */
 {
   id:'F', name:'The Critic’s Table', sub:'Exam-style Paper 2 questions, with full mark points',
-  color:'#262626', icon:'cloche', final:true,
+  color:'var(--rh-text)', icon:'cloche', final:true,
   recap:`
   <p>The critic has ordered <b>exam-style Paper 2 questions</b>, each with full mark points. You still get one send-back and a chef's tip.</p>
   <h3>Chef's notes before you serve</h3>
@@ -1028,7 +1369,7 @@ function showQ(){
       <div class="tickethead"><span class="tno">Order ${String(S.qi+1).padStart(2,'0')}</span><span class="mk">${q.marks} ${q.marks===1?'mark':'marks'}</span>${st.done?'':`<span class="att" id="att">${st.tries?'Second go':'First go'}</span>`}</div>
       <div class="cbody">
       <h3>${esc(q.title)}</h3>
-      ${q.src?`<div class="src">${icon('cloche',18,'#262626')} Exam-style question</div>`:''}
+      ${q.src?`<div class="src">${icon('cloche',18,'var(--rh-muted)')} Exam-style question</div>`:''}
       <div class="prompt">${arrows(q.prompt)}</div>
       <div id="ia" class="ia"></div>
       <div id="fb" aria-live="polite"></div>
@@ -1051,7 +1392,7 @@ function check(q, st){
   if(res.score===q.marks || st.tries>=2){ st.done=true; if(st.tries===1&&res.score===q.marks) S.combo++; else S.combo=0; renderInteraction(q,$('#ia'),st,'review'); showFeedback(q, st, res, false); const at=$('#att'); if(at) at.remove(); }
   else {
     $('#fb').innerHTML = `<div class="banner back"><b>SENT BACK</b><span>${res.score}/${q.marks} so far. You have one more go: read the chef's tip, change your answer and check again.</span></div>
-      <div class="tip">${icon('hat',28,'#22272B')}<div><div class="tiph">Chef's tip</div><p>${arrows(q.hint)}</p></div></div>`;
+      <div class="tip">${icon('hat',28,'var(--rh-soft)')}<div><div class="tiph">Chef's tip</div><p>${arrows(q.hint)}</p></div></div>`;
     const at=$('#att'); if(at) at.textContent='Second go';
     setActs(q, st); $('#fb').scrollIntoView({block:'nearest', behavior:REDUCED?'auto':'smooth'});
   }
@@ -1141,6 +1482,27 @@ tick(); setInterval(tick,2000); addEventListener('pagehide',tick);
  if(!confirm('Reset your progress in this resource? Your saved answers and scores here will be cleared.'))return;
  window.__cshubReset=true; var C=window.CSHUB; try{ if(C.clear) C.clear(); var all=JSON.parse(localStorage.getItem('cshub-progress')||'{}'); delete all[C.course+'/'+C.folder]; localStorage.setItem('cshub-progress',JSON.stringify(all)); }catch(e){}
  location.reload(); });})();
+(function () {
+  // colour modes: Light / Dark / Disco, remembered in this browser (cshub-mode)
+  var root = document.documentElement, M = ['light', 'dark', 'disco'];
+  var all = document.querySelector('.modes'), one = document.querySelector('#cshub-bar .cshub-mode');
+  function saved() { try { var m = localStorage.getItem('cshub-mode'); return M.indexOf(m) < 0 ? 'disco' : m; } catch (e) { return root.getAttribute('data-mode') || 'disco'; } }
+  function show(m) {
+    root.setAttribute('data-mode', m);
+    if (all) [].forEach.call(all.children, function (b) { b.setAttribute('aria-pressed', b.dataset.m === m ? 'true' : 'false'); });
+    if (one) {
+      one.textContent = m;
+      one.setAttribute('aria-label', 'Colour mode: ' + m + '. Change to ' + M[(M.indexOf(m) + 1) % 3]);
+    }
+    window.dispatchEvent(new Event('cshub-mode'));
+  }
+  function pick(m) { try { localStorage.setItem('cshub-mode', m); } catch (e) {} show(m); }
+  if (all) all.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.dataset.m); });
+  if (one) one.addEventListener('click', function () { pick(M[(M.indexOf(root.getAttribute('data-mode')) + 1) % 3]); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) show(saved()); });              // back button
+  window.addEventListener('storage', function (e) { if (e.key === 'cshub-mode') show(saved()); });   // changed in another tab
+  show(saved());
+})();
 </script>
 </body>
 </html>
