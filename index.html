@@ -44,11 +44,14 @@
 
   /* intro, with the star specks */
   header{background-image:var(--specks);border-bottom:1px solid var(--rule)}
-  .intro{max-width:1100px;margin:0 auto;padding:48px 32px 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-  .badge{grid-column:1;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text)}
-  header h1{grid-column:1;margin:0;font-weight:700;font-size:clamp(32px,5vw,48px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+  .intro{max-width:1100px;margin:0 auto;padding:32px 32px 36px;display:grid;grid-template:auto 1fr / minmax(0,1.2fr) minmax(0,1fr);gap:12px 48px;align-items:start}
+  /* every hub has the same title, so the course name is the thing to spot next */
+  .badge{grid-column:1;font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.02em;color:var(--accent-text)}
+  /* the title: same words, size and place as on the landing page */
+  header h1{margin:0;padding:30px 20px 0;font-weight:700;font-size:36px;line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+  @media (min-width:1001px){header h1{padding:20px 0 0;font-size:clamp(44px,min(6vw,14vh - 40px),124px);line-height:1.05;white-space:nowrap;text-align:center}}
   header p{grid-column:1;margin:0;max-width:56ch;color:var(--muted)}
-  .side{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;gap:18px;align-self:end}
+  .side{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:18px}
 
   /* the student's own progress (added by the script) */
   .mine{display:grid;gap:8px;border:1px solid var(--line);background:var(--panel);padding:14px 16px;font-size:13px}
@@ -95,8 +98,8 @@
   footer .disc{display:block;margin-top:6px}
 
   @media (max-width:860px){
-    .intro{grid-template-columns:minmax(0,1fr);padding:36px 20px 28px}
-    .side{grid-column:1;grid-row:auto}
+    .intro{grid-template:none / minmax(0,1fr);padding:24px 20px 28px}
+    .side{grid-column:1;grid-row:auto;margin-top:12px}
     .top{padding:12px 20px}
     main{padding:0 20px 48px;margin-top:24px}
     footer{padding:14px 20px 28px}
@@ -168,9 +171,9 @@
 </div>
 <div class="floor" aria-hidden="true"></div>
 <header>
+  <h1>Computer Science, One bit at a time</h1>
   <div class="intro">
   <div class="badge">Cambridge IGCSE · 0478</div>
-  <h1>Computer Science Revision Hub</h1>
   <p>Revise and practise every chapter of the syllabus. Work through each topic step by step, then test yourself on exam-style questions with full mark points.</p>
   <div class="side" id="side"></div>
   </div>
