@@ -441,7 +441,7 @@ body:has(.hero){background-image:var(--rh-specks)!important}
 .opt.wrong .spool,.opt.sel.wrong .spool{background:var(--rh-bad);border-color:var(--rh-bad)}
 .opt.sel.right::after{color:#1C7A45}
 .opt.sel.wrong::after{color:#B3261E}
-.opt:disabled{color:inherit}
+.opt:disabled:not(.sel){color:inherit}
 
 /* fill-in rows */
 .frow{border-bottom:1px dotted var(--rh-line-strong)}
