@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Software Symphony – Chapter 4 · Software</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Mulish:ital,wght@0,400;0,600;0,800;1,400&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --velvet:#5A0F31; --plum:#8B1E5B; --gold:#C9A227; --gold2:#E8C964; --cream:#FBF6EC; --paper:#FFFDF8;
@@ -234,6 +231,296 @@ input.tx{border:2px solid #CDB9C4;border-radius:8px;padding:6px 8px;width:min(32
   .prog{padding:18px 14px}
   .ovr{grid-template-columns:1fr}
 }
+</style><style id="rh-theme">
+/* ==========================================================================
+   Revision Hub theme – shared base (master copy)
+   rh-restyle.py inlines it into every game as one style block with the id
+   rh-theme, straight after the game's own stylesheet. Each game's own mapping (games/<file>.css)
+   is appended after this base in the same block.
+   Look: matches https://draper1974.github.io/ (December 2026 redesign).
+   Rules: square corners, 1 px lines, no shadows, glows, gradients or emoji.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;700&family=Geist+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --rh-bg:#080808;
+  --rh-panel:#0E0E0E;
+  --rh-panel-2:#151515;
+  --rh-line:#222222;
+  --rh-line-strong:#2A2A2A;
+  --rh-text:#EDEBE5;
+  --rh-muted:#979D97;
+  --rh-accent:#FBD509;
+  --rh-accent-hover:#FFE34D;
+  --rh-on-accent:#080808;
+  --rh-code-key:#FF6B8A;
+  --rh-good:#57D38C;
+  --rh-bad:#FF7A6B;
+  --rh-part:#E9B949;          /* part marks: amber, 10:1 on the page */
+  --rh-paper:#EDEBE5;
+  --rh-ink:#111417;
+  --rh-game:#FBD509;          /* set per game: its hub colour, lightened to 4.5:1+ */
+  --rh-font:'TASA Orbiter',Arial,sans-serif;
+  --rh-mono:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+
+/* ---------- page ---------- */
+html,body{background:var(--rh-bg)!important}
+body{background-image:none!important;color:var(--rh-text);font-family:var(--rh-font)}
+h1,h2,h3,h4,h5,h6{font-family:var(--rh-font);letter-spacing:-.02em}
+::selection{background:var(--rh-accent);color:var(--rh-on-accent)}
+
+/* square corners and no text shadows anywhere; a game mapping may give
+   real dots (radio buttons, lamps, punch holes) their round shape back */
+*,*::before,*::after{border-radius:0!important;text-shadow:none!important}
+
+/* every control shows a yellow focus outline */
+:focus-visible{outline:2px solid var(--rh-accent-line)!important;outline-offset:2px!important}
+
+/* code, pseudocode, trace tables, binary/hex and SQL stay monospaced */
+code,pre,kbd,samp,tt{font-family:var(--rh-mono)}
+
+/* figures and text that the scripts draw name each game's old fonts, which
+   no longer load: send them to the theme's two fonts (monospace stays mono) */
+svg [font-family],[style*="font-family"]{font-family:var(--rh-font)!important}
+svg [font-family*="mono" i],svg [font-family*="courier" i],
+[style*="font-family"][style*="mono" i],[style*="font-family"][style*="courier" i]{font-family:var(--rh-mono)!important}
+
+/* form controls: dark fill, light text, visible caret */
+input,select,textarea{background-color:var(--rh-panel-2);color:var(--rh-text);caret-color:var(--rh-accent);border-color:var(--rh-line-strong)}
+input::placeholder,textarea::placeholder{color:var(--rh-muted);opacity:1}
+select option{background:var(--rh-panel-2);color:var(--rh-text)}
+/* a locked answer (disabled after checking) must stay readable */
+input:disabled,select:disabled,textarea:disabled{opacity:1}
+
+/* links */
+a{color:var(--rh-accent-text)}
+a:hover{color:var(--rh-accent-text-hover)}
+
+/* scrollbars */
+*{scrollbar-color:var(--rh-line-strong) transparent}
+
+/* star specks: a mapping uses this on the welcome / title screen only,
+   e.g. body:has(.hero)(background-image:var(--rh-specks)!important) */
+:root{
+  --rh-specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23EDEBE5'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23FBD509'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* motion the theme adds stops for reduced-motion users */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* ========================== end of shared base ========================== */
+
+/* ---------- Software Symphony (IGCSE Ch4) – mapping ---------- */
+:root{
+  --rh-game:#DB58A1;                       /* hub colour #8B1E5B, lightened */
+  --velvet:var(--rh-text); --plum:var(--rh-game); --gold:var(--rh-accent); --gold2:var(--rh-part);
+  --cream:var(--rh-bg); --paper:var(--rh-panel); --ink:var(--rh-text); --muted:var(--rh-muted); --line:var(--rh-line);
+  --ok:var(--rh-good); --ok2:var(--rh-good-2); --part:var(--rh-part); --bad:var(--rh-bad); --todo:var(--rh-line-strong);
+  --mc:var(--rh-game); --c:var(--rh-game);
+  --hf:var(--rh-font); --bf:var(--rh-font); --mf:var(--rh-mono);
+}
+body{line-height:1.6}
+h1,h2,h3{font-family:var(--rh-font);font-style:normal!important;font-weight:700;letter-spacing:-.02em}
+
+/* header: flat, the curtain becomes a 2 px game-colour line */
+header{background:var(--rh-bg);color:var(--rh-text);border-bottom:1px solid var(--rh-rule);box-shadow:none}
+.curtain{height:2px;background:var(--rh-game)}
+.logo{font-family:var(--rh-font);font-style:normal;font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--rh-text)}
+.logo .clef{color:var(--rh-game)}
+.hmid{color:var(--rh-muted)}
+.hmid b{color:var(--rh-text)}
+.hbtn{min-height:44px;background:transparent;border:1px solid var(--rh-line-strong);color:var(--rh-text);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:0 14px}
+.hbtn:hover{background:transparent;border-color:var(--rh-muted);color:var(--rh-accent-text)}
+.score{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-accent-text);padding:6px 10px}
+
+/* cards and buttons */
+.card{background:var(--rh-panel);border:1px solid var(--rh-line);box-shadow:none}
+.btn,.btn.gold{min-height:44px;background:var(--rh-accent);color:var(--rh-on-accent);border:1px solid var(--rh-accent-line);box-shadow:none;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:0 22px}
+.btn:hover,.btn.gold:hover{filter:none;background:var(--rh-accent-hover);border-color:var(--rh-accent-hover)}
+.btn:disabled{background:transparent;color:var(--rh-muted);border-color:var(--rh-line-strong)}
+.btn.ghost{background:transparent;color:var(--rh-text);border:1px solid var(--rh-line-strong)}
+.btn.ghost:hover{border-color:var(--rh-muted);color:var(--rh-accent-text)}
+
+/* welcome: the only screen with star specks */
+body:has(.hero){background-image:var(--rh-specks)!important}
+.hero h1{font-size:46px;letter-spacing:-.035em;color:var(--rh-text)}
+.hero .kicker{font-size:11px;font-weight:500;letter-spacing:.12em;color:var(--rh-game)}
+.stage{background:var(--rh-panel);border:1px solid var(--rh-line);border-top:3px solid var(--rh-game)}
+.stage:before,.stage .spot{display:none}
+.stage h3{font-family:var(--rh-font);font-size:11px;font-weight:500;letter-spacing:.12em;color:var(--rh-muted)}
+.tier{border:1px solid var(--rh-line-strong);color:var(--rh-muted)}
+.tier.on{color:var(--rh-text);border-color:var(--rh-game);background:var(--rh-panel-2);box-shadow:none}
+.tier.paused{border-color:var(--rh-bad);background:var(--rh-panel-2)}
+.ovr div{border:1px dashed var(--rh-line-strong);color:var(--rh-muted)}
+.ovr div i{color:var(--rh-part);letter-spacing:.12em}
+.chip-int{background:var(--rh-bad);color:var(--rh-on-fill)}
+.caption{color:var(--rh-text);font-style:normal}
+.mv{background:var(--rh-panel);border:1px solid var(--rh-line);box-shadow:none;color:var(--rh-text)}
+.mv:hover{border-color:var(--rh-muted)}
+.mv .band{height:48px;background:var(--rh-panel);border-top:3px solid var(--c);border-bottom:1px solid var(--rh-line)}
+.mv .band:after{inset:12px 0 10px;background:repeating-linear-gradient(180deg,var(--rh-line-strong) 0 1px,transparent 1px 6px)}
+.mv .num{font-family:var(--rh-font);font-style:normal;font-weight:700;font-size:26px;color:var(--c);background:var(--rh-panel);padding:0 6px;top:6px}
+.mv .tick{background:transparent;border:1px solid var(--rh-good);color:var(--rh-good);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.mv .body b{font-family:var(--rh-font);font-weight:700}
+
+/* movement intro (the lesson) */
+.intro img{border:1px solid var(--rh-line);border-top:3px solid var(--c);background:var(--rh-paper);padding:16px;mix-blend-mode:normal}
+.intro h2{color:var(--rh-text);letter-spacing:-.03em}
+.tag{background:transparent;color:var(--c);border:1px solid var(--c);font-size:11px;font-weight:500;letter-spacing:.12em}
+.notes{background:var(--rh-panel-2);border:1px solid var(--rh-line);border-left:3px solid var(--c);line-height:1.6}
+.notes h3{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--rh-text)}
+
+/* the stave (progress): drawn on the dark page */
+.stave{background:var(--rh-panel);border:1px solid var(--rh-line)}
+.stave .lbl{color:var(--rh-muted)}
+.stave svg line[stroke="#BFA9B4"]{stroke:#4A4A4A}
+.stave svg line[stroke="#8B1E5B"]{stroke:var(--rh-muted)}
+.stave svg text[fill="#8B1E5B"]{fill:var(--c)}
+.stave svg text[fill="#6E5A63"]{fill:var(--rh-muted);font-family:var(--rh-mono)}
+.stave svg text[fill="#fff"]{fill:var(--rh-on-accent)}
+.stave svg ellipse[fill="#fff"]{fill:var(--rh-bg);stroke:var(--rh-muted)}
+.stave svg [fill="#1F7A3D"],.stave svg [stroke="#1F7A3D"]{fill:var(--rh-good);stroke:var(--rh-good)}
+.stave svg [fill="#7BC48F"],.stave svg [stroke="#7BC48F"]{fill:var(--rh-good-2);stroke:var(--rh-good-2)}
+.stave svg [fill="#D99A1E"],.stave svg [stroke="#D99A1E"]{fill:var(--rh-part);stroke:var(--rh-part)}
+.stave svg [fill="#B3261E"],.stave svg [stroke="#B3261E"]{fill:var(--rh-bad);stroke:var(--rh-bad)}
+.stave svg line[stroke="#1F7A3D"],.stave svg line[stroke="#7BC48F"],.stave svg line[stroke="#D99A1E"],.stave svg line[stroke="#B3261E"]{fill:none}
+.stave svg line[stroke="#fff"]{stroke:var(--rh-muted)}
+.stave svg circle[stroke="#C9A227"]{stroke:var(--rh-accent-line)}
+
+/* question card */
+.qtop{background:var(--rh-panel-2);color:var(--c);border-top:3px solid var(--c);border-bottom:1px solid var(--rh-line)}
+.qtop:after{display:none}
+.qtop .bar{font-family:var(--rh-font);font-style:normal;font-weight:700;font-size:18px}
+.qtop .att{background:transparent;border:1px solid var(--rh-line-strong);color:var(--rh-muted);font-weight:500;letter-spacing:.12em}
+.src{color:var(--c);font-weight:500;letter-spacing:.08em}
+.stem{max-width:72ch}
+.stem b.cw{color:var(--rh-text)}
+.marks{color:var(--rh-muted);font-weight:500}
+.code{background:var(--rh-bg);border:1px solid var(--rh-line-strong);border-left:3px solid var(--c);color:var(--rh-text)}
+.code .ln{color:var(--rh-dim)}
+.code .kw{color:var(--rh-code-key);font-weight:500}
+.code .er{color:var(--rh-bad)}
+.opt{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:44px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--rh-muted)}
+.opt .let{border:1px solid var(--rh-muted);color:var(--rh-muted);border-radius:50%!important}
+.opt.sel{background:var(--rh-text);color:var(--rh-bg);border-color:var(--rh-text)}
+.opt.sel .let{background:var(--rh-on-accent);border-color:var(--rh-on-accent);color:var(--rh-text)}
+.opt.right,.srow.right,.ochip.right,.bchip.right,.spotrow.right{border-color:var(--rh-good);background:var(--rh-panel-2);color:var(--rh-text)}
+.opt.wrong,.srow.wrong,.ochip.wrong,.bchip.wrong,.spotrow.wrong{border-color:var(--rh-bad);background:var(--rh-panel-2);color:var(--rh-text)}
+.opt.right .let{border-color:var(--rh-good);color:var(--rh-good);background:transparent}
+.opt.wrong .let{border-color:var(--rh-bad);color:var(--rh-bad);background:transparent}
+.opt.right::after,.opt.wrong::after,.bchip.right::after,.bchip.wrong::after,.ochip.right::after,.ochip.wrong::after,.spotrow.right::after,.spotrow.wrong::after{margin-left:auto;padding-left:10px;font-weight:700}
+.opt.right::after,.bchip.right::after,.ochip.right::after,.spotrow.right::after{content:"✓";color:var(--rh-good)}
+.opt.wrong::after,.bchip.wrong::after,.ochip.wrong::after,.spotrow.wrong::after{content:"✗";color:var(--rh-bad)}
+.srow.right .seg::after{content:"✓";color:var(--rh-good);font-weight:700;padding-left:6px;align-self:center}
+.srow.wrong .seg::after{content:"✗";color:var(--rh-bad);font-weight:700;padding-left:6px;align-self:center}
+.hint-k,.small{color:var(--rh-muted)}
+.srow{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong)}
+.seg button{min-height:40px;background:var(--rh-bg);border:1px solid var(--rh-line-strong);color:var(--rh-text);font-weight:500}
+.seg button.on{background:var(--rh-text);border-color:var(--rh-text);color:var(--rh-bg)}
+select.dd,input.tx{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:40px}
+select.dd.right,input.tx.right{border-color:var(--rh-good);background:var(--rh-panel-2)}
+select.dd.wrong,input.tx.wrong{border-color:var(--rh-bad);background:var(--rh-panel-2)}
+.cloze .gl{color:var(--c);font-weight:700}
+.order-seq{background:var(--rh-panel-2);border:1px dashed var(--rh-line-strong)}
+.ochip{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:44px}
+.ochip .n{background:transparent;border:1px solid var(--c);color:var(--c);border-radius:50%!important}
+.bchip{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:44px}
+.bchip .box{border:1px solid var(--rh-muted);color:var(--rh-on-accent)}
+.bchip.sel{background:var(--rh-text);color:var(--rh-bg);border-color:var(--rh-text)}
+.bchip.sel .box{background:var(--rh-on-accent);border-color:var(--rh-on-accent);color:var(--rh-text)}
+.bchip.right .box{background:var(--rh-good);border-color:var(--rh-good)}
+.bchip.wrong .box{background:var(--rh-bad);border-color:var(--rh-bad)}
+.spotrow{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:44px}
+.spotrow .flag{color:var(--rh-bad)}
+.spotrow.sel{border-color:var(--rh-bad);background:var(--rh-panel-2)}
+.fix{color:var(--rh-good)}
+.fix[style*="#B3261E"]{color:var(--rh-bad)!important}
+
+/* the IDE scene is an editor: dark, like the code boxes */
+.ide{background:var(--rh-bg);border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+.ide .tb{background:var(--rh-panel-2);color:var(--rh-text);border-bottom:1px solid var(--rh-line-strong)}
+.ide .tb span.b{background:transparent;border:1px solid var(--rh-line-strong);color:var(--rh-muted)}
+.ide .gut{background:var(--rh-panel);color:var(--rh-dim)}
+.ide .k{color:var(--rh-code-key);font-weight:500}.ide .s{color:var(--rh-part)}.ide .t2{color:var(--rh-good-2-text)}
+.ide .wavy{text-decoration-color:var(--rh-bad)}
+.ide .pop{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+.ide .bub{background:var(--rh-panel-2);border:1px solid var(--rh-good);color:var(--rh-good)}
+.ide .panes{border-top:1px solid var(--rh-line-strong)}
+.ide .pane+.pane{border-left:1px solid var(--rh-line-strong);background:var(--rh-panel-2)}
+.ide .ph{color:var(--rh-muted);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.mk{background:var(--rh-accent);color:var(--rh-on-accent);border:0;box-shadow:none;border-radius:50%!important}
+/* interrupt queue scene */
+.qc{background:var(--rh-panel-2);border:1px solid var(--c);color:var(--rh-text)}
+.qc i{color:var(--c)}
+.qc.cur{background:var(--rh-text);border-color:var(--rh-text);color:var(--rh-bg)}
+.qc.cur i{color:var(--rh-on-accent)}
+
+/* feedback: flat labels in theme colours */
+.fb{border:1px solid var(--rh-line);background:var(--rh-panel-2)}
+.fb .head{background:var(--rh-good);color:var(--rh-on-fill)}
+.fb[style*="#2E8B57"] .head{background:var(--rh-good-2);color:var(--rh-on-accent)}
+.fb[style*="#B7791F"] .head{background:var(--rh-part)}
+.fb[style*="#B3261E"] .head{background:var(--rh-bad)}
+.fb .head .big{font-family:var(--rh-font);font-style:normal;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.cnote{background:var(--rh-panel);border-left:3px solid var(--rh-game)}
+.cnote b{color:var(--rh-text)}
+.pn h4{font-family:var(--rh-font);font-style:normal;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--rh-text)}
+.model{background:var(--rh-panel);border:1px solid var(--rh-line-strong);border-left:3px solid var(--rh-good)}
+
+/* movement end and programme */
+.end h2{color:var(--rh-text)}
+.redo button{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:44px}
+.prog{background:var(--rh-panel);border:1px solid var(--rh-line);border-top:3px solid var(--rh-game)}
+.prog .crest{color:var(--rh-game)}
+.prog h2{color:var(--rh-text)}
+.prog .rank{font-family:var(--rh-font);font-weight:700;color:var(--rh-game)}
+.stars{color:var(--rh-accent-text)}
+.stars .off{color:var(--rh-line-strong)}
+.btrack{background:var(--rh-panel-2)}
+.ranks,.foot{color:var(--rh-muted)}
+
+@media (max-width:520px){.hbtn{padding:0 10px;font-size:10px;letter-spacing:.08em}.ide .pane+.pane{border-top:1px solid var(--rh-line-strong)}}
+
+/* ==========================================================================
+   Colour modes. Everything above is dark. Light and disco only
+   redefine the tokens. The course bar's button sets data-mode on <html>.
+   ========================================================================== */
+:root{
+  --rh-rule:#1C1C1C; --rh-dim:#7E847E; --rh-good-2:#A9E8C2; --rh-good-2-text:#A9E8C2;
+  --rh-soft:#C8C5BC; --rh-soft-2:#DCD9D0; --rh-wire:#5A5F5A; --rh-wire-2:#6A6F6A;
+  --rh-sel:#1F1F1F; --rh-belt:#1A1A1A; --rh-edge:#3A3A3A; --rh-stripe:#0C0C0C; --rh-info:#7FB8E6;
+  --rh-accent-text:#FBD509; --rh-accent-text-hover:#FFE34D; --rh-accent-line:#FBD509; --rh-on-fill:#080808;
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%231B1B1B' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M982.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1042.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1062.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23EDEBE5' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23979D97' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M822.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M882.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M902.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M922.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M942.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E"); --rh-floor-w:1760px;
+}
+:root[data-mode=light]{
+  color-scheme:light;
+  --rh-bg:#F3F5F4; --rh-panel:#FFFFFF; --rh-panel-2:#E9EDEB; --rh-line:#CFD5D2; --rh-line-strong:#8B938F; --rh-rule:#D8DDDA;
+  --rh-text:#111417; --rh-muted:#4E5653; --rh-dim:#59615E; --rh-paper:#FFFFFF;
+  --rh-code-key:#B0123F; --rh-good:#1A6E40; --rh-good-2:#BDE7CD; --rh-good-2-text:#1A6E40; --rh-bad:#B3261E; --rh-part:#7A4F00;
+  --rh-soft:#4E5653; --rh-soft-2:#D8DDDA; --rh-wire:#8B938F; --rh-wire-2:#6B736F;
+  --rh-sel:#DCE3E0; --rh-belt:#D8DDDA; --rh-edge:#A9B1AD; --rh-stripe:#F6F8F7; --rh-info:#1F5F95;
+  --rh-accent-text:#6B5400; --rh-accent-text-hover:#111417; --rh-accent-line:#111417; --rh-on-fill:#FFFFFF;
+  --rh-veil:rgba(17,20,23,.6);
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%23DDE2DF' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' stroke='%23111417' d='M23 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M63 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M503 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M983 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1043 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1063 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1103 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1463 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1563 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%23111417' stroke='%23111417' d='M183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M223 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M263 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M663 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M763 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M783 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1143 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1683 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1743 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%238B938F' stroke='%23111417' d='M343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M383 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M443 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M823 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M883 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M903 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M923 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M943 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1403 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1423 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3C/svg%3E"); --rh-specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23111417'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23111417'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-mode=disco]{
+  --rh-bg:#1C0A24; --rh-panel:#270F31; --rh-panel-2:#34163F; --rh-line:#4C255A; --rh-line-strong:#7A4A8A; --rh-rule:#3B1A47;
+  --rh-text:#FFF4E6; --rh-muted:#CDB4D3; --rh-dim:#B79BBE;
+  --rh-code-key:#FF7DB0; --rh-good:#4FE0A0; --rh-good-2:#BDF2D6; --rh-good-2-text:#BDF2D6; --rh-bad:#FF8A78; --rh-part:#FFB938;
+  --rh-soft:#E3CFE6; --rh-soft-2:#E3CFE6; --rh-wire:#7A4A8A; --rh-wire-2:#9A6BAA;
+  --rh-sel:#4A2358; --rh-belt:#34163F; --rh-edge:#7A4A8A; --rh-stripe:#220D2B; --rh-info:#79B8FF;
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20'%3E%3Cpath fill='%2334163F' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF7DB0' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%233ED9C8' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF9A4D' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%2379B8FF' d='M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23B9E35C' d='M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E"); --rh-floor-w:800px;
+}
+:root{--rh-c1:#3D8FB8;--rh-c1s:rgba(61,143,184,.14);--rh-c2:#DB58A1;--rh-c2s:rgba(219,88,161,.14);--rh-c3:#DD631E;--rh-c3s:rgba(221,99,30,.14);--rh-c4:#7583CB;--rh-c4s:rgba(117,131,203,.14);--rh-c5:#36976D;--rh-c5s:rgba(54,151,109,.14);}
+:root[data-mode=light]{--rh-game:#8B1E5B;--rh-c1:#2E6B8A;--rh-c1s:rgba(46,107,138,.14);--rh-c2:#8B1E5B;--rh-c2s:rgba(139,30,91,.14);--rh-c3:#AC4D17;--rh-c3s:rgba(172,77,23,.14);--rh-c4:#3F4FA0;--rh-c4s:rgba(63,79,160,.14);--rh-c5:#2A7655;--rh-c5s:rgba(42,118,85,.14);}
+:root[data-mode=disco]{--rh-game:#FF7DB0;--rh-c1:#3ED9C8;--rh-c1s:rgba(62,217,200,.14);--rh-c2:#FF7DB0;--rh-c2s:rgba(255,125,176,.14);--rh-c3:#FF9A4D;--rh-c3s:rgba(255,154,77,.14);--rh-c4:#79B8FF;--rh-c4s:rgba(121,184,255,.14);--rh-c5:#B9E35C;--rh-c5s:rgba(185,227,92,.14);}
+/* light and disco: what the shared tokens cannot reach */
+.stave svg text[fill="#fff"]{fill:var(--rh-on-fill)}
+.qc.cur,.qc.cur i{color:var(--rh-bg)}
 </style>
 
 <meta name="description" content="Chapter 4: Software Symphony. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
@@ -249,26 +536,46 @@ input.tx{border:2px solid #CDB9C4;border-radius:8px;padding:6px 8px;width:min(32
 <link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
+<script id="cshub-mode-first">(function(){var m=null;try{m=localStorage.getItem('cshub-mode')}catch(e){}document.documentElement.setAttribute('data-mode',/^(light|dark|disco)$/.test(m||'')?m:'disco')})();</script>
 <style id="cshub-style">
 #cshub-bar,#cshub-bar *{all:revert;box-sizing:border-box}
-#cshub-bar{display:flex!important;align-items:center;gap:10px;position:relative;z-index:2147483000;margin:0;padding:0 14px;min-height:42px;
-  background:#16213a;color:#fff;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
-#cshub-bar .cshub-a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
-#cshub-bar .cshub-a:hover,#cshub-bar .cshub-a:focus-visible{background:rgba(255,255,255,.14);outline:none}
-#cshub-bar .cshub-a:focus-visible{box-shadow:0 0 0 2px #FFD27A}
-#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#AEB8CC;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#AEB8CC;font:500 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:7px 8px;border-radius:8px;white-space:nowrap}
-#cshub-bar .cshub-reset:hover,#cshub-bar .cshub-reset:focus-visible{color:#fff;background:rgba(255,255,255,.14);outline:none}
-#cshub-bar .cshub-next{background:#2B4C8C}
+#cshub-bar{display:flex!important;align-items:center;gap:6px;position:relative;z-index:2147483000;margin:0;padding:0 10px;min-height:42px;
+  background:#080808;color:#EDEBE5;font:500 11px/1.2 'TASA Orbiter',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #1C1C1C}
+#cshub-bar .cshub-a{color:#EDEBE5;text-decoration:none;padding:0 10px;min-height:41px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
+#cshub-bar .cshub-a:hover{color:#FBD509}
+#cshub-bar .cshub-a:focus-visible,#cshub-bar .cshub-reset:focus-visible{outline:2px solid #FBD509;outline-offset:-2px;color:#FBD509}
+#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#979D97;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#979D97;font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:0 10px;min-height:41px;white-space:nowrap}
+#cshub-bar .cshub-reset:hover{color:#FBD509}
+#cshub-bar .cshub-next{color:#FBD509}
+#cshub-bar .cshub-next:hover{color:#FFE34D}
 #cshub-bar .cshub-short{display:none}
 #cshub-bar .cshub-next>span{max-width:260px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
-@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 8px;gap:4px}
-  #cshub-bar .cshub-next>span{max-width:120px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
+@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 2px;gap:0;letter-spacing:.08em}
+  #cshub-bar .cshub-a,#cshub-bar .cshub-reset{padding:0 8px}
+  #cshub-bar .cshub-next>span{max-width:130px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
 @media print{#cshub-bar{display:none!important}}
+
+#cshub-bar{background:var(--rh-bg);color:var(--rh-text);border-bottom-color:var(--rh-rule)}
+#cshub-bar .cshub-a{color:var(--rh-text)}
+#cshub-bar .cshub-mid,#cshub-bar .cshub-reset{color:var(--rh-muted)}
+#cshub-bar .cshub-next,#cshub-bar .cshub-a:hover,#cshub-bar .cshub-reset:hover{color:var(--rh-accent-text)}
+#cshub-bar .cshub-next:hover{color:var(--rh-accent-text-hover)}
+#cshub-bar .cshub-mode{background:none;border:1px solid var(--rh-line-strong);cursor:pointer;color:var(--rh-text);font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:0 10px;min-height:32px;min-width:68px;white-space:nowrap}
+#cshub-bar .cshub-mode:hover{color:var(--rh-accent-text);border-color:var(--rh-accent-line)}
+#cshub-bar .cshub-a:focus-visible,#cshub-bar .cshub-reset:focus-visible,#cshub-bar .cshub-mode:focus-visible{outline-color:var(--rh-accent-line);color:var(--rh-accent-text)}
+#cshub-floor{height:20px;margin:0;padding:0;background:var(--rh-bg) var(--rh-floor) 0 0/var(--rh-floor-w) 20px repeat-x;animation:cshub-floor 176s steps(88) infinite}
+:root[data-mode=disco] #cshub-floor{animation:cshub-floor 80s steps(40) infinite}
+@keyframes cshub-floor{to{background-position-x:calc(-1*var(--rh-floor-w))}}
+@media (max-width:640px){#cshub-bar .cshub-mode{padding:0 8px;min-width:60px}}
+@media (max-width:389px){#cshub-bar .cshub-next>span{max-width:100px}}
+@media (prefers-reduced-motion:reduce){#cshub-floor{animation:none!important}}
+@media print{#cshub-floor{display:none!important}}
 </style>
 </head>
 <body>
-<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 4 · Software Symphony</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch5-citadel-of-the-web/" title="Next: Chapter 5 – Citadel of the Web"><span><span class="cshub-long">Next: </span>Citadel of the Web</span> →</a></nav>
+<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 4 · Software Symphony</span><button class="cshub-mode" type="button">disco</button><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch5-citadel-of-the-web/" title="Next: Chapter 5 – Citadel of the Web"><span><span class="cshub-long">Next: </span>Citadel of the Web</span> →</a></nav>
+<div id="cshub-floor" aria-hidden="true"></div>
 <script>window.CSHUB={"course": "igcse", "folder": "ch4-software-symphony", "key": "software-symphony-ch4-v1", "legacy": ["cshub-igcse-ch4-software-symphony-v1"]};</script>
 
 <header>
@@ -306,7 +613,7 @@ const IDE = `<div class="ide">
 </div>`;
 
 const LEVELS = [
-{ id:'m1', num:'I', name:'Tuning Up', topic:'Types of software and firmware', lessons:'Lesson 1 · 4.1.1, 4.1.3', c:'#2E6B8A', imgs:['l1'],
+{ id:'m1', num:'I', name:'Tuning Up', topic:'Types of software and firmware', lessons:'Lesson 1 · 4.1.1, 4.1.3', c:'var(--rh-c1)', imgs:['l1'],
   recap:[
    '<b>System software</b> provides the services that the <b>computer</b> requires. It manages and maintains the hardware and software. The operating system and utility software (anti-virus, backup, compression, defragmentation) are system software.',
    '<b>Application software</b> provides the services that the <b>user</b> requires. It allows the user to perform tasks, e.g. a word processor, spreadsheet, web browser or video editor. Never use brand names.',
@@ -343,7 +650,7 @@ const LEVELS = [
    hint:'Follow the layers upwards: firmware in ROM → operating system → application.',
    why:'The bootloader is firmware stored in ROM (non-volatile). It loads the operating system, which provides a platform for application software such as the game to run on.'}
   ]},
-{ id:'m2', num:'II', name:'The Conductor', topic:'The operating system', lessons:'Lesson 2 · 4.1.2', c:'#8B1E5B', imgs:['l2'],
+{ id:'m2', num:'II', name:'The Conductor', topic:'The operating system', lessons:'Lesson 2 · 4.1.2', c:'var(--rh-c2)', imgs:['l2'],
   recap:[
    'The operating system is the conductor: it manages the hardware and provides a platform for application software to run.',
    'The nine functions: managing files · handling interrupts · providing an interface · managing peripherals and drivers · managing memory · managing multitasking · providing a platform for running applications · providing system security · managing user accounts.',
@@ -381,7 +688,7 @@ const LEVELS = [
    hint:'How many tasks can one core process at once?',
    why:'One core processes one task at a time. The OS switches between the processes so quickly that they appear to run at the same time – not “at exactly the same time”.'}
   ]},
-{ id:'m3', num:'III', name:'The Interruption', topic:'Interrupts', lessons:'Lesson 3 · 4.1.4', c:'#C2571A', imgs:['l3'],
+{ id:'m3', num:'III', name:'The Interruption', topic:'Interrupts', lessons:'Lesson 3 · 4.1.4', c:'var(--rh-c3)', imgs:['l3'],
   recap:[
    'An <b>interrupt</b> is a signal sent to the CPU to show that its attention is needed.',
    'A <b>hardware interrupt</b> comes from a hardware device, e.g. pressing a key, the printer running out of paper. A <b>software interrupt</b> comes from a program, e.g. division by zero, two processes trying to access the same memory location. Give the <b>event</b>, not just the device.',
@@ -416,7 +723,7 @@ const LEVELS = [
    hint:'Use the lesson’s key words: priority, stack, source, ISR.',
    why:'Mark points (any four): compare the priority; if it is higher, pause the current process; save it on the stack; identify the source; run the ISR; restore and resume the process. The CPU does not stop instantly – it checks the priority first.'}
   ]},
-{ id:'m4', num:'IV', name:'In Translation', topic:'Languages and translators', lessons:'Lessons 4–5 · 4.2.1–4.2.4', c:'#3F4FA0', imgs:['l4','l5'],
+{ id:'m4', num:'IV', name:'In Translation', topic:'Languages and translators', lessons:'Lessons 4–5 · 4.2.1–4.2.4', c:'var(--rh-c4)', imgs:['l4','l5'],
   recap:[
    'A <b>high-level language</b> uses English-like statements and must be translated to be executed (“understood” is not accepted). It is machine independent (portable).',
    'A <b>low-level language</b> is closer to the language processed by the computer. <b>Machine code</b> is binary; <b>assembly language</b> uses mnemonics (LDA, ADD, STO) and is translated by an <b>assembler</b>.',
@@ -463,7 +770,7 @@ const LEVELS = [
    hint:'Explain <b>why</b> it helps the programmer, not just how it works.',
    why:'Mark points (any three): it translates and executes line by line; it stops at the first error; the error can be fixed and the program continued from that point; there is no need to retranslate all the code; sections can be tested before the program is finished.'}
   ]},
-{ id:'m5', num:'V', name:'The Practice Room', topic:'Integrated development environments', lessons:'Lesson 6 · 4.2.5', c:'#2D7D5A', imgs:['l6'],
+{ id:'m5', num:'V', name:'The Practice Room', topic:'Integrated development environments', lessons:'Lesson 6 · 4.2.5', c:'var(--rh-c5)', imgs:['l6'],
   recap:[
    'An <b>IDE</b> helps a programmer write, translate, run, test and debug code in one place.',
    '<b>Code editor</b>: write and change the program. <b>Translator</b>: a built-in compiler and/or interpreter. <b>Run-time environment</b>: run the code and see the output.',
@@ -495,7 +802,7 @@ const LEVELS = [
    hint:'A logic error does not stop the program. Which tools let you watch it run?',
    why:'Breakpoints, stepping and a variable watch let the programmer see the values change line by line and find where they differ from the expected values. Translators and auto-correction only catch syntax errors.'}
   ]},
-{ id:'fin', num:'Finale', name:'The Grand Finale', topic:'Exam-style Paper 1 questions', lessons:'All of Chapter 4 · Paper 1', c:'#2B1D3A', imgs:['ch4'], final:true,
+{ id:'fin', num:'Finale', name:'The Grand Finale', topic:'Exam-style Paper 1 questions', lessons:'All of Chapter 4 · Paper 1', c:'var(--rh-text)', imgs:['ch4'], final:true,
   recap:[
    'These are exam-style Paper 1 questions with full mark points. Some have answer options so they can be marked here, but they are worth the same marks as a written answer.',
    'Never use brand names. Describe what software does – don’t just repeat its name.',
@@ -944,6 +1251,27 @@ tick(); setInterval(tick,2000); addEventListener('pagehide',tick);
  if(!confirm('Reset your progress in this resource? Your saved answers and scores here will be cleared.'))return;
  window.__cshubReset=true; var C=window.CSHUB; try{ if(C.clear) C.clear(); var all=JSON.parse(localStorage.getItem('cshub-progress')||'{}'); delete all[C.course+'/'+C.folder]; localStorage.setItem('cshub-progress',JSON.stringify(all)); }catch(e){}
  location.reload(); });})();
+(function () {
+  // colour modes: Light / Dark / Disco, remembered in this browser (cshub-mode)
+  var root = document.documentElement, M = ['light', 'dark', 'disco'];
+  var all = document.querySelector('.modes'), one = document.querySelector('#cshub-bar .cshub-mode');
+  function saved() { try { var m = localStorage.getItem('cshub-mode'); return M.indexOf(m) < 0 ? 'disco' : m; } catch (e) { return root.getAttribute('data-mode') || 'disco'; } }
+  function show(m) {
+    root.setAttribute('data-mode', m);
+    if (all) [].forEach.call(all.children, function (b) { b.setAttribute('aria-pressed', b.dataset.m === m ? 'true' : 'false'); });
+    if (one) {
+      one.textContent = m;
+      one.setAttribute('aria-label', 'Colour mode: ' + m + '. Change to ' + M[(M.indexOf(m) + 1) % 3]);
+    }
+    window.dispatchEvent(new Event('cshub-mode'));
+  }
+  function pick(m) { try { localStorage.setItem('cshub-mode', m); } catch (e) {} show(m); }
+  if (all) all.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.dataset.m); });
+  if (one) one.addEventListener('click', function () { pick(M[(M.indexOf(root.getAttribute('data-mode')) + 1) % 3]); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) show(saved()); });              // back button
+  window.addEventListener('storage', function (e) { if (e.key === 'cshub-mode') show(saved()); });   // changed in another tab
+  show(saved());
+})();
 </script>
 </body>
 </html>
