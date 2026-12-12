@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Citadel of the Web – Chapter 5 · The Internet and its Uses</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#2A2620; --muted:#6B6253; --vellum:#F6F1E4; --parch:#FBF7EC; --parch2:#EFE5CC; --edge:#D8C9A3;
@@ -261,6 +258,323 @@ table.tq td:first-child{width:38%}
   .ribbon{font-size:18px}
   table.tq td{font-size:15px;padding:6px}
 }
+</style><style id="rh-theme">
+/* ==========================================================================
+   Revision Hub theme – shared base (master copy)
+   rh-restyle.py inlines it into every game as one style block with the id
+   rh-theme, straight after the game's own stylesheet. Each game's own mapping (games/<file>.css)
+   is appended after this base in the same block.
+   Look: matches https://draper1974.github.io/ (December 2026 redesign).
+   Rules: square corners, 1 px lines, no shadows, glows, gradients or emoji.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;700&family=Geist+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --rh-bg:#080808;
+  --rh-panel:#0E0E0E;
+  --rh-panel-2:#151515;
+  --rh-line:#222222;
+  --rh-line-strong:#2A2A2A;
+  --rh-text:#EDEBE5;
+  --rh-muted:#979D97;
+  --rh-accent:#FBD509;
+  --rh-accent-hover:#FFE34D;
+  --rh-on-accent:#080808;
+  --rh-code-key:#FF6B8A;
+  --rh-good:#57D38C;
+  --rh-bad:#FF7A6B;
+  --rh-part:#E9B949;          /* part marks: amber, 10:1 on the page */
+  --rh-paper:#EDEBE5;
+  --rh-ink:#111417;
+  --rh-game:#FBD509;          /* set per game: its hub colour, lightened to 4.5:1+ */
+  --rh-font:'TASA Orbiter',Arial,sans-serif;
+  --rh-mono:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+
+/* ---------- page ---------- */
+html,body{background:var(--rh-bg)!important}
+body{background-image:none!important;color:var(--rh-text);font-family:var(--rh-font)}
+h1,h2,h3,h4,h5,h6{font-family:var(--rh-font);letter-spacing:-.02em}
+::selection{background:var(--rh-accent);color:var(--rh-on-accent)}
+
+/* square corners and no text shadows anywhere; a game mapping may give
+   real dots (radio buttons, lamps, punch holes) their round shape back */
+*,*::before,*::after{border-radius:0!important;text-shadow:none!important}
+
+/* every control shows a yellow focus outline */
+:focus-visible{outline:2px solid var(--rh-accent-line)!important;outline-offset:2px!important}
+
+/* code, pseudocode, trace tables, binary/hex and SQL stay monospaced */
+code,pre,kbd,samp,tt{font-family:var(--rh-mono)}
+
+/* figures and text that the scripts draw name each game's old fonts, which
+   no longer load: send them to the theme's two fonts (monospace stays mono) */
+svg [font-family],[style*="font-family"]{font-family:var(--rh-font)!important}
+svg [font-family*="mono" i],svg [font-family*="courier" i],
+[style*="font-family"][style*="mono" i],[style*="font-family"][style*="courier" i]{font-family:var(--rh-mono)!important}
+
+/* form controls: dark fill, light text, visible caret */
+input,select,textarea{background-color:var(--rh-panel-2);color:var(--rh-text);caret-color:var(--rh-accent);border-color:var(--rh-line-strong)}
+input::placeholder,textarea::placeholder{color:var(--rh-muted);opacity:1}
+select option{background:var(--rh-panel-2);color:var(--rh-text)}
+/* a locked answer (disabled after checking) must stay readable */
+input:disabled,select:disabled,textarea:disabled{opacity:1}
+
+/* links */
+a{color:var(--rh-accent-text)}
+a:hover{color:var(--rh-accent-text-hover)}
+
+/* scrollbars */
+*{scrollbar-color:var(--rh-line-strong) transparent}
+
+/* star specks: a mapping uses this on the welcome / title screen only,
+   e.g. body:has(.hero)(background-image:var(--rh-specks)!important) */
+:root{
+  --rh-specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23EDEBE5'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23FBD509'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* motion the theme adds stops for reduced-motion users */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* ========================== end of shared base ========================== */
+
+/* ---------- Citadel of the Web (IGCSE Ch5) – mapping ----------
+   Level colours (--lv, --c) come from LEVELS[].col in the script, lightened by swaps. */
+:root{
+  --rh-game:#5489D4;                       /* hub colour #24508F, lightened */
+  --ink:var(--rh-text); --muted:var(--rh-muted); --vellum:var(--rh-bg); --parch:var(--rh-panel); --parch2:var(--rh-panel-2);
+  --edge:var(--rh-line); --stone:var(--rh-panel-2); --stone2:var(--rh-muted); --gold:var(--rh-accent); --gold2:var(--rh-muted);
+  --ok:var(--rh-good); --ok2:var(--rh-good-2); --part:var(--rh-part); --bad:var(--rh-bad);
+  --head:var(--rh-font); --body:var(--rh-font); --mono:var(--rh-mono);
+}
+body{font-size:17px;line-height:1.6}
+b,strong{font-weight:700}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+
+/* header: flat, no battlements */
+header{background:var(--rh-bg);background-image:none;color:var(--rh-text);padding:10px 18px;border-bottom:1px solid var(--rh-rule);-webkit-mask:none;mask:none}
+.logo{font-family:var(--rh-font);font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--rh-text)}
+.logo small{font-family:var(--rh-font);color:var(--rh-muted)}
+.logo svg path:nth-of-type(1){fill:var(--rh-game)}
+.logo svg path:nth-of-type(2){fill:var(--rh-bg)}
+.logo svg path:nth-of-type(3){fill:var(--rh-accent)}
+.hlevel{font-family:var(--rh-font);color:var(--rh-muted)}
+.hbtn{min-height:44px;background:transparent;border:1px solid var(--rh-line-strong);color:var(--rh-text);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:0 14px}
+.hbtn:hover{background:transparent;border-color:var(--rh-muted);color:var(--rh-accent-text)}
+.plaque{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-muted);box-shadow:none;font-family:var(--rh-font);font-size:11px;font-weight:500;letter-spacing:.12em;padding:8px 10px}
+.plaque span{color:var(--rh-accent-text);font-family:var(--rh-mono);font-size:13px;letter-spacing:0}
+
+/* panels: the parchment rollers go */
+.parch{background:var(--rh-panel);border:1px solid var(--rh-line);box-shadow:none}
+.parch:before,.parch:after{display:none}
+.lead{color:var(--rh-muted)}
+.note{color:var(--rh-muted)}
+
+/* buttons: the level and gold buttons are the "do this next" action */
+.btn{min-height:44px;background:transparent;color:var(--rh-text);border:1px solid var(--rh-line-strong);box-shadow:none;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:0 22px}
+.btn:hover{transform:none}.btn:active{transform:none;box-shadow:none}
+.btn.gold,.btn.lv{background:var(--rh-accent);color:var(--rh-on-accent);border-color:var(--rh-accent-line);box-shadow:none}
+.btn.gold:hover,.btn.lv:hover{background:var(--rh-accent-hover);border-color:var(--rh-accent-hover)}
+.btn.ghost{background:transparent;color:var(--rh-text);border:1px solid var(--rh-line-strong)}
+.btn.ghost:hover{border-color:var(--rh-muted);color:var(--rh-accent-text)}
+.btn[disabled]{opacity:1;background:transparent;color:var(--rh-muted);border-color:var(--rh-line-strong)}
+
+/* welcome: the only screen with star specks */
+body:has(#s-welcome.on){background-image:var(--rh-specks)!important}
+h1{font-size:52px;letter-spacing:-.035em;color:var(--rh-text)}
+.hero h1 span{color:var(--rh-muted);font-family:var(--rh-font);letter-spacing:-.01em}
+.badge{background:transparent;color:var(--rh-game);font-family:var(--rh-font);font-size:11px;font-weight:500;letter-spacing:.12em;padding:0;margin-bottom:14px}
+.savedline{color:var(--rh-text);font-weight:500}
+/* the welcome animation is an illustration: on paper */
+.scene{background:var(--rh-paper);border:1px solid var(--rh-line);padding:16px 16px 0}
+.caption{margin:16px -16px 0;background:var(--rh-panel-2);color:var(--rh-text);border-top:1px solid var(--rh-line)}
+.caption .n{background:transparent;border:1px solid var(--rh-game);color:var(--rh-game);font-family:var(--rh-font);font-weight:700;border-radius:50%!important}
+
+/* map */
+.place{background:var(--rh-panel-2);border:1px solid var(--rh-line);box-shadow:none;color:var(--rh-text);display:flex;flex-direction:column;justify-content:flex-start}  /* a button centres its content: keep the colour band at the top of every card */
+.place:hover{transform:none;border-color:var(--rh-muted)}
+.place .banner{height:3px}
+.place .meta,.place .bestl{color:var(--rh-muted)}
+.place .stat{font-weight:500}
+.place.final{background:var(--rh-panel-2)}
+.place .note{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+
+/* level intro (the lesson) */
+.intro img{background:var(--rh-paper);padding:16px;border:1px solid var(--rh-line)}
+.pennant{background:transparent;color:var(--lv);border:1px solid var(--lv);clip-path:none;font-family:var(--rh-font);font-size:11px;font-weight:500;letter-spacing:.12em;padding:4px 10px}
+.brief{line-height:1.6;max-width:68ch}
+.brief li{border-bottom:1px dashed var(--rh-line-strong)}
+
+/* rampart: one merlon per question */
+.merlon{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);box-shadow:none;color:var(--rh-muted);font-family:var(--rh-font);font-weight:500}
+.merlon.cur{outline:1px solid var(--rh-accent-line);outline-offset:2px}
+.merlon.cur:after{animation:none;background:var(--rh-accent);top:-9px;left:0;width:auto;right:0;height:3px;margin:0}
+.merlon.s1{background:var(--rh-good);border-color:var(--rh-good);color:var(--rh-on-fill)}
+.merlon.s2{background:var(--rh-good-2);border-color:var(--rh-good-2);color:var(--rh-on-accent)}
+.merlon.s3{background:var(--rh-part);border-color:var(--rh-part);color:var(--rh-on-fill)}
+.merlon.s4{background:transparent;background-image:none;border:1px dashed var(--rh-bad);color:var(--rh-bad)}
+.rampart .wall{background:var(--rh-line-strong);height:2px;margin-top:0}
+
+/* question */
+.qtag{font-family:var(--rh-font);font-size:11px;font-weight:500;letter-spacing:.12em}
+.attempt{color:var(--rh-muted);font-size:11px;font-weight:500;letter-spacing:.12em}
+.qcard h2{font-size:23px}
+.paper{background:transparent;border:1px solid var(--rh-line-strong);color:var(--rh-muted);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px}
+.part{border-top:1px dashed var(--rh-line-strong)}
+.prompt{max-width:72ch}
+.plabel{font-weight:700}
+
+/* answer options */
+.opt{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:44px;align-items:center}
+.opt:hover{border-color:var(--rh-muted)}
+.opt .box{border:1px solid var(--rh-muted);border-radius:50%!important;margin-top:0}
+.opt.sq .box{border-radius:0!important}
+.opt.sel{background:var(--rh-text);color:var(--rh-bg);border-color:var(--rh-text)}
+.opt.sel .box{background:var(--rh-on-accent);border-color:var(--rh-on-accent)}
+.opt.sel .box:after{background:var(--rh-text);border-radius:50%!important}
+.opt.sq.sel .box:after{background:none;border-color:var(--rh-text);border-radius:0!important}
+.opt.rv-ok,.opt.rv-bad{background:var(--rh-panel-2);color:var(--rh-text)}
+.opt.rv-ok{border-color:var(--rh-good)}
+.opt.rv-bad{border-color:var(--rh-bad)}
+.opt.rv-ok .box{background:var(--rh-good);border-color:var(--rh-good)}
+.opt.rv-bad .box{background:var(--rh-bad);border-color:var(--rh-bad)}
+.opt.rv-ok .box:after,.opt.rv-bad .box:after{background:var(--rh-on-accent)}
+.opt.sq.rv-ok .box:after,.opt.sq.rv-bad .box:after{background:none;border-color:var(--rh-on-accent)}
+.opt.rv-ok::after,.opt.rv-bad::after{margin-left:auto;padding-left:10px;font-weight:700}
+.opt.rv-ok::after{content:"✓";color:var(--rh-good)}
+.opt.rv-bad::after{content:"✗";color:var(--rh-bad)}
+.pickmsg{color:var(--rh-muted);font-weight:500}
+
+/* sort, match and table rows */
+.row{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong)}
+.seg{border:1px solid var(--rh-line-strong)}
+.seg button{min-height:44px;background:transparent;color:var(--rh-muted);font-size:13px;font-weight:500}
+.seg button+button{border-left:1px solid var(--rh-line-strong)}
+.seg button.on{background:var(--rh-text);color:var(--rh-bg)}
+select{min-height:44px;background:var(--rh-panel-2);color:var(--rh-text);border:1px solid var(--rh-line-strong)}
+.row.rv-ok,.cl.rv-ok,td.rv-ok{background:var(--rh-panel-2);border-color:var(--rh-good)}
+.row.rv-bad,.cl.rv-bad,td.rv-bad{background:var(--rh-panel-2);border-color:var(--rh-bad)}
+.row.rv-ok>div:first-child::before,td.rv-ok::before,.cl.rv-ok::after{content:"✓ ";color:var(--rh-good);font-weight:700}
+.row.rv-bad>div:first-child::before,td.rv-bad::before,.cl.rv-bad::after{content:"✗ ";color:var(--rh-bad);font-weight:700}
+.cl.rv-ok::after,.cl.rv-bad::after{content:" ✓";padding-right:4px}
+.cl.rv-bad::after{content:" ✗"}
+.ans{color:var(--rh-good);font-weight:500}
+.cloze{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong)}
+table.tq{background:var(--rh-panel-2)}
+table.tq th{background:var(--rh-panel);color:var(--rh-muted);font-family:var(--rh-font);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--rh-line-strong)}
+table.tq td{border:1px solid var(--rh-line-strong)}
+
+/* the URL is a figure (its coloured underlines label the parts): on paper */
+.urlbox{background:var(--rh-paper);color:var(--rh-ink);border:1px solid var(--rh-line);padding:16px}
+.ulab{font-family:var(--rh-font)}
+.urlsel label{font-family:var(--rh-font);font-weight:500}
+
+/* put in order */
+.ordcol h4{font-family:var(--rh-font);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--rh-muted)}
+.chip{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:44px}
+.chip:hover{border-color:var(--rh-muted)}
+.chip.used{opacity:1;color:var(--rh-muted);border-style:dashed;text-decoration:line-through}
+.slot{background:var(--rh-panel-2);border:1px dashed var(--rh-line-strong);min-height:44px;align-items:center}
+.slot.fill{border:1px solid var(--lv)}
+.slot .no{background:transparent;border:1px solid var(--lv);color:var(--lv);border-radius:50%!important;margin-top:0}
+.slot.rv-ok,.slot.rv-bad{background:var(--rh-panel-2);border-style:solid}
+.slot.rv-ok{border-color:var(--rh-good)}.slot.rv-bad{border-color:var(--rh-bad)}
+.slot.rv-ok::after,.slot.rv-bad::after{margin-left:auto;padding-left:10px;font-weight:700}
+.slot.rv-ok::after{content:"✓";color:var(--rh-good)}
+.slot.rv-bad::after{content:"✗";color:var(--rh-bad)}
+
+/* spot the problem */
+.spt{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:44px}
+.spt.flag{border-color:var(--rh-bad);background:var(--rh-panel-2);box-shadow:inset 3px 0 0 var(--rh-bad)}
+.spt.flag::before{content:"⚑ ";color:var(--rh-bad)}
+.spt.rv-miss{border:1px dashed var(--rh-part)}
+.spt.rv-ok{border-color:var(--rh-good);background:var(--rh-panel-2);box-shadow:inset 3px 0 0 var(--rh-good)}
+.spt.rv-ok::after{content:" ✓";color:var(--rh-good);font-weight:700}
+.mail{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong)}
+.mail .mh{background:var(--rh-panel);border-bottom:1px solid var(--rh-line-strong)}
+.mail .spt{min-height:0}
+.mail .spt:hover{border-color:var(--rh-muted)}
+.mail .spt.flag{background:var(--rh-panel-2)}
+.mail .spt.rv-ok{background:var(--rh-panel-2)}
+.mail .lnk{color:var(--rh-game)}
+.mail .stat{color:var(--rh-muted);background:var(--rh-panel)}
+
+/* figures drawn for a white page: on paper */
+.visual{background:var(--rh-paper);border:1px solid var(--rh-line);padding:16px}
+
+/* feedback: flat labels, words carry the meaning */
+.msg{color:var(--rh-bad)}
+.ribbon{margin:20px 0 0;padding:10px 16px;clip-path:none;animation:none;color:var(--rh-on-accent);font-family:var(--rh-font);font-weight:700;font-size:18px;letter-spacing:-.01em}
+.ribbon small{font-family:var(--rh-font);font-weight:500}
+.ribbon.r1{background:var(--rh-good)}
+.ribbon.r2{background:var(--rh-good-2);color:var(--rh-on-accent)}
+.ribbon.r3{background:var(--rh-part)}
+.ribbon.r4{background:var(--rh-bad)}
+.ribbon.r5{background:transparent;color:var(--rh-bad);border:1px solid var(--rh-bad)}
+.counsel{background:var(--rh-panel-2);border:1px solid var(--rh-line);border-left:3px solid var(--rh-game);line-height:1.6}
+.counsel svg circle{fill:var(--rh-game)}
+.counsel svg path{stroke:var(--rh-on-accent)}
+.chron{background:var(--rh-panel-2);border:1px solid var(--rh-line);border-left:3px solid var(--lv);line-height:1.6}
+.chron h3{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+
+/* level end and royal charter */
+.replay li{border-bottom:1px dashed var(--rh-line-strong)}
+.seal{background:var(--rh-panel-2);box-shadow:inset 0 0 0 2px var(--rh-accent-line);color:var(--rh-accent-text);filter:none;font-family:var(--rh-font);font-weight:700}
+.bar .t{background:var(--rh-panel-2);height:12px}
+.bar .t i{background:var(--c)}
+.bar{font-weight:500}
+.modal{background:var(--rh-veil,rgba(8,8,8,.86))}
+
+@media (max-width:560px){
+  header{padding:8px 10px}
+  h1{font-size:38px}
+  .logo{font-size:17px}
+  .hbtn{min-height:44px;padding:0 10px;font-size:10px;letter-spacing:.08em}
+  .plaque{font-size:10px;padding:8px}
+  .ribbon{font-size:16px}
+  .scene{padding:12px 12px 0}
+  .caption{margin:12px -12px 0}
+}
+
+/* ==========================================================================
+   Colour modes. Everything above is dark. Light and disco only
+   redefine the tokens. The course bar's button sets data-mode on <html>.
+   ========================================================================== */
+:root{
+  --rh-rule:#1C1C1C; --rh-dim:#7E847E; --rh-good-2:#A9E8C2; --rh-good-2-text:#A9E8C2;
+  --rh-soft:#C8C5BC; --rh-soft-2:#DCD9D0; --rh-wire:#5A5F5A; --rh-wire-2:#6A6F6A;
+  --rh-sel:#1F1F1F; --rh-belt:#1A1A1A; --rh-edge:#3A3A3A; --rh-stripe:#0C0C0C; --rh-info:#7FB8E6;
+  --rh-accent-text:#FBD509; --rh-accent-text-hover:#FFE34D; --rh-accent-line:#FBD509; --rh-on-fill:#080808;
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%231B1B1B' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M982.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1042.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1062.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23EDEBE5' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23979D97' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M822.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M882.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M902.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M922.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M942.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E"); --rh-floor-w:1760px;
+}
+:root[data-mode=light]{
+  color-scheme:light;
+  --rh-bg:#F3F5F4; --rh-panel:#FFFFFF; --rh-panel-2:#E9EDEB; --rh-line:#CFD5D2; --rh-line-strong:#8B938F; --rh-rule:#D8DDDA;
+  --rh-text:#111417; --rh-muted:#4E5653; --rh-dim:#59615E; --rh-paper:#FFFFFF;
+  --rh-code-key:#B0123F; --rh-good:#1A6E40; --rh-good-2:#BDE7CD; --rh-good-2-text:#1A6E40; --rh-bad:#B3261E; --rh-part:#7A4F00;
+  --rh-soft:#4E5653; --rh-soft-2:#D8DDDA; --rh-wire:#8B938F; --rh-wire-2:#6B736F;
+  --rh-sel:#DCE3E0; --rh-belt:#D8DDDA; --rh-edge:#A9B1AD; --rh-stripe:#F6F8F7; --rh-info:#1F5F95;
+  --rh-accent-text:#6B5400; --rh-accent-text-hover:#111417; --rh-accent-line:#111417; --rh-on-fill:#FFFFFF;
+  --rh-veil:rgba(17,20,23,.6);
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%23DDE2DF' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' stroke='%23111417' d='M23 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M63 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M503 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M983 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1043 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1063 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1103 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1463 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1563 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%23111417' stroke='%23111417' d='M183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M223 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M263 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M663 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M763 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M783 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1143 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1683 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1743 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%238B938F' stroke='%23111417' d='M343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M383 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M443 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M823 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M883 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M903 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M923 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M943 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1403 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1423 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3C/svg%3E"); --rh-specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23111417'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23111417'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-mode=disco]{
+  --rh-bg:#1C0A24; --rh-panel:#270F31; --rh-panel-2:#34163F; --rh-line:#4C255A; --rh-line-strong:#7A4A8A; --rh-rule:#3B1A47;
+  --rh-text:#FFF4E6; --rh-muted:#CDB4D3; --rh-dim:#B79BBE;
+  --rh-code-key:#FF7DB0; --rh-good:#4FE0A0; --rh-good-2:#BDF2D6; --rh-good-2-text:#BDF2D6; --rh-bad:#FF8A78; --rh-part:#FFB938;
+  --rh-soft:#E3CFE6; --rh-soft-2:#E3CFE6; --rh-wire:#7A4A8A; --rh-wire-2:#9A6BAA;
+  --rh-sel:#4A2358; --rh-belt:#34163F; --rh-edge:#7A4A8A; --rh-stripe:#220D2B; --rh-info:#79B8FF;
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20'%3E%3Cpath fill='%2334163F' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF7DB0' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%233ED9C8' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF9A4D' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%2379B8FF' d='M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23B9E35C' d='M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E"); --rh-floor-w:800px;
+}
+:root{--rh-c1:#3A9854;--rh-c1s:rgba(58,152,84,.14);--rh-c2:#5489D4;--rh-c2s:rgba(84,137,212,.14);--rh-c3:#AF7E14;--rh-c3s:rgba(175,126,20,.14);--rh-c4:#29969D;--rh-c4s:rgba(41,150,157,.14);--rh-c5:#9978CC;--rh-c5s:rgba(153,120,204,.14);}
+:root[data-mode=light]{--rh-game:#24508F;--rh-c1:#2E6B3F;--rh-c1s:rgba(46,107,63,.14);--rh-c2:#24508F;--rh-c2s:rgba(36,80,143,.14);--rh-c3:#85610F;--rh-c3s:rgba(133,97,15,.14);--rh-c4:#1D6B70;--rh-c4s:rgba(29,107,112,.14);--rh-c5:#5A3A8A;--rh-c5s:rgba(90,58,138,.14);}
+:root[data-mode=disco]{--rh-game:#FF7DB0;--rh-c1:#3ED9C8;--rh-c1s:rgba(62,217,200,.14);--rh-c2:#FF7DB0;--rh-c2s:rgba(255,125,176,.14);--rh-c3:#FF9A4D;--rh-c3s:rgba(255,154,77,.14);--rh-c4:#79B8FF;--rh-c4s:rgba(121,184,255,.14);--rh-c5:#B9E35C;--rh-c5s:rgba(185,227,92,.14);}
+/* light and disco: what the shared tokens cannot reach */
+.ribbon.r1,.ribbon.r3,.ribbon.r4{color:var(--rh-on-fill)}
+.opt.rv-ok .box:after,.opt.rv-bad .box:after{background:var(--rh-on-fill)}
+.opt.sq.rv-ok .box:after,.opt.sq.rv-bad .box:after{background:none;border-color:var(--rh-on-fill)}
 </style>
 
 <meta name="description" content="Chapter 5: Citadel of the Web. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
@@ -276,26 +590,46 @@ table.tq td:first-child{width:38%}
 <link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
+<script id="cshub-mode-first">(function(){var m=null;try{m=localStorage.getItem('cshub-mode')}catch(e){}document.documentElement.setAttribute('data-mode',/^(light|dark|disco)$/.test(m||'')?m:'disco')})();</script>
 <style id="cshub-style">
 #cshub-bar,#cshub-bar *{all:revert;box-sizing:border-box}
-#cshub-bar{display:flex!important;align-items:center;gap:10px;position:relative;z-index:2147483000;margin:0;padding:0 14px;min-height:42px;
-  background:#16213a;color:#fff;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
-#cshub-bar .cshub-a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
-#cshub-bar .cshub-a:hover,#cshub-bar .cshub-a:focus-visible{background:rgba(255,255,255,.14);outline:none}
-#cshub-bar .cshub-a:focus-visible{box-shadow:0 0 0 2px #FFD27A}
-#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#AEB8CC;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#AEB8CC;font:500 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:7px 8px;border-radius:8px;white-space:nowrap}
-#cshub-bar .cshub-reset:hover,#cshub-bar .cshub-reset:focus-visible{color:#fff;background:rgba(255,255,255,.14);outline:none}
-#cshub-bar .cshub-next{background:#2B4C8C}
+#cshub-bar{display:flex!important;align-items:center;gap:6px;position:relative;z-index:2147483000;margin:0;padding:0 10px;min-height:42px;
+  background:#080808;color:#EDEBE5;font:500 11px/1.2 'TASA Orbiter',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #1C1C1C}
+#cshub-bar .cshub-a{color:#EDEBE5;text-decoration:none;padding:0 10px;min-height:41px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
+#cshub-bar .cshub-a:hover{color:#FBD509}
+#cshub-bar .cshub-a:focus-visible,#cshub-bar .cshub-reset:focus-visible{outline:2px solid #FBD509;outline-offset:-2px;color:#FBD509}
+#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#979D97;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#979D97;font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:0 10px;min-height:41px;white-space:nowrap}
+#cshub-bar .cshub-reset:hover{color:#FBD509}
+#cshub-bar .cshub-next{color:#FBD509}
+#cshub-bar .cshub-next:hover{color:#FFE34D}
 #cshub-bar .cshub-short{display:none}
 #cshub-bar .cshub-next>span{max-width:260px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
-@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 8px;gap:4px}
-  #cshub-bar .cshub-next>span{max-width:120px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
+@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 2px;gap:0;letter-spacing:.08em}
+  #cshub-bar .cshub-a,#cshub-bar .cshub-reset{padding:0 8px}
+  #cshub-bar .cshub-next>span{max-width:130px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
 @media print{#cshub-bar{display:none!important}}
+
+#cshub-bar{background:var(--rh-bg);color:var(--rh-text);border-bottom-color:var(--rh-rule)}
+#cshub-bar .cshub-a{color:var(--rh-text)}
+#cshub-bar .cshub-mid,#cshub-bar .cshub-reset{color:var(--rh-muted)}
+#cshub-bar .cshub-next,#cshub-bar .cshub-a:hover,#cshub-bar .cshub-reset:hover{color:var(--rh-accent-text)}
+#cshub-bar .cshub-next:hover{color:var(--rh-accent-text-hover)}
+#cshub-bar .cshub-mode{background:none;border:1px solid var(--rh-line-strong);cursor:pointer;color:var(--rh-text);font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:0 10px;min-height:32px;min-width:68px;white-space:nowrap}
+#cshub-bar .cshub-mode:hover{color:var(--rh-accent-text);border-color:var(--rh-accent-line)}
+#cshub-bar .cshub-a:focus-visible,#cshub-bar .cshub-reset:focus-visible,#cshub-bar .cshub-mode:focus-visible{outline-color:var(--rh-accent-line);color:var(--rh-accent-text)}
+#cshub-floor{height:20px;margin:0;padding:0;background:var(--rh-bg) var(--rh-floor) 0 0/var(--rh-floor-w) 20px repeat-x;animation:cshub-floor 176s steps(88) infinite}
+:root[data-mode=disco] #cshub-floor{animation:cshub-floor 80s steps(40) infinite}
+@keyframes cshub-floor{to{background-position-x:calc(-1*var(--rh-floor-w))}}
+@media (max-width:640px){#cshub-bar .cshub-mode{padding:0 8px;min-width:60px}}
+@media (max-width:389px){#cshub-bar .cshub-next>span{max-width:100px}}
+@media (prefers-reduced-motion:reduce){#cshub-floor{animation:none!important}}
+@media print{#cshub-floor{display:none!important}}
 </style>
 </head>
 <body>
-<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 5 · Citadel of the Web</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch6-red-planet-outpost/" title="Next: Chapter 6 – Red Planet Outpost"><span><span class="cshub-long">Next: </span>Red Planet Outpost</span> →</a></nav>
+<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 5 · Citadel of the Web</span><button class="cshub-mode" type="button">disco</button><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch6-red-planet-outpost/" title="Next: Chapter 6 – Red Planet Outpost"><span><span class="cshub-long">Next: </span>Red Planet Outpost</span> →</a></nav>
+<div id="cshub-floor" aria-hidden="true"></div>
 <script>window.CSHUB={"course": "igcse", "folder": "ch5-citadel-of-the-web", "key": "citadel-of-the-web-ch5-v1", "legacy": ["cshub-igcse-ch5-citadel-of-the-web-v1"]};</script>
 
 <header>
@@ -405,7 +739,7 @@ const IMG = {"l1": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHB
 const LEVELS = [
 {
   id: 'L1', name: 'The Messenger Roads', short: 'Messenger Roads', lessons: 'Lesson 1 · The Internet, the Web, Browsers and Cookies',
-  syl: '5.1.1, 5.1.2, 5.1.4, 5.1.6', col: '#2E6B3F', img: 'l1', emblem: 'scroll',
+  syl: '5.1.1, 5.1.2, 5.1.4, 5.1.6', col: 'var(--rh-c1)', img: 'l1', emblem: 'scroll',
   brief: [
     'The **internet** is the infrastructure (cables, routers, servers). The **world wide web** is the collection of web pages accessed using the internet.',
     'A **URL** is a text-based address: **protocol** (https://) · **domain name** (www.cityzoo.com) · **web page name** (/tickets.html). It is not an IP address, and "host" is not accepted.',
@@ -464,7 +798,7 @@ const LEVELS = [
 },
 {
   id: 'L2', name: 'The Royal Seal', short: 'Royal Seal', lessons: 'Lesson 2 · Locating Web Pages, HTTPS and SSL',
-  syl: '5.1.3, 5.1.5, 5.3.2 (SSL)', col: '#24508F', img: 'l2', emblem: 'seal',
+  syl: '5.1.3, 5.1.5, 5.3.2 (SSL)', col: 'var(--rh-c2)', img: 'l2', emblem: 'seal',
   brief: [
     'The browser sends the **URL** to the **DNS**. The DNS searches for the matching **IP address**. If it is not found, the URL is sent to **another DNS**.',
     'The IP address is **returned to the web browser**. The **browser** sends a request to the **web server**. The web server sends the web page (**HTML**). The browser **renders** the HTML.',
@@ -516,7 +850,7 @@ const LEVELS = [
 },
 {
   id: 'L3', name: 'The Treasury Ledger', short: 'Treasury Ledger', lessons: 'Lesson 3 · Digital Currency and Blockchain',
-  syl: '5.2', col: '#8A6410', img: 'l3', emblem: 'coins',
+  syl: '5.2', col: 'var(--rh-c3)', img: 'l3', emblem: 'coins',
   brief: [
     'A **digital currency** only exists **electronically** – there are no coins or notes.',
     'It can be **centralised** (controlled by a central bank) or **decentralised** (no single organisation in control).',
@@ -566,7 +900,7 @@ const LEVELS = [
 },
 {
   id: 'L4', name: 'The Wooden Horse', short: 'Wooden Horse', lessons: 'Lesson 4 · Malware and Anti-Malware',
-  syl: '5.3.1 malware; 5.3.2 anti-malware, automating software updates', col: '#1D6B70', img: 'l4', emblem: 'horse',
+  syl: '5.3.1 malware; 5.3.2 anti-malware, automating software updates', col: 'var(--rh-c4)', img: 'l4', emblem: 'horse',
   brief: [
     '**Malware** is malicious software. Describe the **process** and the **aim**.',
     '**Virus:** replicates within the computer when the user runs an infected file; corrupts or deletes data. **Worm:** replicates over a network without user input and uses up bandwidth.',
@@ -619,7 +953,7 @@ const LEVELS = [
 },
 {
   id: 'L5', name: 'The Gatehouse', short: 'Gatehouse', lessons: 'Lessons 5 and 6 · Attacks on People and Their Accounts · DDoS, Interception, Firewalls and Proxies',
-  syl: '5.3.1 hacking to data interception; 5.3.2 authentication to proxy servers', col: '#5A3A8A', img: 'l5', emblem: 'gate',
+  syl: '5.3.1 hacking to data interception; 5.3.2 authentication to proxy servers', col: 'var(--rh-c5)', img: 'l5', emblem: 'gate',
   brief: [
     '**Hacking:** gaining unauthorised access. **Brute-force attack:** repeatedly entering different combinations until the correct password is found.',
     '**Social engineering:** manipulating people into giving data. **Phishing:** a legitimate-looking email; the user clicks a link to a fake website. **Pharming:** malicious code **redirects** the user to a fake website even when they type the correct URL.',
@@ -689,7 +1023,7 @@ const LEVELS = [
 },
 {
   id: 'F', name: 'The Great Siege', short: 'Great Siege', lessons: 'Final · exam-style questions', final: true,
-  syl: 'Chapter 5 – all of 5.1, 5.2 and 5.3', col: '#2B2F36', img: 'fin', emblem: 'swords',
+  syl: 'Chapter 5 – all of 5.1, 5.2 and 5.3', col: 'var(--rh-text)', img: 'fin', emblem: 'swords',
   brief: [
     'These are **exam-style questions** written in the style of Paper 1. Answer options have been added so the game can mark them – in the exam you write the answer yourself.',
     'Read the question carefully: "give two **other** aims" means not the one already given in the question.',
@@ -886,7 +1220,7 @@ function renderSaved(){
 
 // ---------- navigation ----------
 function show(id){if(id==='welcome')renderSaved();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#s-'+id).classList.add('on');window.scrollTo(0,0)}
-function setLevelColour(l){document.documentElement.style.setProperty('--lv', l?l.col:'#2E6B3F')}
+function setLevelColour(l){document.documentElement.style.setProperty('--lv', l?l.col:'var(--rh-c1)')}
 function go(where){
   if(where==='map'){ cur.lv=null; setLevelColour(null); $('#hlevel').textContent=''; $('#briefBtn').style.display='none'; renderMap(); show('map'); }
 }
@@ -1233,6 +1567,27 @@ tick(); setInterval(tick,2000); addEventListener('pagehide',tick);
  if(!confirm('Reset your progress in this resource? Your saved answers and scores here will be cleared.'))return;
  window.__cshubReset=true; var C=window.CSHUB; try{ if(C.clear) C.clear(); var all=JSON.parse(localStorage.getItem('cshub-progress')||'{}'); delete all[C.course+'/'+C.folder]; localStorage.setItem('cshub-progress',JSON.stringify(all)); }catch(e){}
  location.reload(); });})();
+(function () {
+  // colour modes: Light / Dark / Disco, remembered in this browser (cshub-mode)
+  var root = document.documentElement, M = ['light', 'dark', 'disco'];
+  var all = document.querySelector('.modes'), one = document.querySelector('#cshub-bar .cshub-mode');
+  function saved() { try { var m = localStorage.getItem('cshub-mode'); return M.indexOf(m) < 0 ? 'disco' : m; } catch (e) { return root.getAttribute('data-mode') || 'disco'; } }
+  function show(m) {
+    root.setAttribute('data-mode', m);
+    if (all) [].forEach.call(all.children, function (b) { b.setAttribute('aria-pressed', b.dataset.m === m ? 'true' : 'false'); });
+    if (one) {
+      one.textContent = m;
+      one.setAttribute('aria-label', 'Colour mode: ' + m + '. Change to ' + M[(M.indexOf(m) + 1) % 3]);
+    }
+    window.dispatchEvent(new Event('cshub-mode'));
+  }
+  function pick(m) { try { localStorage.setItem('cshub-mode', m); } catch (e) {} show(m); }
+  if (all) all.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.dataset.m); });
+  if (one) one.addEventListener('click', function () { pick(M[(M.indexOf(root.getAttribute('data-mode')) + 1) % 3]); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) show(saved()); });              // back button
+  window.addEventListener('storage', function (e) { if (e.key === 'cshub-mode') show(saved()); });   // changed in another tab
+  show(saved());
+})();
 </script>
 </body>
 </html>
