@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Byte Arcade – Chapter 8 · Part 1 · Foundations</title>
 <meta name="description" content="IGCSE Computer Science 0478, Chapter 8 · Part 1: variables, data types, operators, strings and selection, with exam-style Paper 2 questions.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Red+Hat+Mono:wght@400;600&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --carpet:#1B1145; --carpet2:#241760; --screen:#0E1534; --screen2:#141D45; --edge:#33397A;
@@ -283,6 +280,293 @@ table.rt.pos tr.n td{font-size:.8rem;color:var(--muted)}
 .cbadge{margin:14px 0 0;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
 .saved{margin:0 0 14px;font-weight:700}
 .mbest{margin:0;font-weight:700}
+</style><style id="rh-theme">
+/* ==========================================================================
+   Revision Hub theme – shared base (master copy)
+   rh-restyle.py inlines it into every game as one style block with the id
+   rh-theme, straight after the game's own stylesheet. Each game's own mapping (games/<file>.css)
+   is appended after this base in the same block.
+   Look: matches https://draper1974.github.io/ (December 2026 redesign).
+   Rules: square corners, 1 px lines, no shadows, glows, gradients or emoji.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;700&family=Geist+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --rh-bg:#080808;
+  --rh-panel:#0E0E0E;
+  --rh-panel-2:#151515;
+  --rh-line:#222222;
+  --rh-line-strong:#2A2A2A;
+  --rh-text:#EDEBE5;
+  --rh-muted:#979D97;
+  --rh-accent:#FBD509;
+  --rh-accent-hover:#FFE34D;
+  --rh-on-accent:#080808;
+  --rh-code-key:#FF6B8A;
+  --rh-good:#57D38C;
+  --rh-bad:#FF7A6B;
+  --rh-part:#E9B949;          /* part marks: amber, 10:1 on the page */
+  --rh-paper:#EDEBE5;
+  --rh-ink:#111417;
+  --rh-game:#FBD509;          /* set per game: its hub colour, lightened to 4.5:1+ */
+  --rh-font:'TASA Orbiter',Arial,sans-serif;
+  --rh-mono:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+
+/* ---------- page ---------- */
+html,body{background:var(--rh-bg)!important}
+body{background-image:none!important;color:var(--rh-text);font-family:var(--rh-font)}
+h1,h2,h3,h4,h5,h6{font-family:var(--rh-font);letter-spacing:-.02em}
+::selection{background:var(--rh-accent);color:var(--rh-on-accent)}
+
+/* square corners and no text shadows anywhere; a game mapping may give
+   real dots (radio buttons, lamps, punch holes) their round shape back */
+*,*::before,*::after{border-radius:0!important;text-shadow:none!important}
+
+/* every control shows a yellow focus outline */
+:focus-visible{outline:2px solid var(--rh-accent-line)!important;outline-offset:2px!important}
+
+/* code, pseudocode, trace tables, binary/hex and SQL stay monospaced */
+code,pre,kbd,samp,tt{font-family:var(--rh-mono)}
+
+/* figures and text that the scripts draw name each game's old fonts, which
+   no longer load: send them to the theme's two fonts (monospace stays mono) */
+svg [font-family],[style*="font-family"]{font-family:var(--rh-font)!important}
+svg [font-family*="mono" i],svg [font-family*="courier" i],
+[style*="font-family"][style*="mono" i],[style*="font-family"][style*="courier" i]{font-family:var(--rh-mono)!important}
+
+/* form controls: dark fill, light text, visible caret */
+input,select,textarea{background-color:var(--rh-panel-2);color:var(--rh-text);caret-color:var(--rh-accent);border-color:var(--rh-line-strong)}
+input::placeholder,textarea::placeholder{color:var(--rh-muted);opacity:1}
+select option{background:var(--rh-panel-2);color:var(--rh-text)}
+/* a locked answer (disabled after checking) must stay readable */
+input:disabled,select:disabled,textarea:disabled{opacity:1}
+
+/* links */
+a{color:var(--rh-accent-text)}
+a:hover{color:var(--rh-accent-text-hover)}
+
+/* scrollbars */
+*{scrollbar-color:var(--rh-line-strong) transparent}
+
+/* star specks: a mapping uses this on the welcome / title screen only,
+   e.g. body:has(.hero)(background-image:var(--rh-specks)!important) */
+:root{
+  --rh-specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23EDEBE5'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23FBD509'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* motion the theme adds stops for reduced-motion users */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* ========================== end of shared base ========================== */
+
+/* ---------- Byte Arcade (IGCSE Ch8 Part 1) – mapping ----------
+   Already a dark design. Stage colours (--lc, from LEVELS[].color) are kept: cyan, pink,
+   orange and violet are all 6:1 or better on the panels. The pixel font goes; the pixel
+   sprites stay (they are the game's pictures). */
+:root{
+  --rh-game:#9576E2;                       /* hub colour #6B3FD6, lightened */
+  --carpet:var(--rh-bg); --carpet2:var(--rh-panel); --screen:var(--rh-panel); --screen2:var(--rh-panel); --edge:var(--rh-line-strong);
+  --ink:var(--rh-text); --muted:var(--rh-muted); --line:var(--rh-line-strong);
+  --gold:var(--rh-accent); --ok:var(--rh-good); --bad:var(--rh-bad); --silver:#C8C5BC; --bronze:#D9894A;
+  --px:var(--rh-font); --body:var(--rh-font); --mono:var(--rh-mono);
+}
+body{line-height:1.6}
+body:has(.welcome){background-image:var(--rh-specks)!important}
+.px{font-family:var(--rh-font);letter-spacing:.04em}
+
+/* header */
+#hdr{background:var(--rh-bg);backdrop-filter:none;border-bottom:1px solid var(--rh-line)}
+.logo{font:700 13px/1.15 var(--rh-font);letter-spacing:.12em;color:var(--rh-text);min-height:44px}
+.logo:hover{color:var(--rh-accent-text)}
+.hstage{color:var(--rh-muted);font-weight:500}
+.score{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong)}
+.score span{font:500 10px var(--rh-font);letter-spacing:.12em;color:var(--rh-muted)}
+.score b{font:600 15px var(--rh-mono);color:var(--rh-accent-text)}
+
+/* buttons: yellow means "do this next" */
+.big{min-height:48px;background:var(--rh-accent);color:var(--rh-on-accent);box-shadow:none;font-family:var(--rh-font);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.big:hover{background:var(--rh-accent-hover)}
+.big:active{transform:none;box-shadow:none}
+.big.small{min-height:44px;font-size:12px}
+.ghost{min-height:44px;border:1px solid var(--rh-line-strong);color:var(--rh-text);font-family:var(--rh-font);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.ghost:hover{border-color:var(--rh-muted);color:var(--rh-accent-text)}
+.ghost.small{min-height:44px;font-size:11px}
+
+/* welcome cabinet */
+.cab{background:var(--rh-panel);border:1px solid var(--rh-line);box-shadow:none}
+.marquee{background:transparent;border-bottom:1px solid var(--rh-line)}
+.marquee h1{font:700 clamp(40px,7vw,64px)/1 var(--rh-font);letter-spacing:-.035em;color:var(--rh-text)}
+.crt{background:var(--rh-bg);border:1px solid var(--rh-line-strong);box-shadow:none}
+.attract{background:var(--rh-panel-2)}
+.attract::after{display:none}
+.memh{font:500 11px var(--rh-font);letter-spacing:.12em;text-transform:uppercase;color:var(--rh-muted)}
+.mem .box{border:1px solid var(--rh-game);background:var(--rh-bg)}
+.mem .box span{font:500 11px var(--rh-mono);color:var(--rh-text)}
+.mem .box b{font:600 24px var(--rh-mono);color:var(--rh-accent-text)}
+.lvl{font:700 13px/1.5 var(--rh-font);letter-spacing:.12em;color:var(--rh-c2)}
+.rules{color:var(--rh-muted)}
+.flash{animation:none;outline:2px solid var(--rh-accent-line);outline-offset:2px}
+
+/* stage map */
+.map h2{font:700 32px/1.2 var(--rh-font);letter-spacing:-.03em;color:var(--rh-text)}
+.machine{background:var(--rh-panel-2);border:1px solid var(--rh-line);border-top:3px solid var(--lc);box-shadow:none}
+.mscreen{background:var(--rh-bg);border-bottom:1px solid var(--rh-line);box-shadow:none}
+.mbody h3{letter-spacing:-.01em}
+.mnum{font:500 11px/1.4 var(--rh-font);letter-spacing:.12em;text-transform:uppercase;color:var(--rh-muted)}
+
+/* stage */
+.sbar{background:var(--rh-panel);border:1px solid var(--rh-line);border-top:3px solid var(--lc)}
+.stitle h2{letter-spacing:-.02em}
+.coin{border-radius:50%!important;background:var(--rh-bg);border:1px dashed var(--rh-muted)}
+.coin.cur{border:2px solid var(--rh-text);box-shadow:none}
+.coin.gold{background:var(--rh-accent);border:1px solid var(--rh-accent-line)}
+.coin.silver{background:#C8C5BC;border:1px solid #C8C5BC}
+.coin.bronze{background:#D9894A;border:1px solid #D9894A}
+.coin.none{background:var(--rh-bg);border:1px dashed var(--rh-bad)}
+.coin.none::after{inset:auto 1px;top:8px;height:2px}
+.screen{background:var(--rh-panel);border:1px solid var(--rh-line);border-top:0}
+.clear .screen,.results .screen{border-top:3px solid var(--lc)}
+.qno{font:600 12px var(--rh-mono);color:var(--rh-on-fill);background:var(--lc)}
+.qhead h3{letter-spacing:-.01em}
+.src{color:var(--rh-text);border:1px solid var(--rh-line-strong)}
+
+/* code: stays monospaced, keywords in the landing page's code pink */
+pre.code{background:var(--rh-bg);border:1px solid var(--rh-line-strong);border-left:3px solid var(--lc);color:var(--rh-text)}
+.k{color:var(--rh-code-key)}.s{color:var(--rh-good-2-text)}.n{color:var(--rh-part)}.c{color:var(--rh-dim)}
+pre.code .arr,code .arr{color:var(--rh-text)}
+.fw select,.fw input{background:var(--rh-panel-2);border:1px solid var(--lc);min-height:36px}
+.fw.ok select,.fw.ok input{border-color:var(--rh-good);background:var(--rh-panel-2)}
+.fw.bad select,.fw.bad input{border-color:var(--rh-bad);background:var(--rh-panel-2)}
+.corr{color:var(--rh-good);background:var(--rh-panel-2);border:1px solid var(--rh-good)}
+
+/* tables */
+.tt th,.tt td{border:1px solid var(--rh-line-strong)}
+.tt th{background:var(--rh-panel-2);color:var(--rh-muted);font-weight:500}
+
+/* answers: selected = off-white with black text; marked = ✓ / ✗ as well as colour */
+.opt,.chip,.stmt,.ch,.tile{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+.opt{min-height:48px}
+.opt .let{font:600 12px var(--rh-mono);background:var(--rh-bg);color:var(--lc)}
+.opt.sel,.chip.sel,.stmt.sel,.ch.sel{background:var(--rh-text);border-color:var(--rh-text);color:var(--rh-bg);box-shadow:none}
+.chip.sel small{color:#1E6B3A}
+.ch.sel i{color:var(--rh-edge)}
+.opt.ok,.chip.ok,.stmt.ok,.ch.ok{border-color:var(--rh-good)!important;background:var(--rh-panel-2)!important;color:var(--rh-text)}
+.opt.bad,.chip.bad,.stmt.bad,.ch.bad{border-color:var(--rh-bad)!important;background:var(--rh-panel-2)!important;color:var(--rh-text)}
+.opt.ok .let,.opt.bad .let{color:var(--rh-text)}
+.opt.ok::after,.opt.bad::after{margin-left:auto;padding-left:10px;font-weight:700}
+.opt.ok::after{content:"✓";color:var(--rh-good)}
+.opt.bad::after{content:"✗";color:var(--rh-bad)}
+.chip.ok::after,.stmt.ok::after{content:" ✓";color:var(--rh-good);font-weight:700}
+.chip.bad::after,.stmt.bad::after{content:" ✗";color:var(--rh-bad);font-weight:700}
+.chip small{color:var(--rh-good)}
+.cnt{color:var(--rh-accent-text)}
+.tray{border:1px dashed var(--rh-line-strong)}
+.bin{background:var(--rh-bg);border:1px solid var(--rh-line-strong)}
+.bin:hover{border-color:var(--lc)}
+.bin-h{background:var(--rh-panel-2);color:var(--lc)}
+
+/* build the code, bug hunt, characters */
+.build{background:var(--rh-bg);border:1px solid var(--rh-line-strong);border-left:3px solid var(--lc)}
+.build-h{font:500 11px var(--rh-font);letter-spacing:.12em;text-transform:uppercase;color:var(--rh-muted)}
+.bl:hover:not(:disabled){background:var(--rh-panel-2)}
+.ln{color:var(--rh-dim)}
+.tile:hover{border-color:var(--lc)}
+.bug{background:var(--rh-bg);border:1px solid var(--rh-line-strong)}
+.bugrow.flag{background:var(--rh-panel-2)}
+.bugline{border:1px solid transparent}
+.bugrow.ok .bugline::after{content:"✓";margin-left:auto;color:var(--rh-good);font-weight:700}
+.bugrow.bad .bugline::after,.bugrow.miss .bugline::after{content:"✗";margin-left:auto;color:var(--rh-bad);font-weight:700}
+.fixsel select{background:var(--rh-panel-2);border:1px solid var(--rh-accent-line);color:var(--rh-text)}
+.fixans{color:var(--rh-good)}
+.ch{min-height:52px}
+.ch i{font:500 10px var(--rh-mono);color:var(--rh-muted)}
+.stmt small{color:var(--rh-bad)}
+
+/* feedback */
+.msg{color:var(--rh-accent-text)}
+.banner{background:var(--rh-panel-2)!important;border:1px solid;border-left-width:3px}
+.banner b{font:700 13px var(--rh-font);letter-spacing:.12em;text-transform:uppercase}
+.banner.save{border-color:var(--rh-c1);color:var(--rh-c1)}
+.banner.part{border-color:var(--rh-part);color:var(--rh-part)}
+.banner.ko,.banner.life{border-color:var(--rh-bad);color:var(--rh-bad)}
+.banner.perfect b::before,.banner.save b::before{content:"✓ "}
+.banner.ko b::before{content:"✗ "}
+.banner.perfect b{animation:none}
+.tip{background:var(--rh-panel-2);border:1px solid var(--rh-line);border-left:3px solid var(--rh-accent-line)}
+.tiph,.rph{font:500 11px var(--rh-font);letter-spacing:.12em;text-transform:uppercase}
+.rph{color:var(--rh-text)}
+.replay{background:var(--rh-panel-2);border:1px solid var(--rh-line)}
+.link{color:var(--lc)}
+
+/* stage clear and results */
+.center h2.px{font:700 clamp(24px,4vw,32px)/1.2 var(--rh-font);letter-spacing:.06em}
+.big-score{font:600 40px var(--rh-mono);color:var(--rh-accent-text)}
+.big-score span{font-size:20px}
+.rank{background:var(--rh-panel-2);border:1px solid var(--rh-line);border-top:3px solid var(--rh-accent-line)}
+.rname{font:700 18px/1.5 var(--rh-font);letter-spacing:.12em;text-transform:uppercase;color:var(--rh-text)}
+.hs th,.hs td{border-bottom:1px solid var(--rh-line)}
+.hs th{font:500 11px var(--rh-font);letter-spacing:.12em;text-transform:uppercase;color:var(--rh-muted)}
+.hs td.px{font:600 13px var(--rh-mono);color:var(--rh-accent-text)}
+.bar{background:var(--rh-bg);border:1px solid var(--rh-line-strong)}
+
+/* recap (the lesson) */
+dialog{background:var(--rh-panel);border:1px solid var(--rh-line-strong);line-height:1.6}
+dialog::backdrop{background:var(--rh-veil,rgba(8,8,8,.88))}
+#recapBody h3{color:var(--rh-text);font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.rh{border-bottom:3px solid var(--lc)}
+.rh h2{letter-spacing:-.02em}
+.rh p{color:var(--rh-muted)}
+table.rt td,table.rt th{border:1px solid var(--rh-line-strong)}
+table.rt th{background:var(--rh-panel-2);color:var(--rh-muted);font-weight:500}
+.dfoot{background:var(--rh-panel);border-top:1px solid var(--rh-line)}
+
+@media (max-width:560px){
+  .logo{font-size:11px}
+  .marquee h1{font-size:36px}
+}
+
+/* the stage map has one PLAY per machine: outlined, like the course hubs; yellow stays for the next step */
+.machine .big{background:transparent;border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+.machine .big:hover{background:transparent;border-color:var(--lc);color:var(--lc)}
+
+/* ==========================================================================
+   Colour modes. Everything above is dark. Light and disco only
+   redefine the tokens. The course bar's button sets data-mode on <html>.
+   ========================================================================== */
+:root{
+  --rh-rule:#1C1C1C; --rh-dim:#7E847E; --rh-good-2:#A9E8C2; --rh-good-2-text:#A9E8C2;
+  --rh-soft:#C8C5BC; --rh-soft-2:#DCD9D0; --rh-wire:#5A5F5A; --rh-wire-2:#6A6F6A;
+  --rh-sel:#1F1F1F; --rh-belt:#1A1A1A; --rh-edge:#3A3A3A; --rh-stripe:#0C0C0C; --rh-info:#7FB8E6;
+  --rh-accent-text:#FBD509; --rh-accent-text-hover:#FFE34D; --rh-accent-line:#FBD509; --rh-on-fill:#080808;
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%231B1B1B' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M982.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1042.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1062.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23EDEBE5' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23979D97' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M822.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M882.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M902.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M922.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M942.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E"); --rh-floor-w:1760px;
+}
+:root[data-mode=light]{
+  color-scheme:light;
+  --rh-bg:#F3F5F4; --rh-panel:#FFFFFF; --rh-panel-2:#E9EDEB; --rh-line:#CFD5D2; --rh-line-strong:#8B938F; --rh-rule:#D8DDDA;
+  --rh-text:#111417; --rh-muted:#4E5653; --rh-dim:#59615E; --rh-paper:#FFFFFF;
+  --rh-code-key:#B0123F; --rh-good:#1A6E40; --rh-good-2:#BDE7CD; --rh-good-2-text:#1A6E40; --rh-bad:#B3261E; --rh-part:#7A4F00;
+  --rh-soft:#4E5653; --rh-soft-2:#D8DDDA; --rh-wire:#8B938F; --rh-wire-2:#6B736F;
+  --rh-sel:#DCE3E0; --rh-belt:#D8DDDA; --rh-edge:#A9B1AD; --rh-stripe:#F6F8F7; --rh-info:#1F5F95;
+  --rh-accent-text:#6B5400; --rh-accent-text-hover:#111417; --rh-accent-line:#111417; --rh-on-fill:#FFFFFF;
+  --rh-veil:rgba(17,20,23,.6);
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%23DDE2DF' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' stroke='%23111417' d='M23 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M63 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M503 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M983 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1043 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1063 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1103 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1463 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1563 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%23111417' stroke='%23111417' d='M183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M223 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M263 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M663 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M763 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M783 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1143 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1683 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1743 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%238B938F' stroke='%23111417' d='M343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M383 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M443 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M823 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M883 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M903 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M923 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M943 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1403 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1423 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3C/svg%3E"); --rh-specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23111417'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23111417'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-mode=disco]{
+  --rh-bg:#1C0A24; --rh-panel:#270F31; --rh-panel-2:#34163F; --rh-line:#4C255A; --rh-line-strong:#7A4A8A; --rh-rule:#3B1A47;
+  --rh-text:#FFF4E6; --rh-muted:#CDB4D3; --rh-dim:#B79BBE;
+  --rh-code-key:#FF7DB0; --rh-good:#4FE0A0; --rh-good-2:#BDF2D6; --rh-good-2-text:#BDF2D6; --rh-bad:#FF8A78; --rh-part:#FFB938;
+  --rh-soft:#E3CFE6; --rh-soft-2:#E3CFE6; --rh-wire:#7A4A8A; --rh-wire-2:#9A6BAA;
+  --rh-sel:#4A2358; --rh-belt:#34163F; --rh-edge:#7A4A8A; --rh-stripe:#220D2B; --rh-info:#79B8FF;
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20'%3E%3Cpath fill='%2334163F' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF7DB0' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%233ED9C8' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF9A4D' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%2379B8FF' d='M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23B9E35C' d='M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E"); --rh-floor-w:800px;
+}
+:root{--rh-c1:#3FE0FF;--rh-c1s:rgba(63,224,255,.14);--rh-c2:#FF5CAD;--rh-c2s:rgba(255,92,173,.14);--rh-c3:#FF9F1C;--rh-c3s:rgba(255,159,28,.14);--rh-c4:#B18CFF;--rh-c4s:rgba(177,140,255,.14);}
+:root[data-mode=light]{--rh-game:#744CD9;--rh-c1:#007186;--rh-c1s:rgba(0,113,134,.14);--rh-c2:#CC0065;--rh-c2s:rgba(204,0,101,.14);--rh-c3:#9B5A00;--rh-c3s:rgba(155,90,0,.14);--rh-c4:#7635FF;--rh-c4s:rgba(118,53,255,.14);}
+:root[data-mode=disco]{--rh-game:#3ED9C8;--rh-c1:#3ED9C8;--rh-c1s:rgba(62,217,200,.14);--rh-c2:#FF7DB0;--rh-c2s:rgba(255,125,176,.14);--rh-c3:#FF9A4D;--rh-c3s:rgba(255,154,77,.14);--rh-c4:#79B8FF;--rh-c4s:rgba(121,184,255,.14);}
+/* light and disco: what the shared tokens cannot reach */
+[data-mode=light]{--cyan:var(--rh-c1)}
 </style>
 
 <meta name="description" content="Chapter 8 · Part 1: Byte Arcade. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
@@ -298,26 +582,46 @@ table.rt.pos tr.n td{font-size:.8rem;color:var(--muted)}
 <link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
+<script id="cshub-mode-first">(function(){var m=null;try{m=localStorage.getItem('cshub-mode')}catch(e){}document.documentElement.setAttribute('data-mode',/^(light|dark|disco)$/.test(m||'')?m:'disco')})();</script>
 <style id="cshub-style">
 #cshub-bar,#cshub-bar *{all:revert;box-sizing:border-box}
-#cshub-bar{display:flex!important;align-items:center;gap:10px;position:relative;z-index:2147483000;margin:0;padding:0 14px;min-height:42px;
-  background:#16213a;color:#fff;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
-#cshub-bar .cshub-a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
-#cshub-bar .cshub-a:hover,#cshub-bar .cshub-a:focus-visible{background:rgba(255,255,255,.14);outline:none}
-#cshub-bar .cshub-a:focus-visible{box-shadow:0 0 0 2px #FFD27A}
-#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#AEB8CC;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#AEB8CC;font:500 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:7px 8px;border-radius:8px;white-space:nowrap}
-#cshub-bar .cshub-reset:hover,#cshub-bar .cshub-reset:focus-visible{color:#fff;background:rgba(255,255,255,.14);outline:none}
-#cshub-bar .cshub-next{background:#2B4C8C}
+#cshub-bar{display:flex!important;align-items:center;gap:6px;position:relative;z-index:2147483000;margin:0;padding:0 10px;min-height:42px;
+  background:#080808;color:#EDEBE5;font:500 11px/1.2 'TASA Orbiter',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #1C1C1C}
+#cshub-bar .cshub-a{color:#EDEBE5;text-decoration:none;padding:0 10px;min-height:41px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
+#cshub-bar .cshub-a:hover{color:#FBD509}
+#cshub-bar .cshub-a:focus-visible,#cshub-bar .cshub-reset:focus-visible{outline:2px solid #FBD509;outline-offset:-2px;color:#FBD509}
+#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#979D97;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#979D97;font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:0 10px;min-height:41px;white-space:nowrap}
+#cshub-bar .cshub-reset:hover{color:#FBD509}
+#cshub-bar .cshub-next{color:#FBD509}
+#cshub-bar .cshub-next:hover{color:#FFE34D}
 #cshub-bar .cshub-short{display:none}
 #cshub-bar .cshub-next>span{max-width:260px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
-@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 8px;gap:4px}
-  #cshub-bar .cshub-next>span{max-width:120px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
+@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 2px;gap:0;letter-spacing:.08em}
+  #cshub-bar .cshub-a,#cshub-bar .cshub-reset{padding:0 8px}
+  #cshub-bar .cshub-next>span{max-width:130px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
 @media print{#cshub-bar{display:none!important}}
+
+#cshub-bar{background:var(--rh-bg);color:var(--rh-text);border-bottom-color:var(--rh-rule)}
+#cshub-bar .cshub-a{color:var(--rh-text)}
+#cshub-bar .cshub-mid,#cshub-bar .cshub-reset{color:var(--rh-muted)}
+#cshub-bar .cshub-next,#cshub-bar .cshub-a:hover,#cshub-bar .cshub-reset:hover{color:var(--rh-accent-text)}
+#cshub-bar .cshub-next:hover{color:var(--rh-accent-text-hover)}
+#cshub-bar .cshub-mode{background:none;border:1px solid var(--rh-line-strong);cursor:pointer;color:var(--rh-text);font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:0 10px;min-height:32px;min-width:68px;white-space:nowrap}
+#cshub-bar .cshub-mode:hover{color:var(--rh-accent-text);border-color:var(--rh-accent-line)}
+#cshub-bar .cshub-a:focus-visible,#cshub-bar .cshub-reset:focus-visible,#cshub-bar .cshub-mode:focus-visible{outline-color:var(--rh-accent-line);color:var(--rh-accent-text)}
+#cshub-floor{height:20px;margin:0;padding:0;background:var(--rh-bg) var(--rh-floor) 0 0/var(--rh-floor-w) 20px repeat-x;animation:cshub-floor 176s steps(88) infinite}
+:root[data-mode=disco] #cshub-floor{animation:cshub-floor 80s steps(40) infinite}
+@keyframes cshub-floor{to{background-position-x:calc(-1*var(--rh-floor-w))}}
+@media (max-width:640px){#cshub-bar .cshub-mode{padding:0 8px;min-width:60px}}
+@media (max-width:389px){#cshub-bar .cshub-next>span{max-width:100px}}
+@media (prefers-reduced-motion:reduce){#cshub-floor{animation:none!important}}
+@media print{#cshub-floor{display:none!important}}
 </style>
 </head>
 <body>
-<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 8 · Part 1 · Byte Arcade</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch8-track-day/" title="Next: Chapter 8 · Part 2 – Track Day"><span><span class="cshub-long">Next: </span>Track Day</span> →</a></nav>
+<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 8 · Part 1 · Byte Arcade</span><button class="cshub-mode" type="button">disco</button><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch8-track-day/" title="Next: Chapter 8 · Part 2 – Track Day"><span><span class="cshub-long">Next: </span>Track Day</span> →</a></nav>
+<div id="cshub-floor" aria-hidden="true"></div>
 <script>window.CSHUB={"course": "igcse", "folder": "ch8-byte-arcade", "key": "byte-arcade-ch8-v1", "legacy": ["cshub-igcse-ch8-byte-arcade-v1"]};</script>
 
 <header id="hdr"></header>
@@ -335,7 +639,7 @@ const LEVELS = [
 /* ====================================================== LEVEL 1 */
 {
   id:'L1', name:'Player Setup', sub:'Variables, constants, data types, input, output and operators',
-  color:'#3FE0FF', sprite:'joy',
+  color:'var(--rh-c1)', sprite:'joy',
   recap:`
   <h3>The five data types</h3>
   <table class="rt"><tr><th>Data type</th><th>Stores</th><th>Examples</th></tr>
@@ -412,7 +716,7 @@ const LEVELS = [
 /* ====================================================== LEVEL 2 */
 {
   id:'L2', name:'Name Entry', sub:'String handling: LENGTH, UCASE, LCASE and SUBSTRING',
-  color:'#FF5CAD', sprite:'name',
+  color:'var(--rh-c2)', sprite:'name',
   recap:`
   <h3>Strings and characters</h3>
   <p>A <b>STRING</b> is written in double quotes, for example <code>"Spaceship"</code>. A <b>CHAR</b> is one character in single quotes, for example <code>'S'</code>. In exam questions the first character of a string is usually in <b>position 1</b>; the question will tell you.</p>
@@ -489,7 +793,7 @@ const LEVELS = [
 /* ====================================================== LEVEL 3 */
 {
   id:'L3', name:'Choose Your Path', sub:'Selection: IF and CASE statements, relational and logical operators',
-  color:'#FF9F1C', sprite:'sign',
+  color:'var(--rh-c3)', sprite:'sign',
   recap:`
   <h3>IF statements</h3>
   <pre class="code">${'IF Score >= 1000\n  THEN\n    OUTPUT "Level up"\n  ELSE\n    OUTPUT "Keep playing"\nENDIF'}</pre>
@@ -568,7 +872,7 @@ const LEVELS = [
 /* ====================================================== FINAL */
 {
   id:'F', name:'The Exam Boss', sub:'Exam-style Paper 2 questions, with full mark points',
-  color:'#B18CFF', sprite:'boss', final:true,
+  color:'var(--rh-c4)', sprite:'boss', final:true,
   recap:`
   <p>Every question in this stage is an <b>exam-style Paper 2 question</b>, with full mark points. You still get one retry with a tip.</p>
   <h3>Boss tips</h3>
@@ -1116,6 +1420,27 @@ tick(); setInterval(tick,2000); addEventListener('pagehide',tick);
  if(!confirm('Reset your progress in this resource? Your saved answers and scores here will be cleared.'))return;
  window.__cshubReset=true; var C=window.CSHUB; try{ if(C.clear) C.clear(); var all=JSON.parse(localStorage.getItem('cshub-progress')||'{}'); delete all[C.course+'/'+C.folder]; localStorage.setItem('cshub-progress',JSON.stringify(all)); }catch(e){}
  location.reload(); });})();
+(function () {
+  // colour modes: Light / Dark / Disco, remembered in this browser (cshub-mode)
+  var root = document.documentElement, M = ['light', 'dark', 'disco'];
+  var all = document.querySelector('.modes'), one = document.querySelector('#cshub-bar .cshub-mode');
+  function saved() { try { var m = localStorage.getItem('cshub-mode'); return M.indexOf(m) < 0 ? 'disco' : m; } catch (e) { return root.getAttribute('data-mode') || 'disco'; } }
+  function show(m) {
+    root.setAttribute('data-mode', m);
+    if (all) [].forEach.call(all.children, function (b) { b.setAttribute('aria-pressed', b.dataset.m === m ? 'true' : 'false'); });
+    if (one) {
+      one.textContent = m;
+      one.setAttribute('aria-label', 'Colour mode: ' + m + '. Change to ' + M[(M.indexOf(m) + 1) % 3]);
+    }
+    window.dispatchEvent(new Event('cshub-mode'));
+  }
+  function pick(m) { try { localStorage.setItem('cshub-mode', m); } catch (e) {} show(m); }
+  if (all) all.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.dataset.m); });
+  if (one) one.addEventListener('click', function () { pick(M[(M.indexOf(root.getAttribute('data-mode')) + 1) % 3]); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) show(saved()); });              // back button
+  window.addEventListener('storage', function (e) { if (e.key === 'cshub-mode') show(saved()); });   // changed in another tab
+  show(saved());
+})();
 </script>
 </body>
 </html>
