@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Red Planet Outpost – Chapter 6 · Automated and Emerging Technologies</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Figtree:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --sky1:#FBE7D3; --sky2:#F4CFAE; --dust:#E9B48A; --rust:#B4532F; --rust-d:#8A3A1F;
@@ -207,6 +204,312 @@ select:focus,input:focus{outline:3px solid color-mix(in srgb,var(--lv) 40%,trans
   .logo span{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style id="rh-theme">
+/* ==========================================================================
+   Revision Hub theme – shared base (master copy)
+   rh-restyle.py inlines it into every game as one style block with the id
+   rh-theme, straight after the game's own stylesheet. Each game's own mapping (games/<file>.css)
+   is appended after this base in the same block.
+   Look: matches https://draper1974.github.io/ (December 2026 redesign).
+   Rules: square corners, 1 px lines, no shadows, glows, gradients or emoji.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;700&family=Geist+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --rh-bg:#080808;
+  --rh-panel:#0E0E0E;
+  --rh-panel-2:#151515;
+  --rh-line:#222222;
+  --rh-line-strong:#2A2A2A;
+  --rh-text:#EDEBE5;
+  --rh-muted:#979D97;
+  --rh-accent:#FBD509;
+  --rh-accent-hover:#FFE34D;
+  --rh-on-accent:#080808;
+  --rh-code-key:#FF6B8A;
+  --rh-good:#57D38C;
+  --rh-bad:#FF7A6B;
+  --rh-part:#E9B949;          /* part marks: amber, 10:1 on the page */
+  --rh-paper:#EDEBE5;
+  --rh-ink:#111417;
+  --rh-game:#FBD509;          /* set per game: its hub colour, lightened to 4.5:1+ */
+  --rh-font:'TASA Orbiter',Arial,sans-serif;
+  --rh-mono:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+
+/* ---------- page ---------- */
+html,body{background:var(--rh-bg)!important}
+body{background-image:none!important;color:var(--rh-text);font-family:var(--rh-font)}
+h1,h2,h3,h4,h5,h6{font-family:var(--rh-font);letter-spacing:-.02em}
+::selection{background:var(--rh-accent);color:var(--rh-on-accent)}
+
+/* square corners and no text shadows anywhere; a game mapping may give
+   real dots (radio buttons, lamps, punch holes) their round shape back */
+*,*::before,*::after{border-radius:0!important;text-shadow:none!important}
+
+/* every control shows a yellow focus outline */
+:focus-visible{outline:2px solid var(--rh-accent-line)!important;outline-offset:2px!important}
+
+/* code, pseudocode, trace tables, binary/hex and SQL stay monospaced */
+code,pre,kbd,samp,tt{font-family:var(--rh-mono)}
+
+/* figures and text that the scripts draw name each game's old fonts, which
+   no longer load: send them to the theme's two fonts (monospace stays mono) */
+svg [font-family],[style*="font-family"]{font-family:var(--rh-font)!important}
+svg [font-family*="mono" i],svg [font-family*="courier" i],
+[style*="font-family"][style*="mono" i],[style*="font-family"][style*="courier" i]{font-family:var(--rh-mono)!important}
+
+/* form controls: dark fill, light text, visible caret */
+input,select,textarea{background-color:var(--rh-panel-2);color:var(--rh-text);caret-color:var(--rh-accent);border-color:var(--rh-line-strong)}
+input::placeholder,textarea::placeholder{color:var(--rh-muted);opacity:1}
+select option{background:var(--rh-panel-2);color:var(--rh-text)}
+/* a locked answer (disabled after checking) must stay readable */
+input:disabled,select:disabled,textarea:disabled{opacity:1}
+
+/* links */
+a{color:var(--rh-accent-text)}
+a:hover{color:var(--rh-accent-text-hover)}
+
+/* scrollbars */
+*{scrollbar-color:var(--rh-line-strong) transparent}
+
+/* star specks: a mapping uses this on the welcome / title screen only,
+   e.g. body:has(.hero)(background-image:var(--rh-specks)!important) */
+:root{
+  --rh-specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23EDEBE5'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23FBD509'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* motion the theme adds stops for reduced-motion users */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* ========================== end of shared base ========================== */
+
+/* ---------- Red Planet Outpost (IGCSE Ch6) – mapping ----------
+   Sector colours (--lv, --c, result bars) come from LEVELS[].colour in the script, lightened by swaps. */
+:root{
+  --rh-game:#D5653F;                       /* hub colour #C2502A, lightened */
+  --sky1:var(--rh-bg); --sky2:var(--rh-bg); --dust:var(--rh-line-strong); --rust:var(--rh-game); --rust-d:var(--rh-game);
+  --ink:var(--rh-text); --ink2:var(--rh-muted); --panel:var(--rh-panel); --line:var(--rh-line); --soft:var(--rh-panel-2);
+  --go:var(--rh-good); --go-bg:var(--rh-panel-2); --hold:var(--rh-part); --hold-bg:var(--rh-panel-2); --nogo:var(--rh-bad); --nogo-bg:var(--rh-panel-2);
+  --head:var(--rh-font); --body:var(--rh-font); --mono:var(--rh-mono);
+}
+body{line-height:1.6}
+body::after{display:none}                   /* the Mars hills along the bottom of the window */
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(28px,4.4vw,40px)}
+h3{font-size:16px}
+
+/* header */
+header.top{background:var(--rh-bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--rh-rule)}
+.logo{font-family:var(--rh-font);font-weight:700;font-size:17px;letter-spacing:-.02em;color:var(--rh-text)}
+.pts{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-muted);font-family:var(--rh-mono);font-size:13px;padding:8px 10px}
+.pts b{color:var(--rh-accent-text)}
+
+/* buttons: "primary" and level buttons are the "do this next" action */
+.btn{min-height:44px;background:transparent;color:var(--rh-text);border:1px solid var(--rh-line-strong);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:0 20px}
+.btn:hover{transform:none;border-color:var(--rh-muted);color:var(--rh-accent-text)}
+.btn.pri,.btn.lv{background:var(--rh-accent);border-color:var(--rh-accent-line);color:var(--rh-on-accent)}
+.btn.pri:hover,.btn.lv:hover{background:var(--rh-accent-hover);border-color:var(--rh-accent-hover);color:var(--rh-on-accent)}
+.btn:disabled{opacity:1;background:transparent;color:var(--rh-muted);border-color:var(--rh-line-strong)}
+.btn.sm{min-height:44px;padding:0 12px;font-size:11px;border-width:1px;text-transform:none;letter-spacing:0;font-size:14px}
+.card{background:var(--rh-panel);border:1px solid var(--rh-line);box-shadow:none}
+
+/* welcome: the only screen with star specks */
+body:has(.hero){background-image:var(--rh-specks)!important}
+.hero h1{font-size:52px;letter-spacing:-.035em;margin-top:.2em}
+.kicker{font-family:var(--rh-font);font-size:11px;font-weight:500;letter-spacing:.12em;color:var(--rh-game)}
+.rules li{margin:6px 0}
+.scene{background:var(--rh-paper);border:1px solid var(--rh-line);padding:16px}   /* the dome animation is an illustration */
+
+/* mission map */
+.sector{background:var(--rh-panel-2);border:1px solid var(--rh-line);box-shadow:none;color:var(--rh-text)}
+.sector .band{height:3px}
+.sector .im{background:var(--rh-paper);border-bottom:1px solid var(--rh-line)}
+.sector .im img{mix-blend-mode:multiply}
+.sector .no{font-family:var(--rh-font);font-size:11px;font-weight:500;letter-spacing:.12em}
+.sector .nm{font-family:var(--rh-font);font-weight:700;font-size:17px;letter-spacing:-.01em}
+.sector.done::after{background:transparent;border:1px solid var(--rh-good);color:var(--rh-good);font-family:var(--rh-font);font-weight:500;letter-spacing:.08em;background:var(--rh-panel-2)}
+.routeline{opacity:1;height:2px;background:repeating-linear-gradient(90deg,var(--rh-line-strong) 0 14px,transparent 14px 24px)}
+
+/* sector intro (the lesson) */
+.banner .im{background:var(--rh-paper);border:1px solid var(--rh-line)}
+.banner .im img{mix-blend-mode:multiply}
+.lvtag{background:transparent;color:var(--lv);border:1px solid var(--lv);font-family:var(--rh-font);font-size:11px;font-weight:500;letter-spacing:.12em;padding:3px 8px}
+.brief{line-height:1.6}
+.brief h3{color:var(--lv)}
+.brief td,.brief th{border:1px solid var(--rh-line-strong)}
+.brief th{background:var(--rh-panel-2);color:var(--rh-muted);font-weight:500}
+.loopflow span{background:var(--rh-panel-2);border:1px solid var(--lv);color:var(--rh-text);font-weight:500}
+.loopflow i{color:var(--rh-muted)}
+.modal{background:var(--rh-veil,rgba(8,8,8,.86))}
+
+/* route progress: the dashed route stays, the stops are restyled by their drawn colour */
+.route{background:var(--rh-panel);border:1px solid var(--rh-line)}
+.route svg path[stroke="#D9A07A"]{stroke:var(--rh-line-strong)}
+.route svg ellipse[fill="#FFFCF8"]{fill:var(--rh-panel-2);stroke:var(--rh-muted);stroke-width:1.5}
+.route svg text[fill="#8A3A1F"]{fill:var(--rh-muted)}
+.route svg ellipse[fill="#1E8A4C"]{fill:var(--rh-good);stroke:var(--rh-good)}
+.route svg ellipse[fill="#E19A1F"]{fill:var(--rh-part);stroke:var(--rh-part)}
+.route svg ellipse[fill="#C0352B"]{fill:transparent;stroke:var(--rh-bad);stroke-width:1.5;stroke-dasharray:3 3}
+.route svg text[fill="#fff"]{fill:var(--rh-on-accent)}
+.route svg g:has(ellipse[fill="#C0352B"]) text{fill:var(--rh-bad)}
+.route svg [stroke="#2A1C17"]{stroke:var(--rh-muted)}
+
+/* question */
+.qcard{border-top:3px solid var(--lv)}
+.qhead .src{color:var(--rh-muted)}
+.qhead .mk{background:transparent;border:1px solid var(--rh-line-strong);color:var(--rh-muted)}
+.prompt{max-width:72ch}
+.ctx{background:var(--rh-panel-2);border:1px dashed var(--rh-line-strong)}
+.qimg{background:var(--rh-paper);padding:10px;border:1px solid var(--rh-line)}
+
+/* answer options */
+.opt{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:44px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--rh-muted)}
+.opt .key{border:1px solid var(--rh-muted);color:var(--rh-muted)}
+.opt.sel{background:var(--rh-text);color:var(--rh-bg);border-color:var(--rh-text)}
+.opt.sel .key{background:var(--rh-on-accent);border-color:var(--rh-on-accent);color:var(--rh-text)}
+.opt.ok,.opt.bad{background:var(--rh-panel-2);color:var(--rh-text)}
+.opt.ok{border-color:var(--rh-good)}.opt.bad{border-color:var(--rh-bad)}
+.opt.ok .key{background:var(--rh-good);border-color:var(--rh-good);color:var(--rh-on-fill)}
+.opt.bad .key{background:var(--rh-bad);border-color:var(--rh-bad);color:var(--rh-on-fill)}
+.opt.ok::after,.opt.bad::after{margin-left:auto;padding-left:10px;font-weight:700}
+.opt.ok::after{content:"✓";color:var(--rh-good)}
+.opt.bad::after{content:"✗";color:var(--rh-bad)}
+.opt[disabled]{color:var(--rh-text)}
+.counter{color:var(--rh-muted)}
+
+/* match, infer, explain: drop-down rows */
+.mrow{border-bottom:1px dashed var(--rh-line-strong)}
+select,input[type=text]{min-height:44px;background:var(--rh-panel-2);color:var(--rh-text);border:1px solid var(--rh-line-strong)}
+select:focus,input:focus{outline:none;border-color:var(--rh-accent-line)}
+select:disabled,input:disabled{opacity:1;color:var(--rh-text)}
+.fix{color:var(--rh-good);font-weight:500}
+.ex2 label{color:var(--rh-muted);font-weight:500}
+
+/* sort into boxes, put in order */
+.tray{background:var(--rh-panel-2);border:1px dashed var(--rh-line-strong)}
+.chip{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:40px}
+.chip:hover:not(:disabled){border-color:var(--rh-muted)}
+.chip.sel{background:var(--rh-text);color:var(--rh-bg);border-color:var(--rh-text);box-shadow:none}
+.chip.ok{border-color:var(--rh-good);background:var(--rh-panel-2)}
+.chip.bad{border-color:var(--rh-bad);background:var(--rh-panel-2)}
+.chip.ok::after{content:" ✓";color:var(--rh-good);font-weight:700}
+.chip.bad::after{content:" ✗";color:var(--rh-bad);font-weight:700}
+.bin{background:var(--rh-panel);border:1px solid var(--lv)}
+.bin .bh{font-family:var(--rh-font);font-weight:700}
+.hinttap{color:var(--rh-muted)}
+.slot{background:var(--rh-panel-2);border:1px dashed var(--rh-line-strong)}
+.slot .n{background:transparent;border:1px solid var(--lv);color:var(--lv);border-radius:50%!important}
+.slot .chip{background:transparent;min-height:0}
+.slot[style*="var(--go)"]::after,.slot[style*="var(--nogo)"]::after{margin-left:auto;padding-left:10px;font-weight:700}
+.slot[style*="var(--go)"]::after{content:"✓";color:var(--rh-good)}
+.slot[style*="var(--nogo)"]::after{content:"✗";color:var(--rh-bad)}
+
+/* spot the wrong sentence */
+.sent{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:44px}
+.sent .flag{border:1px solid var(--rh-muted);color:var(--rh-muted)}
+.sent.sel{border-color:var(--rh-bad);background:var(--rh-panel-2);box-shadow:inset 3px 0 0 var(--rh-bad)}
+.sent.sel .flag{background:var(--rh-bad);border-color:var(--rh-bad);color:var(--rh-on-fill)}
+.sent.ok{border-color:var(--rh-good)}.sent.bad{border-color:var(--rh-bad)}
+.sent.ok::after,.sent.bad::after{margin-left:auto;padding-left:10px;font-weight:700}
+.sent.ok::after{content:"✓";color:var(--rh-good)}
+.sent.bad::after{content:"✗";color:var(--rh-bad)}
+.sent[disabled]{color:var(--rh-text)}
+
+/* figures drawn for a white page: on paper */
+.fig svg{background:var(--rh-paper);border:1px solid var(--rh-line);padding:10px}
+.lrow{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:44px}
+.lrow .m{background:var(--rh-text);color:var(--rh-bg);border-radius:50%!important}
+.lrow.ok{border-color:var(--rh-good)}.lrow.bad{border-color:var(--rh-bad)}
+.lrow.ok::after,.lrow.bad::after{margin-left:auto;padding-left:10px;font-weight:700}
+.lrow.ok::after{content:"✓";color:var(--rh-good)}
+.lrow.bad::after{content:"✗";color:var(--rh-bad)}
+.lrow[disabled]{color:var(--rh-text)}
+.mlbox svg{border:1px solid var(--rh-line)}
+.mllog{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+
+/* rule base (code): stays monospaced, keywords in the landing page's code pink */
+.rules-card{background:var(--rh-bg);border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+.rules-card .k{color:var(--rh-code-key)}
+.rules-card .c{color:var(--rh-good-2-text)}
+.inputs span{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong)}
+
+/* choose statements */
+.stmt{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text);min-height:44px}
+.stmt::before{border:1px solid var(--rh-muted)}
+.stmt.sel{background:var(--rh-text);color:var(--rh-bg);border-color:var(--rh-text)}
+.stmt.sel::before{background:var(--rh-on-accent);border-color:var(--rh-on-accent)}
+.stmt.sel::after{color:var(--rh-text)}
+.stmt.ok,.stmt.bad{background:var(--rh-panel-2);color:var(--rh-text)}
+.stmt.ok{border-color:var(--rh-good)}.stmt.bad{border-color:var(--rh-bad)}
+.stmt.ok::before{background:var(--rh-good);border-color:var(--rh-good)}
+.stmt.bad::before{background:var(--rh-bad);border-color:var(--rh-bad)}
+.stmt.ok::after,.stmt.bad::after{position:absolute;left:16px;top:10px;color:var(--rh-on-accent);font-weight:700;font-size:14px}
+.stmt.ok::after{content:"✓"}.stmt.bad::after{content:"✗"}
+.stmt.missed{border:1px dashed var(--rh-good)}
+.stmt[disabled]{color:var(--rh-text)}
+
+/* feedback */
+.radio{background:var(--rh-panel-2);border:1px solid;border-left-width:3px;font-family:var(--rh-font);color:var(--rh-text)}
+.radio .dot{border-radius:50%!important}
+.radio .call{font-family:var(--rh-font);font-weight:700;font-size:17px;letter-spacing:-.01em}
+.radio.go{border-color:var(--rh-good);color:var(--rh-text)}.radio.go .call{color:var(--rh-good)}
+.radio.hold,.radio.part{border-color:var(--rh-part);color:var(--rh-text)}.radio.hold .call,.radio.part .call{color:var(--rh-part)}
+.radio.nogo{border-color:var(--rh-bad);color:var(--rh-text)}.radio.nogo .call{color:var(--rh-bad)}
+.note{background:var(--rh-panel-2);border:1px solid var(--rh-line);border-left:3px solid var(--rh-game);line-height:1.6}
+.log{background:var(--rh-panel-2);border:1px solid var(--rh-line);line-height:1.6}
+.log h3{font-family:var(--rh-font);font-size:13px;font-weight:500;letter-spacing:.12em;color:var(--rh-text)}
+
+/* sector report and mission patch */
+.bigscore{color:var(--rh-accent-text)}
+.bar .t{background:var(--rh-panel-2);height:12px}
+
+@media (max-width:760px){
+  .hero h1{font-size:40px}
+  .fig svg{padding:6px}
+  /* layout fix (section 6): the sensor table was wider than a phone screen, so the whole page scrolled sideways */
+  .brief table{font-size:12.5px}
+  .brief td,.brief th{padding:4px 4px;hyphens:auto}
+}
+
+/* ==========================================================================
+   Colour modes. Everything above is dark. Light and disco only
+   redefine the tokens. The course bar's button sets data-mode on <html>.
+   ========================================================================== */
+:root{
+  --rh-rule:#1C1C1C; --rh-dim:#7E847E; --rh-good-2:#A9E8C2; --rh-good-2-text:#A9E8C2;
+  --rh-soft:#C8C5BC; --rh-soft-2:#DCD9D0; --rh-wire:#5A5F5A; --rh-wire-2:#6A6F6A;
+  --rh-sel:#1F1F1F; --rh-belt:#1A1A1A; --rh-edge:#3A3A3A; --rh-stripe:#0C0C0C; --rh-info:#7FB8E6;
+  --rh-accent-text:#FBD509; --rh-accent-text-hover:#FFE34D; --rh-accent-line:#FBD509; --rh-on-fill:#080808;
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%231B1B1B' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M982.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1042.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1062.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23EDEBE5' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23979D97' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M822.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M882.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M902.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M922.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M942.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E"); --rh-floor-w:1760px;
+}
+:root[data-mode=light]{
+  color-scheme:light;
+  --rh-bg:#F3F5F4; --rh-panel:#FFFFFF; --rh-panel-2:#E9EDEB; --rh-line:#CFD5D2; --rh-line-strong:#8B938F; --rh-rule:#D8DDDA;
+  --rh-text:#111417; --rh-muted:#4E5653; --rh-dim:#59615E; --rh-paper:#FFFFFF;
+  --rh-code-key:#B0123F; --rh-good:#1A6E40; --rh-good-2:#BDE7CD; --rh-good-2-text:#1A6E40; --rh-bad:#B3261E; --rh-part:#7A4F00;
+  --rh-soft:#4E5653; --rh-soft-2:#D8DDDA; --rh-wire:#8B938F; --rh-wire-2:#6B736F;
+  --rh-sel:#DCE3E0; --rh-belt:#D8DDDA; --rh-edge:#A9B1AD; --rh-stripe:#F6F8F7; --rh-info:#1F5F95;
+  --rh-accent-text:#6B5400; --rh-accent-text-hover:#111417; --rh-accent-line:#111417; --rh-on-fill:#FFFFFF;
+  --rh-veil:rgba(17,20,23,.6);
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%23DDE2DF' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' stroke='%23111417' d='M23 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M63 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M503 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M983 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1043 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1063 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1103 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1463 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1563 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%23111417' stroke='%23111417' d='M183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M223 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M263 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M663 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M763 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M783 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1143 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1683 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1743 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%238B938F' stroke='%23111417' d='M343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M383 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M443 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M823 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M883 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M903 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M923 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M943 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1403 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1423 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3C/svg%3E"); --rh-specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23111417'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23111417'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-mode=disco]{
+  --rh-bg:#1C0A24; --rh-panel:#270F31; --rh-panel-2:#34163F; --rh-line:#4C255A; --rh-line-strong:#7A4A8A; --rh-rule:#3B1A47;
+  --rh-text:#FFF4E6; --rh-muted:#CDB4D3; --rh-dim:#B79BBE;
+  --rh-code-key:#FF7DB0; --rh-good:#4FE0A0; --rh-good-2:#BDF2D6; --rh-good-2-text:#BDF2D6; --rh-bad:#FF8A78; --rh-part:#FFB938;
+  --rh-soft:#E3CFE6; --rh-soft-2:#E3CFE6; --rh-wire:#7A4A8A; --rh-wire-2:#9A6BAA;
+  --rh-sel:#4A2358; --rh-belt:#34163F; --rh-edge:#7A4A8A; --rh-stripe:#220D2B; --rh-info:#79B8FF;
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20'%3E%3Cpath fill='%2334163F' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF7DB0' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%233ED9C8' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF9A4D' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%2379B8FF' d='M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23B9E35C' d='M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E"); --rh-floor-w:800px;
+}
+:root{--rh-c1:#D5653F;--rh-c1s:rgba(213,101,63,.14);--rh-c2:#129795;--rh-c2s:rgba(18,151,149,.14);--rh-c3:#9776CF;--rh-c3s:rgba(151,118,207,.14);}
+:root[data-mode=light]{--rh-game:#B14926;--rh-c1:#B14926;--rh-c1s:rgba(177,73,38,.14);--rh-c2:#0E7371;--rh-c2s:rgba(14,115,113,.14);--rh-c3:#6A3FB5;--rh-c3s:rgba(106,63,181,.14);}
+:root[data-mode=disco]{--rh-game:#3ED9C8;--rh-c1:#3ED9C8;--rh-c1s:rgba(62,217,200,.14);--rh-c2:#FF7DB0;--rh-c2s:rgba(255,125,176,.14);--rh-c3:#FF9A4D;--rh-c3s:rgba(255,154,77,.14);}
+/* light and disco: what the shared tokens cannot reach */
+.route svg text[fill="#fff"]{fill:var(--rh-on-fill)}
 </style>
 
 <meta name="description" content="Chapter 6: Red Planet Outpost. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
@@ -222,26 +525,46 @@ select:focus,input:focus{outline:3px solid color-mix(in srgb,var(--lv) 40%,trans
 <link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
+<script id="cshub-mode-first">(function(){var m=null;try{m=localStorage.getItem('cshub-mode')}catch(e){}document.documentElement.setAttribute('data-mode',/^(light|dark|disco)$/.test(m||'')?m:'disco')})();</script>
 <style id="cshub-style">
 #cshub-bar,#cshub-bar *{all:revert;box-sizing:border-box}
-#cshub-bar{display:flex!important;align-items:center;gap:10px;position:relative;z-index:2147483000;margin:0;padding:0 14px;min-height:42px;
-  background:#16213a;color:#fff;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
-#cshub-bar .cshub-a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
-#cshub-bar .cshub-a:hover,#cshub-bar .cshub-a:focus-visible{background:rgba(255,255,255,.14);outline:none}
-#cshub-bar .cshub-a:focus-visible{box-shadow:0 0 0 2px #FFD27A}
-#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#AEB8CC;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#AEB8CC;font:500 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:7px 8px;border-radius:8px;white-space:nowrap}
-#cshub-bar .cshub-reset:hover,#cshub-bar .cshub-reset:focus-visible{color:#fff;background:rgba(255,255,255,.14);outline:none}
-#cshub-bar .cshub-next{background:#2B4C8C}
+#cshub-bar{display:flex!important;align-items:center;gap:6px;position:relative;z-index:2147483000;margin:0;padding:0 10px;min-height:42px;
+  background:#080808;color:#EDEBE5;font:500 11px/1.2 'TASA Orbiter',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #1C1C1C}
+#cshub-bar .cshub-a{color:#EDEBE5;text-decoration:none;padding:0 10px;min-height:41px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
+#cshub-bar .cshub-a:hover{color:#FBD509}
+#cshub-bar .cshub-a:focus-visible,#cshub-bar .cshub-reset:focus-visible{outline:2px solid #FBD509;outline-offset:-2px;color:#FBD509}
+#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#979D97;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#979D97;font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:0 10px;min-height:41px;white-space:nowrap}
+#cshub-bar .cshub-reset:hover{color:#FBD509}
+#cshub-bar .cshub-next{color:#FBD509}
+#cshub-bar .cshub-next:hover{color:#FFE34D}
 #cshub-bar .cshub-short{display:none}
 #cshub-bar .cshub-next>span{max-width:260px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
-@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 8px;gap:4px}
-  #cshub-bar .cshub-next>span{max-width:120px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
+@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 2px;gap:0;letter-spacing:.08em}
+  #cshub-bar .cshub-a,#cshub-bar .cshub-reset{padding:0 8px}
+  #cshub-bar .cshub-next>span{max-width:130px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
 @media print{#cshub-bar{display:none!important}}
+
+#cshub-bar{background:var(--rh-bg);color:var(--rh-text);border-bottom-color:var(--rh-rule)}
+#cshub-bar .cshub-a{color:var(--rh-text)}
+#cshub-bar .cshub-mid,#cshub-bar .cshub-reset{color:var(--rh-muted)}
+#cshub-bar .cshub-next,#cshub-bar .cshub-a:hover,#cshub-bar .cshub-reset:hover{color:var(--rh-accent-text)}
+#cshub-bar .cshub-next:hover{color:var(--rh-accent-text-hover)}
+#cshub-bar .cshub-mode{background:none;border:1px solid var(--rh-line-strong);cursor:pointer;color:var(--rh-text);font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:0 10px;min-height:32px;min-width:68px;white-space:nowrap}
+#cshub-bar .cshub-mode:hover{color:var(--rh-accent-text);border-color:var(--rh-accent-line)}
+#cshub-bar .cshub-a:focus-visible,#cshub-bar .cshub-reset:focus-visible,#cshub-bar .cshub-mode:focus-visible{outline-color:var(--rh-accent-line);color:var(--rh-accent-text)}
+#cshub-floor{height:20px;margin:0;padding:0;background:var(--rh-bg) var(--rh-floor) 0 0/var(--rh-floor-w) 20px repeat-x;animation:cshub-floor 176s steps(88) infinite}
+:root[data-mode=disco] #cshub-floor{animation:cshub-floor 80s steps(40) infinite}
+@keyframes cshub-floor{to{background-position-x:calc(-1*var(--rh-floor-w))}}
+@media (max-width:640px){#cshub-bar .cshub-mode{padding:0 8px;min-width:60px}}
+@media (max-width:389px){#cshub-bar .cshub-next>span{max-width:100px}}
+@media (prefers-reduced-motion:reduce){#cshub-floor{animation:none!important}}
+@media print{#cshub-floor{display:none!important}}
 </style>
 </head>
 <body>
-<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 6 · Red Planet Outpost</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch7-drawing-office/" title="Next: Chapter 7 · Part 1 – The Drawing Office"><span><span class="cshub-long">Next: </span>The Drawing Office</span> →</a></nav>
+<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 6 · Red Planet Outpost</span><button class="cshub-mode" type="button">disco</button><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch7-drawing-office/" title="Next: Chapter 7 · Part 1 – The Drawing Office"><span><span class="cshub-long">Next: </span>The Drawing Office</span> →</a></nav>
+<div id="cshub-floor" aria-hidden="true"></div>
 <script>window.CSHUB={"course": "igcse", "folder": "ch6-red-planet-outpost", "key": "red-planet-outpost-ch6-v1", "legacy": ["cshub-igcse-ch6-red-planet-outpost-v1"]};</script>
 
 <header class="top"><div class="in">
@@ -272,7 +595,7 @@ const SENSORS = ["Acoustic","Accelerometer","Flow","Gas","Humidity","Infra-red",
 
 const LEVELS = [
 {
-  id:"L1", no:"SECTOR 1", name:"The Greenhouse Dome", colour:"#C2502A", img:"l1",
+  id:"L1", no:"SECTOR 1", name:"The Greenhouse Dome", colour:"var(--rh-c1)", img:"l1",
   blurb:"Automated systems: sensors, microprocessors and actuators working together (6.1).",
   brief:`
    <h3>Automated system</h3>
@@ -365,7 +688,7 @@ const LEVELS = [
   ]
 },
 {
-  id:"L2", no:"SECTOR 2", name:"The Rover Bay", colour:"#0F7C7A", img:"l2",
+  id:"L2", no:"SECTOR 2", name:"The Rover Bay", colour:"var(--rh-c2)", img:"l2",
   blurb:"Robotics: characteristics, roles, advantages and disadvantages (6.2).",
   brief:`
    <h3>Robotics</h3><p>A branch of computer science that incorporates the <b>design</b>, <b>construction</b> and <b>operation</b> of robots, e.g. factory equipment, domestic robots and drones.</p>
@@ -453,7 +776,7 @@ const LEVELS = [
   ]
 },
 {
-  id:"L3", no:"SECTOR 3", name:"The Mission AI", colour:"#6A3FB5", img:"l3",
+  id:"L3", no:"SECTOR 3", name:"The Mission AI", colour:"var(--rh-c3)", img:"l3",
   blurb:"Artificial intelligence: expert systems and machine learning (6.3).",
   brief:`
    <h3>Artificial intelligence (AI)</h3><p>A branch of computer science dealing with the simulation of intelligent behaviours by computers.</p>
@@ -530,7 +853,7 @@ const LEVELS = [
   ]
 },
 {
-  id:"F", no:"FINAL", name:"Mission Control", colour:"#1F2A48", img:"fin", final:true,
+  id:"F", no:"FINAL", name:"Mission Control", colour:"var(--rh-text)", img:"fin", final:true,
   blurb:"Exam-style Paper 1 questions, with full mark points.",
   brief:`
    <h3>Final level – exam-style questions</h3>
@@ -675,7 +998,7 @@ function seeded(arr,seed){ // stable shuffle per question
 }
 function updatePts(){ const got=Object.values(S.scores).reduce((a,s)=>a+s.score,0); $("#ptsVal").textContent=got; $("#ptsMax").textContent=TOTAL; }
 function levelScore(l){ let s=0,m=0,d=0; for(const q of l.qs){m+=q.marks; if(S.scores[q.id]){s+=S.scores[q.id].score;d++}} return {s,m,d,n:l.qs.length}; }
-function setLv(l){ document.documentElement.style.setProperty("--lv", l?l.colour:"#C2502A"); }
+function setLv(l){ document.documentElement.style.setProperty("--lv", l?l.colour:"var(--rh-c1)"); }
 const app = $("#app");
 function scrollTop(){ window.scrollTo({top:0,behavior:"instant"}); }
 
@@ -1124,6 +1447,27 @@ tick(); setInterval(tick,2000); addEventListener('pagehide',tick);
  if(!confirm('Reset your progress in this resource? Your saved answers and scores here will be cleared.'))return;
  window.__cshubReset=true; var C=window.CSHUB; try{ if(C.clear) C.clear(); var all=JSON.parse(localStorage.getItem('cshub-progress')||'{}'); delete all[C.course+'/'+C.folder]; localStorage.setItem('cshub-progress',JSON.stringify(all)); }catch(e){}
  location.reload(); });})();
+(function () {
+  // colour modes: Light / Dark / Disco, remembered in this browser (cshub-mode)
+  var root = document.documentElement, M = ['light', 'dark', 'disco'];
+  var all = document.querySelector('.modes'), one = document.querySelector('#cshub-bar .cshub-mode');
+  function saved() { try { var m = localStorage.getItem('cshub-mode'); return M.indexOf(m) < 0 ? 'disco' : m; } catch (e) { return root.getAttribute('data-mode') || 'disco'; } }
+  function show(m) {
+    root.setAttribute('data-mode', m);
+    if (all) [].forEach.call(all.children, function (b) { b.setAttribute('aria-pressed', b.dataset.m === m ? 'true' : 'false'); });
+    if (one) {
+      one.textContent = m;
+      one.setAttribute('aria-label', 'Colour mode: ' + m + '. Change to ' + M[(M.indexOf(m) + 1) % 3]);
+    }
+    window.dispatchEvent(new Event('cshub-mode'));
+  }
+  function pick(m) { try { localStorage.setItem('cshub-mode', m); } catch (e) {} show(m); }
+  if (all) all.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.dataset.m); });
+  if (one) one.addEventListener('click', function () { pick(M[(M.indexOf(root.getAttribute('data-mode')) + 1) % 3]); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) show(saved()); });              // back button
+  window.addEventListener('storage', function (e) { if (e.key === 'cshub-mode') show(saved()); });   // changed in another tab
+  show(saved());
+})();
 </script>
 </body>
 </html>
