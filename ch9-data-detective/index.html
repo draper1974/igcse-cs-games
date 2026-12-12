@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data Detective – Chapter 9 · Databases</title>
 <meta name="description" content="Data Detective – IGCSE Computer Science 0478 Chapter 9 Databases: fields, records, primary keys, data types, validation and SQL.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Lexend:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme: light;
@@ -269,6 +266,299 @@ b,strong{font-weight:600}
 }
 @media (max-width:420px){.files{grid-template-columns:1fr}.tabs span{width:11px}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style><style id="rh-theme">
+/* ==========================================================================
+   Revision Hub theme – shared base (master copy)
+   rh-restyle.py inlines it into every game as one style block with the id
+   rh-theme, straight after the game's own stylesheet. Each game's own mapping (games/<file>.css)
+   is appended after this base in the same block.
+   Look: matches https://draper1974.github.io/ (December 2026 redesign).
+   Rules: square corners, 1 px lines, no shadows, glows, gradients or emoji.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;700&family=Geist+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --rh-bg:#080808;
+  --rh-panel:#0E0E0E;
+  --rh-panel-2:#151515;
+  --rh-line:#222222;
+  --rh-line-strong:#2A2A2A;
+  --rh-text:#EDEBE5;
+  --rh-muted:#979D97;
+  --rh-accent:#FBD509;
+  --rh-accent-hover:#FFE34D;
+  --rh-on-accent:#080808;
+  --rh-code-key:#FF6B8A;
+  --rh-good:#57D38C;
+  --rh-bad:#FF7A6B;
+  --rh-part:#E9B949;          /* part marks: amber, 10:1 on the page */
+  --rh-paper:#EDEBE5;
+  --rh-ink:#111417;
+  --rh-game:#FBD509;          /* set per game: its hub colour, lightened to 4.5:1+ */
+  --rh-font:'TASA Orbiter',Arial,sans-serif;
+  --rh-mono:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+
+/* ---------- page ---------- */
+html,body{background:var(--rh-bg)!important}
+body{background-image:none!important;color:var(--rh-text);font-family:var(--rh-font)}
+h1,h2,h3,h4,h5,h6{font-family:var(--rh-font);letter-spacing:-.02em}
+::selection{background:var(--rh-accent);color:var(--rh-on-accent)}
+
+/* square corners and no text shadows anywhere; a game mapping may give
+   real dots (radio buttons, lamps, punch holes) their round shape back */
+*,*::before,*::after{border-radius:0!important;text-shadow:none!important}
+
+/* every control shows a yellow focus outline */
+:focus-visible{outline:2px solid var(--rh-accent-line)!important;outline-offset:2px!important}
+
+/* code, pseudocode, trace tables, binary/hex and SQL stay monospaced */
+code,pre,kbd,samp,tt{font-family:var(--rh-mono)}
+
+/* figures and text that the scripts draw name each game's old fonts, which
+   no longer load: send them to the theme's two fonts (monospace stays mono) */
+svg [font-family],[style*="font-family"]{font-family:var(--rh-font)!important}
+svg [font-family*="mono" i],svg [font-family*="courier" i],
+[style*="font-family"][style*="mono" i],[style*="font-family"][style*="courier" i]{font-family:var(--rh-mono)!important}
+
+/* form controls: dark fill, light text, visible caret */
+input,select,textarea{background-color:var(--rh-panel-2);color:var(--rh-text);caret-color:var(--rh-accent);border-color:var(--rh-line-strong)}
+input::placeholder,textarea::placeholder{color:var(--rh-muted);opacity:1}
+select option{background:var(--rh-panel-2);color:var(--rh-text)}
+/* a locked answer (disabled after checking) must stay readable */
+input:disabled,select:disabled,textarea:disabled{opacity:1}
+
+/* links */
+a{color:var(--rh-accent-text)}
+a:hover{color:var(--rh-accent-text-hover)}
+
+/* scrollbars */
+*{scrollbar-color:var(--rh-line-strong) transparent}
+
+/* star specks: a mapping uses this on the welcome / title screen only,
+   e.g. body:has(.hero)(background-image:var(--rh-specks)!important) */
+:root{
+  --rh-specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23EDEBE5'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23FBD509'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* motion the theme adds stops for reduced-motion users */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* ========================== end of shared base ========================== */
+
+/* ---------- Data Detective (IGCSE Ch9) – mapping ----------
+   A light paper / case-file design. Everything moves to dark panels; the case illustrations
+   go on paper. The four case colours (PHASES in the script) are lightened as swaps (see the .json). */
+:root{
+  color-scheme:dark;
+  --rh-game:#DC6513;                       /* hub colour #C55A11, lightened */
+  --paper:var(--rh-bg); --paper-dk:var(--rh-panel-2); --kraft:var(--rh-line-strong); --card:var(--rh-panel);
+  --ink:var(--rh-text); --ink2:var(--rh-muted); --muted:var(--rh-muted); --line:var(--rh-line-strong);
+  --orange:var(--rh-game); --orange-dk:var(--rh-game);
+  --ok:var(--rh-good); --ok-bg:var(--rh-panel-2); --bad:var(--rh-bad); --bad-bg:var(--rh-panel-2); --part:var(--rh-part); --part-bg:var(--rh-panel-2);
+  --rule:var(--rh-line); --margin:var(--rh-line-strong); --cork:var(--rh-panel);
+  --cc:var(--rh-c1); --cc-soft:rgba(61,144,185,.14);
+  --f-type:var(--rh-font); --f-body:var(--rh-font); --f-mono:var(--rh-mono);
+}
+body{line-height:1.6}
+code{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+b,strong{font-weight:700}
+
+/* buttons: yellow means "do this next" */
+.btn{min-height:48px;background:var(--rh-accent);color:var(--rh-on-accent);box-shadow:none;font-weight:500;font-size:12px;letter-spacing:.12em}
+.btn:hover{filter:none;background:var(--rh-accent-hover)}
+.btn:active{transform:none;box-shadow:none}
+.btn:disabled{opacity:1;background:transparent;color:var(--rh-muted);border:1px solid var(--rh-line-strong)}
+.btn-ghost{min-height:44px;border:1px solid var(--rh-line-strong);color:var(--rh-text);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.btn-ghost:hover{border-color:var(--rh-muted);color:var(--rh-accent-text)}
+
+/* welcome: the only screen with star specks */
+body:has(#screen-welcome.active){background-image:var(--rh-specks)!important}
+.kicker{transform:none;border:1px solid var(--rh-game);color:var(--rh-game);font-size:11px;font-weight:500;letter-spacing:.12em}
+.hero h1{font-weight:700;letter-spacing:-.035em}
+.hero h1 span{color:var(--rh-game)}
+.hero .sub{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.console{background:var(--rh-panel);border:1px solid var(--rh-line);box-shadow:none}
+.console-top{background:var(--rh-panel-2);color:var(--rh-muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.console-top i{border-radius:50%!important}
+.typed{color:var(--rh-text);border-bottom:1px dashed var(--rh-line-strong)}
+.typed .kw,.query .kw,.live-ctrl .kw{color:var(--rh-code-key)}
+.mini th{background:var(--rh-panel-2);color:var(--rh-muted);border-bottom:1px solid var(--rh-line-strong);font-weight:500}
+.mini td{border-bottom:1px solid var(--rh-line)}
+.mini tr.hit td{background:rgba(220,101,19,.22);color:var(--rh-text)}
+.mini tr.off td{opacity:1;color:var(--rh-muted)}
+.console-foot{color:var(--rh-game)}
+/* the script places the red string from the pins assuming a 10 px frame: keep its width, in panel colour */
+.board{background:var(--rh-panel);background-image:none;border:10px solid var(--rh-panel);outline:1px solid var(--rh-line);box-shadow:none}
+.board h2{background:transparent;transform:none;box-shadow:none;color:var(--rh-muted);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.file{background:var(--rh-panel-2);border:1px solid var(--rh-line);border-top:3px solid var(--lc);box-shadow:none}
+.file:nth-child(odd),.file:nth-child(even){transform:none}
+.file .ftab{background:var(--lc);color:var(--rh-on-fill);font-size:11px;font-weight:500;letter-spacing:.1em;top:-19px}
+.file .pin{border-radius:50%!important;left:auto;right:14px;margin-left:0}
+.file img{border:6px solid var(--rh-paper);background:var(--rh-paper);box-shadow:none;mix-blend-mode:normal}
+.file .fname{font-weight:700;letter-spacing:-.01em}
+.note{background:var(--rh-panel);border:1px solid var(--rh-line);border-top:3px solid var(--rh-game);box-shadow:none}
+.note b{font-weight:700}
+
+/* top bar */
+.topbar{background:var(--rh-panel);border:1px solid var(--rh-line);box-shadow:none}
+.logo{font-weight:700}
+.tabs span{background:var(--rh-line-strong);border:0}
+.tabs span.cur{transform:none;background:var(--rh-text)}
+.tabs span.part{background:var(--pc);opacity:.5}
+.tabs span.miss{background:transparent;outline:1px dashed var(--rh-bad);outline-offset:-1px;opacity:1}
+.evidence{transform:none;border:1px solid var(--rh-line-strong);font-family:var(--rh-mono);color:var(--rh-accent-text);padding:6px 10px}
+.evidence small{color:var(--rh-muted);font-family:var(--rh-font)}
+
+/* question card */
+.casetab{background:var(--cc);color:var(--rh-on-fill);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px 4px;top:-27px}
+.card{background:var(--rh-panel);border:1px solid var(--rh-line);border-top:3px solid var(--cc);box-shadow:none}
+.card-head{border-bottom:1px solid var(--rh-line)}
+.card-head .marks{font-family:var(--rh-mono)}
+.card-body{background-image:none}
+.prompt{background:transparent;max-width:72ch}
+.ref{transform:none;background:transparent;border:1px solid var(--rh-game);color:var(--rh-game)}
+.banner{background:var(--rh-panel-2);border:1px solid var(--rh-line);border-left:3px solid var(--cc);box-shadow:none}
+.banner img{border:6px solid var(--rh-paper);background:var(--rh-paper);transform:none;box-shadow:none}
+.banner .bn-lv{font-family:var(--rh-mono)}
+.banner .bn-name{font-weight:700;letter-spacing:-.02em}
+.banner .opened{transform:none;background:transparent;border:1px solid var(--cc);font-size:11px;letter-spacing:.12em;padding:2px 8px}
+
+/* tables */
+.tbl-wrap{background:var(--rh-bg);border:1px solid var(--rh-line-strong);box-shadow:none}
+.ledger th{background:var(--rh-panel-2);color:var(--rh-text);border-bottom:1px solid var(--rh-line-strong)}
+.ledger td{border-bottom:1px solid var(--rh-line)}
+.ledger tr:nth-child(even) td{background:var(--rh-stripe)}
+.clickable tbody tr:hover td,.clickable th.c:hover{background:var(--rh-panel-2);color:var(--rh-text)}
+.ledger tr.sel td,.ledger th.sel{background:var(--rh-text)!important;color:var(--rh-bg);box-shadow:none}
+.ledger tr.good td{background:rgba(87,211,140,.14)!important}
+.ledger tr.bad td{background:rgba(255,122,107,.14)!important;text-decoration-color:var(--rh-bad)}
+.ledger tr.good td:first-child::before{content:"✓ ";color:var(--rh-good);font-weight:700}
+.ledger tr.bad td:first-child::before{content:"✗ ";color:var(--rh-bad);font-weight:700}
+.ledger th.good{background:rgba(87,211,140,.14);color:var(--rh-good)}
+.ledger th.bad{background:rgba(255,122,107,.14);color:var(--rh-bad)}
+.ledger tr.dim td{opacity:1;color:var(--rh-muted)}
+.ledger .badge{border-radius:50%!important;background:var(--rh-game);color:var(--rh-on-fill)}
+.query{background:var(--rh-bg);border:1px solid var(--rh-line-strong);border-left:3px solid var(--cc);color:var(--rh-text)}
+
+/* choices */
+.choice{min-height:48px;background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);border-left:3px solid var(--cc);box-shadow:none;color:var(--rh-text)}
+.choice:hover:not(:disabled){transform:none;box-shadow:none;border-color:var(--rh-muted);border-left-color:var(--cc)}
+.choice .lt{border:1px solid var(--rh-muted);color:var(--rh-muted)}
+.choice.correct,.choice.wrong{background:var(--rh-panel-2)}
+.choice.correct .lt,.choice.wrong .lt{color:var(--rh-on-accent)}
+.choice.correct::after,.choice.wrong::after{margin-left:auto;padding-left:10px;font-weight:700}
+.choice.correct::after{content:"✓";color:var(--rh-good)}
+.choice.wrong::after{content:"✗";color:var(--rh-bad)}
+
+/* count, file it, build, live console */
+.counts label{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong)}
+.counts input{color:var(--rh-text);border-bottom:2px solid var(--rh-muted);min-height:40px}
+.drawer{background:var(--rh-panel-2);border:1px solid var(--rh-line)}
+.drawer .lbl{color:var(--rh-muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.optcard{min-height:40px;background:var(--rh-bg);border:1px solid var(--rh-line-strong);color:var(--rh-text);box-shadow:none}
+.optcard.armed{background:var(--rh-text);border-color:var(--rh-text);color:var(--rh-bg)}
+.slot{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong)}
+.slot.armed{outline:2px solid var(--rh-text)}
+.slot .val{border:1px dashed var(--rh-line-strong);color:var(--rh-muted)}
+.slot .val.filled{border-style:solid;color:var(--rh-text)}
+.slot.good .val,.slot.bad .val{background:var(--rh-panel-2)}
+.slot.good .val::after{content:"✓";margin-left:auto;padding-left:8px;color:var(--rh-good);font-weight:700}
+.slot.bad .val::after{content:"✗";margin-left:auto;padding-left:8px;color:var(--rh-bad);font-weight:700}
+.step{min-height:40px;border:1px solid var(--rh-line-strong);background:var(--rh-panel-2);color:var(--rh-text)}
+.step.on{background:var(--rh-text);border-color:var(--rh-text);color:var(--rh-bg)}
+.outcard{background:var(--rh-panel-2);border:1px solid var(--rh-line-strong)}
+.live-ctrl{background:var(--rh-bg);border:1px solid var(--rh-line-strong)}
+.live-ctrl select{min-height:36px;background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+
+/* SQL editor */
+.editor{border:1px solid var(--rh-line-strong);background:var(--rh-bg)}
+.editor .ed-top{background:var(--rh-panel-2);color:var(--rh-muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.editor textarea{background:var(--rh-bg);color:var(--rh-text);caret-color:var(--rh-accent)}
+.editor:focus-within{outline:2px solid var(--rh-accent-line)}
+.keys button{min-height:36px;background:var(--rh-panel-2);border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+.keys button.f{border-color:var(--rh-line-strong)}
+.runbox{background:var(--rh-bg);border:1px dashed var(--cc)}
+.runbox.err{background:var(--rh-panel-2)}
+
+/* hint, feedback, stamps */
+.hint{background:var(--rh-panel-2);border:1px solid var(--rh-line);border-left:3px solid var(--rh-accent-line)}
+.feedback{background:var(--rh-panel-2);border:1px solid var(--rh-line);border-left:3px solid;line-height:1.6}
+.feedback.correct{border-left-color:var(--rh-good)}
+.feedback.wrong{border-left-color:var(--rh-bad)}
+.feedback.part,.feedback.retry{border-left-color:var(--rh-part)}
+.feedback.info{background:var(--rh-panel-2);border-left-color:var(--rh-muted)}
+.feedback pre,.explain pre{background:var(--rh-bg);border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+.stamp{transform:none;-webkit-mask-image:none;mask-image:none;mix-blend-mode:normal;background:transparent;animation:none;
+  color:var(--rh-good);border:1px solid currentColor;font-size:12px;font-weight:700;letter-spacing:.12em;padding:6px 12px}
+.stamp::before{content:"✓ "}
+.stamp.part{color:var(--rh-part)}.stamp.part::before{content:""}
+.stamp.miss{color:var(--rh-bad)}.stamp.miss::before{content:"✗ "}
+
+/* case report (results) */
+.report{background:var(--rh-panel);border:1px solid var(--rh-line);border-top:3px solid var(--rh-game);box-shadow:none}
+.report h2{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.report .meta{border-bottom:1px solid var(--rh-line)}
+.res-score{font-family:var(--rh-mono);color:var(--rh-accent-text)}
+.rank{transform:none;border:1px solid var(--rh-game);color:var(--rh-game);font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.bd{background:var(--rh-panel-2);border:1px solid var(--rh-line)}
+.bd::before{height:3px;top:-1px;left:-1px;width:calc(100% + 2px)}
+.bd-num{font-family:var(--rh-mono)}
+.ri{background:var(--rh-panel-2);border:1px solid var(--rh-line);border-left:3px solid var(--lc)}
+
+/* case notes (the lesson) */
+.overlay{background:var(--rh-veil,rgba(8,8,8,.88))}
+.notebook{background:var(--rh-panel);background-image:none;border:1px solid var(--rh-line-strong);box-shadow:none;padding:22px 24px 26px;line-height:1.6}
+.notebook h3{font-weight:700;letter-spacing:-.02em}
+.notebook h4{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.notebook table{background:transparent}
+.notebook td,.notebook th{border:1px solid var(--rh-line-strong)}
+.notebook th{background:var(--rh-panel-2);color:var(--rh-muted);font-weight:500}
+.notebook .close{width:44px;height:44px;border:1px solid var(--rh-line-strong);color:var(--rh-text)}
+.notebook .close:hover{background:transparent;color:var(--rh-accent-text)}
+.notebook .tip{background:var(--rh-panel-2);border-left:3px solid var(--rh-game)}
+
+@media (max-width:760px){
+  .notebook{padding:20px 16px 22px}
+}
+
+/* ==========================================================================
+   Colour modes. Everything above is dark. Light and disco only
+   redefine the tokens. The course bar's button sets data-mode on <html>.
+   ========================================================================== */
+:root{
+  --rh-rule:#1C1C1C; --rh-dim:#7E847E; --rh-good-2:#A9E8C2; --rh-good-2-text:#A9E8C2;
+  --rh-soft:#C8C5BC; --rh-soft-2:#DCD9D0; --rh-wire:#5A5F5A; --rh-wire-2:#6A6F6A;
+  --rh-sel:#1F1F1F; --rh-belt:#1A1A1A; --rh-edge:#3A3A3A; --rh-stripe:#0C0C0C; --rh-info:#7FB8E6;
+  --rh-accent-text:#FBD509; --rh-accent-text-hover:#FFE34D; --rh-accent-line:#FBD509; --rh-on-fill:#080808;
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%231B1B1B' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M982.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1042.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1062.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23EDEBE5' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23979D97' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M822.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M882.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M902.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M922.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M942.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E"); --rh-floor-w:1760px;
+}
+:root[data-mode=light]{
+  color-scheme:light;
+  --rh-bg:#F3F5F4; --rh-panel:#FFFFFF; --rh-panel-2:#E9EDEB; --rh-line:#CFD5D2; --rh-line-strong:#8B938F; --rh-rule:#D8DDDA;
+  --rh-text:#111417; --rh-muted:#4E5653; --rh-dim:#59615E; --rh-paper:#FFFFFF;
+  --rh-code-key:#B0123F; --rh-good:#1A6E40; --rh-good-2:#BDE7CD; --rh-good-2-text:#1A6E40; --rh-bad:#B3261E; --rh-part:#7A4F00;
+  --rh-soft:#4E5653; --rh-soft-2:#D8DDDA; --rh-wire:#8B938F; --rh-wire-2:#6B736F;
+  --rh-sel:#DCE3E0; --rh-belt:#D8DDDA; --rh-edge:#A9B1AD; --rh-stripe:#F6F8F7; --rh-info:#1F5F95;
+  --rh-accent-text:#6B5400; --rh-accent-text-hover:#111417; --rh-accent-line:#111417; --rh-on-fill:#FFFFFF;
+  --rh-veil:rgba(17,20,23,.6);
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%23DDE2DF' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' stroke='%23111417' d='M23 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M63 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M503 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M983 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1043 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1063 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1103 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1463 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1563 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%23111417' stroke='%23111417' d='M183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M223 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M263 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M663 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M763 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M783 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1143 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1683 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1743 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%238B938F' stroke='%23111417' d='M343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M383 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M443 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M823 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M883 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M903 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M923 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M943 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1403 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1423 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3C/svg%3E"); --rh-specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23111417'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23111417'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-mode=disco]{
+  --rh-bg:#1C0A24; --rh-panel:#270F31; --rh-panel-2:#34163F; --rh-line:#4C255A; --rh-line-strong:#7A4A8A; --rh-rule:#3B1A47;
+  --rh-text:#FFF4E6; --rh-muted:#CDB4D3; --rh-dim:#B79BBE;
+  --rh-code-key:#FF7DB0; --rh-good:#4FE0A0; --rh-good-2:#BDF2D6; --rh-good-2-text:#BDF2D6; --rh-bad:#FF8A78; --rh-part:#FFB938;
+  --rh-soft:#E3CFE6; --rh-soft-2:#E3CFE6; --rh-wire:#7A4A8A; --rh-wire-2:#9A6BAA;
+  --rh-sel:#4A2358; --rh-belt:#34163F; --rh-edge:#7A4A8A; --rh-stripe:#220D2B; --rh-info:#79B8FF;
+  --rh-floor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20'%3E%3Cpath fill='%2334163F' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF7DB0' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%233ED9C8' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF9A4D' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%2379B8FF' d='M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23B9E35C' d='M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E"); --rh-floor-w:800px;
+}
+:root{--rh-c1:#3D90B9;--rh-c1s:rgba(61,144,185,.14);--rh-c2:#6C9235;--rh-c2s:rgba(108,146,53,.14);--rh-c3:#C465AA;--rh-c3s:rgba(196,101,170,.14);--rh-c4:#DC6513;--rh-c4s:rgba(220,101,19,.14);}
+:root[data-mode=light]{--rh-game:#A94D0F;--rh-c1:#2F6F8F;--rh-c1s:rgba(47,111,143,.14);--rh-c2:#537029;--rh-c2s:rgba(83,112,41,.14);--rh-c3:#7D3C6B;--rh-c3s:rgba(125,60,107,.14);--rh-c4:#A94D0F;--rh-c4s:rgba(169,77,15,.14);}
+:root[data-mode=disco]{--rh-game:#79B8FF;--rh-c1:#3ED9C8;--rh-c1s:rgba(62,217,200,.14);--rh-c2:#FF7DB0;--rh-c2s:rgba(255,125,176,.14);--rh-c3:#FF9A4D;--rh-c3s:rgba(255,154,77,.14);--rh-c4:#79B8FF;--rh-c4s:rgba(121,184,255,.14);}
+/* light and disco: what the shared tokens cannot reach */
+.choice.correct .lt,.choice.wrong .lt{color:var(--rh-on-fill)}
 </style>
 
 <meta name="description" content="Chapter 9: Data Detective. Free revision and exam-style practice for Cambridge IGCSE Computer Science 0478.">
@@ -284,26 +574,46 @@ b,strong{font-weight:600}
 <link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
+<script id="cshub-mode-first">(function(){var m=null;try{m=localStorage.getItem('cshub-mode')}catch(e){}document.documentElement.setAttribute('data-mode',/^(light|dark|disco)$/.test(m||'')?m:'disco')})();</script>
 <style id="cshub-style">
 #cshub-bar,#cshub-bar *{all:revert;box-sizing:border-box}
-#cshub-bar{display:flex!important;align-items:center;gap:10px;position:relative;z-index:2147483000;margin:0;padding:0 14px;min-height:42px;
-  background:#16213a;color:#fff;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
-#cshub-bar .cshub-a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:8px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
-#cshub-bar .cshub-a:hover,#cshub-bar .cshub-a:focus-visible{background:rgba(255,255,255,.14);outline:none}
-#cshub-bar .cshub-a:focus-visible{box-shadow:0 0 0 2px #FFD27A}
-#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#AEB8CC;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#AEB8CC;font:500 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:7px 8px;border-radius:8px;white-space:nowrap}
-#cshub-bar .cshub-reset:hover,#cshub-bar .cshub-reset:focus-visible{color:#fff;background:rgba(255,255,255,.14);outline:none}
-#cshub-bar .cshub-next{background:#2B4C8C}
+#cshub-bar{display:flex!important;align-items:center;gap:6px;position:relative;z-index:2147483000;margin:0;padding:0 10px;min-height:42px;
+  background:#080808;color:#EDEBE5;font:500 11px/1.2 'TASA Orbiter',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #1C1C1C}
+#cshub-bar .cshub-a{color:#EDEBE5;text-decoration:none;padding:0 10px;min-height:41px;white-space:nowrap;font:inherit;display:inline-flex;align-items:center;gap:6px}
+#cshub-bar .cshub-a:hover{color:#FBD509}
+#cshub-bar .cshub-a:focus-visible,#cshub-bar .cshub-reset:focus-visible{outline:2px solid #FBD509;outline-offset:-2px;color:#FBD509}
+#cshub-bar .cshub-mid{flex:1;min-width:0;text-align:center;color:#979D97;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cshub-bar .cshub-reset{background:none;border:0;cursor:pointer;color:#979D97;font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:0 10px;min-height:41px;white-space:nowrap}
+#cshub-bar .cshub-reset:hover{color:#FBD509}
+#cshub-bar .cshub-next{color:#FBD509}
+#cshub-bar .cshub-next:hover{color:#FFE34D}
 #cshub-bar .cshub-short{display:none}
 #cshub-bar .cshub-next>span{max-width:260px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
-@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 8px;gap:4px}
-  #cshub-bar .cshub-next>span{max-width:120px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
+@media (max-width:640px){#cshub-bar .cshub-mid{display:none}#cshub-bar{justify-content:space-between;padding:0 2px;gap:0;letter-spacing:.08em}
+  #cshub-bar .cshub-a,#cshub-bar .cshub-reset{padding:0 8px}
+  #cshub-bar .cshub-next>span{max-width:130px}#cshub-bar .cshub-long{display:none}#cshub-bar .cshub-short{display:inline}}
 @media print{#cshub-bar{display:none!important}}
+
+#cshub-bar{background:var(--rh-bg);color:var(--rh-text);border-bottom-color:var(--rh-rule)}
+#cshub-bar .cshub-a{color:var(--rh-text)}
+#cshub-bar .cshub-mid,#cshub-bar .cshub-reset{color:var(--rh-muted)}
+#cshub-bar .cshub-next,#cshub-bar .cshub-a:hover,#cshub-bar .cshub-reset:hover{color:var(--rh-accent-text)}
+#cshub-bar .cshub-next:hover{color:var(--rh-accent-text-hover)}
+#cshub-bar .cshub-mode{background:none;border:1px solid var(--rh-line-strong);cursor:pointer;color:var(--rh-text);font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:0 10px;min-height:32px;min-width:68px;white-space:nowrap}
+#cshub-bar .cshub-mode:hover{color:var(--rh-accent-text);border-color:var(--rh-accent-line)}
+#cshub-bar .cshub-a:focus-visible,#cshub-bar .cshub-reset:focus-visible,#cshub-bar .cshub-mode:focus-visible{outline-color:var(--rh-accent-line);color:var(--rh-accent-text)}
+#cshub-floor{height:20px;margin:0;padding:0;background:var(--rh-bg) var(--rh-floor) 0 0/var(--rh-floor-w) 20px repeat-x;animation:cshub-floor 176s steps(88) infinite}
+:root[data-mode=disco] #cshub-floor{animation:cshub-floor 80s steps(40) infinite}
+@keyframes cshub-floor{to{background-position-x:calc(-1*var(--rh-floor-w))}}
+@media (max-width:640px){#cshub-bar .cshub-mode{padding:0 8px;min-width:60px}}
+@media (max-width:389px){#cshub-bar .cshub-next>span{max-width:100px}}
+@media (prefers-reduced-motion:reduce){#cshub-floor{animation:none!important}}
+@media print{#cshub-floor{display:none!important}}
 </style>
 </head>
 <body>
-<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 9 · Data Detective</span><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch10-logic-gate-quest/" title="Next: Chapter 10 – Logic Gate Quest"><span><span class="cshub-long">Next: </span>Logic Gate Quest</span> →</a></nav>
+<nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 9 · Data Detective</span><button class="cshub-mode" type="button">disco</button><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch10-logic-gate-quest/" title="Next: Chapter 10 – Logic Gate Quest"><span><span class="cshub-long">Next: </span>Logic Gate Quest</span> →</a></nav>
+<div id="cshub-floor" aria-hidden="true"></div>
 <script>window.CSHUB={"course": "igcse", "folder": "ch9-data-detective", "key": "data-detective-ch9-v1", "legacy": ["cshub-igcse-ch9-data-detective-v1"]};</script>
 
 
@@ -377,13 +687,13 @@ const IMG = {"library": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
 const Q = BANK.Q, TB = BANK.T;
 
 const PHASES = [
-  {n:'Case 1', name:'The Library Mix-up', topic:'Fields, records and primary keys', color:'#2F6F8F', soft:'#E1EDF3', img:'library',
+  {n:'Case 1', name:'The Library Mix-up', topic:'Fields, records and primary keys', color:'var(--rh-c1)', soft:'var(--rh-c1s)', img:'library',
    desc:'Two copies of the same book – and nobody can tell them apart. Find the records, count the fields and pick the primary key.'},
-  {n:'Case 2', name:'Where Did the Zero Go?', topic:'Data types and validation', color:'#5E7F2E', soft:'#EAF0DD', img:'zero',
+  {n:'Case 2', name:'Where Did the Zero Go?', topic:'Data types and validation', color:'var(--rh-c2)', soft:'var(--rh-c2s)', img:'zero',
    desc:'A phone number has lost its leading zero. File every field under the right data type and catch the data that should be rejected.'},
-  {n:'Case 3', name:'The Cinema Manager', topic:'SQL queries', color:'#7D3C6B', soft:'#F2E3EE', img:'cinema',
+  {n:'Case 3', name:'The Cinema Manager', topic:'SQL queries', color:'var(--rh-c3)', soft:'var(--rh-c3s)', img:'cinema',
    desc:'The manager needs answers from the Films table. Predict what queries return, then write your own SQL – you can run it to test it.'},
-  {n:'Final case', name:'The Exam Board', topic:'Exam-style Paper 2 questions', color:'#C55A11', soft:'#FBE5D6', img:'exam',
+  {n:'Final case', name:'The Exam Board', topic:'Exam-style Paper 2 questions', color:'var(--rh-c4)', soft:'var(--rh-c4s)', img:'exam',
    desc:'Exam-style Paper 2 database questions, with full mark points. Exam conditions: no test runs.'},
 ];
 const TYPE_LABEL = {mcq:'Choose one answer', count:'Count the evidence', clickRow:'Click a record', clickCol:'Click a field', match:'File it',
@@ -1024,6 +1334,27 @@ tick(); setInterval(tick,2000); addEventListener('pagehide',tick);
  if(!confirm('Reset your progress in this resource? Your saved answers and scores here will be cleared.'))return;
  window.__cshubReset=true; var C=window.CSHUB; try{ if(C.clear) C.clear(); var all=JSON.parse(localStorage.getItem('cshub-progress')||'{}'); delete all[C.course+'/'+C.folder]; localStorage.setItem('cshub-progress',JSON.stringify(all)); }catch(e){}
  location.reload(); });})();
+(function () {
+  // colour modes: Light / Dark / Disco, remembered in this browser (cshub-mode)
+  var root = document.documentElement, M = ['light', 'dark', 'disco'];
+  var all = document.querySelector('.modes'), one = document.querySelector('#cshub-bar .cshub-mode');
+  function saved() { try { var m = localStorage.getItem('cshub-mode'); return M.indexOf(m) < 0 ? 'disco' : m; } catch (e) { return root.getAttribute('data-mode') || 'disco'; } }
+  function show(m) {
+    root.setAttribute('data-mode', m);
+    if (all) [].forEach.call(all.children, function (b) { b.setAttribute('aria-pressed', b.dataset.m === m ? 'true' : 'false'); });
+    if (one) {
+      one.textContent = m;
+      one.setAttribute('aria-label', 'Colour mode: ' + m + '. Change to ' + M[(M.indexOf(m) + 1) % 3]);
+    }
+    window.dispatchEvent(new Event('cshub-mode'));
+  }
+  function pick(m) { try { localStorage.setItem('cshub-mode', m); } catch (e) {} show(m); }
+  if (all) all.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.dataset.m); });
+  if (one) one.addEventListener('click', function () { pick(M[(M.indexOf(root.getAttribute('data-mode')) + 1) % 3]); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) show(saved()); });              // back button
+  window.addEventListener('storage', function (e) { if (e.key === 'cshub-mode') show(saved()); });   // changed in another tab
+  show(saved());
+})();
 </script>
 </body>
 </html>
