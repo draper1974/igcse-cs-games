@@ -34,6 +34,6 @@ Every resource's `index.html` has three small additions. Keep them if a file is 
 
 - a `<nav id="cshub-bar">` straight after `<body>` – "All chapters", "Reset progress" and "Next" links, with its `<style id="cshub-style">` in the `<head>` (plus the tab icon and link-preview `<meta>` tags);
 - a `<script>window.CSHUB=…</script>` straight after the bar, naming the course, folder and save key;
-- a `<script id="cshub-progress">` just before `</body>` that saves and restores progress in this browser (key `cshub-igcse-<folder>-v1`) and writes a short summary to `localStorage['cshub-progress']`, which the hub pages and https://draper1974.github.io/ read to show progress bars.
+- a `<script id="cshub-progress">` just before `</body>` that saves and restores progress in this browser (key `cshub-igcse-<folder>-v1`) and writes a short summary to `localStorage['cshub-progress']`, which the hub pages and https://www.purecompsci.com/ read to show progress bars.
 
 `404.html` is the "page not found" page.
