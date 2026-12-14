@@ -100,6 +100,10 @@
   @media (max-width:860px){
     .intro{grid-template:none / minmax(0,1fr);padding:24px 20px 28px}
     .side{grid-column:1;grid-row:auto;margin-top:12px}
+    /* stacked: the course details are centred under the title */
+    .badge,header p,.mine-h{text-align:center}
+    header p{justify-self:center;text-wrap:balance}
+    .nb{white-space:nowrap}
     .top{padding:12px 20px}
     main{padding:0 20px 48px;margin-top:24px}
     footer{padding:14px 20px 28px}
@@ -175,7 +179,7 @@
   <h1>Computer Science&nbsp;: One bit at a time</h1>
   <div class="intro">
   <div class="badge">Cambridge IGCSE · 0478</div>
-  <p>Revise and practise every chapter of the syllabus. Work through each topic step by step, then test yourself on exam-style questions with full mark points.</p>
+  <p>Revise and practise every chapter of the syllabus. Work through each topic step by step, then test yourself on <span class="nb">exam-style</span> questions with full mark points.</p>
   <div class="side" id="side"></div>
   </div>
 </header>
