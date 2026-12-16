@@ -553,6 +553,12 @@ select.badx,input.badx{border-color:var(--rh-bad);background:var(--rh-panel-2)}
 #cshub-floor{height:20px;margin:0;padding:0;background:var(--rh-bg) var(--rh-floor) 0 0/var(--rh-floor-w) 20px repeat-x;animation:cshub-floor 176s steps(88) infinite}
 :root[data-mode=disco] #cshub-floor{animation:cshub-floor 80s steps(40) infinite}
 @keyframes cshub-floor{to{background-position-x:calc(-1*var(--rh-floor-w))}}
+/* shaded dots (16 Dec 2026): a glow and a soft shadow over each 15px dot (centres every 20px), as on the main page; colours and the binary message are unchanged */
+#cshub-floor{position:relative}
+#cshub-floor::before,#cshub-floor::after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask:radial-gradient(circle at 10px 10px,#000 6.9px,rgba(0,0,0,0) 7.5px) 0 0/20px 20px repeat-x;mask:radial-gradient(circle at 10px 10px,#000 6.9px,rgba(0,0,0,0) 7.5px) 0 0/20px 20px repeat-x}
+#cshub-floor::before{mix-blend-mode:overlay;background:radial-gradient(circle at 7.4px 6.6px,rgba(255,255,255,.9) 0,rgba(255,255,255,.35) 2px,rgba(255,255,255,0) 4.6px) 0 0/20px 20px repeat-x}
+:root[data-mode=light] #cshub-floor::before{opacity:.4}
+#cshub-floor::after{background:radial-gradient(circle at 7.2px 6.4px,rgba(255,255,255,.32) 0,rgba(255,255,255,0) 1.7px) 0 0/20px 20px repeat-x,radial-gradient(circle at 8.4px 8px,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3.4px,rgba(0,0,0,.34) 9.4px) 0 0/20px 20px repeat-x}
 @media (max-width:640px){#cshub-bar .cshub-mode{padding:0 8px;min-width:60px}}
 @media (max-width:389px){#cshub-bar .cshub-next>span{max-width:100px}}
 @media (prefers-reduced-motion:reduce){#cshub-floor{animation:none!important}}
