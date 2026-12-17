@@ -631,6 +631,15 @@ table.tq td{border:1px solid var(--rh-line-strong)}
 @media (max-width:389px){#cshub-bar .cshub-next>span{max-width:100px}}
 @media (prefers-reduced-motion:reduce){#cshub-floor{animation:none!important}}
 @media print{#cshub-floor{display:none!important}}
+/* rounded corners (17 Dec 2026), the same look as the main page and hubs: the mode button is a pill, and links get a pill behind them on hover; sizes and words are unchanged.
+   !important because the restyled games square every corner with *{border-radius:0!important} and force a square :focus-visible outline; the #cshub-bar id wins over both, and the keyboard ring is drawn on the pill instead */
+#cshub-bar .cshub-mode{border-radius:999px!important}
+#cshub-bar .cshub-a,#cshub-bar .cshub-reset{position:relative;isolation:isolate}
+#cshub-bar .cshub-a::before,#cshub-bar .cshub-reset::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:50%;height:32px;margin-top:-16px;border-radius:999px!important;background:transparent;transition:background-color .15s}
+@media (hover:hover){#cshub-bar .cshub-a:hover::before,#cshub-bar .cshub-reset:hover::before{background:var(--rh-panel-2)}}
+#cshub-bar .cshub-a:focus-visible,#cshub-bar .cshub-reset:focus-visible{outline:0!important}
+#cshub-bar .cshub-a:focus-visible::before,#cshub-bar .cshub-reset:focus-visible::before{box-shadow:inset 0 0 0 2px var(--rh-accent-line)}
+@media (prefers-reduced-motion:reduce){#cshub-bar .cshub-a::before,#cshub-bar .cshub-reset::before{transition:none}}
 </style>
 </head>
 <body>
