@@ -576,6 +576,18 @@ select:disabled,input:disabled{opacity:1;color:var(--rh-text)}
 #cshub-bar .cshub-a:focus-visible::before,#cshub-bar .cshub-reset:focus-visible::before{box-shadow:inset 0 0 0 2px var(--rh-accent-line)}
 @media (prefers-reduced-motion:reduce){#cshub-bar .cshub-a::before,#cshub-bar .cshub-reset::before{transition:none}}
 </style>
+<style id="rh-rounded">
+/* Rounded corners for Red Planet Outpost (IGCSE chapter 6). Look only. Tick boxes and tables stay square. */
+.card,.route,.scene{border-radius:20px!important}
+.sector,.banner .im,.ctx,.qimg,.tray,.bin,.fig svg,.rules-card,.mlbox svg,.mllog,.radio,.note,.log{border-radius:14px!important}
+.opt,.chip,.slot,.sent,.stmt,.lrow,select,input,.pts,.inputs span,.loopflow span{border-radius:10px!important}
+.opt .key,.sent .flag,.sector.done::after{border-radius:6px!important}
+.btn,.lvtag,.qhead .mk,.bar .t,.bar .t i{border-radius:999px!important}
+@supports (corner-shape:squircle){
+.card,.route,.scene{corner-shape:squircle;border-radius:34px!important}
+.sector,.banner .im,.ctx,.qimg,.tray,.bin,.fig svg,.rules-card,.mlbox svg,.mllog,.radio,.note,.log{corner-shape:squircle;border-radius:24px!important}
+}
+</style>
 </head>
 <body>
 <nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 6 · Red Planet Outpost</span><button class="cshub-mode" type="button">disco</button><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch7-drawing-office/" title="Next: Chapter 7 · Part 1 – The Drawing Office"><span><span class="cshub-long">Next: </span>The Drawing Office</span> →</a></nav>
