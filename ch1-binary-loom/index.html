@@ -635,6 +635,22 @@ body:has(.hero){background-image:var(--rh-specks)!important}
 #cshub-bar .cshub-a:focus-visible::before,#cshub-bar .cshub-reset:focus-visible::before{box-shadow:inset 0 0 0 2px var(--rh-accent-line)}
 @media (prefers-reduced-motion:reduce){#cshub-bar .cshub-a::before,#cshub-bar .cshub-reset::before{transition:none}}
 </style>
+<style id="rh-rounded">
+/* Rounded corners for The Binary Loom (IGCSE chapter 1). Look only. Pixel grids, weave cells and the register bits stay square. */
+.qcard,.loom,.howto,.endbox,.cert{border-radius:20px!important}
+.banner,.patterncard,.swatch,.notes,.tip,.reg,.addg,.pixg,.wave svg{border-radius:14px!important}
+.opt,.chip,.counter,.frow input,.frow select,.label{border-radius:10px!important}
+.band .row,.pcard{border-radius:6px!important}
+.btn,header .hbtn,.qhead .mk,.lvtag,.seg,.swatch .tick,.bar .tr{border-radius:999px!important}
+.cert .seal,.chip .n{border-radius:50%!important}
+.patterncard::before{border-radius:13px 13px 0 0!important}
+.label::before{border-radius:6px!important}
+@supports (corner-shape:squircle){
+.qcard,.loom,.howto,.endbox,.cert{corner-shape:squircle;border-radius:34px!important}
+.banner,.patterncard,.swatch,.notes,.tip,.reg,.addg,.pixg,.wave svg{corner-shape:squircle;border-radius:24px!important}
+.patterncard::before{corner-shape:squircle;border-radius:23px 23px 0 0!important}
+}
+</style>
 </head>
 <body>
 <nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 1 · The Binary Loom</span><button class="cshub-mode" type="button">disco</button><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch2-packet-post/" title="Next: Chapter 2 – Packet Post"><span><span class="cshub-long">Next: </span>Packet Post</span> →</a></nav>
