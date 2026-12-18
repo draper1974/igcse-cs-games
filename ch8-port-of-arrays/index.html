@@ -719,6 +719,36 @@ dialog::backdrop{background:var(--rh-veil,rgba(8,8,8,.85))}
 #cshub-bar .cshub-a:focus-visible::before,#cshub-bar .cshub-reset:focus-visible::before{box-shadow:inset 0 0 0 2px var(--rh-accent-line)}
 @media (prefers-reduced-motion:reduce){#cshub-bar .cshub-a::before,#cshub-bar .cshub-reset::before{transition:none}}
 </style>
+<style id="rh-rounded">
+/* Rounded corners for the 5 IGCSE chapter 8 games (Byte Arcade, Track Day, Port of Arrays, Code Kitchen, Summit Push). Look only. */
+.card,.screen.center,dialog,.cab,.pass,.quay,.register,.stadium,.log,.resboard,.review{border-radius:20px!important}
+.sbar{border-radius:20px 20px 0 0!important}
+.screen:not(.center){border-radius:0 0 20px 20px!important}
+.machine,.dish,.ybox,.camp,.event,.tip,.replay,.banner,.bug,.build,.tray,.bin,pre.code,.crt,.station,.fpanel,.rank,figure.flow{border-radius:14px!important}
+.opt,.chip,.tile,.stmt,.bugline,.bugrow,.ch,input,select,.timer,.board,.score,.vars,.screenout,pre.code.ac,.ticket.main,.attract,.mem .box,.readout>div,.flines,.bib,.stampbox,.camp .dico{border-radius:10px!important}
+pre.optcode,.cell,.corr,.tag,.tl,span.cur,.qno,.tk,.infield{border-radius:6px!important}
+.big,.ghost,.src,.fmode,.att,.bar,.bar i{border-radius:999px!important}
+.dot,.rk,.let,.coin,.pt,.lane span,.bib i,.dish .dico{border-radius:50%!important}
+.bin>.bin-h{border-radius:13px 13px 0 0!important}
+.machine>.mscreen{border-radius:13px 13px 0 0!important}
+.event>.lane{border-radius:13px 0 0 13px!important}
+dialog>.dfoot{border-radius:0 0 19px 19px!important}
+.card>.ribs:first-child{border-radius:19px 19px 0 0!important}
+.ybox>.ribs:first-child{border-radius:13px 13px 0 0!important}
+@supports (corner-shape:squircle){
+ .card,.screen.center,dialog,.cab,.pass,.quay,.register,.stadium,.log,.resboard,.review{corner-shape:squircle;border-radius:34px!important}
+ .sbar{corner-shape:squircle;border-radius:34px 34px 0 0!important}
+ .screen:not(.center){corner-shape:squircle;border-radius:0 0 34px 34px!important}
+ .machine,.dish,.ybox,.camp,.event,.tip,.replay,.banner,.bug,.build,.tray,.bin,pre.code,.crt,.station,.fpanel,.rank,figure.flow{corner-shape:squircle;border-radius:24px!important}
+ pre.code.ac{corner-shape:round;border-radius:10px!important}
+ .bin>.bin-h{corner-shape:squircle;border-radius:23px 23px 0 0!important}
+ .machine>.mscreen{corner-shape:squircle;border-radius:23px 23px 0 0!important}
+ .event>.lane{corner-shape:squircle;border-radius:23px 0 0 23px!important}
+ dialog>.dfoot{corner-shape:squircle;border-radius:0 0 33px 33px!important}
+ .card>.ribs:first-child{corner-shape:squircle;border-radius:33px 33px 0 0!important}
+ .ybox>.ribs:first-child{corner-shape:squircle;border-radius:23px 23px 0 0!important}
+}
+</style>
 </head>
 <body>
 <nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 8 · Part 3 · Port of Arrays</span><button class="cshub-mode" type="button">disco</button><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch8-code-kitchen/" title="Next: Chapter 8 · Part 4 – The Code Kitchen"><span><span class="cshub-long">Next: </span>The Code Kitchen</span> →</a></nav>
