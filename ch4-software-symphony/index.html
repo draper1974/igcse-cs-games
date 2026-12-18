@@ -587,6 +587,18 @@ select.dd.wrong,input.tx.wrong{border-color:var(--rh-bad);background:var(--rh-pa
 #cshub-bar .cshub-a:focus-visible::before,#cshub-bar .cshub-reset:focus-visible::before{box-shadow:inset 0 0 0 2px var(--rh-accent-line)}
 @media (prefers-reduced-motion:reduce){#cshub-bar .cshub-a::before,#cshub-bar .cshub-reset::before{transition:none}}
 </style>
+<style id="rh-rounded">
+/* Rounded corners for Software Symphony (IGCSE chapter 4). Look only. */
+.card,.stage{border-radius:20px!important}
+.mv,.notes,.fb,.order-seq,.stave,.ide,.code,.intro img{border-radius:14px!important}
+.tier,.srow,.opt,.ochip,.bchip,.spotrow,.model,.qc,.cnote,select.dd,input.tx,.seg button,.score,.redo button,.ovr div{border-radius:10px!important}
+.bchip .box,.ide .tb span.b,.ide .pop,.ide .bub,.chip-int{border-radius:6px!important}
+.btn,.hbtn,.qtop .att,.mv .tick,.btrack,.bfill,.tag{border-radius:999px!important}
+@supports (corner-shape:squircle){
+.card,.stage{corner-shape:squircle;border-radius:34px!important}
+.mv,.notes,.fb,.order-seq,.stave,.ide,.code,.intro img{corner-shape:squircle;border-radius:24px!important}
+}
+</style>
 </head>
 <body>
 <nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 4 · Software Symphony</span><button class="cshub-mode" type="button">disco</button><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch5-citadel-of-the-web/" title="Next: Chapter 5 – Citadel of the Web"><span><span class="cshub-long">Next: </span>Citadel of the Web</span> →</a></nav>
