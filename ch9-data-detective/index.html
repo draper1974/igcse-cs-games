@@ -625,6 +625,24 @@ body:has(#screen-welcome.active){background-image:var(--rh-specks)!important}
 #cshub-bar .cshub-a:focus-visible::before,#cshub-bar .cshub-reset:focus-visible::before{box-shadow:inset 0 0 0 2px var(--rh-accent-line)}
 @media (prefers-reduced-motion:reduce){#cshub-bar .cshub-a::before,#cshub-bar .cshub-reset::before{transition:none}}
 </style>
+<style id="rh-rounded">
+/* Rounded corners for Data Detective (IGCSE chapter 9). Look only. Folders keep a small top-left corner where their tab sits. Tables, rubber stamps and the progress tabs stay square. */
+.report,.board,.notebook,.console{border-radius:20px!important}
+.card{border-radius:6px 20px 20px 20px!important}
+.file,.bd,.banner{border-radius:4px 14px 14px 14px!important}
+.casetab,.file .ftab,.bd::before{border-radius:8px 8px 0 0!important}
+.tbl-wrap,.query,.drawer,.live-ctrl,.editor,.runbox,.hint,.feedback,.outcard,.topbar,.note{border-radius:14px!important}
+.choice,.slot,.counts label,.live-ctrl select,.feedback pre,.explain pre,.optcard,.ri,.evidence{border-radius:10px!important}
+.slot .val,.outcard .chip,.keys button,.file img,code{border-radius:6px!important}
+.btn,.btn-ghost,.step,.kicker,.card-head .marks{border-radius:999px!important}
+.choice .lt,.notebook .close{border-radius:50%!important}
+@supports (corner-shape:squircle){
+.report,.board,.notebook,.console{corner-shape:squircle;border-radius:34px!important}
+.card{corner-shape:squircle;border-radius:6px 34px 34px 34px!important}
+.file,.bd,.banner{corner-shape:squircle;border-radius:4px 24px 24px 24px!important}
+.tbl-wrap,.query,.drawer,.live-ctrl,.editor,.runbox,.hint,.feedback,.outcard,.topbar,.note{corner-shape:squircle;border-radius:24px!important}
+}
+</style>
 </head>
 <body>
 <nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">IGCSE 0478 · Chapter 9 · Data Detective</span><button class="cshub-mode" type="button">disco</button><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch10-logic-gate-quest/" title="Next: Chapter 10 – Logic Gate Quest"><span><span class="cshub-long">Next: </span>Logic Gate Quest</span> →</a></nav>
