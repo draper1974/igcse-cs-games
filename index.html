@@ -53,6 +53,11 @@
   header p{grid-column:1;margin:0;max-width:56ch;color:var(--muted)}
   .side{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:18px}
 
+  /* link to the Shorts page (IGCSE hub only) */
+  a.shorts{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--accent-text);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+  a.shorts:hover{border-color:var(--accent-text);color:var(--accent-text-hover)}
+  @supports (corner-shape:squircle){a.shorts{corner-shape:squircle;border-radius:26px}}
+
   /* the student's own progress (added by the script) */
   .mine{display:grid;gap:8px;border:1px solid var(--line);background:var(--panel);padding:14px 16px;font-size:13px}
   .mine-h{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
@@ -228,7 +233,7 @@
   <div class="intro">
   <div class="badge">Cambridge IGCSE · 0478</div>
   <p>Revise and practise every chapter of the syllabus. Work through each topic step by step, then test yourself on <span class="nb">exam-style</span> questions with full mark points.</p>
-  <div class="side" id="side"></div>
+  <div class="side" id="side"><a class="shorts" href="/shorts/">Watch the shorts ›</a></div>
   </div>
 </header>
 <main>
